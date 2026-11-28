@@ -54,8 +54,8 @@ def main():
             pr = 1; reasons.append("check: " + " | ".join(r["a_problems"]))
         elif not r["agree"]:
             pr = 2; reasons.append(f"passes disagree: B = {(r['b'] or {}).get('analysis_goal')} [{terms_str(r['b'])}]")
-        elif ru and ru.get("rules_goal") != g:
-            pr = 3; reasons.append(f"rules say {ru.get('rules_goal')} [{ru.get('rules_terms')}]")
+        elif ru and (ru.get("rules_goal_final") or ru.get("rules_goal")) != g:
+            pr = 3; reasons.append(f"rules say {ru.get('rules_goal_final') or ru.get('rules_goal')} ({ru.get('rules_goal_source', 'text')}) [{ru.get('rules_terms')}]")
         elif g in rare:
             pr = 4; reasons.append("rare goal")
         elif rng.random() < a.sample:
@@ -65,7 +65,8 @@ def main():
         out.append({"priority": pr, "id": r["id"], "prompt": r["prompt"], "teacher_goal": g,
                     "teacher_secondary": ",".join(la.get("secondary_goals") or []), "teacher_terms": terms_str(la),
                     "teacher_status": la.get("evidence_status"), "teacher_comparison": la.get("requested_comparison"),
-                    "rules_goal": ru.get("rules_goal", ""), "rules_terms": ru.get("rules_terms", ""), "why": "; ".join(reasons),
+                    "rules_goal": ru.get("rules_goal_final") or ru.get("rules_goal", ""), "rules_goal_source": ru.get("rules_goal_source", ""),
+                    "rules_terms": ru.get("rules_terms", ""), "why": "; ".join(reasons),
                     "ok": "", "fix_goal": "", "fix_terms": "", "fix_note": ""})
     out.sort(key=lambda x: (x["priority"], x["id"] or ""))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
