@@ -3670,6 +3670,7 @@ system_by_assay	single_cell	value	scatac_seq	assay -> its assay-family system	ru
 system_by_assay	bulk_rnaseq	value	long_read_rna	assay -> its assay-family system	rules
 system_by_assay	bulk_rnaseq	value	trap_seq	assay -> its assay-family system	rules
 system_by_assay	bulk_rnaseq	value	nascent_rna	assay -> its assay-family system	rules
+system_by_assay	chip_seq	value	chip_seq	assay -> its assay-family system	rules
 unit_word_extra		value	pup	units that are never factors (besides the unit registry)	rules
 unit_word_extra		value	mouse	units that are never factors (besides the unit registry)	rules
 unit_word_extra		value	rat	units that are never factors (besides the unit registry)	rules
