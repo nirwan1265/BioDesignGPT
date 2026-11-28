@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Biodes intent",
+  "description": "What a researcher's question asks for, read from the question only. Goals are Biodes analysis goals (inst/registry/analysis_goals.json) plus the single-group analyses Biodes runs. Every evidence string must be copied exactly from the question.",
+  "version": "0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request", "analysis_goal", "evidence_status", "goal_terms", "response", "requested_comparison", "missing"],
+  "properties": {
+    "request": {
+      "description": "What the person wants from us. One or more.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["design", "sample_size", "analysis", "other"]}
+    },
+    "analysis_goal": {
+      "description": "The comparison or estimate that answers the scientific question.",
+      "enum": ["treatment_effect", "interaction", "time_course", "trend", "survival", "regression",
+               "association", "qtl_mapping", "genomic_prediction", "variance_components", "ranking",
+               "differential_abundance", "community_composition", "alpha_diversity", "cell_composition",
+               "transcript_usage", "biomarker_classification", "coexpression_network",
+               "correlation", "agreement", "expected_ratio", "none_stated", "unsupported"]
+    },
+    "unsupported_label": {
+      "description": "Only when analysis_goal is unsupported: a short name for what is asked (e.g. enrichment, causal mediation).",
+      "type": ["string", "null"]
+    },
+    "secondary_goals": {
+      "type": "array",
+      "items": {"enum": ["treatment_effect", "interaction", "time_course", "trend", "survival", "regression",
+                         "association", "qtl_mapping", "genomic_prediction", "variance_components", "ranking",
+                         "differential_abundance", "community_composition", "alpha_diversity", "cell_composition",
+                         "transcript_usage", "biomarker_classification", "coexpression_network",
+                         "correlation", "agreement", "expected_ratio", "unsupported"]}
+    },
+    "evidence_status": {
+      "description": "explicit: the question states the comparison; implied: factors are named but no comparison words (a named treatment implies treatment_effect); not_stated: nothing to compare.",
+      "enum": ["explicit", "implied", "not_stated"]
+    },
+    "goal_terms": {
+      "description": "The factors the goal involves, in the person's words. Interaction: at least two, one of them a modifier or time. Time course: a time term. Trend: a dose term. Empty when the goal is none_stated.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["factor", "role", "evidence"],
+        "properties": {
+          "factor": {"description": "Short noun for the factor (salt, genotype, nitrogen, time, diet, sex, temperature).", "type": "string"},
+          "role": {"enum": ["treatment", "modifier", "time", "dose", "group", "covariate", "adjustment", "marker"]},
+          "levels": {"description": "Levels named in the question, copied as written. Never invented.", "type": "array", "items": {"type": "string"}},
+          "evidence": {"description": "Exact substring of the question that names this factor.", "type": "string"}
+        }
+      }
+    },
+    "response": {
+      "description": "The measured outcome the goal is about, if named.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name", "evidence"],
+      "properties": {
+        "name": {"type": "string"},
+        "evidence": {"type": "string"}
+      }
+    },
+    "requested_comparison": {
+      "description": "One plain sentence: what is compared with what (e.g. 'whether the salt effect on root length differs between mutant and wild type').",
+      "type": ["string", "null"]
+    },
+    "missing": {
+      "description": "What the comparison needs that the question does not say.",
+      "type": "array",
+      "items": {"enum": ["reference_level", "factor_levels", "replicates", "outcome", "experimental_unit",
+                         "time_points", "effect_size", "variability", "follow_up", "covariates"]}
+    }
+  }
+}

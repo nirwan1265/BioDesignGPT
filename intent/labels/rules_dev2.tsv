@@ -1,0 +1,156 @@
+id	rules_goals	rules_goal	rules_goal_final	rules_goal_source	rules_terms	rules_factors
+pq_7977		none_stated	treatment_effect	fallback default	tissue	tissue
+pq_7980		none_stated	treatment_effect	fallback default	phosphorus,tissue	tissue,phosphorus
+pq_7981		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_7983		none_stated	treatment_effect	fallback default	time,treatment	time,treatment
+pq_7985		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_7986		none_stated	treatment_effect	fallback default	injury	injury
+pq_7987		none_stated	treatment_effect	fallback default	genotype,infection,time	genotype,time,infection
+pq_7988		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_7990		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_7991		none_stated	treatment_effect	fallback default	time,tissue,treatment	time,tissue,treatment
+pq_7993		none_stated	treatment_effect	fallback default	light,tissue	tissue,light
+pq_7996		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_7997		none_stated	treatment_effect	fallback default	disease,genotype,treatment	genotype,treatment,disease
+pq_7998		none_stated	treatment_effect	fallback default	tissue,treatment,water	water,tissue,treatment
+pq_8002		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8004		none_stated	treatment_effect	fallback default	genotype,infection	genotype,infection
+pq_8005		none_stated	treatment_effect	fallback default	time,treatment	time,treatment
+pq_8006		none_stated	treatment_effect	fallback default	infection	infection
+pq_8007	association	association	association	text	genotype,temperature	genotype,temperature
+pq_8008		none_stated	treatment_effect	fallback default	genotype,stage	genotype,stage
+pq_8009		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8012		none_stated	none_stated	none		
+pq_8014		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8015		none_stated	treatment_effect	fallback default	infection,tissue	tissue,infection
+pq_8016		none_stated	treatment_effect	fallback default	genotype,infestation	genotype,infestation
+pq_8017		none_stated	treatment_effect	fallback default	infection,time,treatment	time,treatment,infection
+pq_8018		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8021		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8024	association	association	association	text	genotype	genotype
+pq_8025		none_stated	treatment_effect	fallback default	genotype,salt,treatment	genotype,treatment,salt
+pq_8027		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8028		none_stated	treatment_effect	fallback default	stage,time	stage,time
+pq_8029		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8030		none_stated	differential_abundance	data-type default	diet	diet
+pq_8031		none_stated	treatment_effect	fallback default	tissue,treatment	tissue,treatment
+pq_8032		none_stated	treatment_effect	fallback default	salt,temperature,treatment,water	water,treatment,temperature,salt
+pq_8033		none_stated	treatment_effect	fallback default	genotype,water	genotype,water
+pq_8034		none_stated	treatment_effect	fallback default	genotype,temperature,treatment	genotype,temperature,treatment
+pq_8035		none_stated	none_stated	none		
+pq_8037		none_stated	treatment_effect	fallback default	genotype,treatment	genotype,treatment
+pq_8038		none_stated	treatment_effect	fallback default	diet,dose	diet,dose
+pq_8039		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8040		none_stated	treatment_effect	fallback default	time	time
+pq_8041		none_stated	none_stated	none		
+pq_8043		none_stated	treatment_effect	fallback default	diet	diet
+pq_8044		none_stated	treatment_effect	fallback default	genotype,infection	genotype,infection
+pq_8045		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8048		none_stated	treatment_effect	fallback default	diet,salt	salt,diet
+pq_8049		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8051		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+pq_8052		none_stated	none_stated	none		
+pq_8054		none_stated	treatment_effect	fallback default	time	time
+pq_8055		none_stated	none_stated	none		
+pq_8056		none_stated	treatment_effect	fallback default	stage,time	stage,time
+pq_8057		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8058		none_stated	treatment_effect	fallback default	injury,treatment	treatment,injury
+pq_8061		none_stated	none_stated	none		
+pq_8062		none_stated	treatment_effect	fallback default	infection	infection
+pq_8063		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8064		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8065		none_stated	treatment_effect	fallback default	genotype,infection	genotype,infection
+pq_8066		none_stated	none_stated	none		
+pq_8068		none_stated	treatment_effect	fallback default	diet,genotype	diet,genotype
+pq_8069		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8070		none_stated	treatment_effect	fallback default	infection	infection
+pq_8071		none_stated	none_stated	none		
+pq_8072		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8073		none_stated	none_stated	none		
+pq_8074		none_stated	treatment_effect	fallback default	tissue,treatment	tissue,treatment
+pq_8075		none_stated	none_stated	none		
+pq_8076		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8080		none_stated	none_stated	none		
+pq_8081		none_stated	treatment_effect	fallback default	genotype,temperature	temperature,genotype
+pq_8082		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8085	association	association	association	text	genotype,tissue	tissue,genotype
+pq_8087		none_stated	treatment_effect	fallback default	dose,light	dose,light
+pq_8088		none_stated	treatment_effect	fallback default	genotype,infection	genotype,infection
+pq_8090		none_stated	treatment_effect	fallback default	genotype,infection,time	time,genotype,infection
+pq_8092		none_stated	treatment_effect	fallback default	genotype,infection,time	time,genotype,infection
+pq_8093		none_stated	treatment_effect	fallback default	genotype,temperature	genotype,temperature
+pq_8094		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8095		none_stated	treatment_effect	fallback default	sex	sex
+pq_8096		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8097		none_stated	treatment_effect	fallback default	diet,treatment	diet,treatment
+pq_8099		none_stated	treatment_effect	fallback default	age,time	time,age
+pq_8100		none_stated	treatment_effect	fallback default	tissue,treatment	tissue,treatment
+pq_8101		none_stated	treatment_effect	fallback default	genotype,time,tissue,water	genotype,water,time,tissue
+pq_8103	association	association	association	text	genotype,infection	infection,genotype
+pq_8106		none_stated	none_stated	none		
+pq_8108		none_stated	treatment_effect	fallback default	light,tissue	tissue,light
+pq_8109		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8110		none_stated	treatment_effect	fallback default	genotype,salt	genotype,salt
+pq_8113		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8116		none_stated	treatment_effect	fallback default	diet,genotype	diet,genotype
+pq_8117	association	association	association	text	genotype	genotype
+pq_8118		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8119		none_stated	treatment_effect	fallback default	infection,rat lungworm isolate	rat lungworm isolate,infection
+pq_8120		none_stated	none_stated	none		
+pq_8123		none_stated	treatment_effect	fallback default	diet,sex	diet,sex
+pq_8124	association	association	association	text	genotype	genotype
+pq_8126		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8127		none_stated	treatment_effect	fallback default	dose,genotype	dose,genotype
+pq_8128	association	association	association	text	genotype	genotype
+pq_8131		none_stated	treatment_effect	fallback default	disease,infection,time	time,disease,infection
+pq_8132		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8134		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+pq_8135		none_stated	treatment_effect	fallback default	infection,treatment	treatment,infection
+pq_8137		none_stated	none_stated	none		
+pq_8138		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+pq_8139		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8140		none_stated	treatment_effect	fallback default	sex	sex
+pq_8142		none_stated	treatment_effect	fallback default	temperature,treatment	treatment,temperature
+pq_8143		none_stated	none_stated	none		
+pq_8145		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8146		none_stated	treatment_effect	fallback default	salt,treatment	treatment,salt
+pq_8147		none_stated	treatment_effect	fallback default	time	time
+pq_8148		none_stated	treatment_effect	fallback default	genotype,nitrogen	genotype,nitrogen
+pq_8149		none_stated	none_stated	none		
+pq_8150		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8151		none_stated	none_stated	none		
+pq_8154		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8155		none_stated	none_stated	none		
+pq_8156		none_stated	treatment_effect	fallback default	disease,time,treatment	time,treatment,disease
+pq_8157		none_stated	treatment_effect	fallback default	genotype,water	water,genotype
+pq_8159		none_stated	treatment_effect	fallback default	genotype,treatment	treatment,genotype
+pq_8160		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8162		none_stated	treatment_effect	fallback default	temperature,treatment,water	water,treatment,temperature
+pq_8164		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8165		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8166		none_stated	treatment_effect	fallback default	tissue,treatment	tissue,treatment
+pq_8167		none_stated	treatment_effect	fallback default	infection	infection
+pq_8168		none_stated	treatment_effect	fallback default	genotype,water	water,genotype
+pq_8169		none_stated	none_stated	none		
+pq_8170		none_stated	treatment_effect	fallback default	treatment,water	water,treatment
+pq_8171		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8172		none_stated	treatment_effect	fallback default	time	time
+pq_8173		none_stated	treatment_effect	fallback default	dose	dose
+pq_8174		none_stated	treatment_effect	fallback default	genotype,temperature	genotype,temperature
+pq_8176		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8179		none_stated	treatment_effect	fallback default	stage,temperature	stage,temperature
+pq_8180		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8181		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8182		none_stated	treatment_effect	fallback default	infection,time,treatment	time,treatment,infection
+pq_8183		none_stated	none_stated	none		
+pq_8184		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8185		none_stated	treatment_effect	fallback default	infection,time,treatment	time,treatment,infection
+pq_8188		none_stated	treatment_effect	fallback default	diet,sex	diet,sex
+pq_8190		none_stated	treatment_effect	fallback default	infection	infection
+pq_8191		none_stated	treatment_effect	fallback default	genotype,temperature	temperature,genotype
+pq_8192		none_stated	treatment_effect	fallback default	genotype,tissue,treatment	genotype,tissue,treatment
+pq_8194		none_stated	treatment_effect	fallback default	temperature,treatment	treatment,temperature
+pq_8196		none_stated	treatment_effect	fallback default	genotype	genotype
+pq_8197		none_stated	treatment_effect	fallback default	genotype,infection,time	time,genotype,infection
+pq_8198		none_stated	treatment_effect	fallback default	treatment	treatment
+pq_8199		none_stated	treatment_effect	fallback default	dose,treatment	dose,treatment
