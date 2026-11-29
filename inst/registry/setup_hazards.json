@@ -955,6 +955,133 @@
         "dam"
       ],
       "source": "Lazic, Clarke-Williams & Munafo 2018, PLoS Biol 16:e2005282, doi:10.1371/journal.pbio.2005282"
+    },
+    {
+      "id": "chip_input_control",
+      "system": "chip_seq",
+      "hazard": "ChIP libraries without a matched input (or mock/IgG) control from the same chromatin.",
+      "consequence": "Open chromatin, repeats and copy-number differences look like enrichment; peak callers estimate local background from the control.",
+      "mitigation": [
+        "Sequence an input library from the same chromatin for each biological replicate (at least one per condition)",
+        "Sequence inputs to a depth similar to the ChIP libraries"
+      ],
+      "record": [
+        "input_library",
+        "chromatin_batch"
+      ],
+      "source": "Landt et al. 2012, Genome Research 22:1813-1831, doi:10.1101/gr.136184.111 (ENCODE and modENCODE ChIP-seq guidelines); Zhang et al. 2008, Genome Biology 9:R137 (MACS)"
+    },
+    {
+      "id": "chip_replicates_idr",
+      "system": "chip_seq",
+      "hazard": "Fewer than two biological replicates per condition, or replicates that disagree.",
+      "consequence": "Peaks that do not reproduce cannot be told from noise, and differential binding needs replicates to estimate variance.",
+      "mitigation": [
+        "Use at least two biological replicates (ENCODE), three or more per condition for differential binding",
+        "Check replicate agreement with IDR before calling peaks",
+        "Analyse differential binding on counts with replicate-aware methods (DiffBind, csaw)"
+      ],
+      "record": [
+        "biological_replicate",
+        "ip_batch"
+      ],
+      "source": "Landt et al. 2012, Genome Research 22:1813-1831, doi:10.1101/gr.136184.111 (ENCODE and modENCODE ChIP-seq guidelines); Li et al. 2011, Annals of Applied Statistics 5:1752-1779 (IDR); Ross-Innes et al. 2012, Nature 481:389-393, doi:10.1038/nature10730 (DiffBind)"
+    },
+    {
+      "id": "chip_antibody",
+      "system": "chip_seq",
+      "hazard": "Antibody specificity and lot-to-lot variation.",
+      "consequence": "A cross-reacting or weaker lot changes which sites are enriched; mixing lots across conditions confounds the treatment.",
+      "mitigation": [
+        "Validate the antibody, or use an epitope-tagged line with a no-tag control",
+        "Use one antibody lot for the whole study"
+      ],
+      "record": [
+        "antibody",
+        "antibody_lot"
+      ],
+      "source": "Landt et al. 2012, Genome Research 22:1813-1831, doi:10.1101/gr.136184.111 (ENCODE and modENCODE ChIP-seq guidelines)"
+    },
+    {
+      "id": "chip_depth_frip",
+      "system": "chip_seq",
+      "hazard": "Too few reads or weak enrichment (low fraction of reads in peaks).",
+      "consequence": "Weak sites are missed and differences between conditions reflect depth or enrichment, not binding.",
+      "mitigation": [
+        "Sequence to a depth similar to published studies of the same factor and organism",
+        "Report FRiP and library complexity for every library; ENCODE flags FRiP below 1%",
+        "Keep depth balanced across conditions"
+      ],
+      "record": [
+        "total_reads",
+        "frip",
+        "library_complexity"
+      ],
+      "source": "Landt et al. 2012, Genome Research 22:1813-1831, doi:10.1101/gr.136184.111 (ENCODE and modENCODE ChIP-seq guidelines)"
+    },
+    {
+      "id": "chip_batch_confound",
+      "system": "chip_seq",
+      "hazard": "Conditions processed on different days (crosslinking, sonication, IP, library prep).",
+      "consequence": "Batch differences in shearing or IP efficiency become indistinguishable from the treatment effect.",
+      "mitigation": [
+        "Process every condition in every batch",
+        "Record batches and include them in the model when present"
+      ],
+      "record": [
+        "crosslink_date",
+        "sonication_batch",
+        "ip_date",
+        "library_batch"
+      ],
+      "source": "Leek et al. 2010, Nature Reviews Genetics 11:733-739, doi:10.1038/nrg2825"
+    },
+    {
+      "id": "chip_plant_crosslinking",
+      "system": "chip_seq",
+      "hazard": "Uneven formaldehyde crosslinking in plant tissue (waxy cuticle, air spaces).",
+      "consequence": "Crosslinking efficiency differs between samples or tissues and changes IP yield.",
+      "mitigation": [
+        "Crosslink under vacuum infiltration with a fixed time, then quench with glycine",
+        "Harvest the same tissue and stage for all samples at the same time of day"
+      ],
+      "record": [
+        "tissue",
+        "stage",
+        "harvest_time",
+        "crosslink_time"
+      ],
+      "source": "Kaufmann et al. 2010, Nature Protocols 5:457-472 (ChIP-seq of plant transcription factors)"
+    },
+    {
+      "id": "rnaseq_replicates",
+      "system": "bulk_rnaseq",
+      "hazard": "Too few biological replicates for differential expression.",
+      "consequence": "With three replicates most tools find only the largest changes; many truly changed genes are missed.",
+      "mitigation": [
+        "Use at least six biological replicates per condition, twelve to find most changed genes",
+        "Set the final number by a power simulation for the effect sizes you care about"
+      ],
+      "record": [
+        "biological_replicate"
+      ],
+      "source": "Schurch et al. 2016, RNA 22:839-851, doi:10.1261/rna.053959.115"
+    },
+    {
+      "id": "rnaseq_batch_confound",
+      "system": "bulk_rnaseq",
+      "hazard": "RNA extraction, library prep or sequencing lanes split by condition.",
+      "consequence": "Batch effects are confounded with the treatment and cannot be removed afterwards.",
+      "mitigation": [
+        "Spread every condition over every extraction, library and lane batch",
+        "Record batches and include them in the model"
+      ],
+      "record": [
+        "extraction_batch",
+        "library_batch",
+        "lane"
+      ],
+      "source": "Leek et al. 2010, Nature Reviews Genetics 11:733-739, doi:10.1038/nrg2825"
     }
   ]
 }

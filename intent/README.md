@@ -1,0 +1,85 @@
+# Intent extractor
+
+Biodes reads the design facts well (organism, assays, factors, levels: rules + the fine-tuned Qwen reader in
+`llm/`). What it does not read is **what the question asks**: which comparison answers it and which factors that
+comparison involves. That was never labelled, so no reader learned it, and the rules guess it from phrase lists.
+
+Today's rules, on the paper questions (`intent/rules_baseline.R`):
+
+| split | questions | goal read from the text | goal from a data-type default | goal from the fallback (treatment_effect) | no goal |
+|---|---|---|---|---|---|
+| dev | 328 | 26 (8%) | 27 | 221 (67%) | 54 |
+| dev2 | 155 | 7 (5%) | 1 | 127 (82%) | 20 |
+
+This folder builds a model of our own that reads intent, trained on labels from our own big model, checked by
+a person, and small enough to run on a CPU in the app.
+
+## The labels (`intent_schema.json`)
+
+| field | what it says | example ("Is the effect of salt on root length different in the mutant?") |
+|---|---|---|
+| `request` | what they want from us: design, sample_size, analysis, other | design |
+| `analysis_goal` | the comparison: a Biodes goal (treatment_effect, interaction, time_course, trend, survival, regression, association, ...), `none_stated`, or `unsupported` (+ `unsupported_label`) | interaction |
+| `goal_terms` | the factors the goal involves: factor, role (treatment, modifier, time, dose, group, covariate, adjustment, marker), levels named, evidence copied from the question | salt (treatment, "salt"); genotype (modifier, "in the mutant") |
+| `evidence_status` | explicit / implied (a named treatment implies treatment_effect) / not_stated | explicit |
+| `response` | the outcome, with evidence | root length |
+| `requested_comparison` | one sentence | whether the salt effect on root length differs between mutant and wild type |
+| `missing` | what the comparison needs and the question does not say | reference_level, replicates |
+
+Annotation rules:
+- Read only the question. Never invent levels, numbers or factors; every evidence string is copied exactly.
+- "Does the X effect / response differ between (or in) Y", "does Y change how ... responds to X", "do the
+  genotypes respond differently" → **interaction** of X (treatment) with Y (modifier).
+- A trajectory that differs between groups → **interaction** with a time term ("does the change over two weeks
+  differ between hybrids").
+- A named treatment with no comparison words ("nitrogen experiment for ChIP-seq") → **treatment_effect**, implied.
+- Nothing named to compare ("how many replicates for RNA-seq of maize roots") → **none_stated**.
+- "How many replicates / is n enough" adds `sample_size` to `request`; it does not change the goal.
+- Adjusted-for variables are `adjustment` (not tested); measured continuous predictors are `covariate`.
+- The paper's own statistics are context, not the label: label what the question asks.
+
+`shots.jsonl` holds 18 worked examples (written for this, not taken from any split), including minimal pairs.
+`common.check()` rejects a label whose evidence is not in the question, whose levels are invented, or whose goal
+lacks the terms it needs (interaction: two tested terms, one a modifier or time; time_course: a time term;
+trend: a dose term).
+
+## Step 1: teacher labels (cluster, GPU)
+
+The teacher is the Qwen2.5-32B already on the cluster. It labels each question twice (worked examples in order,
+then reversed), with schema-constrained decoding when the vLLM version supports it.
+
+```bash
+cd /path/to/BioDesignGPT && git pull
+conda activate biodes                       # the env from retrieval/setup_cluster.sh
+LIMIT=50 SPLITS=dev sbatch intent/label.slurm      # quick check first (~10 min)
+sbatch intent/label.slurm                          # dev, train, dev2 (3,379 questions x 2 passes)
+```
+
+Output: `intent/labels/{dev,train,dev2}.jsonl`. The log prints, per split, how many labels pass the check and how
+often the two passes agree. Test splits are refused: they get human labels for final scoring only.
+
+## Step 2: review (you)
+
+```bash
+python intent/review_queue.py --labels intent/labels/dev.jsonl --rules intent/labels/rules_dev.tsv --out intent/review/dev.csv
+```
+
+Open the CSV, review from the top (priority 1 failed check, 2 passes disagree, 3 teacher vs rules disagree, 4
+rare goal, 5 random 10%). Fill `ok` (y/n) and, when n, `fix_goal`, `fix_terms` (`factor:role; factor:role`),
+`fix_note`. The random sample measures how good the teacher is on the easy cases; if it is good there, the
+unsampled rows are kept as they are.
+
+The rules baseline for train is `intent/labels/rules_train.tsv` (dev and dev2 are already there).
+
+## Next steps
+
+3. `apply_review.py` → gold labels; `make_sft_intent.py` → student training file (messages format, without the
+   worked examples).
+4. Student: a 1.5-3B instruct model with LoRA (`llm/train_lora.py --base <small model> --work <dir>`), then
+   quantized to GGUF for llama.cpp on CPU.
+5. Score (`eval_intent.py`): goal macro-F1, goal-term F1, full-intent exact match, invented evidence rate, on
+   dev (selection), a human-labelled part of the test split, and a minimal-pair set (questions that differ by a
+   few words that change the meaning: treatment effect vs interaction vs time course vs trend). The rules
+   baseline above is the number to beat.
+6. In Biodes: the model becomes the authority for `analysis.goals` and `goal_terms`; the rules check that each
+   goal term is a factor in the design, and the goal-cue rules leave the critical path.
