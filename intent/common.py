@@ -174,6 +174,8 @@ def check(label, question):
         p.append("time_course needs a time term")
     if g == "trend" and "dose" not in roles:
         p.append("trend needs a dose term")
+    if label["evidence_status"] == "implied" and g in ("interaction", "time_course"):
+        p.append("implied goal cannot be interaction or time_course (convention: a description without comparison words is treatment_effect)")
     if g == "none_stated" and terms:
         p.append("none_stated with goal terms")
     if g == "none_stated" and label["evidence_status"] != "not_stated":
@@ -223,3 +225,18 @@ def summary(label):
     terms = sorted((_norm(t.get("factor")), t.get("role")) for t in label.get("goal_terms") or []
                    if isinstance(t, dict) and t.get("role") not in ("adjustment",))
     return {"goal": label.get("analysis_goal"), "terms": terms}
+
+
+def resolve(row, question):
+    """The label to keep from the teacher's two passes: (label, status, problems).
+    status: agreed (both pass the check and mean the same), one_valid (only one pass passes the check),
+    disagree (both pass but differ), invalid (neither passes)."""
+    la, lb = row.get("a"), row.get("b")
+    pa, pb = check(la, question), check(lb, question)
+    if not pa and not pb:
+        return (la, "agreed", []) if same(la, lb) else (la, "disagree", [])
+    if not pa:
+        return la, "one_valid", pb
+    if not pb:
+        return lb, "one_valid", pa
+    return la, "invalid", pa

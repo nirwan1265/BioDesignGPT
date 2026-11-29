@@ -2,8 +2,9 @@
 """Build the human review sheet from the teacher's labels (and the rules' reading, when given).
 
 Every question gets a priority; review from the top:
-  1 the label fails the check (bad schema, evidence not in the question, goal without its terms)
-  2 the teacher's two passes disagree
+  1 neither pass passes the check (bad schema, evidence not in the question, goal without its terms, convention broken)
+  2 the teacher's two passes both pass the check but disagree
+  (a question where only one pass passes the check keeps that pass, and is treated as agreed)
   3 the teacher and the rules disagree on the goal
   4 a rare goal (fewer than 2% of labels)
   5 a random 10% of the rest (to measure the teacher's accuracy on the easy cases)
@@ -41,19 +42,22 @@ def main():
         with open(a.rules, encoding="utf-8") as f:
             for r in csv.DictReader(f, delimiter="\t"):
                 rules[r["id"]] = r
-    goals = Counter((r["a"] or {}).get("analysis_goal") for r in rows)
+    for r in rows:
+        r["label"], r["status"], r["problems"] = common.resolve(r, r["prompt"])
+    goals = Counter((r["label"] or {}).get("analysis_goal") for r in rows)
     rare = {g for g, n in goals.items() if n < 0.02 * len(rows)}
     rng = random.Random(a.seed)
     out = []
     for r in rows:
-        la = r["a"] or {}
+        la = r["label"] or {}
         ru = rules.get(r["id"], {})
         g = la.get("analysis_goal")
         reasons = []
-        if r["a_problems"]:
-            pr = 1; reasons.append("check: " + " | ".join(r["a_problems"]))
-        elif not r["agree"]:
-            pr = 2; reasons.append(f"passes disagree: B = {(r['b'] or {}).get('analysis_goal')} [{terms_str(r['b'])}]")
+        if r["status"] == "invalid":
+            pr = 1; reasons.append("check: " + " | ".join(r["problems"]))
+        elif r["status"] == "disagree":
+            other = r["b"] if r["label"] is r["a"] else r["a"]
+            pr = 2; reasons.append(f"passes disagree: other = {(other or {}).get('analysis_goal')} [{terms_str(other)}]")
         elif ru and (ru.get("rules_goal_final") or ru.get("rules_goal")) != g:
             pr = 3; reasons.append(f"rules say {ru.get('rules_goal_final') or ru.get('rules_goal')} ({ru.get('rules_goal_source', 'text')}) [{ru.get('rules_terms')}]")
         elif g in rare:
@@ -69,6 +73,8 @@ def main():
                     "rules_terms": ru.get("rules_terms", ""), "why": "; ".join(reasons),
                     "ok": "", "fix_goal": "", "fix_terms": "", "fix_note": ""})
     out.sort(key=lambda x: (x["priority"], x["id"] or ""))
+    st = Counter(r["status"] for r in rows)
+    print("teacher passes:", dict(st))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))

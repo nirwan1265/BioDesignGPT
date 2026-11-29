@@ -45,6 +45,11 @@ Annotation rules:
 - Evidence may be joined from pieces of the question ("edited embryos (n = 8) vs control embryos" →
   "edited embryos vs control embryos"), each piece copied exactly.
 
+Second run (v2): pass A passed the check for 94-97% of questions, the passes agreed on the goal for 90-91% and on
+goal and factors for 77-81%. The check also enforces the convention (an "implied" goal cannot be interaction or
+time_course); a question keeps the pass that follows the conventions (`common.resolve`). Of 2,896 train
+questions, 2,405 have a usable label (2,171 agreed, 234 only one pass valid); 491 need a person.
+
 First run (Qwen2.5-32B, instructions v1): pass A passed the check for 88% of questions; the two passes agreed on
 the goal for 89-93%. Most disagreement came from descriptions without a question, which v2 settles by the
 convention above.
