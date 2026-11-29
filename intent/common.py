@@ -132,7 +132,7 @@ def in_question(evidence, q_norm):
         return False
     if e in q_norm:
         return True
-    pieces = [x.strip(" .;:()") for x in re.split(r"\s+(?:vs\.?|versus|and|or)\s+|[,;]\s*", e)]
+    pieces = [x.strip(" .;:()") for x in re.split(r"\s+(?:vs\.?|versus|and|or|compared (?:to|with)|relative to|against)\s+|[,;]\s*", e)]
     pieces = [x for x in pieces if len(x) >= 2]
     return bool(pieces) and all(x in q_norm for x in pieces)
 

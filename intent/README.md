@@ -112,6 +112,12 @@ LIMIT=30 ROLES="dev" sbatch intent/generate.slurm     # quick check: intent/gene
 sbatch intent/generate.slurm                          # dev, train, eval
 ```
 
+Quick check (job 2144420, 30 dev questions): 50 questions written, 30 kept. Fixes after reading them: in an
+interaction either factor may be called the modifier (the check had insisted on one); evidence may be joined by
+"compared to"; the writing instructions say exactly what to ask and what to leave out (a treatment_effect question
+asks about one factor only, a time_course question does not compare treatments). With the corrected checks the same
+blind labels keep 36 of 50.
+
 Outputs: `intent/generated/variants_<role>_<source>_<jobid>.jsonl`, never overwritten (the first run, before
 this naming, wrote `intent/generated/{dev,train,eval}.jsonl`). The log prints, per intent, how many questions were
 written and how many survived the blind check.

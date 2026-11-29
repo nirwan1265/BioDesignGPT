@@ -43,11 +43,16 @@ STYLES = [
 ]
 
 GOAL_TEXT = {
-    "treatment_effect": "whether {T} changes the outcome (each level compared with the reference)",
-    "interaction": "whether the effect of {T} on the outcome differs between levels of {M} (one factor changes the other's effect)",
-    "interaction_time": "whether the change over time in the outcome differs between levels of {T}",
-    "time_course": "how the outcome changes over time ({TIME})",
-    "trend": "how the outcome changes along the {D} gradient (a slope across its numeric levels)",
+    "treatment_effect": "whether {T} changes the outcome (each level compared with the reference). Ask only about {T}; "
+                        "mention any other factor or sampling time only as background, never as something to compare",
+    "interaction": "whether the effect of {T} on the outcome differs between levels of {M} (one factor changes the other's "
+                   "effect). The question must make clear that the {T} effect may not be the same for every {M}",
+    "interaction_time": "whether the change over time in the outcome differs between levels of {T} (the time trajectory "
+                        "may not be the same for every level of {T})",
+    "time_course": "how the outcome changes over time ({TIME}). Ask only about change over time; do not ask whether "
+                   "treatments or groups differ",
+    "trend": "how the outcome changes along the {D} gradient (a slope across its numeric levels), not whether two "
+             "particular levels differ",
 }
 
 WRITE_SYS = """You write the question a researcher would type into an experimental-design assistant.
@@ -104,14 +109,23 @@ def _toks(s):
     return common._toks(s)
 
 
+def _cls(role, goal):
+    """Role class for comparing a blind label with a target. In an interaction which factor is the 'modifier' is a
+    matter of wording (statistically symmetric), so treatment, group and modifier are one class there."""
+    if goal == "interaction" and role in ("treatment", "group", "modifier"):
+        return "factor"
+    return common.ROLE_CLASS.get(role)
+
+
 def consistent(blind, target):
     """The blind label has the target goal, and every target factor appears among its terms with the same role class."""
     if not isinstance(blind, dict) or blind.get("analysis_goal") != target["goal"]:
         return False, f"blind goal {None if not isinstance(blind, dict) else blind.get('analysis_goal')} != {target['goal']}"
     terms = [t for t in blind.get("goal_terms") or [] if isinstance(t, dict)]
+    g = target["goal"]
     for t, role in target["terms"]:
         want = _toks(t.get("factor")) | _toks(t.get("evidence"))
-        ok = any(common.ROLE_CLASS.get(u.get("role")) == common.ROLE_CLASS.get(role) and
+        ok = any(_cls(u.get("role"), g) == _cls(role, g) and
                  (want & (_toks(u.get("factor")) | _toks(u.get("evidence")))) for u in terms)
         if not ok:
             return False, f"target factor {t.get('factor')} ({role}) not found in the blind label"
