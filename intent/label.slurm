@@ -7,7 +7,7 @@
 #SBATCH --gres=gpu:rtx_6000_pro:1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
+#SBATCH --mem=96G
 #SBATCH --time=01:55:00
 # Teacher labels for the intent extractor: Qwen2.5-32B reads train, dev and dev2 twice (intent/label_teacher.py).
 # Offline: the model is already in $BASE/hf from retrieval/setup_cluster.sh. Other cards work too:
