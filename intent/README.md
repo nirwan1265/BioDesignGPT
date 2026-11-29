@@ -71,7 +71,9 @@ LIMIT=50 SPLITS=dev sbatch intent/label.slurm      # quick check first (~10 min)
 sbatch intent/label.slurm                          # dev, train, dev2 (3,379 questions x 2 passes)
 ```
 
-Output: `intent/labels/{dev,train,dev2}.jsonl`. The log prints, per split, how many labels pass the check and how
+Output: `intent/labels/teacher_v2_<split>_<jobid>.jsonl` (the first two runs are the committed
+`intent/labels/{dev,train,dev2}.jsonl`). Output files are never overwritten: every run has its own job id in the
+name, and a script stops rather than replace a file. The log prints, per split, how many labels pass the check and how
 often the two passes agree. Test splits are refused: they get human labels for final scoring only.
 
 ## Step 2: review (you)
@@ -106,11 +108,13 @@ Train variants come from train, model-selection variants from dev, and the minim
 
 ```bash
 git pull
-LIMIT=30 ROLES="dev" sbatch intent/generate.slurm     # quick check: read some questions in intent/generated/dev.jsonl
+LIMIT=30 ROLES="dev" sbatch intent/generate.slurm     # quick check: intent/generated/variants_dev_dev_<jobid>.jsonl
 sbatch intent/generate.slurm                          # dev, train, eval
 ```
 
-The log prints, per intent, how many questions were written and how many survived the blind check.
+Outputs: `intent/generated/variants_<role>_<source>_<jobid>.jsonl`, never overwritten (the first run, before
+this naming, wrote `intent/generated/{dev,train,eval}.jsonl`). The log prints, per intent, how many questions were
+written and how many survived the blind check.
 
 ## Next steps
 

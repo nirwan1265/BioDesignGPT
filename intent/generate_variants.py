@@ -18,8 +18,10 @@ salt effect differ in the mutant?"). This writes them, from the same experiments
     python intent/generate_variants.py --source test_draw5 --role eval --out intent/generated  # minimal-pair test: never trained on
     python intent/generate_variants.py --backend fake --source dev --role dev --limit 20 --out /tmp/g   # no GPU: pipeline test
 
-Output intent/generated/<role>.jsonl: {id, source_id, role, pair_id, target_goal, style, question, target, label,
-kept, why}.
+Output intent/generated/variants_<role>_<source>_<run>.jsonl (run = SLURM job id or local time; never overwritten):
+{id, source_id, role, pair_id, target_goal, style, question, target, label, kept, why}.
+Teacher labels are read from --labels, else the newest intent/labels/teacher_*_<source>_*.jsonl, else the first
+run's intent/labels/<source>.jsonl.
 """
 import argparse, json, os, random, re, sys
 
@@ -163,12 +165,18 @@ def main():
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--seed", type=int, default=11)
+    ap.add_argument("--labels", default=None, help="teacher label file for the source split")
+    ap.add_argument("--tag", default=None, help="run tag in the output name (default: SLURM job id or local time)")
     a = ap.parse_args()
+    tag = a.tag or common.run_tag()
     if a.role == "train" and a.source.startswith("test"):
         sys.exit("training variants are never written from test splits")
     rng = random.Random(a.seed)
     src = [json.loads(l) for l in open(os.path.join(SPLITS, f"{a.source}.jsonl"), encoding="utf-8") if l.strip()]
-    lab_path = os.path.join(LABELS, f"{a.source}.jsonl")
+    import glob
+    newest = sorted(glob.glob(os.path.join(LABELS, f"teacher_*_{a.source}_*.jsonl")), key=os.path.getmtime)
+    lab_path = a.labels or (newest[-1] if newest else os.path.join(LABELS, f"{a.source}.jsonl"))
+    print(f"teacher labels: {lab_path}", flush=True)
     labels = {}
     if os.path.exists(lab_path):
         for l in open(lab_path, encoding="utf-8"):
@@ -199,10 +207,10 @@ def main():
     # 3. blind labels and the consistency check
     blind = [common.parse(x) for x in be.label([q for *_, q in items])]
     os.makedirs(a.out, exist_ok=True)
-    out = os.path.join(a.out, f"{a.role}.jsonl")
+    out = os.path.join(a.out, f"variants_{a.role}_{a.source}_{tag}.jsonl")
     kept = 0
     by_goal = {}
-    with open(out, "w", encoding="utf-8") as fh:
+    with common.new_file(out) as fh:
         for n, ((i, key, tg, q), lb) in enumerate(zip(items, blind)):
             r, f, st = plans[i]
             probs = common.check(lb, q) if q else ["empty question"]
