@@ -10,6 +10,7 @@
 #SBATCH --mem=96G
 #SBATCH --time=01:55:00
 # Explicit-intent minimal pairs written from the paper questions and checked blind (intent/generate_variants.py).
+# Outputs: intent/generated/variants_<role>_<source>_<jobid>.jsonl, never overwritten.
 # Train variants from train, selection variants from dev, the minimal-pair test from test_draw5 (never trained on).
 # The test_draw5 source needs teacher labels first; this job writes them (label_teacher.py --files ...).
 #   sbatch intent/generate.slurm                 all three
@@ -32,7 +33,8 @@ for role in $ROLES; do
     train) src=train ;;
     dev)   src=dev ;;
     eval)  src=test_draw5
-           [ -f intent/labels/test_draw5.jsonl ] || $PY intent/label_teacher.py ${EXTRA[@]+"${EXTRA[@]}"} --splits --files training/paper_questions/splits/test_draw5.jsonl --out intent/labels ;;
+           ls intent/labels/teacher_*_test_draw5_*.jsonl intent/labels/test_draw5.jsonl >/dev/null 2>&1 || \
+             $PY intent/label_teacher.py ${EXTRA[@]+"${EXTRA[@]}"} --splits --files training/paper_questions/splits/test_draw5.jsonl --out intent/labels ;;
   esac
   $PY intent/generate_variants.py ${EXTRA[@]+"${EXTRA[@]}"} --source $src --role $role --out intent/generated
 done

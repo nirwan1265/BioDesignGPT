@@ -7,7 +7,8 @@ disagree, or whose label fails intent/common.check(), goes to the review queue (
     python intent/label_teacher.py --splits train dev dev2 --out intent/labels
     python intent/label_teacher.py --backend shots --splits dev --out /tmp/x     # no GPU: pipeline test only
 
-Output: one jsonl per split, rows {id, split, prompt, a, b, a_raw, b_raw, a_problems, b_problems, agree}.
+Output: one file per split, intent/labels/teacher_<instructions version>_<split>_<run>.jsonl (run = SLURM job id
+or local time; files are never overwritten), rows {id, split, prompt, a, b, a_raw, b_raw, a_problems, b_problems, agree}.
 """
 import argparse, json, os, sys
 
@@ -89,7 +90,9 @@ def main():
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--no-constrain", action="store_true", help="plain decoding (no schema enforcement)")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--tag", default=None, help="run tag in the file names (default: SLURM job id or local time)")
     a = ap.parse_args()
+    tag = a.tag or common.run_tag()
     os.makedirs(a.out, exist_ok=True)
     forbidden = {"test", "test_draw4", "test_draw5", "test_heldout", "test_newkinds"}
     if forbidden & set(a.splits):
@@ -103,9 +106,9 @@ def main():
         qs = [r["prompt"] for r in rows]
         ra = be.generate([common.messages(q) for q in qs])
         rb = be.generate([with_reversed_shots(q) for q in qs])
-        out = os.path.join(a.out, f"{name}.jsonl")
+        out = os.path.join(a.out, f"teacher_{common.INSTRUCTIONS_VERSION}_{name}_{tag}.jsonl")
         n_ok = n_agree = 0
-        with open(out, "w", encoding="utf-8") as f:
+        with common.new_file(out) as f:
             for r, q, xa, xb in zip(rows, qs, ra, rb):
                 la, lb = common.parse(xa), common.parse(xb)
                 pa, pb = common.check(la, q), common.check(lb, q)

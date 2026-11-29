@@ -69,6 +69,23 @@ Conventions (follow them exactly, so the same kind of question always gets the s
   is named in pieces (e.g. "edited embryos (n = 8) vs control embryos") you may join the pieces with "vs" or "and"."""
 
 
+INSTRUCTIONS_VERSION = "v2"
+
+
+def run_tag():
+    """Tag that makes every output file name unique: the SLURM job id on the cluster, else the local time."""
+    import time
+    return os.environ.get("SLURM_JOB_ID") or time.strftime("%Y%m%d-%H%M%S")
+
+
+def new_file(path):
+    """Open a file for writing only if it does not exist yet: outputs are never overwritten."""
+    if os.path.exists(path):
+        raise SystemExit(f"{path} exists; outputs are never overwritten (pick another --tag or move the old file)")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    return open(path, "x", encoding="utf-8")
+
+
 def messages(question, shots=True, answer=None):
     msgs = [{"role": "system", "content": INSTRUCTIONS}]
     if shots:

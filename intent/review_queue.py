@@ -75,8 +75,7 @@ def main():
     out.sort(key=lambda x: (x["priority"], x["id"] or ""))
     st = Counter(r["status"] for r in rows)
     print("teacher passes:", dict(st))
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    with open(a.out, "w", newline="", encoding="utf-8") as f:
+    with common.new_file(a.out) as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)

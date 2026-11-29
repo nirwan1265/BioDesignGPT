@@ -10,6 +10,7 @@
 #SBATCH --mem=96G
 #SBATCH --time=01:55:00
 # Teacher labels for the intent extractor: Qwen2.5-32B reads train, dev and dev2 twice (intent/label_teacher.py).
+# Outputs: intent/labels/teacher_<instructions version>_<split>_<jobid>.jsonl, never overwritten.
 # Offline: the model is already in $BASE/hf from retrieval/setup_cluster.sh. Other cards work too:
 #   sbatch --gres=gpu:h200:1 intent/label.slurm        sbatch --gres=gpu:h100:1 intent/label.slurm
 # If short_gpu is full (squeue reason QOSGrpGRES), use the plain gpu partition with two L40S and split the
