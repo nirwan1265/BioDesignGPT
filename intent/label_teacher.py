@@ -109,7 +109,7 @@ def main():
             for r, q, xa, xb in zip(rows, qs, ra, rb):
                 la, lb = common.parse(xa), common.parse(xb)
                 pa, pb = common.check(la, q), common.check(lb, q)
-                agree = la is not None and common.summary(la) == common.summary(lb)
+                agree = common.same(la, lb)
                 n_ok += not pa
                 n_agree += agree
                 f.write(json.dumps({"id": r.get("id"), "split": name, "prompt": q, "a": la, "b": lb, "a_raw": xa if la is None else None,

@@ -47,8 +47,26 @@ requested_comparison: one plain sentence saying what is compared with what, or n
 missing: what the comparison needs that the question does not say, any of reference_level, factor_levels,
   replicates, outcome, experimental_unit, time_points, effect_size, variability, follow_up, covariates.
 
-Rules: read only the question. Never invent levels, numbers or factors. Every evidence string must appear in the
-question exactly. "Does A differ between B" with A an effect or response is an interaction of A's factor with B."""
+Conventions (follow them exactly, so the same kind of question always gets the same label):
+- Many questions only describe the experiment and never say what they want to compare. Then the goal is
+  treatment_effect, implied, on the factors the experimenter applies or compares (treatments, genotypes, tissues,
+  groups). List every crossed factor as a goal term: applied ones as treatment, pre-existing ones (genotype,
+  tissue, sex, population) as group, sampling times as time. Do NOT call it interaction or time_course just because
+  two factors or several times are crossed.
+- interaction only when the question says one factor's effect depends on another ("does the X effect differ
+  between", "respond differently", "does the mutant change how ... responds", "genotype-specific response",
+  "does the trajectory differ"); then the factor whose effect is changed is treatment (or time) and the factor
+  that changes it is modifier.
+- time_course only when the question asks about change over time itself ("which genes change over time", "how
+  does it develop over the season").
+- Blocks, cages, pens, litters, trays, batches, plots, replicates and subsamples are never goal terms.
+- none_stated only when no factor or group is named at all; then goal_terms is empty.
+- Some data types have their own implied goal (the same defaults Biodes uses): microbiome amplicon or
+  metagenomics → differential_abundance (secondary community_composition); GWAS or eQTL panels → association;
+  crosses and bulked segregant analysis → qtl_mapping; genomic prediction → genomic_prediction; time to an event
+  → survival. Selection scans and pathway enrichment are unsupported.
+- Read only the question. Never invent levels, numbers or factors. Copy evidence from the question; if the factor
+  is named in pieces (e.g. "edited embryos (n = 8) vs control embryos") you may join the pieces with "vs" or "and"."""
 
 
 def messages(question, shots=True, answer=None):
@@ -90,6 +108,18 @@ def _norm(s):
     return re.sub(r"\s+", " ", (s or "").lower()).strip()
 
 
+def in_question(evidence, q_norm):
+    """Evidence is in the question as a whole, or as pieces joined by vs / and / or / commas (each piece present)."""
+    e = _norm(evidence)
+    if not e:
+        return False
+    if e in q_norm:
+        return True
+    pieces = [x.strip(" .;:()") for x in re.split(r"\s+(?:vs\.?|versus|and|or)\s+|[,;]\s*", e)]
+    pieces = [x for x in pieces if len(x) >= 2]
+    return bool(pieces) and all(x in q_norm for x in pieces)
+
+
 def check(label, question):
     """Problems with a label: schema, evidence not in the question, goal without the terms it needs."""
     if not isinstance(label, dict):
@@ -120,7 +150,7 @@ def check(label, question):
             continue
         if t.get("role") not in ROLES:
             p.append(f"bad role {t.get('role')}")
-        if _norm(t.get("evidence")) not in q or not _norm(t.get("evidence")):
+        if not in_question(t.get("evidence"), q):
             p.append(f"evidence not in question: {t.get('evidence')!r}")
         for lv in t.get("levels") or []:
             if _norm(lv) not in q:
@@ -129,7 +159,7 @@ def check(label, question):
     if r is not None:
         if not isinstance(r, dict) or not r.get("name"):
             p.append("bad response")
-        elif _norm(r.get("evidence")) not in q:
+        elif not in_question(r.get("evidence"), q):
             p.append(f"response evidence not in question: {r.get('evidence')!r}")
     for m in label.get("missing") or []:
         if m not in MISSING:
@@ -149,6 +179,41 @@ def check(label, question):
     if g == "none_stated" and label["evidence_status"] != "not_stated":
         p.append("none_stated must be not_stated")
     return p
+
+
+ROLE_CLASS = {"treatment": "compared", "group": "compared", "modifier": "modifier", "time": "time", "dose": "dose",
+              "covariate": "covariate", "adjustment": "adjustment", "marker": "marker"}
+_STOP = {"vs", "and", "or", "the", "of", "a", "an", "with", "without", "at", "in", "on", "to"}
+
+
+def _toks(s):
+    return set(re.findall(r"[a-z0-9]+", (s or "").lower())) - _STOP
+
+
+def same(la, lb):
+    """Two labels mean the same: same goal, and the tested terms pair up by overlapping evidence with the same role
+    class (treatment and group count as one class; factor names are ignored)."""
+    if not (isinstance(la, dict) and isinstance(lb, dict)) or la.get("analysis_goal") != lb.get("analysis_goal"):
+        return False
+    ta = [t for t in la.get("goal_terms") or [] if isinstance(t, dict) and t.get("role") != "adjustment"]
+    tb = [t for t in lb.get("goal_terms") or [] if isinstance(t, dict) and t.get("role") != "adjustment"]
+    if len(ta) != len(tb):
+        return False
+    used = set()
+    for t in ta:
+        A = _toks(t.get("evidence")) | _toks(t.get("factor"))
+        hit = None
+        for j, u in enumerate(tb):
+            if j in used or ROLE_CLASS.get(t.get("role")) != ROLE_CLASS.get(u.get("role")):
+                continue
+            B = _toks(u.get("evidence")) | _toks(u.get("factor"))
+            if A and B and len(A & B) / len(A | B) >= 0.3:
+                hit = j
+                break
+        if hit is None:
+            return False
+        used.add(hit)
+    return True
 
 
 def summary(label):

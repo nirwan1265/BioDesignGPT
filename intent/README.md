@@ -37,8 +37,19 @@ Annotation rules:
 - "How many replicates / is n enough" adds `sample_size` to `request`; it does not change the goal.
 - Adjusted-for variables are `adjustment` (not tested); measured continuous predictors are `covariate`.
 - The paper's own statistics are context, not the label: label what the question asks.
+- A question that only describes the experiment (no comparison words) → treatment_effect, implied, with every
+  crossed factor listed (applied ones as treatment, genotype / tissue / sex as group, sampling times as time).
+  Data types with their own default follow Biodes: microbiome → differential_abundance, GWAS / eQTL →
+  association, crosses / bulked segregant → qtl_mapping, time to event → survival.
+- Blocks, cages, pens, litters, trays, batches and subsamples are never goal terms.
+- Evidence may be joined from pieces of the question ("edited embryos (n = 8) vs control embryos" →
+  "edited embryos vs control embryos"), each piece copied exactly.
 
-`shots.jsonl` holds 18 worked examples (written for this, not taken from any split), including minimal pairs.
+First run (Qwen2.5-32B, instructions v1): pass A passed the check for 88% of questions; the two passes agreed on
+the goal for 89-93%. Most disagreement came from descriptions without a question, which v2 settles by the
+convention above.
+
+`shots.jsonl` holds 23 worked examples (written for this, not taken from any split), including minimal pairs.
 `common.check()` rejects a label whose evidence is not in the question, whose levels are invented, or whose goal
 lacks the terms it needs (interaction: two tested terms, one a modifier or time; time_course: a time term;
 trend: a dose term).
