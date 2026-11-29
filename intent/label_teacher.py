@@ -83,7 +83,7 @@ def main():
     ap.add_argument("--model", default=os.environ.get("TEACHER", "Qwen/Qwen2.5-32B-Instruct"))
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--backend", default="vllm", choices=["vllm", "shots"])
-    ap.add_argument("--splits", nargs="+", default=["train", "dev", "dev2"])
+    ap.add_argument("--splits", nargs="*", default=["train", "dev", "dev2"])
     ap.add_argument("--files", nargs="*", default=[], help="other jsonl files with id + prompt")
     ap.add_argument("--out", required=True)
     ap.add_argument("--tp", type=int, default=1)

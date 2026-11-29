@@ -87,6 +87,31 @@ unsampled rows are kept as they are.
 
 The rules baseline for train is `intent/labels/rules_train.tsv` (dev and dev2 are already there).
 
+## Step 3: explicit questions as minimal pairs (cluster, GPU)
+
+87% of the paper questions only describe the experiment, so they teach the student little about explicit
+questions ("does the salt effect differ in the mutant?"), which is where the rules fail. `generate_variants.py`
+writes them from the same experiments:
+
+1. for each question with a usable teacher label, the intents its factors allow: treatment_effect always;
+   interaction with two compared factors, or a factor and sampling times; time_course with times; trend with a dose;
+2. the teacher writes a treatment_effect question in a random style (casual, formal, two sentences, asks for
+   replicates, non-native English...), then edits that same sentence, changing as few words as possible, into
+   each other allowed intent: minimal pairs;
+3. the teacher labels every new question blind (same instructions as the student, no target shown); a question is
+   kept only if that label passes the check and has the target goal and factors. The kept label is the blind one.
+
+Train variants come from train, model-selection variants from dev, and the minimal-pair test from test_draw5
+(labelled by the teacher only to build that test; nothing from it is trained on).
+
+```bash
+git pull
+LIMIT=30 ROLES="dev" sbatch intent/generate.slurm     # quick check: read some questions in intent/generated/dev.jsonl
+sbatch intent/generate.slurm                          # dev, train, eval
+```
+
+The log prints, per intent, how many questions were written and how many survived the blind check.
+
 ## Next steps
 
 3. `apply_review.py` → gold labels; `make_sft_intent.py` → student training file (messages format, without the
