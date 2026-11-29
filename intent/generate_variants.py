@@ -95,14 +95,15 @@ def describe(key, target):
 def write_msgs(description, key, target, style):
     return [{"role": "system", "content": WRITE_SYS},
             {"role": "user", "content": f"Experiment: {description}\n\nWrite the question so that it asks {describe(key, target)}.\n"
-                                        f"Style: {style}.\nDo not use the words 'interaction' or 'treatment effect'."}]
+                                        f"Style: {style}.\nDo not use the words 'interaction' or 'treatment effect', and do not copy wording from these instructions "
+                                        f"(such as 'compared with the reference' or 'one factor changes the other'); write it the way a researcher would."}]
 
 
 def edit_msgs(base_q, key, target):
     return [{"role": "system", "content": WRITE_SYS},
             {"role": "user", "content": f"Question: {base_q}\n\nChange as few words as possible so that the question instead asks "
                                         f"{describe(key, target)}. Keep everything else the same. Do not use the words 'interaction' or "
-                                        f"'treatment effect'. Write only the new question."}]
+                                        f"'treatment effect', and do not copy wording from these instructions. Write only the new question."}]
 
 
 def _toks(s):
