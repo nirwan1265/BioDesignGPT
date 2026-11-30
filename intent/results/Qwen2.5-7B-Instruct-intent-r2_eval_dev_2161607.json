@@ -1,0 +1,385 @@
+{
+ "reader": "Qwen2.5-7B-Instruct-intent-r2",
+ "set": "/gpfs_common/share01/maize/ntanduk/intent_work/Qwen2.5-7B-Instruct_r2/eval_dev.jsonl",
+ "overall": {
+  "n": 767,
+  "goal_accuracy": 0.983,
+  "goal_macro_f1": 0.982,
+  "full_match": 0.829,
+  "valid_labels": 0.992,
+  "minimal_pairs": 75,
+  "minimal_pairs_all_right": 0.947,
+  "interaction": {
+   "n": 97,
+   "precision": 0.989,
+   "recall": 0.969,
+   "f1": 0.979
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "alpha_diversity": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "association": {
+    "n": 35,
+    "precision": 1.0,
+    "recall": 0.971,
+    "f1": 0.986
+   },
+   "biomarker_classification": {
+    "n": 11,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "cell_composition": {
+    "n": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "coexpression_network": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "community_composition": {
+    "n": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "correlation": {
+    "n": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "differential_abundance": {
+    "n": 17,
+    "precision": 0.938,
+    "recall": 0.882,
+    "f1": 0.909
+   },
+   "expected_ratio": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "genomic_prediction": {
+    "n": 15,
+    "precision": 0.882,
+    "recall": 1.0,
+    "f1": 0.938
+   },
+   "interaction": {
+    "n": 97,
+    "precision": 0.989,
+    "recall": 0.969,
+    "f1": 0.979
+   },
+   "none_stated": {
+    "n": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "qtl_mapping": {
+    "n": 22,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "ranking": {
+    "n": 9,
+    "precision": 0.9,
+    "recall": 1.0,
+    "f1": 0.947
+   },
+   "regression": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "survival": {
+    "n": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "time_course": {
+    "n": 38,
+    "precision": 1.0,
+    "recall": 0.921,
+    "f1": 0.959
+   },
+   "treatment_effect": {
+    "n": 392,
+    "precision": 0.98,
+    "recall": 0.992,
+    "f1": 0.986
+   },
+   "trend": {
+    "n": 5,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   },
+   "unsupported": {
+    "n": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "variance_components": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ },
+ "paper": {
+  "n": 262,
+  "goal_accuracy": 0.969,
+  "goal_macro_f1": 0.792,
+  "full_match": 0.855,
+  "valid_labels": 0.989,
+  "minimal_pairs": 0,
+  "minimal_pairs_all_right": null,
+  "interaction": {
+   "n": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "association": {
+    "n": 20,
+    "precision": 1.0,
+    "recall": 0.95,
+    "f1": 0.974
+   },
+   "differential_abundance": {
+    "n": 3,
+    "precision": 0.5,
+    "recall": 0.333,
+    "f1": 0.4
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667
+   },
+   "interaction": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "none_stated": {
+    "n": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "qtl_mapping": {
+    "n": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "time_course": {
+    "n": 5,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   },
+   "treatment_effect": {
+    "n": 215,
+    "precision": 0.977,
+    "recall": 0.991,
+    "f1": 0.984
+   },
+   "trend": {
+    "n": 3,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ },
+ "generated": {
+  "n": 505,
+  "goal_accuracy": 0.99,
+  "goal_macro_f1": 0.996,
+  "full_match": 0.816,
+  "valid_labels": 0.994,
+  "minimal_pairs": 75,
+  "minimal_pairs_all_right": 0.947,
+  "interaction": {
+   "n": 96,
+   "precision": 0.989,
+   "recall": 0.979,
+   "f1": 0.984
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "alpha_diversity": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "association": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "biomarker_classification": {
+    "n": 11,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "cell_composition": {
+    "n": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "coexpression_network": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "community_composition": {
+    "n": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "correlation": {
+    "n": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "differential_abundance": {
+    "n": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "expected_ratio": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "genomic_prediction": {
+    "n": 14,
+    "precision": 0.933,
+    "recall": 1.0,
+    "f1": 0.966
+   },
+   "interaction": {
+    "n": 96,
+    "precision": 0.989,
+    "recall": 0.979,
+    "f1": 0.984
+   },
+   "none_stated": {
+    "n": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "qtl_mapping": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "ranking": {
+    "n": 9,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "regression": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "survival": {
+    "n": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "time_course": {
+    "n": 33,
+    "precision": 1.0,
+    "recall": 0.939,
+    "f1": 0.969
+   },
+   "treatment_effect": {
+    "n": 177,
+    "precision": 0.983,
+    "recall": 0.994,
+    "f1": 0.989
+   },
+   "trend": {
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "unsupported": {
+    "n": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "variance_components": {
+    "n": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}
