@@ -122,6 +122,41 @@ Outputs: `intent/generated/variants_<role>_<source>_<jobid>.jsonl`, never overwr
 this naming, wrote `intent/generated/{dev,train,eval}.jsonl`). The log prints, per intent, how many questions were
 written and how many survived the blind check.
 
+Full run (job 2144753): train 3,827 written, 3,168 kept (83%), 1,023 of them interactions; dev 394 / 313; the
+minimal-pair test (test_draw5) 261 / 215. About 4% of kept questions copy wording from the writing instructions
+("compared with the reference" ...); `build_sets.py` leaves those out everywhere.
+
+## Step 4: the student
+
+`build_sets.py` makes the sets (no source question on both sides):
+
+| set | paper | generated | interaction |
+|---|---|---|---|
+| train | 2,405 | 3,056 | 993 |
+| val / eval_dev | 262 | 298 | 97 |
+| eval_test (test_draw5 minimal pairs, never trained on) | 0 | 206 | 86 |
+
+Today's rules on the held-out sets (`eval_intent.py --rules`, files in `results/`):
+
+| set | goal accuracy | goal macro-F1 | interaction recall | experiments with every version right |
+|---|---|---|---|---|
+| eval_test (minimal pairs) | 47% | 0.28 | 1 of 86 | 0% |
+| eval_dev, paper questions | 77% | 0.36 | 0 of 1 | |
+| eval_dev, generated questions | 49% | 0.46 | 0 of 96 | |
+
+The student is a 1.5B instruct model (Qwen2.5-1.5B-Instruct, Apache 2.0) with LoRA, trained with
+`llm/train_lora.py` on the instructions + question → label (no worked examples, so it runs fast on a CPU later).
+
+```bash
+# once, on the login node (compute nodes have no internet)
+HF_HOME=/gpfs_common/share01/maize/ntanduk/hf hf download Qwen/Qwen2.5-1.5B-Instruct
+# then
+git pull && sbatch intent/train_student.slurm
+```
+
+It builds the sets in `$BASE/intent_work/<model>/`, trains (resumable: submit again if the time limit stops it),
+and scores the student and the rules on eval_dev and eval_test into `intent/results/`.
+
 ## Next steps
 
 3. `apply_review.py` → gold labels; `make_sft_intent.py` → student training file (messages format, without the
