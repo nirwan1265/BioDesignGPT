@@ -5,8 +5,11 @@
 # a goal Biodes does not know is ignored, a goal term must name a factor of the design, and when no model is
 # reachable the rules decide as before.
 #
-# Where the model is: BIODES_INTENT_URL (e.g. http://127.0.0.1:8080, a llama-server). The prompt it was trained
-# with: BIODES_INTENT_PROMPT (the prompt.json shipped with the model), else the copy in inst/intent/.
+# Where the model is: BIODES_INTENT_URL, either
+#   - the Hugging Face Space (https://nirwan1265-biodes-intent.hf.space; Gradio, ZeroGPU), which holds the prompt
+#     itself; HF_TOKEN (optional) sends the request under that account's GPU quota, or
+#   - a llama-server running the GGUF (e.g. http://127.0.0.1:8080), sent the prompt it was trained with:
+#     BIODES_INTENT_PROMPT (the prompt.json shipped with the model), else the copy in inst/intent/.
 
 .sf_intent_prompt <- function(path = Sys.getenv("BIODES_INTENT_PROMPT")) {
   if (!nzchar(path)) {
@@ -17,37 +20,80 @@
   jsonlite::fromJSON(path, simplifyVector = FALSE)
 }
 
+.sf_http_get <- function(url, headers = character(), timeout = 120) {
+  if (requireNamespace("curl", quietly = TRUE)) {
+    h <- curl::new_handle(timeout = timeout)
+    if (length(headers)) curl::handle_setheaders(h, .list = as.list(headers))
+    r <- curl::curl_fetch_memory(url, handle = h)
+    return(list(status = r$status_code, text = rawToChar(r$content)))
+  }
+  hdr <- unlist(lapply(names(headers), function(k) c("-H", shQuote(paste0(k, ": ", headers[[k]])))))
+  out <- system2("curl", c("-s", "-m", timeout, "-w", shQuote("\n%{http_code}"), hdr, shQuote(url)), stdout = TRUE, stderr = FALSE)
+  list(status = as.integer(utils::tail(out, 1)), text = paste(utils::head(out, -1), collapse = "\n"))
+}
+
+# the Space's Gradio API: POST the question, then GET the result stream ("event: complete" / "data: [<answer>]")
+.sf_intent_gradio <- function(question, url, token, timeout) {
+  hdr <- if (nzchar(token)) c(Authorization = paste("Bearer", token)) else character()
+  for (base in c("/gradio_api/call/read_intent", "/call/read_intent")) {
+    r <- .sf_http_post_json(paste0(url, base), list(data = list(question)), headers = hdr, timeout = timeout)
+    if (identical(as.integer(r$status), 404L)) next
+    if (!identical(as.integer(r$status), 200L)) return(r)
+    id <- jsonlite::fromJSON(r$text)$event_id
+    g <- .sf_http_get(paste0(url, base, "/", id), headers = hdr, timeout = timeout)
+    lines <- strsplit(g$text, "\n", fixed = TRUE)[[1]]
+    k <- which(trimws(lines) == "event: complete")
+    if (!length(k)) return(list(status = 0L, text = substr(g$text, 1, 300)))
+    d <- sub("^data:\\s*", "", lines[k[1] + 1])
+    return(list(status = 200L, answer = jsonlite::fromJSON(d, simplifyVector = FALSE)[[1]]))
+  }
+  list(status = 404L, text = "no read_intent API at this address")
+}
+
 #' Read what a question asks for with the Biodes intent model
 #'
-#' Sends the question to a llama.cpp server running the Biodes intent model
-#' (`biodes-intent-1.5b-*` on Hugging Face) and returns its JSON answer:
+#' Asks the Biodes intent model (`nirwan1265/biodes-intent-1.5b-*` on Hugging
+#' Face) what the question asks for and returns its JSON answer:
 #' `analysis_goal`, `secondary_goals`, `evidence_status`, `goal_terms` (factor,
-#' role, levels, evidence), `response`, `missing`. Returns NULL with a message
-#' when no model is reachable, so callers fall back to the rules.
+#' role, levels, evidence), `response`, `missing`. The model is either the
+#' Hugging Face Space (Gradio) or a llama.cpp server running the GGUF. Returns
+#' NULL with a message when no model is reachable, so callers fall back to the
+#' rules.
 #'
 #' @param question Text.
-#' @param url Server address; default BIODES_INTENT_URL.
+#' @param url Model address; default BIODES_INTENT_URL.
 #' @param timeout Seconds.
+#' @param token Hugging Face token for the Space (optional); default HF_TOKEN.
 #' @return A list, or NULL.
 #' @export
-read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout = 120) {
+read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout = 120, token = Sys.getenv("HF_TOKEN")) {
   if (!nzchar(url %||% "")) return(NULL)
-  p <- .sf_intent_prompt()
-  if (is.null(p)) { message("intent model: no prompt.json found; using rules."); return(NULL) }
-  body <- list(
-    messages = list(list(role = "system", content = p$system), list(role = "user", content = question)),
-    temperature = p$decoding$temperature %||% 0, max_tokens = p$decoding$max_tokens %||% 700,
-    response_format = list(type = "json_schema", json_schema = list(name = "intent", schema = p$schema)))
-  r <- tryCatch(.sf_http_post_json(paste0(sub("/+$", "", url), "/v1/chat/completions"), body, timeout = timeout),
-                error = function(e) list(status = 0L, text = conditionMessage(e)))
+  url <- sub("/+$", "", url)
+  gradio <- grepl("\\.hf\\.space", url) || identical(Sys.getenv("BIODES_INTENT_KIND"), "gradio")
+  if (gradio) {
+    r <- tryCatch(.sf_intent_gradio(question, url, token %||% "", timeout), error = function(e) list(status = 0L, text = conditionMessage(e)))
+    out <- r$answer
+  } else {
+    p <- .sf_intent_prompt()
+    if (is.null(p)) { message("intent model: no prompt.json found; using rules."); return(NULL) }
+    body <- list(
+      messages = list(list(role = "system", content = p$system), list(role = "user", content = question)),
+      temperature = p$decoding$temperature %||% 0, max_tokens = p$decoding$max_tokens %||% 700,
+      response_format = list(type = "json_schema", json_schema = list(name = "intent", schema = p$schema)))
+    r <- tryCatch(.sf_http_post_json(paste0(url, "/v1/chat/completions"), body, timeout = timeout),
+                  error = function(e) list(status = 0L, text = conditionMessage(e)))
+    out <- NULL
+    if (identical(as.integer(r$status), 200L)) {
+      txt <- jsonlite::fromJSON(r$text, simplifyVector = FALSE)$choices[[1]]$message$content
+      out <- tryCatch(jsonlite::fromJSON(sub("^[^{]*", "", txt), simplifyVector = FALSE), error = function(e) NULL)
+      if (!is.null(out)) out$instructions_version <- p$instructions_version
+    }
+  }
   if (!identical(as.integer(r$status), 200L)) {
-    message("intent model at ", url, " did not answer (", r$status, "): ", substr(r$text, 1, 200), "; using rules.")
+    message("intent model at ", url, " did not answer (", r$status, "): ", substr(r$text %||% "", 1, 200), "; using rules.")
     return(NULL)
   }
-  txt <- jsonlite::fromJSON(r$text, simplifyVector = FALSE)$choices[[1]]$message$content
-  out <- tryCatch(jsonlite::fromJSON(sub("^[^{]*", "", txt), simplifyVector = FALSE), error = function(e) NULL)
   if (is.null(out$analysis_goal)) { message("intent model: answer was not the expected JSON; using rules."); return(NULL) }
-  out$instructions_version <- p$instructions_version
   out
 }
 

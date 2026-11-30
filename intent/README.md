@@ -209,8 +209,13 @@ hf upload nirwan1265/biodes-intent-1.5b-r2 <pack folder from the log> . --exclud
 
 One Hugging Face repo per version (`biodes-intent-1.5b-r2`, later `-r3`), so a new round never replaces a file.
 
-In Biodes (`R/intent_model.R`): set `BIODES_INTENT_URL` to a running `llama-server` and `studyforge_ask()` asks the
-model what the question asks for. Its goal becomes `analysis.goals`; an interaction's factors must be factors of
+Served free on a Hugging Face ZeroGPU Space (`nirwan1265/biodes-intent`, code in BioCore `intent_space/`; Docker
+Spaces are paid). It needs the merged weights in the model repo too:
+`hf upload nirwan1265/biodes-intent-1.5b-r2 <pack folder>/hf hf`.
+
+In Biodes (`R/intent_model.R`): set `BIODES_INTENT_URL` to the Space (`https://nirwan1265-biodes-intent.hf.space`,
+optional `HF_TOKEN`) or to a running `llama-server` with the GGUF, and `studyforge_ask()` asks the model what the
+question asks for. Its goal becomes `analysis.goals`; an interaction's factors must be factors of
 the design (matched by name, level, the factor vocabulary, or the occasion factor for time), or they are noted
 and left to the rules. `none_stated` clears goals the rules read from cue words, so the data-type default applies
 and the goal is asked. No server, or an answer that is not the schema: the rules decide, as before. The model's

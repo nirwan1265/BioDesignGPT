@@ -4,22 +4,31 @@
 \alias{read_intent}
 \title{Read what a question asks for with the Biodes intent model}
 \usage{
-read_intent(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout = 120)
+read_intent(
+  question,
+  url = Sys.getenv("BIODES_INTENT_URL"),
+  timeout = 120,
+  token = Sys.getenv("HF_TOKEN")
+)
 }
 \arguments{
 \item{question}{Text.}
 
-\item{url}{Server address; default BIODES_INTENT_URL.}
+\item{url}{Model address; default BIODES_INTENT_URL.}
 
 \item{timeout}{Seconds.}
+
+\item{token}{Hugging Face token for the Space (optional); default HF_TOKEN.}
 }
 \value{
 A list, or NULL.
 }
 \description{
-Sends the question to a llama.cpp server running the Biodes intent model
-(\verb{biodes-intent-1.5b-*} on Hugging Face) and returns its JSON answer:
+Asks the Biodes intent model (\verb{nirwan1265/biodes-intent-1.5b-*} on Hugging
+Face) what the question asks for and returns its JSON answer:
 \code{analysis_goal}, \code{secondary_goals}, \code{evidence_status}, \code{goal_terms} (factor,
-role, levels, evidence), \code{response}, \code{missing}. Returns NULL with a message
-when no model is reachable, so callers fall back to the rules.
+role, levels, evidence), \code{response}, \code{missing}. The model is either the
+Hugging Face Space (Gradio) or a llama.cpp server running the GGUF. Returns
+NULL with a message when no model is reachable, so callers fall back to the
+rules.
 }
