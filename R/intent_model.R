@@ -149,6 +149,29 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
       spec$assumptions[["analysis.goals"]] <- sprintf("read by the intent model: %s (%s)", paste(goals, collapse = ", "),
                                                      intent$evidence_status %||% "")
   }
+  # the factor the model calls the treatment (or dose) leads: it becomes the design's "treatment" term, so the
+  # simulation plants the goal on it and the analysis reports it first ("phosphorus" over "field condition")
+  lead <- unique(stats::na.omit(vapply(Filter(function(t) (t$role %||% "") %in% c("treatment", "dose"), terms), `[[`, "", "spec_factor")))
+  if (length(lead) && length(spec$factors) > 1) {
+    nm <- vapply(spec$factors, function(f) f$name %||% "", "")
+    ord <- c(which(nm %in% lead), which(!nm %in% lead))
+    if (!identical(ord, seq_along(nm))) {
+      spec$factors <- spec$factors[ord]
+      spec$assumptions[["factors.order"]] <- sprintf("%s first: the intent model reads it as the treatment", paste(lead, collapse = ", "))
+    }
+  }
+  # levels the question names that the rules did not read ("low phosphorus and high phosphorus"): written as the
+  # model copied them, when the factor has no level names and the count agrees
+  for (t in terms) {
+    lv <- unique(trimws(unlist(t$levels))); lv <- lv[nzchar(lv)]
+    if (is.na(t$spec_factor) || length(lv) < 2) next
+    k <- which(vapply(spec$factors, function(f) identical(f$name, t$spec_factor), logical(1)))[1]
+    f <- spec$factors[[k]]
+    if (length(unlist(f$levels)) || (!is.null(f$n_levels) && f$n_levels != length(lv))) next
+    f$levels <- as.list(lv); f$n_levels <- length(lv)
+    spec$factors[[k]] <- f
+    spec$assumptions[[paste0("factors.", f$name, ".levels")]] <- sprintf("%s: as the question names them (read by the intent model)", paste(lv, collapse = ", "))
+  }
   unmatched <- vapply(terms, function(t) if (is.na(t$spec_factor)) t$factor %||% "" else "", "")
   unmatched <- unmatched[nzchar(unmatched)]
   if (length(unmatched)) spec$analysis$note <- paste(c(spec$analysis$note, sprintf("intent model named %s, not a factor of this design",
