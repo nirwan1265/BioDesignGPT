@@ -1,0 +1,33 @@
+id	rules_goals	rules_goal	rules_goal_final	rules_goal_source	rules_terms	rules_factors
+hw_001		none_stated	treatment_effect	fallback default	genotype,water	genotype,water
+hw_002		none_stated	treatment_effect	fallback default	water	water
+hw_003		none_stated	treatment_effect	fallback default	salt	salt
+hw_004		none_stated	treatment_effect	fallback default	salt	salt
+hw_005		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+hw_006		none_stated	treatment_effect	fallback default	fertilizer	fertilizer
+hw_007		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+hw_008	interaction	interaction	interaction	text	genotype,temperature	genotype,temperature
+hw_009		none_stated	treatment_effect	fallback default	genotype	genotype
+hw_010		none_stated	treatment_effect	fallback default	genotype	genotype
+hw_011		none_stated	treatment_effect	fallback default	genotype	genotype
+hw_012		none_stated	treatment_effect	fallback default	diet,sex	diet,sex
+hw_013		none_stated	treatment_effect	fallback default	diet,sex	diet,sex
+hw_014		none_stated	treatment_effect	fallback default	time	time
+hw_015		none_stated	treatment_effect	fallback default	genotype,time	genotype,time
+hw_016		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+hw_017		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+hw_018		none_stated	treatment_effect	fallback default	infection	infection
+hw_019		none_stated	differential_abundance	data-type default		
+hw_020	association	association	association	text	genotype	genotype
+hw_021	regression,survival	regression	regression	text	genotype,water	genotype,water
+hw_022		none_stated	none_stated	none		
+hw_023		none_stated	none_stated	none		
+hw_024		none_stated	treatment_effect	fallback default	genotype,water	genotype,water
+hw_025	variance_components	variance_components	variance_components	text		
+hw_026		none_stated	treatment_effect	fallback default	temperature	temperature
+hw_027		none_stated	treatment_effect	fallback default	temperature	temperature
+hw_028		none_stated	treatment_effect	fallback default	time,treatment	time,treatment
+hw_029		none_stated	treatment_effect	fallback default	genotype,infection	genotype,infection
+hw_030		none_stated	treatment_effect	fallback default	genotype,infection	genotype,infection
+hw_031		none_stated	none_stated	none		
+hw_032		none_stated	treatment_effect	fallback default	phosphorus	phosphorus

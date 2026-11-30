@@ -159,6 +159,24 @@ git pull && sbatch intent/train_student.slurm
 It builds the sets in `$BASE/intent_work/<model>/`, trains (resumable: submit again if the time limit stops it),
 and scores the student and the rules on eval_dev and eval_test into `intent/results/`.
 
+First student (job 2152237, Qwen2.5-1.5B-Instruct + LoRA, 2 epochs, ~25 min):
+
+| held-out set | reader | goal | interaction recall | experiments right in every version | labels passing the check |
+|---|---|---|---|---|---|
+| eval_test, all 344 | rules | 63% | 1 of 88 | 0% | |
+| | student | **98.5%** | **86 of 88** (precision 100%) | **97%** | 98% |
+| eval_test, paper (138) | rules / student | 86% / **98%** | | | |
+| eval_test, generated (206) | rules / student | 47% / **99%** | | | |
+| eval_dev, all 560 | rules / student | 62% / **95%** | 0 of 97 / **96 of 97** | 1% / **96%** | 99% |
+
+Caveat: these gold labels come from the teacher, and the generated questions share the writer of the training ones.
+`handwritten/handwritten_v1.jsonl` (32 questions written and labelled by hand, including the prompts that broke
+the rules) is the independent check; today's rules get 47% of its goals and 1 of 10 interactions.
+
+```bash
+git fetch origin && git reset --hard origin/main && sbatch intent/train_student.slurm   # adapter exists: only re-scores
+```
+
 ## Next steps
 
 3. `apply_review.py` → gold labels; `make_sft_intent.py` → student training file (messages format, without the

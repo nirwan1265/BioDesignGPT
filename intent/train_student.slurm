@@ -19,6 +19,7 @@
 #   sbatch intent/train_student.slurm
 #   STUDENT=Qwen/Qwen2.5-7B-Instruct sbatch intent/train_student.slurm      # a bigger student, for comparison
 # Resumable: if the time limit stops training, submit the same command again; it continues from the last checkpoint.
+# Once the adapter exists, submitting again only re-scores (a few minutes), e.g. after adding hand-written questions.
 # Work folder (sets, checkpoints, adapter): $BASE/intent_work/<model>; scores: intent/results/ (commit those).
 set -euo pipefail
 BASE=${BASE:-/gpfs_common/share01/maize/ntanduk}
@@ -52,6 +53,12 @@ echo "== scores on the held-out sets"
 for s in eval_dev eval_test; do
   $PY intent/eval_intent.py --set "$WORK/$s.jsonl" --model "$STUDENT" --adapter "$WORK/adapter" --name "${SHORT}-intent" --out intent/results
   [ -f "intent/labels/rules_$s.tsv" ] && $PY intent/eval_intent.py --set "$WORK/$s.jsonl" --rules "intent/labels/rules_$s.tsv" --name rules --out intent/results
+done
+# hand-written questions (labelled by a person, not by the teacher): the real test of new wording
+for h in intent/handwritten/*.jsonl; do
+  hn=$(basename "$h" .jsonl)
+  $PY intent/eval_intent.py --set "$h" --model "$STUDENT" --adapter "$WORK/adapter" --name "${SHORT}-intent" --out intent/results
+  [ -f "intent/labels/rules_$hn.tsv" ] && $PY intent/eval_intent.py --set "$h" --rules "intent/labels/rules_$hn.tsv" --name rules --out intent/results
 done
 ls -la intent/results
 echo "== DONE: copy intent/results/ to the Mac and push"

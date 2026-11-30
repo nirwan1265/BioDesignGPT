@@ -1,0 +1,99 @@
+{
+ "reader": "rules",
+ "set": "intent/handwritten/handwritten_v1.jsonl",
+ "overall": {
+  "n": 32,
+  "goal_accuracy": 0.531,
+  "goal_macro_f1": 0.409,
+  "full_match": null,
+  "valid_labels": null,
+  "minimal_pairs": 9,
+  "minimal_pairs_all_right": 0.111,
+  "interaction": {
+   "n": 10,
+   "precision": 1.0,
+   "recall": 0.1,
+   "f1": 0.182
+  },
+  "per_goal": {
+   "association": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "differential_abundance": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "expected_ratio": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "interaction": {
+    "n": 10,
+    "precision": 1.0,
+    "recall": 0.1,
+    "f1": 0.182
+   },
+   "none_stated": {
+    "n": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "f1": 0.5
+   },
+   "ranking": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "regression": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "survival": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "time_course": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "treatment_effect": {
+    "n": 11,
+    "precision": 0.458,
+    "recall": 1.0,
+    "f1": 0.629
+   },
+   "trend": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "variance_components": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}
