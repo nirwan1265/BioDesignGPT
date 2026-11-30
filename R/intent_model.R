@@ -131,6 +131,30 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
                                response = intent$response, missing = intent$missing,
                                unsupported_label = intent$unsupported_label)
   rules_goals <- unlist(spec$analysis$goals)
+  # the rules found no factors ("testing a new gene for pregnancy"): the factors the model reads become the design's
+  # factors (the vocabulary's name when it has one, else the model's word; levels when it copied them), and the
+  # response it reads becomes the primary outcome when the rules found none; each is listed as read by the model
+  if (!length(spec$factors)) {
+    for (t in terms) {
+      if (!(t$role %||% "") %in% c("treatment", "dose", "modifier", "group", "time")) next
+      w <- tolower(trimws(t$factor %||% "")); if (!nzchar(w)) next
+      v <- .sf_find_all(tolower(paste(w, t$evidence %||% "")), "factor")
+      nm <- if (length(v)) v[1] else w
+      if (nm %in% vapply(spec$factors %||% list(), function(f) f$name %||% "", "")) next
+      f <- list(name = nm)
+      lv <- unique(trimws(unlist(t$levels))); lv <- lv[nzchar(lv)]
+      if (length(lv) >= 2) { f$levels <- as.list(lv); f$n_levels <- length(lv) }
+      spec$factors <- c(spec$factors %||% list(), list(f))
+      spec$assumptions[[paste0("factors.", nm)]] <- sprintf("read by the intent model from \"%s\"", t$evidence %||% w)
+    }
+    terms <- lapply(terms, function(t) { t$spec_factor <- .sf_intent_factor(t, spec); t })
+    spec$analysis$intent$goal_terms <- terms
+  }
+  rn <- intent$response$name %||% ""
+  if (nzchar(rn) && !nzchar(spec$primary_outcome$name %||% "")) {
+    spec$primary_outcome$name <- rn
+    spec$assumptions[["primary_outcome.name"]] <- sprintf("read by the intent model from \"%s\"", intent$response$evidence %||% rn)
+  }
   if (identical(g, "none_stated")) {
     spec$analysis$goals <- NULL; spec$analysis$sf_interaction_factors <- NULL
   } else if (identical(g, "unsupported") || !(g %in% reg)) {
