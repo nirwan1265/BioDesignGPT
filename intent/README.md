@@ -134,13 +134,15 @@ minimal-pair test (test_draw5) 261 / 215. About 4% of kept questions copy wordin
 |---|---|---|---|
 | train | 2,405 | 3,056 | 993 |
 | val / eval_dev | 262 | 298 | 97 |
-| eval_test (test_draw5 minimal pairs, never trained on) | 0 | 206 | 86 |
+| eval_test (test_draw5, never trained on) | 138 | 206 | 88 |
 
 Today's rules on the held-out sets (`eval_intent.py --rules`, files in `results/`):
 
 | set | goal accuracy | goal macro-F1 | interaction recall | experiments with every version right |
 |---|---|---|---|---|
-| eval_test (minimal pairs) | 47% | 0.28 | 1 of 86 | 0% |
+| eval_test, all 344 | 63% | 0.54 | 1 of 88 | 0% |
+| eval_test, paper questions | 86% | 0.59 | 0 of 2 | |
+| eval_test, generated minimal pairs | 47% | 0.28 | 1 of 86 | 0% |
 | eval_dev, paper questions | 77% | 0.36 | 0 of 1 | |
 | eval_dev, generated questions | 49% | 0.46 | 0 of 96 | |
 
