@@ -1,0 +1,25 @@
+id	rules_goals	rules_goal	rules_goal_final	rules_goal_source	rules_terms	rules_factors
+hw2_001		none_stated	treatment_effect	fallback default	temperature	temperature
+hw2_002		none_stated	none_stated	none		
+hw2_003		none_stated	treatment_effect	fallback default	time,treatment	time,treatment
+hw2_004		none_stated	treatment_effect	fallback default	time	time
+hw2_005		none_stated	treatment_effect	fallback default	genotype	genotype
+hw2_006		none_stated	treatment_effect	fallback default	genotype	genotype
+hw2_007		none_stated	treatment_effect	fallback default	genotype	genotype
+hw2_008		none_stated	none_stated	none		
+hw2_009		none_stated	treatment_effect	fallback default	temperature	temperature
+hw2_010		none_stated	treatment_effect	fallback default	treatment	treatment
+hw2_011		none_stated	none_stated	none		
+hw2_012		none_stated	none_stated	none		
+hw2_013		none_stated	treatment_effect	fallback default	genotype,temperature	genotype,temperature
+hw2_014		none_stated	treatment_effect	fallback default	water	water
+hw2_015		none_stated	none_stated	none		
+hw2_016		none_stated	treatment_effect	fallback default	genotype	genotype
+hw2_017	regression	regression	regression	text		
+hw2_018		none_stated	qtl_mapping	data-type default	genotype	genotype
+hw2_019		none_stated	none_stated	none		
+hw2_020		none_stated	treatment_effect	fallback default	antibiotic	antibiotic
+hw2_021		none_stated	none_stated	none		
+hw2_022		none_stated	treatment_effect	fallback default	phosphorus	phosphorus
+hw2_023		none_stated	treatment_effect	fallback default	water	water
+hw2_024		none_stated	treatment_effect	fallback default	genotype	genotype

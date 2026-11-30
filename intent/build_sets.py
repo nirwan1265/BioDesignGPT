@@ -2,7 +2,7 @@
 """Training and evaluation sets for the student intent model.
 
 train = paper train questions with a usable teacher label (common.resolve: agreed or one pass valid)
-        + generated train questions kept by the blind check
+        + generated train questions kept by the blind check (minimal pairs: variants_*; rare goals: seeded_*)
 val   = the same from dev (used for the training loss curve and model selection)
 eval  = held out, never trained on:
         eval_dev.jsonl   dev paper questions + dev generated questions
@@ -45,10 +45,18 @@ def paper(path, split):
     return out
 
 
-def generated(path, split):
+def generated(paths, split):
+    """Kept questions from one or more generated files (variants and seeded goals)."""
     out, leaks = [], 0
-    if not path or not os.path.exists(path):
-        return out, leaks
+    for path in [p for p in (paths if isinstance(paths, list) else [paths]) if p and os.path.exists(p)]:
+        o, k = _generated(path, split)
+        out += o
+        leaks += k
+    return out, leaks
+
+
+def _generated(path, split):
+    out, leaks = [], 0
     for l in open(path, encoding="utf-8"):
         r = json.loads(l)
         if not r.get("kept"):
@@ -77,8 +85,8 @@ def main():
     ap.add_argument("--gen-dev", default=None)
     ap.add_argument("--gen-eval", default=None)
     a = ap.parse_args()
-    gt = a.gen_train or newest("generated/variants_train_train_*.jsonl")
-    gd = a.gen_dev or newest("generated/variants_dev_dev_*.jsonl")
+    gt = [a.gen_train or newest("generated/variants_train_train_*.jsonl"), newest("generated/seeded_train_train_*.jsonl")]
+    gd = [a.gen_dev or newest("generated/variants_dev_dev_*.jsonl"), newest("generated/seeded_dev_dev_*.jsonl")]
     ge = a.gen_eval or newest("generated/variants_eval_*.jsonl")
     tl = a.test_labels or newest("labels/teacher_*_test_draw5_*.jsonl")
     print("inputs:", json.dumps({"train_labels": a.train_labels, "dev_labels": a.dev_labels, "test_labels": tl,

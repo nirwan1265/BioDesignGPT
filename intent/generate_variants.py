@@ -43,16 +43,32 @@ STYLES = [
 ]
 
 GOAL_TEXT = {
-    "treatment_effect": "whether {T} changes the outcome (each level compared with the reference). Ask only about {T}; "
-                        "mention any other factor or sampling time only as background, never as something to compare",
-    "interaction": "whether the effect of {T} on the outcome differs between levels of {M} (one factor changes the other's "
-                   "effect). The question must make clear that the {T} effect may not be the same for every {M}",
-    "interaction_time": "whether the change over time in the outcome differs between levels of {T} (the time trajectory "
-                        "may not be the same for every level of {T})",
+    "treatment_effect": "whether {T} changes the outcome. Ask only about {T}; mention any other factor or sampling time only as "
+                        "background, never as something to compare",
+    "interaction": "whether the effect of {T} on the outcome is not the same for every {M}",
+    "interaction_time": "whether the change over time in the outcome is not the same for every level of {T}",
     "time_course": "how the outcome changes over time ({TIME}). Ask only about change over time; do not ask whether "
                    "treatments or groups differ",
-    "trend": "how the outcome changes along the {D} gradient (a slope across its numeric levels), not whether two "
-             "particular levels differ",
+    "trend": "how the outcome changes along the {D} gradient, not whether two particular levels differ",
+}
+
+# Ways of asking, one picked at random per question, so the student learns the meaning rather than one phrasing.
+PHRASING = {
+    "treatment_effect": ["a plain 'does {T} change ...' question", "whether the outcome is higher or lower with {T}",
+                         "what {T} does to the outcome", "whether there is any difference between the {T} levels",
+                         "whether {T} has an effect worth detecting"],
+    "interaction": ["whether the {T} effect is the same at every level of {M}", "whether the {T} effect shows up only in one {M}",
+                    "whether the {T} effect is stronger or weaker in one {M} than another", "whether the {T} effect depends on {M}",
+                    "whether the best {T} level (or ranking) changes with {M}", "whether {M} changes how the outcome responds to {T}",
+                    "whether the response to {T} is specific to one {M}", "whether the {T} effect reverses between levels of {M}",
+                    "whether the gap between {T} levels varies across {M}", "whether {M} protects against (or worsens) the {T} effect"],
+    "interaction_time": ["whether the change over time is faster or slower for one {T} level", "whether the time course differs between {T} levels",
+                         "whether one {T} level peaks earlier or later", "whether the {T} effect grows or fades over time",
+                         "whether the trajectories of the {T} levels diverge"],
+    "time_course": ["which features change across the sampling times", "when the outcome peaks", "how quickly the outcome rises or falls",
+                    "whether the outcome changes over time at all", "how the outcome develops through the sampling times"],
+    "trend": ["how steeply the outcome changes per unit of {D}", "whether the outcome rises or falls steadily with {D}",
+              "the dose-response along {D}", "how the outcome scales with {D}"],
 }
 
 WRITE_SYS = """You write the question a researcher would type into an experimental-design assistant.
@@ -92,18 +108,25 @@ def describe(key, target):
                                  TIME=f.get("time", "time"), D=f.get("dose", ""))
 
 
-def write_msgs(description, key, target, style):
+def phrasing(key, target, rng):
+    f = {r: t.get("factor") for t, r in target["terms"]}
+    return rng.choice(PHRASING[key]).format(T=f.get("treatment") or f.get("modifier") or "the treatment", M=f.get("modifier", "group"),
+                                            D=f.get("dose", "the dose"))
+
+
+def write_msgs(description, key, target, style, how):
     return [{"role": "system", "content": WRITE_SYS},
             {"role": "user", "content": f"Experiment: {description}\n\nWrite the question so that it asks {describe(key, target)}.\n"
-                                        f"Style: {style}.\nDo not use the words 'interaction' or 'treatment effect', and do not copy wording from these instructions "
-                                        f"(such as 'compared with the reference' or 'one factor changes the other'); write it the way a researcher would."}]
+                                        f"Ask it this way: {how}.\nStyle: {style}.\nDo not use the words 'interaction' or 'treatment effect', and do not "
+                                        f"copy wording from these instructions (such as 'compared with the reference' or 'one factor changes the other'); "
+                                        f"write it the way a researcher would."}]
 
 
-def edit_msgs(base_q, key, target):
+def edit_msgs(base_q, key, target, how):
     return [{"role": "system", "content": WRITE_SYS},
             {"role": "user", "content": f"Question: {base_q}\n\nChange as few words as possible so that the question instead asks "
-                                        f"{describe(key, target)}. Keep everything else the same. Do not use the words 'interaction' or "
-                                        f"'treatment effect', and do not copy wording from these instructions. Write only the new question."}]
+                                        f"{describe(key, target)}. Ask it this way: {how}. Keep everything else the same. Do not use the words "
+                                        f"'interaction' or 'treatment effect', and do not copy wording from these instructions. Write only the new question."}]
 
 
 def _toks(s):
@@ -213,10 +236,10 @@ def main():
         if f:
             plans.append((r, f, rng.choice(STYLES)))
     # 2a. base questions
-    base_txt = [clean(x) for x in be.write([write_msgs(r["prompt"], f[0][0], f[0][1], st) for r, f, st in plans])]
+    base_txt = [clean(x) for x in be.write([write_msgs(r["prompt"], f[0][0], f[0][1], st, phrasing(f[0][0], f[0][1], rng)) for r, f, st in plans])]
     # 2b. minimal-pair edits of the base into each other intent
     edit_jobs = [(i, k, tg) for i, (r, f, st) in enumerate(plans) for k, tg in f[1:]]
-    edit_txt = [clean(x) for x in be.write([edit_msgs(base_txt[i], k, tg) for i, k, tg in edit_jobs])] if edit_jobs else []
+    edit_txt = [clean(x) for x in be.write([edit_msgs(base_txt[i], k, tg, phrasing(k, tg, rng)) for i, k, tg in edit_jobs])] if edit_jobs else []
     items = [(i, plans[i][1][0][0], plans[i][1][0][1], base_txt[i]) for i in range(len(plans))] + \
             [(i, k, tg, t) for (i, k, tg), t in zip(edit_jobs, edit_txt)]
     # 3. blind labels and the consistency check

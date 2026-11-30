@@ -173,8 +173,25 @@ Caveat: these gold labels come from the teacher, and the generated questions sha
 `handwritten/handwritten_v1.jsonl` (32 questions written and labelled by hand, including the prompts that broke
 the rules) is the independent check; today's rules get 53% of its goals and 1 of 10 interactions.
 
+On the hand-written set the first student scored 72% (rules 53%), interactions 7 of 10 (rules 1 of 10), experiments
+right in every version 67% (rules 11%). Its 9 mistakes were all gaps in the training data, not the method:
+- goals it had barely seen (time to event, regression, ranking, heritability, a pure sample-size question,
+  enrichment): the paper questions and the minimal pairs almost never ask them;
+- interactions asked indirectly ("is the best hybrid the same at both densities?", "is the cold-induced drop
+  smaller in the transgenic line?", "which genes respond only in the resistant cultivar?").
+
+Round 2 (`RUN=r2`):
+- every minimal-pair question is written with a randomly chosen way of asking (`PHRASING`: "only in", "stronger in
+  one than another", "is the best one the same", "depends on", "specific to", ...);
+- `generate_goals.py` writes questions for each rare goal, set in the organism and assay of a real paper question,
+  kept only when the blind label has that goal;
+- a second hand-written set (`handwritten_v2.jsonl`, 24 new questions written after seeing the first student's
+  mistakes, not used for training) checks it again; today's rules get 12.5% of it.
+
 ```bash
-git fetch origin && git reset --hard origin/main && sbatch intent/train_student.slurm   # adapter exists: only re-scores
+git fetch origin && git reset --hard origin/main
+JOB=$(sbatch --parsable intent/generate.slurm)                 # dev + train variants and rare-goal questions
+sbatch --dependency=afterok:$JOB intent/train_student.slurm      # then trains RUN=r2 and scores everything
 ```
 
 ## Next steps
