@@ -194,6 +194,27 @@ JOB=$(sbatch --parsable intent/generate.slurm)                 # dev + train var
 sbatch --dependency=afterok:$JOB intent/train_student.slurm      # then trains RUN=r2 and scores everything
 ```
 
+## Round 3: confusable cue words (instructions v3)
+
+The r2 students key on words: "best" → ranking, "consistent" → agreement, "predict" → classification, "how fast" →
+survival, and in the app "testing a new gene for disease" → association. Round 3 teaches the meaning behind the word:
+
+- `common.py` instructions v3: a short convention per cue word (testing a gene = treatment_effect with the genotype
+  as treatment; association only for a panel; ...) and "copy every level the question names". r1/r2 keep v2
+  (`INSTRUCTIONS_BY_VERSION`; `eval_intent.py --instructions v2`), so old students are scored with their own prompt.
+- `generate_confusable.py`: for each cue (gene, best, consistent, predict, fast, change, only, related, smaller,
+  enriched) the teacher writes one question per reading from the same paper context, then labels each blind; kept
+  only when the blind goal is that reading's goal and, where the question names levels, the label copies them.
+  Short 6-14 word notes are one of the styles (like the questions people type in the app).
+- `handwritten/handwritten_v3.jsonl`: 30 new questions in confusable groups, including four typed in the app,
+  labelled by hand. Rules: 17% goal accuracy.
+
+```bash
+git fetch origin && git reset --hard origin/main
+JOB=$(sbatch --parsable intent/generate_r3.slurm)                    # confusable dev + train; r2 scored on v3
+RUN=r3 sbatch --dependency=afterok:$JOB intent/train_student.slurm   # 1.5B r3, scored on everything
+```
+
 ## Step 5: pack for CPU, publish, use in Biodes
 
 The 1.5B r2 student is the one served (7B r2 is a bit better on new wording, 87.5% vs 79% on hand-written v2,

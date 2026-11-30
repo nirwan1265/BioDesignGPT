@@ -32,9 +32,10 @@ cd "$SLURM_SUBMIT_DIR"; mkdir -p logs intent/results
 nvidia-smi --query-gpu=name,memory.total --format=csv
 STUDENT=${STUDENT:-Qwen/Qwen2.5-1.5B-Instruct}
 SHORT=$(basename "$STUDENT")
-RUN=${RUN:-r2}          # r1 = the first student (minimal pairs only); r2 adds varied phrasing and the rare goals
+RUN=${RUN:-r2}          # r1 = minimal pairs only; r2 adds varied phrasing and the rare goals; r3 adds the confusable cue words (v3 instructions)
 WORK=${WORK:-$BASE/intent_work/${SHORT}_$RUN}
 [ "$RUN" = r1 ] && WORK=${WORK_R1:-$BASE/intent_work/$SHORT}
+INSTR=(); case $RUN in r1|r2) INSTR=(--instructions v2) ;; esac   # r1, r2 were trained with the v2 instructions
 DEADLINE=$(( $(date +%s) + 100 * 60 ))   # training stops by then; the rest of the 2 h is for scoring
 
 echo "== sets ($WORK)"
@@ -53,13 +54,13 @@ fi
 
 echo "== scores on the held-out sets"
 for s in eval_dev eval_test; do
-  $PY intent/eval_intent.py --set "$WORK/$s.jsonl" --model "$STUDENT" --adapter "$WORK/adapter" --name "${SHORT}-intent-$RUN" --out intent/results
+  $PY intent/eval_intent.py --set "$WORK/$s.jsonl" --model "$STUDENT" --adapter "$WORK/adapter" ${INSTR[@]+"${INSTR[@]}"} --name "${SHORT}-intent-$RUN" --out intent/results
   [ -f "intent/labels/rules_$s.tsv" ] && $PY intent/eval_intent.py --set "$WORK/$s.jsonl" --rules "intent/labels/rules_$s.tsv" --name rules --out intent/results
 done
 # hand-written questions (labelled by a person, not by the teacher): the real test of new wording
 for h in intent/handwritten/*.jsonl; do
   hn=$(basename "$h" .jsonl)
-  $PY intent/eval_intent.py --set "$h" --model "$STUDENT" --adapter "$WORK/adapter" --name "${SHORT}-intent-$RUN" --out intent/results
+  $PY intent/eval_intent.py --set "$h" --model "$STUDENT" --adapter "$WORK/adapter" ${INSTR[@]+"${INSTR[@]}"} --name "${SHORT}-intent-$RUN" --out intent/results
   [ -f "intent/labels/rules_$hn.tsv" ] && $PY intent/eval_intent.py --set "$h" --rules "intent/labels/rules_$hn.tsv" --name rules --out intent/results
 done
 ls -la intent/results

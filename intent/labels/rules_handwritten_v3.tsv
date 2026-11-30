@@ -1,0 +1,31 @@
+id	rules_goals	rules_goal	rules_goal_final	rules_goal_source	rules_terms	rules_factors
+hw3_001		none_stated	none_stated	none		
+hw3_002		none_stated	none_stated	none		
+hw3_003		none_stated	none_stated	none		
+hw3_004		none_stated	treatment_effect	fallback default	field condition,phosphorus	field condition,phosphorus
+hw3_005	survival	survival	survival	text	genotype,water	water,genotype
+hw3_006		none_stated	treatment_effect	fallback default	genotype	genotype
+hw3_007		none_stated	treatment_effect	fallback default	genotype,phenotype_group	genotype,phenotype_group
+hw3_008		none_stated	treatment_effect	fallback default	genotype	genotype
+hw3_009		none_stated	treatment_effect	fallback default	nitrogen	nitrogen
+hw3_010		none_stated	none_stated	none		
+hw3_011		none_stated	treatment_effect	fallback default	genotype	genotype
+hw3_012		none_stated	none_stated	none		
+hw3_013		none_stated	treatment_effect	fallback default	genotype	genotype
+hw3_014	regression	regression	regression	text		
+hw3_015		none_stated	none_stated	none		
+hw3_016	regression	regression	regression	text		
+hw3_017		none_stated	treatment_effect	fallback default	infection	infection
+hw3_018		none_stated	none_stated	none		
+hw3_019		none_stated	none_stated	none		
+hw3_020		none_stated	treatment_effect	fallback default	genotype,nitrogen,temperature	genotype,nitrogen,temperature
+hw3_021		none_stated	treatment_effect	fallback default	temperature	temperature
+hw3_022		none_stated	treatment_effect	fallback default	sex	sex
+hw3_023		none_stated	none_stated	none		
+hw3_024		none_stated	none_stated	none		
+hw3_025		none_stated	treatment_effect	fallback default	water	water
+hw3_026		none_stated	treatment_effect	fallback default	temperature	temperature
+hw3_027		none_stated	treatment_effect	fallback default	salt	salt
+hw3_028		none_stated	none_stated	none		
+hw3_029		none_stated	treatment_effect	fallback default	diet	diet
+hw3_030		none_stated	none_stated	none		

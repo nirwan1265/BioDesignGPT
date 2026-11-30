@@ -59,10 +59,10 @@ def rules_preds(rows, tsv):
     return out
 
 
-def model_preds(rows, model, adapter, shots, tp):
+def model_preds(rows, model, adapter, shots, tp, version=None):
     from label_teacher import VLLM
     v = VLLM(model, adapter, tp, constrain=True)
-    texts = v.generate([common.messages(r["question"], shots=shots) for r in rows])
+    texts = v.generate([common.messages(r["question"], shots=shots, version=version) for r in rows])
     return [common.parse(t) for t in texts], texts
 
 
@@ -76,6 +76,7 @@ def main():
     ap.add_argument("--rules", default=None)
     ap.add_argument("--gold", action="store_true")
     ap.add_argument("--tp", type=int, default=1)
+    ap.add_argument("--instructions", default=None, help="instructions version the model was trained with (r1, r2: v2; default: current)")
     ap.add_argument("--name", default=None, help="reader name in the output files")
     ap.add_argument("--tag", default=None)
     a = ap.parse_args()
@@ -84,9 +85,16 @@ def main():
     if a.gold:
         preds, name = [r["gold"] for r in rows], "gold"
     elif a.rules:
+        # only the questions the rules were run on (a set rebuilt with new questions is scored on the old ones)
+        import csv as _csv
+        have = {r["id"] for r in _csv.DictReader(open(a.rules, encoding="utf-8"), delimiter="\t")}
+        miss = sum(r["id"] not in have for r in rows)
+        if miss:
+            print(f"rules: {miss} of {len(rows)} questions not in {a.rules}; scoring the other {len(rows) - miss}")
+            rows = [r for r in rows if r["id"] in have]
         preds, name = rules_preds(rows, a.rules), "rules"
     else:
-        preds, texts = model_preds(rows, a.model, a.adapter, a.shots, a.tp)
+        preds, texts = model_preds(rows, a.model, a.adapter, a.shots, a.tp, a.instructions)
         name = a.name or (os.path.basename(os.path.normpath(a.model)) + ("+lora" if a.adapter else "") + ("+shots" if a.shots else ""))
     res = {"reader": name, "set": a.set, "overall": scores(rows, preds)}
     for src in ("paper", "generated"):
