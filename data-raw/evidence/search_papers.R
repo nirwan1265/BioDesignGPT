@@ -18,6 +18,9 @@
 #   Rscript search_papers.R --target field_trial --out /gpfs_common/share01/maize/ntanduk/design/evidence_search \
 #                           --have /gpfs_common/share01/maize/ntanduk/design/evidence
 #   bash search_overnight.sh                                 # every target, one tmux window each
+#   Away from the cluster (e.g. a laptop): list the PMCIDs already held on the cluster once,
+#     ls /gpfs_common/share01/maize/ntanduk/design/evidence/*/methods_text/ | grep '^PMC' | sed 's/.txt$//' > have_pmcids.txt
+#   copy have_pmcids.txt over, and pass --have-list have_pmcids.txt (search_overnight.sh: HAVE_LIST=have_pmcids.txt)
 local({
   here <- tryCatch(dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]))),
                    error = function(e) ".")
@@ -92,7 +95,7 @@ run_target <- function(t, out_root, have_roots) {
   }
   others <- setdiff(list.dirs(out_root, recursive = FALSE), dir)          # the other targets of this download
   in_others <- sub("\\.txt$", "", basename(c(character(), unlist(lapply(others, function(o) Sys.glob(file.path(o, "methods_text", "PMC*.txt")))))))
-  skip <- unique(c(have_pmcids(have_roots), in_others))
+  skip <- unique(c(have_pmcids(have_roots), in_others, get0("HAVE_LIST", ifnotfound = character())))
   miss_f <- file.path(cache, "_unavailable.txt")
   miss <- if (file.exists(miss_f)) readLines(miss_f) else character()
   ids <- setdiff(p$pmcid, skip)
@@ -137,6 +140,8 @@ main_search <- function() {
     return(invisible())
   }
   key <- arg("--target"); out <- arg("--out", "evidence_search"); have <- strsplit(arg("--have", ""), ",")[[1]]
+  hl <- arg("--have-list")              # a text file of PMCIDs already held (one per line), for runs away from the cluster
+  if (nzchar(hl)) assign("HAVE_LIST", unique(trimws(readLines(hl, warn = FALSE))), envir = globalenv())
   if (!nzchar(key) || !key %in% t$key) stop("give --target, one of: ", paste(t$key, collapse = ", "))
   run_target(t[t$key == key, ], out, have)
 }
