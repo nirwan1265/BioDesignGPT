@@ -1,0 +1,204 @@
+# The intent model: a small fine-tuned language model (intent/ in this repository; packed as GGUF and served by
+# llama.cpp) that reads what the question asks for: the analysis goal, the factors in it and their roles.
+# It is the authority for analysis.goals and the interaction factors; the rules still read everything else
+# (organism, units, factors, levels, assays, design, defaults, hazards). Its answer is checked against the spec:
+# a goal Biodes does not know is ignored, a goal term must name a factor of the design, and when no model is
+# reachable the rules decide as before.
+#
+# Where the model is: BIODES_INTENT_URL, either
+#   - the Hugging Face Space (https://nirwan1265-biodes-intent.hf.space; Gradio, ZeroGPU), which holds the prompt
+#     itself; HF_TOKEN (optional) sends the request under that account's GPU quota, or
+#   - a llama-server running the GGUF (e.g. http://127.0.0.1:8080), sent the prompt it was trained with:
+#     BIODES_INTENT_PROMPT (the prompt.json shipped with the model), else the copy in inst/intent/.
+
+.sf_intent_prompt <- function(path = Sys.getenv("BIODES_INTENT_PROMPT")) {
+  if (!nzchar(path)) {
+    f <- sort(list.files(system.file("intent", package = "studyforge"), "^prompt_v[0-9]+\\.json$", full.names = TRUE))
+    if (!length(f)) return(NULL)
+    path <- utils::tail(f, 1)
+  }
+  jsonlite::fromJSON(path, simplifyVector = FALSE)
+}
+
+.sf_http_get <- function(url, headers = character(), timeout = 120) {
+  if (requireNamespace("curl", quietly = TRUE)) {
+    h <- curl::new_handle(timeout = timeout)
+    if (length(headers)) curl::handle_setheaders(h, .list = as.list(headers))
+    r <- curl::curl_fetch_memory(url, handle = h)
+    return(list(status = r$status_code, text = rawToChar(r$content)))
+  }
+  hdr <- unlist(lapply(names(headers), function(k) c("-H", shQuote(paste0(k, ": ", headers[[k]])))))
+  out <- system2("curl", c("-s", "-m", timeout, "-w", shQuote("\n%{http_code}"), hdr, shQuote(url)), stdout = TRUE, stderr = FALSE)
+  list(status = as.integer(utils::tail(out, 1)), text = paste(utils::head(out, -1), collapse = "\n"))
+}
+
+# the Space's Gradio API: POST the question, then GET the result stream ("event: complete" / "data: [<answer>]")
+.sf_intent_gradio <- function(question, url, token, timeout) {
+  hdr <- if (nzchar(token)) c(Authorization = paste("Bearer", token)) else character()
+  for (base in c("/gradio_api/call/read_intent", "/call/read_intent")) {
+    r <- .sf_http_post_json(paste0(url, base), list(data = list(question)), headers = hdr, timeout = timeout)
+    if (identical(as.integer(r$status), 404L)) next
+    if (!identical(as.integer(r$status), 200L)) return(r)
+    id <- jsonlite::fromJSON(r$text)$event_id
+    g <- .sf_http_get(paste0(url, base, "/", id), headers = hdr, timeout = timeout)
+    lines <- strsplit(g$text, "\n", fixed = TRUE)[[1]]
+    k <- which(trimws(lines) == "event: complete")
+    if (!length(k)) return(list(status = 0L, text = substr(g$text, 1, 300)))
+    d <- sub("^data:\\s*", "", lines[k[1] + 1])
+    return(list(status = 200L, answer = jsonlite::fromJSON(d, simplifyVector = FALSE)[[1]]))
+  }
+  list(status = 404L, text = "no read_intent API at this address")
+}
+
+#' Read what a question asks for with the Biodes intent model
+#'
+#' Asks the Biodes intent model (`nirwan1265/biodes-intent-1.5b-*` on Hugging
+#' Face) what the question asks for and returns its JSON answer:
+#' `analysis_goal`, `secondary_goals`, `evidence_status`, `goal_terms` (factor,
+#' role, levels, evidence), `response`, `missing`. The model is either the
+#' Hugging Face Space (Gradio) or a llama.cpp server running the GGUF. Returns
+#' NULL with a message when no model is reachable, so callers fall back to the
+#' rules.
+#'
+#' @param question Text.
+#' @param url Model address; default BIODES_INTENT_URL.
+#' @param timeout Seconds.
+#' @param token Hugging Face token for the Space (optional); default HF_TOKEN.
+#' @return A list, or NULL.
+#' @export
+read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout = 120, token = Sys.getenv("HF_TOKEN")) {
+  if (!nzchar(url %||% "")) return(NULL)
+  url <- sub("/+$", "", url)
+  gradio <- grepl("\\.hf\\.space", url) || identical(Sys.getenv("BIODES_INTENT_KIND"), "gradio")
+  if (gradio) {
+    r <- tryCatch(.sf_intent_gradio(question, url, token %||% "", timeout), error = function(e) list(status = 0L, text = conditionMessage(e)))
+    out <- r$answer
+  } else {
+    p <- .sf_intent_prompt()
+    if (is.null(p)) { message("intent model: no prompt.json found; using rules."); return(NULL) }
+    body <- list(
+      messages = list(list(role = "system", content = p$system), list(role = "user", content = question)),
+      temperature = p$decoding$temperature %||% 0, max_tokens = p$decoding$max_tokens %||% 700,
+      response_format = list(type = "json_schema", json_schema = list(name = "intent", schema = p$schema)))
+    r <- tryCatch(.sf_http_post_json(paste0(url, "/v1/chat/completions"), body, timeout = timeout),
+                  error = function(e) list(status = 0L, text = conditionMessage(e)))
+    out <- NULL
+    if (identical(as.integer(r$status), 200L)) {
+      txt <- jsonlite::fromJSON(r$text, simplifyVector = FALSE)$choices[[1]]$message$content
+      out <- tryCatch(jsonlite::fromJSON(sub("^[^{]*", "", txt), simplifyVector = FALSE), error = function(e) NULL)
+      if (!is.null(out)) out$instructions_version <- p$instructions_version
+    }
+  }
+  if (!identical(as.integer(r$status), 200L)) {
+    message("intent model at ", url, " did not answer (", r$status, "): ", substr(r$text %||% "", 1, 200), "; using rules.")
+    return(NULL)
+  }
+  if (is.null(out$analysis_goal)) { message("intent model: answer was not the expected JSON; using rules."); return(NULL) }
+  out
+}
+
+# the spec factor a goal term names: its name, a level it lists, the factor vocabulary (rules.tsv aliases), a noun
+# that counts genotypes ("hybrids", "cultivars"), or the occasion factor for a time term; NA when none
+.sf_intent_factor <- function(term, spec) {
+  fs <- spec$factors %||% list()
+  nm <- vapply(fs, function(f) f$name %||% "", "")
+  if (!length(nm)) return(NA_character_)
+  w <- tolower(trimws(term$factor %||% ""))
+  if (w %in% nm) return(w)
+  lv <- tolower(unlist(term$levels))
+  for (i in seq_along(fs)) if (length(lv) && any(lv %in% tolower(unlist(fs[[i]]$levels)))) return(nm[i])
+  hit <- intersect(.sf_find_all(tolower(paste(w, paste(lv, collapse = " "), term$evidence %||% "")), "factor"), nm)
+  if (length(hit)) return(hit[1])
+  gn <- paste(.sf_list("genotype_count_noun"), collapse = "|")
+  if ("genotype" %in% nm && nzchar(gn) && grepl(sprintf("\\b(?:%s)\\b", gn), w, perl = TRUE)) return("genotype")
+  if (identical(term$role, "time") || w %in% c("time", "day", "days", "week", "weeks", "hour", "hours", "stage")) {
+    occ <- intersect(.sf_list("occasion_factor"), nm)
+    if (length(occ)) return(occ[1])
+  }
+  NA_character_
+}
+
+# write the model's answer into the spec: analysis.goals (primary then secondary goals Biodes knows), the two factors
+# of an interaction when both are design factors, and analysis.intent (what the model said, for the record).
+# none_stated clears goals the rules read from cue words, so the data-type default applies and the goal is asked.
+.sf_apply_intent <- function(spec, question, intent) {
+  reg <- names(.sf_goal_registry())
+  g <- intent$analysis_goal
+  terms <- lapply(intent$goal_terms %||% list(), function(t) c(t, list(spec_factor = .sf_intent_factor(t, spec))))
+  spec$analysis$intent <- list(source = "model", instructions_version = intent$instructions_version,
+                               analysis_goal = g, evidence_status = intent$evidence_status,
+                               secondary_goals = intent$secondary_goals, goal_terms = terms,
+                               response = intent$response, missing = intent$missing,
+                               unsupported_label = intent$unsupported_label)
+  rules_goals <- unlist(spec$analysis$goals)
+  # the rules found no factors ("testing a new gene for pregnancy"): the factors the model reads become the design's
+  # factors (the vocabulary's name when it has one, else the model's word; levels when it copied them), and the
+  # response it reads becomes the primary outcome when the rules found none; each is listed as read by the model
+  if (!length(spec$factors)) {
+    for (t in terms) {
+      if (!(t$role %||% "") %in% c("treatment", "dose", "modifier", "group", "time")) next
+      w <- tolower(trimws(t$factor %||% "")); if (!nzchar(w)) next
+      v <- .sf_find_all(tolower(paste(w, t$evidence %||% "")), "factor")
+      nm <- if (length(v)) v[1] else w
+      if (nm %in% vapply(spec$factors %||% list(), function(f) f$name %||% "", "")) next
+      f <- list(name = nm)
+      lv <- unique(trimws(unlist(t$levels))); lv <- lv[nzchar(lv)]
+      if (length(lv) >= 2) { f$levels <- as.list(lv); f$n_levels <- length(lv) }
+      spec$factors <- c(spec$factors %||% list(), list(f))
+      spec$assumptions[[paste0("factors.", nm)]] <- sprintf("read by the intent model from \"%s\"", t$evidence %||% w)
+    }
+    terms <- lapply(terms, function(t) { t$spec_factor <- .sf_intent_factor(t, spec); t })
+    spec$analysis$intent$goal_terms <- terms
+  }
+  rn <- intent$response$name %||% ""
+  if (nzchar(rn) && !nzchar(spec$primary_outcome$name %||% "")) {
+    spec$primary_outcome$name <- rn
+    spec$assumptions[["primary_outcome.name"]] <- sprintf("read by the intent model from \"%s\"", intent$response$evidence %||% rn)
+  }
+  if (identical(g, "none_stated")) {
+    spec$analysis$goals <- NULL; spec$analysis$sf_interaction_factors <- NULL
+  } else if (identical(g, "unsupported") || !(g %in% reg)) {
+    spec$analysis$note <- paste(c(spec$analysis$note, sprintf("the question asks for %s, which Biodes does not plan for; goals from the rules",
+      intent$unsupported_label %||% g)), collapse = "; ")
+    return(spec)
+  } else {
+    goals <- unique(c(g, intersect(unlist(intent$secondary_goals), reg)))
+    spec$analysis$goals <- as.list(goals)
+    spec$analysis$sf_interaction_factors <- NULL
+    if ("interaction" %in% goals) {
+      f <- unique(stats::na.omit(vapply(terms, `[[`, "", "spec_factor")))
+      if (length(f) >= 2) spec$analysis$sf_interaction_factors <- as.list(f[1:2])
+    }
+    if (!identical(goals, rules_goals))
+      spec$assumptions[["analysis.goals"]] <- sprintf("read by the intent model: %s (%s)", paste(goals, collapse = ", "),
+                                                     intent$evidence_status %||% "")
+  }
+  # the factor the model calls the treatment (or dose) leads: it becomes the design's "treatment" term, so the
+  # simulation plants the goal on it and the analysis reports it first ("phosphorus" over "field condition")
+  lead <- unique(stats::na.omit(vapply(Filter(function(t) (t$role %||% "") %in% c("treatment", "dose"), terms), `[[`, "", "spec_factor")))
+  if (length(lead) && length(spec$factors) > 1) {
+    nm <- vapply(spec$factors, function(f) f$name %||% "", "")
+    ord <- c(which(nm %in% lead), which(!nm %in% lead))
+    if (!identical(ord, seq_along(nm))) {
+      spec$factors <- spec$factors[ord]
+      spec$assumptions[["factors.order"]] <- sprintf("%s first: the intent model reads it as the treatment", paste(lead, collapse = ", "))
+    }
+  }
+  # levels the question names that the rules did not read ("low phosphorus and high phosphorus"): written as the
+  # model copied them, when the factor has no level names and the count agrees
+  for (t in terms) {
+    lv <- unique(trimws(unlist(t$levels))); lv <- lv[nzchar(lv)]
+    if (is.na(t$spec_factor) || length(lv) < 2) next
+    k <- which(vapply(spec$factors, function(f) identical(f$name, t$spec_factor), logical(1)))[1]
+    f <- spec$factors[[k]]
+    if (length(unlist(f$levels)) || (!is.null(f$n_levels) && f$n_levels != length(lv))) next
+    f$levels <- as.list(lv); f$n_levels <- length(lv)
+    spec$factors[[k]] <- f
+    spec$assumptions[[paste0("factors.", f$name, ".levels")]] <- sprintf("%s: as the question names them (read by the intent model)", paste(lv, collapse = ", "))
+  }
+  unmatched <- vapply(terms, function(t) if (is.na(t$spec_factor)) t$factor %||% "" else "", "")
+  unmatched <- unmatched[nzchar(unmatched)]
+  if (length(unmatched)) spec$analysis$note <- paste(c(spec$analysis$note, sprintf("intent model named %s, not a factor of this design",
+    paste(unmatched, collapse = ", "))), collapse = "; ")
+  spec
+}

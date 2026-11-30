@@ -7,11 +7,12 @@
 studyforge_ask(
   question,
   provider = c("local", "ollama"),
-  engine = c("rules", "hybrid", "auto"),
+  engine = c("rules", "hybrid", "llm", "auto"),
   model = Sys.getenv("STUDYFORGE_OLLAMA_MODEL", "llama3.2"),
   ollama_endpoint = Sys.getenv("STUDYFORGE_OLLAMA_ENDPOINT",
     "http://localhost:11434/api/generate"),
-  fix = NULL
+  fix = NULL,
+  intent = c("auto", "model", "rules")
 )
 }
 \arguments{
@@ -21,13 +22,18 @@ studyforge_ask(
 
 \item{engine}{How the prompt is read: "rules" (default, pure R), "hybrid" (rules +
 the bundled trained tagger; needs Python with torch and transformers, set
-STUDYFORGE_PYTHON), or "auto" (hybrid when STUDYFORGE_PYTHON is set, else rules).}
+STUDYFORGE_PYTHON), "llm" (rules + the Biodes LLM reader on a GPU node, see
+extract_spec_llm(); stated facts only), or "auto" (llm when a reader is reachable,
+else hybrid when STUDYFORGE_PYTHON is set, else rules).}
 
 \item{model}{Ollama model name.}
 
 \item{ollama_endpoint}{Ollama generate endpoint.}
 
 \item{fix}{Named list of corrections applied to the extracted spec (see studyforge_fix()).}
+
+\item{intent}{Who reads the analysis goal: "auto" (the intent model when BIODES_INTENT_URL is set, else
+the rules), "model", or "rules". See read_intent().}
 }
 \value{
 An object of class \code{studyforge_answer}.

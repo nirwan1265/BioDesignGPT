@@ -65,11 +65,30 @@ Conventions (follow them exactly, so the same kind of question always gets the s
   metagenomics → differential_abundance (secondary community_composition); GWAS or eQTL panels → association;
   crosses and bulked segregant analysis → qtl_mapping; genomic prediction → genomic_prediction; time to an event
   → survival. Selection scans and pathway enrichment are unsupported.
+- The same word can ask for different goals; decide by what is compared:
+  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"
+  for a trait) is treatment_effect with the genotype as treatment; association only when many genotypes or markers
+  in a panel or population are scanned for links to a trait; qtl_mapping only for a cross.
+  "best": which entries (lines, varieties, strains) rank highest → ranking; which level of an applied treatment
+  works best → treatment_effect (trend when the levels are numeric doses or rates).
+  "consistent" or "the same": a treatment effect the same across another factor → interaction; two methods,
+  instruments or raters giving the same values → agreement; the same individuals ranking alike across years or
+  repeated measurements → variance_components (repeatability).
+  "predict": traits of untested lines from markers → genomic_prediction; which measured features tell groups apart
+  → biomarker_classification; how an outcome changes with a measured continuous variable → regression.
+  "how fast" or "how long": time until an event happens (death, wilting, germination, flowering) → survival; how a
+  measured value changes over the days → time_course; "slower" or "smaller" in one group than another →
+  treatment_effect (or interaction when the difference itself is compared across another factor).
+- Copy every level the question names into levels ("low and high phosphorus" → ["low phosphorus", "high
+  phosphorus"]; "wild type vs knockout" → ["wild type", "knockout"]).
 - Read only the question. Never invent levels, numbers or factors. Copy evidence from the question; if the factor
   is named in pieces (e.g. "edited embryos (n = 8) vs control embryos") you may join the pieces with "vs" or "and"."""
 
 
-INSTRUCTIONS_VERSION = "v2"
+_V3_ADDED = '- The same word can ask for different goals; decide by what is compared:\n  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"\n  for a trait) is treatment_effect with the genotype as treatment; association only when many genotypes or markers\n  in a panel or population are scanned for links to a trait; qtl_mapping only for a cross.\n  "best": which entries (lines, varieties, strains) rank highest → ranking; which level of an applied treatment\n  works best → treatment_effect (trend when the levels are numeric doses or rates).\n  "consistent" or "the same": a treatment effect the same across another factor → interaction; two methods,\n  instruments or raters giving the same values → agreement; the same individuals ranking alike across years or\n  repeated measurements → variance_components (repeatability).\n  "predict": traits of untested lines from markers → genomic_prediction; which measured features tell groups apart\n  → biomarker_classification; how an outcome changes with a measured continuous variable → regression.\n  "how fast" or "how long": time until an event happens (death, wilting, germination, flowering) → survival; how a\n  measured value changes over the days → time_course; "slower" or "smaller" in one group than another →\n  treatment_effect (or interaction when the difference itself is compared across another factor).\n- Copy every level the question names into levels ("low and high phosphorus" → ["low phosphorus", "high\n  phosphorus"]; "wild type vs knockout" → ["wild type", "knockout"]).\n'
+INSTRUCTIONS_VERSION = "v3"
+# the instructions each student was trained with (r1, r2: v2), so a model is scored with its own prompt
+INSTRUCTIONS_BY_VERSION = {"v2": INSTRUCTIONS.replace(_V3_ADDED, ""), "v3": INSTRUCTIONS}
 
 
 def run_tag():
@@ -86,8 +105,8 @@ def new_file(path):
     return open(path, "x", encoding="utf-8")
 
 
-def messages(question, shots=True, answer=None):
-    msgs = [{"role": "system", "content": INSTRUCTIONS}]
+def messages(question, shots=True, answer=None, version=None):
+    msgs = [{"role": "system", "content": INSTRUCTIONS_BY_VERSION[version] if version else INSTRUCTIONS}]
     if shots:
         for s in SHOTS:
             msgs.append({"role": "user", "content": s["prompt"]})

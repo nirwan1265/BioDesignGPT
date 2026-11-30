@@ -2,7 +2,7 @@
 """Training and evaluation sets for the student intent model.
 
 train = paper train questions with a usable teacher label (common.resolve: agreed or one pass valid)
-        + generated train questions kept by the blind check (minimal pairs: variants_*; rare goals: seeded_*)
+        + generated train questions kept by the blind check (minimal pairs: variants_*; rare goals: seeded_*; round 3 cue words: confusable_*)
 val   = the same from dev (used for the training loss curve and model selection)
 eval  = held out, never trained on:
         eval_dev.jsonl   dev paper questions + dev generated questions
@@ -85,8 +85,10 @@ def main():
     ap.add_argument("--gen-dev", default=None)
     ap.add_argument("--gen-eval", default=None)
     a = ap.parse_args()
-    gt = [a.gen_train or newest("generated/variants_train_train_*.jsonl"), newest("generated/seeded_train_train_*.jsonl")]
-    gd = [a.gen_dev or newest("generated/variants_dev_dev_*.jsonl"), newest("generated/seeded_dev_dev_*.jsonl")]
+    gt = [a.gen_train or newest("generated/variants_train_train_*.jsonl"), newest("generated/seeded_train_train_*.jsonl"),
+          newest("generated/confusable_train_train_*.jsonl")]
+    gd = [a.gen_dev or newest("generated/variants_dev_dev_*.jsonl"), newest("generated/seeded_dev_dev_*.jsonl"),
+          newest("generated/confusable_dev_dev_*.jsonl")]
     ge = a.gen_eval or newest("generated/variants_eval_*.jsonl")
     tl = a.test_labels or newest("labels/teacher_*_test_draw5_*.jsonl")
     print("inputs:", json.dumps({"train_labels": a.train_labels, "dev_labels": a.dev_labels, "test_labels": tl,

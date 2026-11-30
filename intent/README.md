@@ -194,6 +194,55 @@ JOB=$(sbatch --parsable intent/generate.slurm)                 # dev + train var
 sbatch --dependency=afterok:$JOB intent/train_student.slurm      # then trains RUN=r2 and scores everything
 ```
 
+## Round 3: confusable cue words (instructions v3)
+
+The r2 students key on words: "best" → ranking, "consistent" → agreement, "predict" → classification, "how fast" →
+survival, and in the app "testing a new gene for disease" → association. Round 3 teaches the meaning behind the word:
+
+- `common.py` instructions v3: a short convention per cue word (testing a gene = treatment_effect with the genotype
+  as treatment; association only for a panel; ...) and "copy every level the question names". r1/r2 keep v2
+  (`INSTRUCTIONS_BY_VERSION`; `eval_intent.py --instructions v2`), so old students are scored with their own prompt.
+- `generate_confusable.py`: for each cue (gene, best, consistent, predict, fast, change, only, related, smaller,
+  enriched) the teacher writes one question per reading from the same paper context, then labels each blind; kept
+  only when the blind goal is that reading's goal and, where the question names levels, the label copies them.
+  Short 6-14 word notes are one of the styles (like the questions people type in the app).
+- `handwritten/handwritten_v3.jsonl`: 30 new questions in confusable groups, including four typed in the app,
+  labelled by hand. Rules: 17% goal accuracy.
+
+```bash
+git fetch origin && git reset --hard origin/main
+JOB=$(sbatch --parsable intent/generate_r3.slurm)                    # confusable dev + train; r2 scored on v3
+RUN=r3 sbatch --dependency=afterok:$JOB intent/train_student.slurm   # 1.5B r3, scored on everything
+```
+
+## Step 5: pack for CPU, publish, use in Biodes
+
+The 1.5B r2 student is the one served (7B r2 is a bit better on new wording, 87.5% vs 79% on hand-written v2,
+but takes several times longer per question on a CPU; it stays on the cluster as the reference).
+
+```bash
+# once, on the LOGIN node: llama.cpp's converter
+git clone --depth 1 https://github.com/ggml-org/llama.cpp /gpfs_common/share01/maize/ntanduk/llama.cpp
+sbatch intent/package.slurm      # merge LoRA -> GGUF Q8_0 (~1.6 GB) + prompt.json + model card; re-scores the merged model
+# then on the LOGIN node (hf auth login once, with a WRITE token):
+hf upload nirwan1265/biodes-intent-1.5b-r2 <pack folder from the log> . --exclude "hf/*"
+```
+
+One Hugging Face repo per version (`biodes-intent-1.5b-r2`, later `-r3`), so a new round never replaces a file.
+
+Served free on a Hugging Face ZeroGPU Space (`nirwan1265/biodes-intent`, code in BioCore `intent_space/`; Docker
+Spaces are paid). It needs the merged weights in the model repo too:
+`hf upload nirwan1265/biodes-intent-1.5b-r2 <pack folder>/hf hf`.
+
+In Biodes (`R/intent_model.R`): set `BIODES_INTENT_URL` to the Space (`https://nirwan1265-biodes-intent.hf.space`,
+optional `HF_TOKEN`) or to a running `llama-server` with the GGUF, and `studyforge_ask()` asks the model what the
+question asks for. Its goal becomes `analysis.goals`; an interaction's factors must be factors of
+the design (matched by name, level, the factor vocabulary, or the occasion factor for time), or they are noted
+and left to the rules. `none_stated` clears goals the rules read from cue words, so the data-type default applies
+and the goal is asked. No server, or an answer that is not the schema: the rules decide, as before. The model's
+reading is kept in `analysis.intent` of the spec. `inst/intent/prompt_v2.json` is the prompt it was trained with
+(`BIODES_INTENT_PROMPT` points to the one shipped with a model instead).
+
 ## Next steps
 
 3. `apply_review.py` → gold labels; `make_sft_intent.py` → student training file (messages format, without the
