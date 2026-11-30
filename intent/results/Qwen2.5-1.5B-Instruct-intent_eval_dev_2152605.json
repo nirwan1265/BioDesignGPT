@@ -1,0 +1,211 @@
+{
+ "reader": "Qwen2.5-1.5B-Instruct-intent",
+ "set": "/gpfs_common/share01/maize/ntanduk/intent_work/Qwen2.5-1.5B-Instruct/eval_dev.jsonl",
+ "overall": {
+  "n": 560,
+  "goal_accuracy": 0.954,
+  "goal_macro_f1": 0.569,
+  "full_match": 0.804,
+  "valid_labels": 0.989,
+  "minimal_pairs": 72,
+  "minimal_pairs_all_right": 0.958,
+  "interaction": {
+   "n": 97,
+   "precision": 0.97,
+   "recall": 0.99,
+   "f1": 0.98
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "association": {
+    "n": 20,
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95
+   },
+   "differential_abundance": {
+    "n": 3,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "f1": 0.5
+   },
+   "interaction": {
+    "n": 97,
+    "precision": 0.97,
+    "recall": 0.99,
+    "f1": 0.98
+   },
+   "none_stated": {
+    "n": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "qtl_mapping": {
+    "n": 7,
+    "precision": 0.6,
+    "recall": 0.857,
+    "f1": 0.706
+   },
+   "time_course": {
+    "n": 29,
+    "precision": 0.962,
+    "recall": 0.862,
+    "f1": 0.909
+   },
+   "treatment_effect": {
+    "n": 391,
+    "precision": 0.967,
+    "recall": 0.98,
+    "f1": 0.973
+   },
+   "trend": {
+    "n": 5,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ },
+ "paper": {
+  "n": 262,
+  "goal_accuracy": 0.916,
+  "goal_macro_f1": 0.393,
+  "full_match": 0.798,
+  "valid_labels": 0.989,
+  "minimal_pairs": 0,
+  "minimal_pairs_all_right": null,
+  "interaction": {
+   "n": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "association": {
+    "n": 20,
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95
+   },
+   "differential_abundance": {
+    "n": 3,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "f1": 0.5
+   },
+   "interaction": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "none_stated": {
+    "n": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "qtl_mapping": {
+    "n": 7,
+    "precision": 0.667,
+    "recall": 0.857,
+    "f1": 0.75
+   },
+   "time_course": {
+    "n": 5,
+    "precision": 0.667,
+    "recall": 0.4,
+    "f1": 0.5
+   },
+   "treatment_effect": {
+    "n": 215,
+    "precision": 0.942,
+    "recall": 0.977,
+    "f1": 0.959
+   },
+   "trend": {
+    "n": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ },
+ "generated": {
+  "n": 298,
+  "goal_accuracy": 0.987,
+  "goal_macro_f1": 0.989,
+  "full_match": 0.809,
+  "valid_labels": 0.99,
+  "minimal_pairs": 72,
+  "minimal_pairs_all_right": 0.958,
+  "interaction": {
+   "n": 96,
+   "precision": 0.97,
+   "recall": 1.0,
+   "f1": 0.985
+  },
+  "per_goal": {
+   "interaction": {
+    "n": 96,
+    "precision": 0.97,
+    "recall": 1.0,
+    "f1": 0.985
+   },
+   "time_course": {
+    "n": 24,
+    "precision": 1.0,
+    "recall": 0.958,
+    "f1": 0.979
+   },
+   "treatment_effect": {
+    "n": 176,
+    "precision": 1.0,
+    "recall": 0.983,
+    "f1": 0.991
+   },
+   "trend": {
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}
