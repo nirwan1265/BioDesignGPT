@@ -1,0 +1,123 @@
+{
+ "reader": "Qwen2.5-1.5B-Instruct-intent-r2",
+ "set": "intent/handwritten/handwritten_v3.jsonl",
+ "overall": {
+  "n": 30,
+  "goal_accuracy": 0.733,
+  "goal_macro_f1": 0.629,
+  "full_match": 0.533,
+  "valid_labels": 0.933,
+  "minimal_pairs": 10,
+  "minimal_pairs_all_right": 0.5,
+  "interaction": {
+   "n": 4,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.667
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "f1": 0.5
+   },
+   "association": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "biomarker_classification": {
+    "n": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "f1": 0.5
+   },
+   "correlation": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "differential_abundance": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "interaction": {
+    "n": 4,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "none_stated": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "qtl_mapping": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "ranking": {
+    "n": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "f1": 0.5
+   },
+   "regression": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "survival": {
+    "n": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667
+   },
+   "time_course": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "treatment_effect": {
+    "n": 11,
+    "precision": 0.9,
+    "recall": 0.818,
+    "f1": 0.857
+   },
+   "trend": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "variance_components": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ }
+}

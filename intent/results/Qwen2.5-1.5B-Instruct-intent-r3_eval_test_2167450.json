@@ -1,0 +1,145 @@
+{
+ "reader": "Qwen2.5-1.5B-Instruct-intent-r3",
+ "set": "/gpfs_common/share01/maize/ntanduk/intent_work/Qwen2.5-1.5B-Instruct_r3/eval_test.jsonl",
+ "overall": {
+  "n": 344,
+  "goal_accuracy": 0.988,
+  "goal_macro_f1": 0.954,
+  "full_match": 0.797,
+  "valid_labels": 0.991,
+  "minimal_pairs": 59,
+  "minimal_pairs_all_right": 0.966,
+  "interaction": {
+   "n": 88,
+   "precision": 1.0,
+   "recall": 0.966,
+   "f1": 0.983
+  },
+  "per_goal": {
+   "association": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "interaction": {
+    "n": 88,
+    "precision": 1.0,
+    "recall": 0.966,
+    "f1": 0.983
+   },
+   "time_course": {
+    "n": 18,
+    "precision": 0.9,
+    "recall": 1.0,
+    "f1": 0.947
+   },
+   "treatment_effect": {
+    "n": 233,
+    "precision": 0.991,
+    "recall": 1.0,
+    "f1": 0.996
+   },
+   "trend": {
+    "n": 3,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   }
+  }
+ },
+ "paper": {
+  "n": 138,
+  "goal_accuracy": 0.986,
+  "goal_macro_f1": 0.865,
+  "full_match": 0.855,
+  "valid_labels": 0.993,
+  "minimal_pairs": 0,
+  "minimal_pairs_all_right": null,
+  "interaction": {
+   "n": 2,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.667
+  },
+  "per_goal": {
+   "association": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "interaction": {
+    "n": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "treatment_effect": {
+    "n": 132,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "trend": {
+    "n": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   }
+  }
+ },
+ "generated": {
+  "n": 206,
+  "goal_accuracy": 0.99,
+  "goal_macro_f1": 0.984,
+  "full_match": 0.757,
+  "valid_labels": 0.99,
+  "minimal_pairs": 59,
+  "minimal_pairs_all_right": 0.966,
+  "interaction": {
+   "n": 86,
+   "precision": 1.0,
+   "recall": 0.977,
+   "f1": 0.988
+  },
+  "per_goal": {
+   "interaction": {
+    "n": 86,
+    "precision": 1.0,
+    "recall": 0.977,
+    "f1": 0.988
+   },
+   "time_course": {
+    "n": 18,
+    "precision": 0.9,
+    "recall": 1.0,
+    "f1": 0.947
+   },
+   "treatment_effect": {
+    "n": 101,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "trend": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}
