@@ -1,5 +1,8 @@
 # Biodes
 
+**Try it live:** [nirwan1265.github.io/BioCore](https://nirwan1265.github.io/BioCore): Biodes, Simitall and Bioana in one app; the analysis goal is read by the Biodes intent model ([Hugging Face](https://huggingface.co/spaces/nirwan1265/biodes-intent)).
+
+
 **Design the experiment before you run it.** Biodes is the experimental-design head of a small suite of free, offline tools for plant and biological research. You describe the experiment in plain language; Biodes asks the questions that actually change the design, audits your experimental units for pseudoreplication, runs simulation-based power analysis, and writes a randomized layout plus a metadata template.
 
 **Free for everyone. No API key, no account, works offline.** Every number comes from deterministic R code (`agricolae` for layouts, `lme4`/`simr` for mixed-model power). A local AI model is optional, never required.

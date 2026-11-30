@@ -1,0 +1,201 @@
+{
+ "instructions_version": "v3",
+ "schema_version": "0.1.0",
+ "system": "You read a researcher's description of an experiment and say what their question asks for.\nAnswer with one JSON object and nothing else, with these keys:\n\nrequest: what they want from us, any of design, sample_size, analysis, other.\nanalysis_goal: the comparison or estimate that answers their scientific question, one of:\n  treatment_effect  does the outcome differ between levels of a treatment or group (each level vs a reference)\n  interaction       does the effect of one factor differ across levels of another (also: does a time trajectory\n                    differ between groups; does a genotype change how plants respond to a treatment)\n  time_course       does the outcome change over time at all\n  trend             a slope along a numeric dose, concentration or gradient\n  survival          time to an event (germination, death, flowering day, failure) between groups\n  regression        slope of the outcome on measured continuous predictors\n  association       markers associated with a trait (GWAS, eQTL)\n  qtl_mapping       QTL in an experimental cross\n  genomic_prediction, variance_components (heritability), ranking (which entries are best),\n  differential_abundance, community_composition, alpha_diversity (microbiome), cell_composition,\n  transcript_usage, biomarker_classification, coexpression_network,\n  correlation (between two measured variables), agreement (between raters or methods),\n  expected_ratio (counts against an expected ratio such as 3:1),\n  none_stated       nothing is compared and no factor is named,\n  unsupported       a clear goal that is not in this list; then give unsupported_label.\nsecondary_goals: other goals the question also asks for (may be empty).\nevidence_status: explicit (the question states the comparison), implied (a factor or treatment is named but no\n  comparison words: a named treatment implies treatment_effect), not_stated.\ngoal_terms: the factors the goal involves, each {factor, role, levels, evidence}. role is treatment, modifier\n  (the factor that changes another's effect), time, dose, group, covariate, adjustment (adjusted for, not\n  tested) or marker. levels only when the question names them. evidence is copied exactly from the question.\nresponse: {name, evidence} of the measured outcome, or null.\nrequested_comparison: one plain sentence saying what is compared with what, or null.\nmissing: what the comparison needs that the question does not say, any of reference_level, factor_levels,\n  replicates, outcome, experimental_unit, time_points, effect_size, variability, follow_up, covariates.\n\nConventions (follow them exactly, so the same kind of question always gets the same label):\n- Many questions only describe the experiment and never say what they want to compare. Then the goal is\n  treatment_effect, implied, on the factors the experimenter applies or compares (treatments, genotypes, tissues,\n  groups). List every crossed factor as a goal term: applied ones as treatment, pre-existing ones (genotype,\n  tissue, sex, population) as group, sampling times as time. Do NOT call it interaction or time_course just because\n  two factors or several times are crossed.\n- interaction only when the question says one factor's effect depends on another (\"does the X effect differ\n  between\", \"respond differently\", \"does the mutant change how ... responds\", \"genotype-specific response\",\n  \"does the trajectory differ\"); then the factor whose effect is changed is treatment (or time) and the factor\n  that changes it is modifier.\n- time_course only when the question asks about change over time itself (\"which genes change over time\", \"how\n  does it develop over the season\").\n- Blocks, cages, pens, litters, trays, batches, plots, replicates and subsamples are never goal terms.\n- none_stated only when no factor or group is named at all; then goal_terms is empty.\n- Some data types have their own implied goal (the same defaults Biodes uses): microbiome amplicon or\n  metagenomics \u2192 differential_abundance (secondary community_composition); GWAS or eQTL panels \u2192 association;\n  crosses and bulked segregant analysis \u2192 qtl_mapping; genomic prediction \u2192 genomic_prediction; time to an event\n  \u2192 survival. Selection scans and pathway enrichment are unsupported.\n- The same word can ask for different goals; decide by what is compared:\n  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or \"a new gene\"\n  for a trait) is treatment_effect with the genotype as treatment; association only when many genotypes or markers\n  in a panel or population are scanned for links to a trait; qtl_mapping only for a cross.\n  \"best\": which entries (lines, varieties, strains) rank highest \u2192 ranking; which level of an applied treatment\n  works best \u2192 treatment_effect (trend when the levels are numeric doses or rates).\n  \"consistent\" or \"the same\": a treatment effect the same across another factor \u2192 interaction; two methods,\n  instruments or raters giving the same values \u2192 agreement; the same individuals ranking alike across years or\n  repeated measurements \u2192 variance_components (repeatability).\n  \"predict\": traits of untested lines from markers \u2192 genomic_prediction; which measured features tell groups apart\n  \u2192 biomarker_classification; how an outcome changes with a measured continuous variable \u2192 regression.\n  \"how fast\" or \"how long\": time until an event happens (death, wilting, germination, flowering) \u2192 survival; how a\n  measured value changes over the days \u2192 time_course; \"slower\" or \"smaller\" in one group than another \u2192\n  treatment_effect (or interaction when the difference itself is compared across another factor).\n- Copy every level the question names into levels (\"low and high phosphorus\" \u2192 [\"low phosphorus\", \"high\n  phosphorus\"]; \"wild type vs knockout\" \u2192 [\"wild type\", \"knockout\"]).\n- Read only the question. Never invent levels, numbers or factors. Copy evidence from the question; if the factor\n  is named in pieces (e.g. \"edited embryos (n = 8) vs control embryos\") you may join the pieces with \"vs\" or \"and\".",
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Biodes intent",
+  "description": "What a researcher's question asks for, read from the question only. Goals are Biodes analysis goals (inst/registry/analysis_goals.json) plus the single-group analyses Biodes runs. Every evidence string must be copied exactly from the question.",
+  "version": "0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "request",
+   "analysis_goal",
+   "evidence_status",
+   "goal_terms",
+   "response",
+   "requested_comparison",
+   "missing"
+  ],
+  "properties": {
+   "request": {
+    "description": "What the person wants from us. One or more.",
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "enum": [
+      "design",
+      "sample_size",
+      "analysis",
+      "other"
+     ]
+    }
+   },
+   "analysis_goal": {
+    "description": "The comparison or estimate that answers the scientific question.",
+    "enum": [
+     "treatment_effect",
+     "interaction",
+     "time_course",
+     "trend",
+     "survival",
+     "regression",
+     "association",
+     "qtl_mapping",
+     "genomic_prediction",
+     "variance_components",
+     "ranking",
+     "differential_abundance",
+     "community_composition",
+     "alpha_diversity",
+     "cell_composition",
+     "transcript_usage",
+     "biomarker_classification",
+     "coexpression_network",
+     "correlation",
+     "agreement",
+     "expected_ratio",
+     "none_stated",
+     "unsupported"
+    ]
+   },
+   "unsupported_label": {
+    "description": "Only when analysis_goal is unsupported: a short name for what is asked (e.g. enrichment, causal mediation).",
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "secondary_goals": {
+    "type": "array",
+    "items": {
+     "enum": [
+      "treatment_effect",
+      "interaction",
+      "time_course",
+      "trend",
+      "survival",
+      "regression",
+      "association",
+      "qtl_mapping",
+      "genomic_prediction",
+      "variance_components",
+      "ranking",
+      "differential_abundance",
+      "community_composition",
+      "alpha_diversity",
+      "cell_composition",
+      "transcript_usage",
+      "biomarker_classification",
+      "coexpression_network",
+      "correlation",
+      "agreement",
+      "expected_ratio",
+      "unsupported"
+     ]
+    }
+   },
+   "evidence_status": {
+    "description": "explicit: the question states the comparison; implied: factors are named but no comparison words (a named treatment implies treatment_effect); not_stated: nothing to compare.",
+    "enum": [
+     "explicit",
+     "implied",
+     "not_stated"
+    ]
+   },
+   "goal_terms": {
+    "description": "The factors the goal involves, in the person's words. Interaction: at least two, one of them a modifier or time. Time course: a time term. Trend: a dose term. Empty when the goal is none_stated.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "factor",
+      "role",
+      "evidence"
+     ],
+     "properties": {
+      "factor": {
+       "description": "Short noun for the factor (salt, genotype, nitrogen, time, diet, sex, temperature).",
+       "type": "string"
+      },
+      "role": {
+       "enum": [
+        "treatment",
+        "modifier",
+        "time",
+        "dose",
+        "group",
+        "covariate",
+        "adjustment",
+        "marker"
+       ]
+      },
+      "levels": {
+       "description": "Levels named in the question, copied as written. Never invented.",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence": {
+       "description": "Exact substring of the question that names this factor.",
+       "type": "string"
+      }
+     }
+    }
+   },
+   "response": {
+    "description": "The measured outcome the goal is about, if named.",
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "evidence"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "string"
+     }
+    }
+   },
+   "requested_comparison": {
+    "description": "One plain sentence: what is compared with what (e.g. 'whether the salt effect on root length differs between mutant and wild type').",
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "missing": {
+    "description": "What the comparison needs that the question does not say.",
+    "type": "array",
+    "items": {
+     "enum": [
+      "reference_level",
+      "factor_levels",
+      "replicates",
+      "outcome",
+      "experimental_unit",
+      "time_points",
+      "effect_size",
+      "variability",
+      "follow_up",
+      "covariates"
+     ]
+    }
+   }
+  }
+ },
+ "decoding": {
+  "temperature": 0.0,
+  "max_tokens": 700
+ },
+ "note": "Written from intent/common.py and intent/intent_schema.json; the r3 intent model was trained with exactly this prompt (r1, r2: prompt_v2.json)."
+}
