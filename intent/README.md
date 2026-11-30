@@ -171,7 +171,7 @@ First student (job 2152237, Qwen2.5-1.5B-Instruct + LoRA, 2 epochs, ~25 min):
 
 Caveat: these gold labels come from the teacher, and the generated questions share the writer of the training ones.
 `handwritten/handwritten_v1.jsonl` (32 questions written and labelled by hand, including the prompts that broke
-the rules) is the independent check; today's rules get 53% of its goals and 0 of 10 interactions.
+the rules) is the independent check; today's rules get 53% of its goals and 1 of 10 interactions.
 
 ```bash
 git fetch origin && git reset --hard origin/main && sbatch intent/train_student.slurm   # adapter exists: only re-scores
