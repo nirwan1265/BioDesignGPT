@@ -649,15 +649,18 @@ extract_spec_local <- function(question) {
 #' @param model Ollama model name.
 #' @param ollama_endpoint Ollama generate endpoint.
 #' @param fix Named list of corrections applied to the extracted spec (see studyforge_fix()).
+#' @param intent Who reads the analysis goal: "auto" (the intent model when BIODES_INTENT_URL is set, else
+#'   the rules), "model", or "rules". See read_intent().
 #' @return An object of class `studyforge_answer`.
 #' @export
 studyforge_ask <- function(question, provider = c("local", "ollama"), engine = c("rules", "hybrid", "llm", "auto"),
                            model = Sys.getenv("STUDYFORGE_OLLAMA_MODEL", "llama3.2"),
                            ollama_endpoint = Sys.getenv("STUDYFORGE_OLLAMA_ENDPOINT",
                                                         "http://localhost:11434/api/generate"),
-                           fix = NULL) {
+                           fix = NULL, intent = c("auto", "model", "rules")) {
   provider <- match.arg(provider)
   engine <- match.arg(engine)
+  intent <- match.arg(intent)
   if (engine == "auto") engine <- if (!is.null(.sf_reader_conf())) "llm" else if (nzchar(Sys.getenv("STUDYFORGE_PYTHON"))) "hybrid" else "rules"
   reader_questions <- NULL
   spec <- if (engine == "hybrid") extract_spec_hybrid(question) else extract_spec_local(question)
@@ -667,6 +670,14 @@ studyforge_ask <- function(question, provider = c("local", "ollama"), engine = c
       reader_questions <- unlist(llm$missing_questions)
       spec <- merge_specs(spec, llm, question)
     }
+  }
+  # what the question asks for (analysis goal, interaction factors): the intent model when one is reachable
+  # (BIODES_INTENT_URL; R/intent_model.R), checked against the design factors; else the rules
+  if (intent != "rules") {
+    if (intent == "model" && !nzchar(Sys.getenv("BIODES_INTENT_URL")))
+      message("intent = \"model\" but BIODES_INTENT_URL is not set; using rules.")
+    im <- read_intent(question)
+    if (!is.null(im)) spec <- .sf_apply_intent(spec, question, im)
   }
   spec <- .sf_apply_fix(spec, fix)
   # an answer that makes the outcome a time to event ("primary_outcome.type = survival") reads the survival fields

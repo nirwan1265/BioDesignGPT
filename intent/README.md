@@ -194,6 +194,29 @@ JOB=$(sbatch --parsable intent/generate.slurm)                 # dev + train var
 sbatch --dependency=afterok:$JOB intent/train_student.slurm      # then trains RUN=r2 and scores everything
 ```
 
+## Step 5: pack for CPU, publish, use in Biodes
+
+The 1.5B r2 student is the one served (7B r2 is a bit better on new wording, 87.5% vs 79% on hand-written v2,
+but takes several times longer per question on a CPU; it stays on the cluster as the reference).
+
+```bash
+# once, on the LOGIN node: llama.cpp's converter
+git clone --depth 1 https://github.com/ggml-org/llama.cpp /gpfs_common/share01/maize/ntanduk/llama.cpp
+sbatch intent/package.slurm      # merge LoRA -> GGUF Q8_0 (~1.6 GB) + prompt.json + model card; re-scores the merged model
+# then on the LOGIN node (hf auth login once, with a WRITE token):
+hf upload nirwan1265/biodes-intent-1.5b-r2 <pack folder from the log> . --exclude "hf/*"
+```
+
+One Hugging Face repo per version (`biodes-intent-1.5b-r2`, later `-r3`), so a new round never replaces a file.
+
+In Biodes (`R/intent_model.R`): set `BIODES_INTENT_URL` to a running `llama-server` and `studyforge_ask()` asks the
+model what the question asks for. Its goal becomes `analysis.goals`; an interaction's factors must be factors of
+the design (matched by name, level, the factor vocabulary, or the occasion factor for time), or they are noted
+and left to the rules. `none_stated` clears goals the rules read from cue words, so the data-type default applies
+and the goal is asked. No server, or an answer that is not the schema: the rules decide, as before. The model's
+reading is kept in `analysis.intent` of the spec. `inst/intent/prompt_v2.json` is the prompt it was trained with
+(`BIODES_INTENT_PROMPT` points to the one shipped with a model instead).
+
 ## Next steps
 
 3. `apply_review.py` → gold labels; `make_sft_intent.py` → student training file (messages format, without the
