@@ -1,8 +1,10 @@
 # Teacher-labelling pilot — plan only
 
-No questions have been selected or labelled, no model inference has run, and no
-SLURM jobs have been written in this change. The separately held fresh human test
-remains unseen. The compact/canonical 0.1.2 contract is frozen; a pilot may reveal
+The owner accepted and froze 0.1.2, then authorized preparation steps 1 and 2
+only. Scripts and two selected dev questions are now in [pilot/](pilot/README.md).
+Local token measurement and software tests have run; cluster decoder checks and
+teacher generation still await the owner's submission. No 60-question pilot has
+started. The separately held fresh human test remains unseen. A pilot may reveal
 the need for a subsequent version, which would be agreed before scaling labels.
 
 ## First gate: schema compilation and two-question dry run
@@ -41,8 +43,10 @@ backend for review. Do not silently remove constraints or present post-validatio
 as constrained decoding. Any proposed unconstrained teacher fallback must be
 named, separately measured and approved before bulk labelling.
 
-This is a dry-run plan only; no cluster command, job script or model execution has
-been added. Passing two questions is a compatibility gate, not an accuracy claim.
+The authorized implementation and exact cluster commands are in
+[pilot/README.md](pilot/README.md). Passing two questions is a compatibility gate,
+not an accuracy claim. A decoder failure stops before any teacher answers; all
+review flags require the owner's sign-off even if the full record is valid.
 
 ## Sample and teacher
 

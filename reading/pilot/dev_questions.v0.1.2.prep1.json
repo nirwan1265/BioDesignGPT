@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.2",
+  "preparation_version": "prep1",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection": "Manual selection from dev only; no labels or paper-method context included. Reserve these two question families for development, including the later 60-question sample.",
+  "questions": [
+    {
+      "id": "pq_0066",
+      "split": "dev",
+      "paper": "paper_0066",
+      "prompt": "64 day-old Cobb breeder cocks randomly assigned to a control diet or a diet with 10 g/kg Astragalus polysaccharide, 4 replicate cages per diet with 8 birds each; at 40 weeks one bird per cage is sampled for testis small RNA-seq. What's my n?",
+      "prompt_sha256": "c482ea039d6e6ee3e249c77da1f52f2a51d368e87194e440d8ead2cfa90ab516",
+      "selection_reason": "Unit allocation, cages, birds, replicate counts and sampling."
+    },
+    {
+      "id": "pq_1486",
+      "split": "dev",
+      "paper": "paper_1486",
+      "prompt": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions, in a walk-in growth chamber; second leaf at 9 days for WGBS with 2 biological replicates and RNA-seq with 3.",
+      "prompt_sha256": "413587c66c949020cf71defb7f852487bdeb2f2ec770e573a9889ce52a5cd875",
+      "selection_reason": "Crosses/selfed descendants and different replication for WGBS and RNA-seq."
+    }
+  ]
+}

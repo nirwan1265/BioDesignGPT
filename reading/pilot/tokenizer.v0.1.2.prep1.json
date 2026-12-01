@@ -1,0 +1,18 @@
+{
+  "repo": "nirwan1265/biodes-intent-1.5b-r3",
+  "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+  "files": {
+    "hf/tokenizer.json": {
+      "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+    },
+    "hf/tokenizer_config.json": {
+      "sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952"
+    },
+    "hf/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    }
+  },
+  "schema_version": "0.1.2",
+  "preparation_version": "prep1",
+  "note": "Tokenizer/config hashes retained from the 0.1.1 manifest; chat template fetched separately from the same pinned r3 revision. No weights downloaded."
+}

@@ -8,8 +8,10 @@ schemas, rules, conventions, examples and token reports remain unchanged, and
 historical 0.1.0/0.1.1 validation is retained. These are isolated contract tools: no existing
 Biodes behavior, intent model, app, or simulator is changed.
 
-No questions have been labelled, no model inference has run, and no SLURM jobs
-have been written. The owner’s separately held fresh human test has not been
+No teacher labelling or model inference has run. Following acceptance of 0.1.2,
+the owner authorized preparation scripts for token measurement and a two-dev-question
+decoder dry run; see [pilot/README.md](pilot/README.md). The 60-question pilot has
+not started. The owner’s separately held fresh human test has not been
 accessed. The original eight and four new worked examples are public development
 fixtures, not an independent model test.
 
@@ -39,6 +41,8 @@ fixtures, not an independent model test.
 | `TOKEN_COUNTS.md`, `reports/` | Measured counts, pinned tokenizer provenance, and version/run-labelled JSON/CSV source data |
 | `PROMPT_PROPOSAL.txt`, `PROMPT_PROPOSAL.v0.1.2.txt` | Historical and current short instruction proposals; neither installed in any model or app |
 | `PILOT_PLAN.md` | Two-question decoder gate, 60-question pilot, review workload/assignments, token gates and paired serving-mode evaluation; plan only |
+| `pilot/` | Authorized steps 1 and 2: offline token measurement, schema enforcement probes, conditional two-question dry run, one SLURM script, selected dev questions and exact run/return instructions |
+| `tests/test_pilot_preparation.py` | Gate failures, probe expectations, framing, overwrite protection and pending human review; no model calls |
 | `requirements.txt`, `requirements-token-counts.txt` | Validator dependency; optional separate tokenizer-measurement dependency |
 | `.gitignore` | Local environment/cache exclusions |
 
@@ -103,11 +107,12 @@ compact outputs of **145–509 tokens**, versus
 smaller**, measured using the served r3 model’s pinned tokenizer and minified JSON
 on both sides. The proposed instruction text is **434 tokens**. See the full
 per-example table and measurement limitations in `TOKEN_COUNTS.md`. These are
-historical measurements, not new counts for the 0.1.2 prompt or examples. Count
-the new prompt and actual chat framing before the pilot.
+historical measurements. The authorized preparation script measures all twelve
+fixtures and actual chat framing; see `pilot/README.md` for cluster instructions
+and the new version/run-labelled reports for local smoke-test measurements.
 
 The next proposed step is the development-only labelling pilot in `PILOT_PLAN.md`.
 The current formats and arithmetic rules are frozen at 0.1.2; changing their semantics
-requires a new version. The pilot, training, serving-budget changes and deployment
-remain plans. No claim of 1.5B model accuracy or serving latency follows from these
+requires a new version. Preparation steps 1 and 2 have scripts; the full pilot,
+training, serving-budget changes and deployment remain plans. No claim of 1.5B model accuracy or serving latency follows from these
 fixture sizes or software tests.
