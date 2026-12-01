@@ -10,8 +10,9 @@ outputs are unchanged. This candidate has no teacher/decoder run or deployment.
 The [prep4 stop rule](PILOT_PLAN.md) is recorded before running: six fresh dev
 questions, at least 4/6 canonical passes AND 4/6 human semantic acceptances. If
 either threshold is missed, stop prompt tuning and compare the three substantive
-alternatives. Prep4 is prepared but has not been submitted; the 60-question pilot
-remains blocked. The [committed audit](audits/README.md) preserves prep2/prep3's
+alternatives. Prep4 job 2193493 missed the 4/6 canonical bar (0/6). Prompt tuning stops.
+The [reduced first-stage design proposal](STAGE1_PROPOSAL.md) is the next
+review step; the 60-question pilot remains blocked. The [committed audit](audits/README.md) preserves prep2/prep3's
 original failed results without repairs or re-scoring.
 
 Historical prep3 instructions are in [pilot_prep3/README.md](pilot_prep3/README.md).
