@@ -66,11 +66,6 @@ population_plan <- function(spec) {
     spec$assumptions[["factors.line"]] <- sprintf("the %d inbred lines of the last generation are the entries of the evaluation trial", attr(p, "lines"))
   }
   spec$factors <- keep
-  # a trial of new lines with no goal stated: rank the lines (the model or the user can say QTL mapping or heritability)
-  if (!length(spec$analysis$goals)) {
-    spec$analysis$goals <- list("ranking")
-    spec$assumptions[["analysis.goals"]] <- "assumed default: ranking the inbred lines (no goal stated; say 'map QTL' or 'heritability' otherwise)"
-  }
   spec$design$candidates <- unique(c("inbreeding_plan", "alpha", unlist(spec$design$candidates)))
   spec
 }
