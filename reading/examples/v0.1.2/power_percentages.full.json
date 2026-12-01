@@ -1,0 +1,146 @@
+{
+  "schema_version": "0.1.2",
+  "source": {
+    "id": "power_percentages",
+    "text": "For power, use expected pregnancy probabilities of 90% for controls and 60% for treatment."
+  },
+  "readings": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "organisms": [],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [],
+        "units": [],
+        "responses": [],
+        "assays": [],
+        "counts": [],
+        "population": null,
+        "stages": [],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [
+          {
+            "id": "p_control",
+            "name": {
+              "value": "p_reference",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "90% for controls",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 0.9,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "90%",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "scope": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          {
+            "id": "p_treatment",
+            "name": {
+              "value": "p_treatment",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "60% for treatment",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 0.6,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "60%",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "scope": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "constraints": [],
+        "missing": [],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": [],
+  "normalizations": [
+    {
+      "path": "/readings/0/study/power_inputs/0/amount",
+      "rule_version": "2",
+      "input": "90%",
+      "value": 0.9,
+      "operations": [
+        "percent_to_proportion"
+      ],
+      "span": {
+        "start": 51,
+        "end": 54
+      }
+    },
+    {
+      "path": "/readings/0/study/power_inputs/1/amount",
+      "rule_version": "2",
+      "input": "60%",
+      "value": 0.6,
+      "operations": [
+        "percent_to_proportion"
+      ],
+      "span": {
+        "start": 72,
+        "end": 75
+      }
+    }
+  ]
+}

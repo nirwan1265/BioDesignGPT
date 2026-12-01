@@ -1,0 +1,1 @@
+{"v":"0.1.2","r":[{"id":"r1","label":"Reading r1","study":{"units":[{"id":"plots","name":{"e":"plots"},"role":{"v":"experimental","e":"independently randomized plots"}}],"counts":[{"id":"plot_count","kind":{"v":"units","e":"plots"},"amount":{"e":"two dozen"},"scope":{"v":"total","e":"two dozen independently randomized plots"},"unit":{"e":"plots"}}]}}]}

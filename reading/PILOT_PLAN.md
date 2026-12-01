@@ -2,8 +2,47 @@
 
 No questions have been selected or labelled, no model inference has run, and no
 SLURM jobs have been written in this change. The separately held fresh human test
-remains unseen. The compact/canonical 0.1.1 contract is frozen; a pilot may reveal
+remains unseen. The compact/canonical 0.1.2 contract is frozen; a pilot may reveal
 the need for a subsequent version, which would be agreed before scaling labels.
+
+## First gate: schema compilation and two-question dry run
+
+Before the 60-question run, select **two dev questions from that planned sample**:
+one with units/counts and one with a nested population/stage or genuine ambiguity.
+They remain development material. Do not substitute fresh or protected tests.
+The frozen compact 0.1.2 schema contains **23 `oneOf`, 125 `$ref`, and 14
+`pattern` keys**. JSON Schema validity in this repository does not prove that a
+vLLM decoder supports or enforces these features.
+
+On the cluster, the proposed checks are:
+
+1. Record the installed vLLM 0.33 build, structured-output backend/version,
+   tokenizer/model revision, schema hash and generation settings. Confirm the
+   actual versions rather than relying on an environment name.
+2. Compile the complete compact schema through `structured_outputs`, with no
+   fallback to plain generation. Capture compilation failures and warnings.
+3. Test backend grammar acceptance/token masking with known valid and deliberately
+   invalid fixture continuations: unknown keys in closed objects, wrong types,
+   invalid enum values, malformed IDs (`pattern`), and each union branch. Use
+   the backend's matcher/mask interface where available. Merely asking a model
+   to break the schema and observing a valid response does not prove enforcement.
+4. Generate both dev answers with the actual schema and production-intended token
+   limits; record raw output, finish reason, tokens and time. Run an independent
+   JSON Schema check, expansion and the full semantic validator on both outputs.
+   Review the answers manually. Entity-reference consistency, count meaning and
+   evidence provenance are full-validator responsibilities, not decoder promises.
+
+If compilation fails or any feature is not enforced, **stop before the pilot**.
+First try an explicitly versioned, equivalent decoder schema (for example local
+reference inlining), preserving closed objects, enums, patterns and union meaning.
+Check equivalence against valid and invalid fixtures and record both schema hashes.
+If equivalence cannot be demonstrated, propose a new contract version or a supported
+backend for review. Do not silently remove constraints or present post-validation
+as constrained decoding. Any proposed unconstrained teacher fallback must be
+named, separately measured and approved before bulk labelling.
+
+This is a dry-run plan only; no cluster command, job script or model execution has
+been added. Passing two questions is a compatibility gate, not an accuracy claim.
 
 ## Sample and teacher
 
@@ -29,6 +68,18 @@ is not a semantic label check.
 
 ## Review procedure
 
+**Primary reviewer: Nirwan Tandukar (owner).** Reserve approximately **8–10 hours**
+for 60 questions × two teacher outputs (120 readings), including evidence checks
+and corrections; difficult population/unit cases may take longer. This is a
+planning estimate, not measured review throughput.
+
+**Second reviewer for the 12 independent double reviews: unassigned.** The owner
+will nominate a labmate or other qualified reviewer before those reviews start.
+Allow roughly 1.5–2 hours for that reviewer plus 0.5–1 hour for reconciliation.
+No colleague has been contacted or assigned without permission. If no independent
+reviewer is available, record the limitation and do not claim independent double
+review or automatically pass that pilot acceptance gate.
+
 1. Preserve both raw outputs and their token/finish-reason metadata. Reject any
    truncation or invalid JSON; never silently drop fields or examples to fit.
 2. Expand each result and run the full validator. Retain errors, review flags,
@@ -44,7 +95,7 @@ is not a semantic label check.
    a new version if necessary. If a second reviewer is unavailable, report that
    limitation rather than call a repeat review independent.
 
-The eight public fixtures are regression checks, not an evaluation set. Existing
+The eight original and four numeric public fixtures are regression checks, not an evaluation set. Existing
 handwritten v1–v3 are development benchmarks. No protected tests, locked material,
 or the owner's fresh human test may be used for selection, teacher examples,
 generation, review-driven tuning or training.
@@ -62,7 +113,8 @@ The old intent-only instruction prompt is not suitable for whole-study training.
 | Serving acceptance target | Aim for p95 compact output <=640 and **every pilot output <=700**, so the current generation ceiling can accommodate this pilot without changes. Measure complete outputs, not truncated generations. |
 | If longer cases exceed those budgets | Stop the size gate. Consider a shorter equivalent format or propose a 1,024-output serving cap and 4,096-token training contexts after measuring latency/memory. No such changes are authorized or made here. |
 
-The proposal prompt is measured as text; actual chat framing still needs counting
+The historical 0.1.1 proposal prompt is measured as text; the 0.1.2 proposal and
+actual chat framing must be counted before submission
 with the eventual training template. If it exceeds 512 tokens, shorten it before
 the pilot or explicitly re-budget; don't count schema text as free prompt tokens
 if an engine actually inserts it. A 7B reference may later diagnose extraction
@@ -82,6 +134,38 @@ the token gates are met or a revised budget is approved. Measure the future 1.5B
 student on development data for completion rate, extraction quality, latency
 and free-hosting limits before any deployment decision. Fixture size alone does
 not establish that a model is reliable or fast enough.
+
+## Student evaluation must match serving
+
+The current Space uses unconstrained Transformers `generate` (`do_sample=False`,
+default 700 new tokens). A constrained vLLM teacher/evaluator result cannot stand
+in for that serving mode. Before choosing a student, run a paired development-only
+evaluation with identical 1.5B weights, tokenizer, whole-study prompt, questions
+and output ceiling in both modes:
+
+- **Unconstrained serving baseline:** reproduce the Space's generation and stopping
+  behavior. Score raw strict JSON validity separately from any extraction/parsing
+  helper, then compact-schema validity, expansion/full validation, and semantic
+  correctness against reviewed labels. Do not repair outputs invisibly or discard
+  failures from the denominator.
+- **Constrained candidate:** investigate a compatible Transformers constraint path
+  (for example xgrammar or outlines) for the Space. Compile/enforcement-test the
+  same frozen schema and run the same evaluation. Package availability, integration
+  compatibility and ZeroGPU behavior are not established by this plan. If this
+  mode cannot run, report it as **not run**, not as passing or equivalent.
+
+Report both modes side by side: raw/schema/full validity rates, numeric/evidence
+errors, field and whole-study accuracy, truncations, output-token distribution,
+warm/cold latency and p50/p95 latency, GPU memory and duration/timeout behavior.
+Retain invalid raw outputs and failed-run counts. Evaluate generation limits and
+the free-hosting budget as deployed, not only on a large cluster GPU.
+
+Choose a serving mode only after these results. If the Space remains unconstrained,
+its unconstrained result is the acceptance result; constrained scores are auxiliary.
+If constrained serving is selected, that integration requires separate approval
+and a measured Space smoke test. No Space/app change or student evaluation is part
+of the current work. The owner's fresh human test remains separate until model,
+prompt, decoding mode and acceptance criteria have been fixed.
 
 Every future artifact must use schema/prompt version and job ID in its name and
 exclusive creation; a resumed job reads older artifacts and writes a new run.

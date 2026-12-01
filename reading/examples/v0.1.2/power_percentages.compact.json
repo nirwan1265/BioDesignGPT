@@ -1,0 +1,1 @@
+{"v":"0.1.2","r":[{"id":"r1","label":"Reading r1","study":{"power_inputs":[{"id":"p_control","name":{"v":"p_reference","e":"90% for controls"},"amount":{"e":"90%"}},{"id":"p_treatment","name":{"v":"p_treatment","e":"60% for treatment"},"amount":{"e":"60%"}}]}}]}

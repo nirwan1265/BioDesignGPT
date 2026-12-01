@@ -1,36 +1,44 @@
-# Study reading: frozen contract 0.1.1
+# Study reading: frozen contract 0.1.2
 
 A compact model-facing format expands deterministically into a full canonical
-reading, which is checked by the validator. The accepted 0.1.0 study semantics
-are preserved. Version 0.1.1 adds an arithmetic-normalization ledger and retains
-0.1.0 schema/validation support. These are isolated contract tools: no existing
+reading, which is checked by the validator. The accepted study semantics
+are preserved. Version 0.1.2 rejects explicit numbers without numeric evidence
+and adds comma-grouped thousands with arithmetic provenance. Version 0.1.1
+schemas, rules, conventions, examples and token reports remain unchanged, and
+historical 0.1.0/0.1.1 validation is retained. These are isolated contract tools: no existing
 Biodes behavior, intent model, app, or simulator is changed.
 
 No questions have been labelled, no model inference has run, and no SLURM jobs
 have been written. The owner’s separately held fresh human test has not been
-accessed. The eight worked examples are public development fixtures, not an
-independent model test.
+accessed. The original eight and four new worked examples are public development
+fixtures, not an independent model test.
 
 | File | Purpose |
 |---|---|
-| `schemas/study_reading.compact.v0.1.1.schema.json` | Sparse model output; short fact keys, plain quotes, no unknown-field scaffolding |
-| `schemas/study_reading.v0.1.1.schema.json` | Full canonical record with normalization provenance |
+| `schemas/study_reading.compact.v0.1.2.schema.json` | Current sparse model output; short fact keys, plain quotes, no unknown-field scaffolding |
+| `schemas/study_reading.v0.1.2.schema.json` | Full canonical record with rule-version-2 normalization provenance |
+| `schemas/*v0.1.1.schema.json` | Retained original compact/full schemas, unchanged |
 | `schemas/study_reading.v0.1.0.schema.json` | Retained original schema, unchanged |
 | `codec.py` | Compact/full conversion; restores unknowns, resolves quotes, normalizes numbers, then validates |
 | `normalization.py`, `number_rules.v1.json` | Arithmetic on cited expressions; number words, dozen multiples, typed probability conversions |
-| `validate.py` | Full-record evidence, structural and consistency checks; independently verifies the 0.1.1 normalization ledger |
+| `normalization_v2.py`, `number_rules.v2.json` | Current arithmetic, adding checked thousands grouping and numeric-evidence presence checks |
+| `validate.py` | Full-record evidence, structural and consistency checks; independently verifies the version's normalization ledger |
+| `ANNOTATION.v0.1.2.md` | New explicit-number requirement, thousands grammar, provenance and version selection |
 | `ANNOTATION.v0.1.1.md` | Frozen compact/evidence/arithmetic conventions, overriding the relevant old restrictions |
 | `ANNOTATION.md` | Historical 0.1.0 conventions retained unchanged |
 | `STUDYSPEC_MAPPING.md` | Existing destinations and integration gaps; no StudySpec compiler is implemented |
 | `CONTRACT.v0.1.1.json` | Hashes of frozen schemas, numeric grammar and conventions |
+| `CONTRACT.v0.1.2.json` | Hashes of the new frozen contract, inheriting 0.1.1 conventions |
 | `examples/*.json`, `examples/README.md` | Original eight full 0.1.0 worked examples, unchanged |
 | `examples/compact/*.json` | Equivalent minified 0.1.1 model outputs; source text stays with the caller |
+| `examples/v0.1.2/` | Four source/compact/full example triplets: power percentages, dozen, thousands and an implied number; README explains each |
 | `tests/test_reading.py` | Original 50 contract tests |
 | `tests/test_compact.py` | Round trips, ambiguity, arithmetic, provenance tampering and freeze checks |
+| `tests/test_v012.py` | New evidence regressions, grouped-number boundaries/provenance, stored examples, version compatibility and CLI checks |
 | `measure_tokens.py` | Offline exact token measurement using an explicitly supplied tokenizer; exclusive output creation |
 | `TOKEN_COUNTS.md`, `reports/` | Measured counts, pinned tokenizer provenance, and version/run-labelled JSON/CSV source data |
-| `PROMPT_PROPOSAL.txt` | Short instruction proposal for the pilot; not installed in any model or app |
-| `PILOT_PLAN.md` | Plan for 60 dev/dev2 questions, two teacher passes, human review and token gates; no execution |
+| `PROMPT_PROPOSAL.txt`, `PROMPT_PROPOSAL.v0.1.2.txt` | Historical and current short instruction proposals; neither installed in any model or app |
+| `PILOT_PLAN.md` | Two-question decoder gate, 60-question pilot, review workload/assignments, token gates and paired serving-mode evaluation; plan only |
 | `requirements.txt`, `requirements-token-counts.txt` | Validator dependency; optional separate tokenizer-measurement dependency |
 | `.gitignore` | Local environment/cache exclusions |
 
@@ -45,12 +53,19 @@ reading/.venv/bin/python -m unittest discover -s reading/tests -v
 reading/.venv/bin/python reading/validate.py reading/examples/nitrogen_rate.json
 reading/.venv/bin/python reading/codec.py compact reading/examples/nitrogen_rate.json
 reading/.venv/bin/python reading/codec.py expand reading/examples/compact/nitrogen_rate.json --source reading/examples/nitrogen_rate.json
+reading/.venv/bin/python reading/codec.py compact reading/examples/nitrogen_rate.json --version 0.1.2
+reading/.venv/bin/python reading/codec.py expand reading/examples/v0.1.2/thousands_lines_cells.compact.json --source reading/examples/v0.1.2/thousands_lines_cells.source.json
 ```
 
 `--source` accepts either `{id,text}` or an original full example containing that
 source object. Expansion never asks the model to echo the input. All operations
 are offline once dependencies are installed. Tools accept explicit paths; no
 training/test split discovery is performed.
+
+Expansion reads the document's version. Compaction preserves 0.1.1 or 0.1.2;
+0.1.0 inputs still default to 0.1.1 for compatibility. An explicit upgrade to
+0.1.2 runs the stricter validation before returning output. No saved records
+are migrated automatically.
 
 Conversion and validation print JSON to stdout and do not write files. If saving
 an expanded record, use exclusive creation or shell `noclobber`, and a filename
@@ -75,17 +90,24 @@ The compactor/expander uses structural rules only. The arithmetic vocabulary is
 numerical, not domain vocabulary. Fractions, unsupported compound numbers and
 filial notation remain reviewable; percentages become proportions only in the
 specified fields. The 0.1.0 validator retains its original numeric-review behavior.
+Under 0.1.2, an explicit number supported only by “randomized plots” is an error.
+A genuinely implied count such as two from “a pair of plots” needs `s:"implied"`
+and human review. Unsupported numeric notation remains reviewable, and a numeric
+contradiction is an error even when marked implied.
 
 ## Measured result and next decision
 
-Across the eight fixtures, compact outputs are **145–509 tokens**, versus
+The retained **0.1.1** measurement across the original eight fixtures gives
+compact outputs of **145–509 tokens**, versus
 **621–1,318 tokens** for expanded 0.1.1 records. The aggregate output is **66.5%
 smaller**, measured using the served r3 model’s pinned tokenizer and minified JSON
 on both sides. The proposed instruction text is **434 tokens**. See the full
-per-example table and measurement limitations in `TOKEN_COUNTS.md`.
+per-example table and measurement limitations in `TOKEN_COUNTS.md`. These are
+historical measurements, not new counts for the 0.1.2 prompt or examples. Count
+the new prompt and actual chat framing before the pilot.
 
 The next proposed step is the development-only labelling pilot in `PILOT_PLAN.md`.
-The formats and arithmetic rules are frozen at 0.1.1; changing their semantics
+The current formats and arithmetic rules are frozen at 0.1.2; changing their semantics
 requires a new version. The pilot, training, serving-budget changes and deployment
 remain plans. No claim of 1.5B model accuracy or serving latency follows from these
 fixture sizes or software tests.

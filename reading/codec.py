@@ -7,33 +7,37 @@ from decimal import Decimal
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
-from normalization import choose, expected_records, is_proportion
+import normalization
+import normalization_v2
 from validate import evidence_span, is_fact, read_json, validate
 
 ROOT = Path(__file__).parent
 FULL = read_json(ROOT / "schemas/study_reading.v0.1.1.schema.json")
 COMPACT = read_json(ROOT / "schemas/study_reading.compact.v0.1.1.schema.json")
+VERSIONS = {"0.1.1": (FULL, COMPACT, normalization),
+            "0.1.2": (read_json(ROOT / "schemas/study_reading.v0.1.2.schema.json"),
+                      read_json(ROOT / "schemas/study_reading.compact.v0.1.2.schema.json"), normalization_v2)}
 
 
-def dereference(schema):
-    return FULL["$defs"][schema["$ref"].split("/")[-1]] if "$ref" in schema else schema
+def dereference(schema, full=FULL):
+    return full["$defs"][schema["$ref"].split("/")[-1]] if "$ref" in schema else schema
 
 
-def fact_schema(schema):
-    schema = dereference(schema)
+def fact_schema(schema, full=FULL):
+    schema = dereference(schema, full)
     return schema.get("oneOf", [{}])[0].get("required") == ["value", "status", "evidence"]
 
 
-def empty(schema):
-    schema = dereference(schema)
-    if fact_schema(schema):
+def empty(schema, full=FULL):
+    schema = dereference(schema, full)
+    if fact_schema(schema, full):
         return {"value": None, "status": "not_stated", "evidence": []}
     if "oneOf" in schema:  # nullable population
         return None
     if schema.get("type") == "array":
         return []
     if schema.get("type") == "object":
-        return {k: empty(v) for k, v in schema["properties"].items()}
+        return {k: empty(v, full) for k, v in schema["properties"].items()}
     return schema.get("const")
 
 
@@ -56,19 +60,23 @@ def expand_evidence(value, text):
 
 def expand(document, source):
     """Restore unknowns and arithmetic provenance; validate the canonical result."""
-    errors = list(Draft202012Validator(COMPACT).iter_errors(document))
+    version = document.get("v") if isinstance(document, dict) else None
+    if not isinstance(version, str) or version not in VERSIONS:
+        raise ValueError("Unsupported compact version; expected 0.1.1 or 0.1.2")
+    full_schema, compact_schema, numeric_rules = VERSIONS[version]
+    errors = list(Draft202012Validator(compact_schema).iter_errors(document))
     if errors:
         raise ValueError("Compact schema: " + errors[0].message)
     # Use exactly the caller's source; the model cannot replace its input text.
-    errors = list(Draft202012Validator(FULL["properties"]["source"]).iter_errors(source))
+    errors = list(Draft202012Validator(full_schema["properties"]["source"]).iter_errors(source))
     if errors:
         raise ValueError("Source schema: " + errors[0].message)
     text = source["text"]
     numeric = []
 
     def node(value, schema, path):
-        schema = dereference(schema)
-        if fact_schema(schema):
+        schema = dereference(schema, full_schema)
+        if fact_schema(schema, full_schema):
             evidence = expand_evidence(value["e"], text)
             kind = schema["oneOf"][0]["properties"]["value"]
             number = kind.get("type") in ("integer", "number")
@@ -100,33 +108,37 @@ def expand(document, source):
                 elif k == "label":
                     result[k] = "Reading " + value["id"]
                 else:
-                    result[k] = empty(child)
+                    result[k] = empty(child, full_schema)
             return result
         return copy.deepcopy(value)
 
-    full = {"schema_version": "0.1.1", "source": copy.deepcopy(source),
-            "readings": node(document["r"], FULL["properties"]["readings"], ("readings",)),
-            "ambiguities": node(document.get("a", []), FULL["properties"]["ambiguities"], ("ambiguities",)),
+    full = {"schema_version": version, "source": copy.deepcopy(source),
+            "readings": node(document["r"], full_schema["properties"]["readings"], ("readings",)),
+            "ambiguities": node(document.get("a", []), full_schema["properties"]["ambiguities"], ("ambiguities",)),
             "normalizations": []}
     for path, fact in numeric:
         study = full["readings"][path[1]]["study"]
-        candidate = choose(text, fact["evidence"], fact["value"], is_proportion(study, path[3:]))
+        candidate = numeric_rules.choose(text, fact["evidence"], fact["value"], numeric_rules.is_proportion(study, path[3:]))
         if fact["value"] is None:
             if candidate is None:
                 raise ValueError("Numeric evidence must identify one supported value when v is omitted.")
             value = candidate["value"]
             fact["value"] = int(value) if value == value.to_integral_value() else float(value)
-    full["normalizations"] = expected_records(full)
+    full["normalizations"] = numeric_rules.expected_records(full)
     report = validate(full)
     if not report["valid"]:
         raise ValueError("Expanded record invalid: " + json.dumps(report["errors"]))
     return full
 
 
-def compact(document):
+def compact(document, version=None):
     report = validate(document)
     if not report["valid"]:
         raise ValueError("Canonical input is invalid: " + json.dumps(report["errors"]))
+    version = version or (document["schema_version"] if document["schema_version"] in VERSIONS else "0.1.1")
+    if version not in VERSIONS:
+        raise ValueError("Unsupported compact target version")
+    _, compact_schema, numeric_rules = VERSIONS[version]
     text = document["source"]["text"]
 
     def evidence(pieces):
@@ -147,7 +159,7 @@ def compact(document):
                 result.pop("v")
             if isinstance(value["value"], (int, float)) and not isinstance(value["value"], bool):
                 study = document["readings"][path[1]]["study"]
-                candidate = choose(text, value["evidence"], proportion=is_proportion(study, path[3:]))
+                candidate = numeric_rules.choose(text, value["evidence"], proportion=numeric_rules.is_proportion(study, path[3:]))
                 if candidate and candidate["value"] == Decimal(str(value["value"])):
                     result.pop("v")
             return result
@@ -162,11 +174,14 @@ def compact(document):
             return [node(v, path + (i,)) for i, v in enumerate(value)]
         return value
 
-    result = {"v": "0.1.1", "r": node(document["readings"], ("readings",))}
+    result = {"v": version, "r": node(document["readings"], ("readings",))}
     if document["ambiguities"]:
         result["a"] = node(document["ambiguities"], ("ambiguities",))
     # Validate the exact generated model-facing representation, not just the full input.
-    Draft202012Validator(COMPACT).validate(result)
+    Draft202012Validator(compact_schema).validate(result)
+    # An explicit upgrade must pass the target's semantics, not just its shape.
+    if document["schema_version"] != version and version == "0.1.2":
+        expand(result, document["source"])
     return result
 
 
@@ -175,10 +190,13 @@ def main(argv=None):
     parser.add_argument("action", choices=("compact", "expand"))
     parser.add_argument("file", type=Path)
     parser.add_argument("--source", type=Path, help="JSON {id,text}, or original canonical example containing source")
+    parser.add_argument("--version", choices=tuple(VERSIONS), help="Target version for compact; default preserves existing compact version (0.1.0 -> 0.1.1)")
     args = parser.parse_args(argv)
     try:
         document = read_json(args.file)
         if args.action == "expand":
+            if args.version is not None:
+                raise ValueError("expand uses the version in the document; --version is for compact")
             if args.source is None:
                 raise ValueError("expand requires --source; no input discovery is performed")
             source = read_json(args.source)
@@ -186,7 +204,7 @@ def main(argv=None):
         else:
             if args.source is not None:
                 raise ValueError("compact takes its source from the canonical input")
-            result = compact(document)
+            result = compact(document, version=args.version)
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
         return 0
     except (ValueError, OSError) as exc:

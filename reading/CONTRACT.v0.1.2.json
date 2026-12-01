@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.2",
+  "state": "frozen",
+  "inherits": "CONTRACT.v0.1.1.json",
+  "sha256": {
+    "schemas/study_reading.v0.1.2.schema.json": "83d0a7e64eaba0739795f50a0405eaa75a61e1abed9e784f052b6e603fd0f2fe",
+    "schemas/study_reading.compact.v0.1.2.schema.json": "a2d0d213ba32f6a04d683822701fe90475a5c2b6d8cb1d437c63e4553ab8a64d",
+    "number_rules.v2.json": "87db9fa7a427508fde82cd330f33d92786cc060f4db407bf16158b5134e22c58",
+    "ANNOTATION.v0.1.2.md": "6d87e63b32755f72609d20f5fae5cde8dc7ffbe4d2ada7b25f396ca6fe682e5c"
+  }
+}

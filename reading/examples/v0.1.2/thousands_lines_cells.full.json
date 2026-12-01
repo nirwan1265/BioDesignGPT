@@ -1,0 +1,247 @@
+{
+  "schema_version": "0.1.2",
+  "source": {
+    "id": "thousands_lines_cells",
+    "text": "Advance 1,000 lines and sample 10,000 cells."
+  },
+  "readings": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "organisms": [],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [],
+        "units": [
+          {
+            "id": "lines",
+            "name": {
+              "value": "lines",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "lineage",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "organism": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "parent": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          {
+            "id": "cells",
+            "name": {
+              "value": "cells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "cells",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "sampling",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sample 10,000 cells",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "organism": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "parent": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "responses": [],
+        "assays": [],
+        "counts": [
+          {
+            "id": "line_count",
+            "kind": {
+              "value": "lines",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 1000,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "1,000",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "scope": {
+              "value": "total",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "1,000 lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": "lines",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "per": [],
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "at_levels": []
+          },
+          {
+            "id": "cell_count",
+            "kind": {
+              "value": "units",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "cells",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 10000,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "10,000",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "scope": {
+              "value": "total",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "10,000 cells",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": "cells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "cells",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "per": [],
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "at_levels": []
+          }
+        ],
+        "population": null,
+        "stages": [],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": [],
+  "normalizations": [
+    {
+      "path": "/readings/0/study/counts/0/amount",
+      "rule_version": "2",
+      "input": "1,000",
+      "value": 1000,
+      "operations": [
+        "thousands_separator"
+      ],
+      "span": {
+        "start": 8,
+        "end": 13
+      }
+    },
+    {
+      "path": "/readings/0/study/counts/1/amount",
+      "rule_version": "2",
+      "input": "10,000",
+      "value": 10000,
+      "operations": [
+        "thousands_separator"
+      ],
+      "span": {
+        "start": 31,
+        "end": 37
+      }
+    }
+  ]
+}

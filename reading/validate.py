@@ -82,7 +82,7 @@ def validate(document):
     def review(code, path, message):
         report["review"].append({"code": code, "path": path, "message": message})
 
-    schema_path = (SCHEMA_PATH.parent / "study_reading.v0.1.1.schema.json") if version == "0.1.1" else SCHEMA_PATH
+    schema_path = (SCHEMA_PATH.parent / f"study_reading.v{version}.schema.json") if version in ("0.1.1", "0.1.2") else SCHEMA_PATH
     schema = read_json(schema_path)
     Draft202012Validator.check_schema(schema)
     for issue in Draft202012Validator(schema).iter_errors(document):
@@ -117,15 +117,24 @@ def validate(document):
             if not math.isfinite(value):
                 error("nonfinite_number", path, "Number must be finite.")
                 continue
-            if version == "0.1.1":
-                from normalization import candidates, is_proportion
+            if version in ("0.1.1", "0.1.2"):
+                if version == "0.1.2":
+                    import normalization_v2 as numeric_rules
+                else:
+                    import normalization as numeric_rules
                 study = document["readings"][path_parts[1]]["study"]
-                options = candidates(text, fact["evidence"], is_proportion(study, path_parts[3:]))
+                options = numeric_rules.candidates(text, fact["evidence"], numeric_rules.is_proportion(study, path_parts[3:]))
                 matching = [c for c in options if c["value"] == Decimal(str(value))]
                 if options and not matching:
                     error("number_not_supported", path, "Value does not match the cited arithmetic under this field's quantity/proportion semantics.")
                 elif not options:
-                    review("number_not_verified", path, "Numeric expression is outside the frozen arithmetic grammar (for example filial notation).")
+                    if (version == "0.1.2" and fact["status"] == "explicit"
+                            and not numeric_rules.has_numeric_expression(text, fact["evidence"])):
+                        error("number_without_evidence", path, "An explicit numeric fact requires a numeric expression in its own quoted evidence. Omit the value or mark a genuine interpretation implied for review.")
+                    elif version == "0.1.1":
+                        review("number_not_verified", path, "Numeric expression is outside the frozen arithmetic grammar (for example filial notation).")
+                    else:
+                        review("number_not_verified", path, "Numeric expression is unsupported, or this is an implied numeric interpretation; human review is required.")
                 elif len(matching) != 1:
                     review("number_ambiguous", path, "Cite the particular numeric expression supporting this value.")
                 continue
@@ -303,9 +312,12 @@ def validate(document):
         for j, _ in enumerate(s["unsupported"]):
             review("unsupported", base + f"/unsupported/{j}", "Retain this request; do not substitute a supported workflow.")
 
-    if version == "0.1.1":
-        from normalization import expected_records
-        expected = expected_records(document)
+    if version in ("0.1.1", "0.1.2"):
+        if version == "0.1.2":
+            import normalization_v2 as numeric_rules
+        else:
+            import normalization as numeric_rules
+        expected = numeric_rules.expected_records(document)
         supplied = sorted(document["normalizations"], key=lambda n: n["path"])
         if supplied != expected:
             error("normalization_provenance", "/normalizations", "Derived normalization records must exactly match recomputed evidence, arithmetic, spans and target paths.")
