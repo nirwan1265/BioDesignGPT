@@ -1,0 +1,135 @@
+{
+  "v": "0.1.3",
+  "r": [
+    {
+      "id": "r1",
+      "study": {
+        "request": {
+          "v": "analysis",
+          "e": "How do I analyse it?"
+        },
+        "organisms": [
+          {
+            "id": "apple",
+            "name": {
+              "e": "Apple"
+            }
+          }
+        ],
+        "factors": [
+          {
+            "id": "orchard_treatment",
+            "name": {
+              "v": "orchard treatment",
+              "e": "three orchard treatments"
+            },
+            "role": {
+              "v": "applied",
+              "e": "three orchard treatments"
+            },
+            "levels": [
+              {
+                "e": "integrated pest management"
+              },
+              {
+                "e": "low input"
+              },
+              {
+                "e": "untreated"
+              }
+            ]
+          },
+          {
+            "id": "storage_type",
+            "name": {
+              "v": "storage type",
+              "e": "two storage types"
+            },
+            "role": {
+              "v": "applied",
+              "e": "two storage types"
+            },
+            "levels": [
+              {
+                "e": "regular cold"
+              },
+              {
+                "e": "controlled atmosphere"
+              }
+            ]
+          }
+        ],
+        "units": [
+          {
+            "id": "fruit",
+            "name": {
+              "e": "fruit"
+            },
+            "role": {
+              "v": "sampling",
+              "e": "fruit sampled"
+            }
+          }
+        ],
+        "assays": [
+          {
+            "id": "amplicon_16s",
+            "name": {
+              "e": "16S amplicon sequencing"
+            },
+            "sample_unit": {
+              "v": "fruit",
+              "e": "fruit sampled"
+            }
+          },
+          {
+            "id": "amplicon_its",
+            "name": {
+              "e": "ITS amplicon sequencing"
+            },
+            "sample_unit": {
+              "v": "fruit",
+              "e": "fruit sampled"
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "biological_reps",
+            "kind": {
+              "v": "replicates",
+              "e": "3 biological replicates"
+            },
+            "amount": {
+              "e": "3 biological replicates"
+            }
+          }
+        ],
+        "stages": [
+          {
+            "id": "sampling_over_time",
+            "name": {
+              "e": "over storage time"
+            },
+            "kind": {
+              "v": "sampling",
+              "e": "over storage time"
+            },
+            "participants": [
+              {
+                "v": "fruit",
+                "e": "fruit sampled"
+              }
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "path": "/counts/0/scope",
+            "question": "Replicates per what?"
+          }
+        ]
+      }
+    }
+  ]
+}
