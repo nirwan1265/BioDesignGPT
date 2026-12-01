@@ -333,7 +333,8 @@ extract_spec_local <- function(question) {
     mt <- find_all("mating")
     if (length(mt)) set("population.mating", mt[1])
   }
-  if (identical(sys_now, "breeding_genetics")) {
+  # a breeding study, whether it was read as the setting or as the study type
+  if (identical(sys_now, "breeding_genetics") || identical(spec$study_type, "breeding_genetics")) {
     mt <- find_all("mating")
     if (length(mt)) {
       set("population.mating", mt[1])
