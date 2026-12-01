@@ -407,7 +407,10 @@ fill_layout_defaults <- function(spec, reps = FALSE, practice = NULL) {
     med <- suppressWarnings(as.numeric(practice$summary$reps_median))
     npg <- suppressWarnings(as.numeric(spec$power$n_per_group))
     if (length(npg) == 1 && !is.na(npg) && npg >= 2) {
-      spec$design$reps <- as.integer(ceiling(npg))
+      # n per level of the compared factor; crossed factors share those units, so each cell needs n / their levels
+      cw <- Filter(function(f) (f$name %||% "") %in% unlist(spec$power$crossed_with), spec$factors %||% list())
+      other <- prod(vapply(cw, function(f) as.numeric(f$n_levels %||% max(1, length(f$levels))), 1))
+      spec$design$reps <- as.integer(max(2, ceiling(npg / other)))
       spec$assumptions[["design.reps"]] <- sprintf("assumed default: n per group from a-priori power (%s, %s %s = %s, power %s)",
                                                    spec$power$method %||% "", spec$power$source %||% "", spec$power$effect_size_name %||% "",
                                                    spec$power$effect_size %||% "", spec$power$power %||% "")
