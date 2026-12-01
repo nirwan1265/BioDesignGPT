@@ -241,12 +241,12 @@ class VersionAndFixtureTests(unittest.TestCase):
 
     def test_unknown_versions_are_rejected(self):
         doc, source = count("1,000 lines")
-        for version in ("0.1.3", None, [], {}, 12):
+        for version in ("0.1.4", None, [], {}, 12):
             doc["v"] = version
             with self.subTest(version=version), self.assertRaisesRegex(ValueError, "Unsupported compact version"):
                 expand(doc, source)
         full = saved("dozen_plots", "full")
-        full["schema_version"] = "0.1.3"
+        full["schema_version"] = "0.1.4"
         self.assertFalse(validate(full)["valid"])
 
 

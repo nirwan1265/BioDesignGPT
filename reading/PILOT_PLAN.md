@@ -1,9 +1,12 @@
 # Teacher-labelling pilot — plan only
 
-The owner accepted and froze 0.1.2, then authorized preparation steps 1 and 2
-only. Scripts and two selected dev questions are now in [pilot/](pilot/README.md).
-Local token measurement and software tests have run; cluster decoder checks and
-teacher generation still await the owner's submission. No 60-question pilot has
+The owner accepted 0.1.2 and authorized preparation steps 1 and 2 only. After
+job 2174509 stopped at enforcement, the owner approved **0.1.3 / xgrammar-r1**:
+path/order fixes, provably equivalent union conversions, and mandatory hard
+post-generation rejection of duplicate alternatives. Current scripts and commands
+are in [pilot_v013/](pilot_v013/README.md); historical `pilot/` files are unchanged.
+Local token measurement and software tests have run. The revised cluster check
+and two teacher answers still await submission. No 60-question pilot has
 started. The separately held fresh human test remains unseen. A pilot may reveal
 the need for a subsequent version, which would be agreed before scaling labels.
 
@@ -12,7 +15,7 @@ the need for a subsequent version, which would be agreed before scaling labels.
 Before the 60-question run, select **two dev questions from that planned sample**:
 one with units/counts and one with a nested population/stage or genuine ambiguity.
 They remain development material. Do not substitute fresh or protected tests.
-The frozen compact 0.1.2 schema contains **23 `oneOf`, 125 `$ref`, and 14
+The frozen canonical compact 0.1.3 schema contains **23 `oneOf`, 125 `$ref`, and 14
 `pattern` keys**. JSON Schema validity in this repository does not prove that a
 vLLM decoder supports or enforces these features.
 
@@ -21,20 +24,27 @@ On the cluster, the proposed checks are:
 1. Record the installed vLLM 0.33 build, structured-output backend/version,
    tokenizer/model revision, schema hash and generation settings. Confirm the
    actual versions rather than relying on an environment name.
-2. Compile the complete compact schema through `structured_outputs`, with no
-   fallback to plain generation. Capture compilation failures and warnings.
+2. Reproduce and hash-check the explicit xgrammar-r1 decoder projection, then
+   compile it through `structured_outputs`, with no plain-generation fallback.
+   Capture failures/warnings. Retain strict unions and `uniqueItems` in canonical
+   validation. The 23 decoder unions are converted only after disjoint-type proof;
+   only alternatives uniqueness is deferred to a mandatory hard check.
 3. Test backend grammar acceptance/token masking with known valid and deliberately
    invalid fixture continuations: unknown keys in closed objects, wrong types,
    invalid enum values, malformed IDs (`pattern`), and each union branch. Use
    the backend's matcher/mask interface where available. Merely asking a model
    to break the schema and observing a valid response does not prove enforcement.
-4. Generate both dev answers with the actual schema and production-intended token
+4. Verify duplicate-alternative counterexamples fail the actual post-generation
+   validation path. Report their decoder acceptance as a limitation, not as
+   passing enforcement. Unexpected unsupported features still block.
+5. Generate both dev answers with the decoder schema and production-intended token
    limits; record raw output, finish reason, tokens and time. Run an independent
    JSON Schema check, expansion and the full semantic validator on both outputs.
    Review the answers manually. Entity-reference consistency, count meaning and
    evidence provenance are full-validator responsibilities, not decoder promises.
 
-If compilation fails or any feature is not enforced, **stop before the pilot**.
+If compilation fails, any decoder-enforced feature fails, or the mandatory
+post-generation rejection checks fail, **stop before generation and the pilot**.
 First try an explicitly versioned, equivalent decoder schema (for example local
 reference inlining), preserving closed objects, enums, patterns and union meaning.
 Check equivalence against valid and invalid fixtures and record both schema hashes.
@@ -44,7 +54,7 @@ as constrained decoding. Any proposed unconstrained teacher fallback must be
 named, separately measured and approved before bulk labelling.
 
 The authorized implementation and exact cluster commands are in
-[pilot/README.md](pilot/README.md). Passing two questions is a compatibility gate,
+[pilot_v013/README.md](pilot_v013/README.md). Passing two questions is a compatibility gate,
 not an accuracy claim. A decoder failure stops before any teacher answers; all
 review flags require the owner's sign-off even if the full record is valid.
 

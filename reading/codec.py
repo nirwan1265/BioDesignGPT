@@ -16,7 +16,9 @@ FULL = read_json(ROOT / "schemas/study_reading.v0.1.1.schema.json")
 COMPACT = read_json(ROOT / "schemas/study_reading.compact.v0.1.1.schema.json")
 VERSIONS = {"0.1.1": (FULL, COMPACT, normalization),
             "0.1.2": (read_json(ROOT / "schemas/study_reading.v0.1.2.schema.json"),
-                      read_json(ROOT / "schemas/study_reading.compact.v0.1.2.schema.json"), normalization_v2)}
+                      read_json(ROOT / "schemas/study_reading.compact.v0.1.2.schema.json"), normalization_v2),
+            "0.1.3": (read_json(ROOT / "schemas/study_reading.v0.1.3.schema.json"),
+                      read_json(ROOT / "schemas/study_reading.compact.v0.1.3.schema.json"), normalization_v2)}
 
 
 def dereference(schema, full=FULL):
@@ -62,7 +64,7 @@ def expand(document, source):
     """Restore unknowns and arithmetic provenance; validate the canonical result."""
     version = document.get("v") if isinstance(document, dict) else None
     if not isinstance(version, str) or version not in VERSIONS:
-        raise ValueError("Unsupported compact version; expected 0.1.1 or 0.1.2")
+        raise ValueError("Unsupported compact version; expected 0.1.1, 0.1.2 or 0.1.3")
     full_schema, compact_schema, numeric_rules = VERSIONS[version]
     errors = list(Draft202012Validator(compact_schema).iter_errors(document))
     if errors:
@@ -180,7 +182,7 @@ def compact(document, version=None):
     # Validate the exact generated model-facing representation, not just the full input.
     Draft202012Validator(compact_schema).validate(result)
     # An explicit upgrade must pass the target's semantics, not just its shape.
-    if document["schema_version"] != version and version == "0.1.2":
+    if document["schema_version"] != version and version in ("0.1.2", "0.1.3"):
         expand(result, document["source"])
     return result
 

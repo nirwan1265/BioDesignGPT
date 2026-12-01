@@ -1,4 +1,11 @@
-# Study reading: frozen contract 0.1.2
+# Study reading: frozen contract 0.1.3
+
+Use [pilot_v013/prepare.slurm](pilot_v013/prepare.slurm) for the current dry run;
+[pilot_v013/README.md](pilot_v013/README.md) has the exact commands. Version 0.1.3
+fixes decoder path matching and witness ordering and adds an explicit XGrammar
+projection. Duplicate alternatives remain a canonical validation error; only
+that check is deferred until after generation. Historical 0.1.2 files and the
+original `pilot/` scripts are preserved.
 
 A compact model-facing format expands deterministically into a full canonical
 reading, which is checked by the validator. The accepted study semantics
@@ -17,7 +24,11 @@ fixtures, not an independent model test.
 
 | File | Purpose |
 |---|---|
-| `schemas/study_reading.compact.v0.1.2.schema.json` | Current sparse model output; short fact keys, plain quotes, no unknown-field scaffolding |
+| `schemas/study_reading{,.compact}.v0.1.3.schema.json` | Current canonical contracts, retaining strict unions and alternative uniqueness |
+| `schemas/study_reading.decoder.v0.1.3.xgrammar-r1.schema.json`, `DECODER.v0.1.3.xgrammar-r1.json` | Explicit decoder projection, both hashes and transformation audit |
+| `ANNOTATION.v0.1.3.md`, `CONTRACT.v0.1.3.json` | Current frozen conventions and hashes |
+| `pilot_v013/`, `tests/test_v013.py` | Current run path and tests for projection, ordering, compatibility and mandatory rejection |
+| `schemas/study_reading.compact.v0.1.2.schema.json` | Retained 0.1.2 sparse model output |
 | `schemas/study_reading.v0.1.2.schema.json` | Full canonical record with rule-version-2 normalization provenance |
 | `schemas/*v0.1.1.schema.json` | Retained original compact/full schemas, unchanged |
 | `schemas/study_reading.v0.1.0.schema.json` | Retained original schema, unchanged |
@@ -58,6 +69,7 @@ reading/.venv/bin/python reading/validate.py reading/examples/nitrogen_rate.json
 reading/.venv/bin/python reading/codec.py compact reading/examples/nitrogen_rate.json
 reading/.venv/bin/python reading/codec.py expand reading/examples/compact/nitrogen_rate.json --source reading/examples/nitrogen_rate.json
 reading/.venv/bin/python reading/codec.py compact reading/examples/nitrogen_rate.json --version 0.1.2
+reading/.venv/bin/python reading/codec.py compact reading/examples/nitrogen_rate.json --version 0.1.3
 reading/.venv/bin/python reading/codec.py expand reading/examples/v0.1.2/thousands_lines_cells.compact.json --source reading/examples/v0.1.2/thousands_lines_cells.source.json
 ```
 
@@ -66,7 +78,7 @@ source object. Expansion never asks the model to echo the input. All operations
 are offline once dependencies are installed. Tools accept explicit paths; no
 training/test split discovery is performed.
 
-Expansion reads the document's version. Compaction preserves 0.1.1 or 0.1.2;
+Expansion reads the document's version. Compaction preserves 0.1.1, 0.1.2 or 0.1.3;
 0.1.0 inputs still default to 0.1.1 for compatibility. An explicit upgrade to
 0.1.2 runs the stricter validation before returning output. No saved records
 are migrated automatically.
@@ -112,7 +124,7 @@ fixtures and actual chat framing; see `pilot/README.md` for cluster instructions
 and the new version/run-labelled reports for local smoke-test measurements.
 
 The next proposed step is the development-only labelling pilot in `PILOT_PLAN.md`.
-The current formats and arithmetic rules are frozen at 0.1.2; changing their semantics
+The current formats are frozen at 0.1.3 with arithmetic rule version 2; changing their semantics
 requires a new version. Preparation steps 1 and 2 have scripts; the full pilot,
 training, serving-budget changes and deployment remain plans. No claim of 1.5B model accuracy or serving latency follows from these
 fixture sizes or software tests.

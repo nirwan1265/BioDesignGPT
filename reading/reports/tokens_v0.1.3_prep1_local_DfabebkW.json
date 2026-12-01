@@ -1,0 +1,308 @@
+{
+  "schema_version": "0.1.3",
+  "preparation_version": "prep1",
+  "run_id": "local_DfabebkW",
+  "passed": true,
+  "versions": {
+    "python": "3.12.2 (v3.12.2:6abddd9f6a, Feb  6 2024, 17:02:06) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "jsonschema": "4.23.0",
+    "huggingface-hub": "2.5.0",
+    "vllm": "not installed",
+    "xgrammar": "not installed",
+    "torch": "not installed"
+  },
+  "pilot_authorized": false,
+  "input_sha256": {
+    "PROMPT_PROPOSAL.v0.1.3.txt": "5e2350a592fcaaa20823d7ab89a7b3b63558607ac7dca4cd0968cd84f678c58e",
+    "schemas/study_reading.compact.v0.1.3.schema.json": "9cf2b954abc6333b8473cf353ad709943ea27aade1d2a0f6a086a2ca5c796cb3",
+    "pilot/dev_questions.v0.1.2.prep1.json": "a45018f41c2763efe9f75a4f129a81ea3b9adb4729eac89f900d5cf39777e7df",
+    "pilot/tokenizer.v0.1.2.prep1.json": "68873a9947e0d81940692fee5df8bc398995876e7851fc8493f8dd9a96257d3a",
+    "schemas/study_reading.decoder.v0.1.3.xgrammar-r1.schema.json": "94ff101d063431ba2cb56b73c6247aabc303d8eddeac99054d9455f546029b8e",
+    "DECODER.v0.1.3.xgrammar-r1.json": "bb7fff6d80cfe0afdaa2558bd7cffcd22f56f1b7be26bcfa919ae3ddf9912908",
+    "pilot_v013/decoder_profile.py": "b1b8a310c967ed3abf842db675c4732921900a98392da3bd9f69973596974bc8",
+    "pilot_v013/pilot_support_v013.py": "dd61fc22ca01fbac15a1b5776bfce1035f8c3688a3961b86d32a2d8e990eee0e",
+    "pilot_v013/measure_pilot_tokens_v013.py": "88ded9ad360cb0739a1f5dc09ab0d53c08abb16322eca61b1b7e40a0469780ac",
+    "pilot_v013/schema_probes_v013.py": "37827b42f37644fc9ba58405bcb02cebc7b6303237516975b50e1b558b9ce248",
+    "pilot_v013/dry_run_v013.py": "d6bea6599c16708930b4a3535e3caa27e3d4923c1d93f9a2c863a9bfc7dc5a03",
+    "pilot_v013/prepare.slurm": "c4058ab22cae51f2e92fe1fc0d5c4a91ea4aa9e71211e88b8b8fad359e4273f6",
+    "codec.py": "49ea37efb15e0e6ea296e900e0cf0b7e4e028380560a87f8f13b112b2990cc6a",
+    "validate.py": "22192da40dd676f86096230a4b343bcfab4e442007413ebef8ac8a194690780f",
+    "normalization.py": "288c2a23aeb827ddb0761a312714bacb05e7014b3a119492b8a6cb2352b4ebd4",
+    "normalization_v2.py": "7645be2fb5d7732a605a86ae69d44d0c5af33826a769a3e95bf5d4dafe0edff4",
+    "CONTRACT.v0.1.1.json": "c9893b1eeddfc1921ca977f404887eaaecf226dddb244358d7304cb2675c6f59",
+    "schemas/study_reading.v0.1.0.schema.json": "72e13c497dcc324284fb6f31131bee8f6d83cde3dfb57baa2f5fbb960746b296",
+    "schemas/study_reading.v0.1.1.schema.json": "d7cb9f747207ee42d58365d06351a5e31adffb5485b917f8b239334710d757fe",
+    "schemas/study_reading.compact.v0.1.1.schema.json": "7382952fcaa094652b0bc7bb4037633122c73a168cc8892b49a5ef0b819b64df",
+    "number_rules.v1.json": "0284f93ab1f111f5102bd471c2b3a945ee6058c772a256562d67decfa431a401",
+    "ANNOTATION.md": "93920b9057140d90115bb3806d8777500de876a9844d1aebe9b2b3fbd5f6ede9",
+    "ANNOTATION.v0.1.1.md": "a31130277465c933153c46dc6e7350a87c217905d1c8d475e01cd3966dd319c4",
+    "CONTRACT.v0.1.2.json": "7c4a39a1c6966eb2228b64220348186caf251c9d2890974488af3d5e099c79a9",
+    "schemas/study_reading.v0.1.2.schema.json": "83d0a7e64eaba0739795f50a0405eaa75a61e1abed9e784f052b6e603fd0f2fe",
+    "schemas/study_reading.compact.v0.1.2.schema.json": "a2d0d213ba32f6a04d683822701fe90475a5c2b6d8cb1d437c63e4553ab8a64d",
+    "number_rules.v2.json": "87db9fa7a427508fde82cd330f33d92786cc060f4db407bf16158b5134e22c58",
+    "ANNOTATION.v0.1.2.md": "6d87e63b32755f72609d20f5fae5cde8dc7ffbe4d2ada7b25f396ca6fe682e5c",
+    "CONTRACT.v0.1.3.json": "c91965355ad7d1ee2a89accef66d0964c167d52f6d040da6be98897fc0c99c68",
+    "schemas/study_reading.v0.1.3.schema.json": "018d439a76eb5b5cdf72706a595a30cc65a780637b19df2b5729ddcbead67b5a",
+    "ANNOTATION.v0.1.3.md": "17782e20689873ad2f89a0a730662ef27117c221f831ec7ca3dacda744cd98e1",
+    "examples/ambiguous_nitrogen.json": "f3acf230a5a4fa680ab3a1557e2689cb522280b7fd066ffd9eeff4b24842ce92",
+    "examples/mouse_knockout_mating.json": "8207e8cc88ccaa78e8464a6b64ef2ea8b74e6f131ed99090d60c7d65fa250ac4",
+    "examples/nested_repeated_units.json": "8a3f4106e5e63336483983116bddd57232e1740771cad4efb50689815e1885f6",
+    "examples/nitrogen_efficiency.json": "a772baee54e89793efbba82f2b2fb02a15a512426a47c897274787f10eeb42d8",
+    "examples/nitrogen_rate.json": "85bfff1f0175f2771b8aefaa67f6a942b18655ee79dfcb73db49a0f584814740",
+    "examples/sorghum_explicit_selfing.json": "e9b50eda180d29ce0cb247b0cbc3a670304d5fbc28aa82de0e0f256235f33bca",
+    "examples/sorghum_inbreeding.json": "cd46759bb23f3b5b22277bd1039f69f3e89d635baf3d95be747c6274baa570fa",
+    "examples/unnamed_levels.json": "6d858fcd481558f6c43227c7e310bf75dc448a1a5558fcb0b9b08f279ddd11d4",
+    "examples/v0.1.2/power_percentages.source.json": "81aa653de2ae09869ac2475597706eb8ea5e83de2f5672e48c2f343069e3db35",
+    "examples/v0.1.2/power_percentages.compact.json": "303c9cbc9916ec4045aecd64596256a95357d9a8ab577570cfb645695ce78ad6",
+    "examples/v0.1.2/power_percentages.full.json": "13a8ca14b8b5705038437fde771bcf94e0bfcf6cfa17f3cfe54bc06960f051e5",
+    "examples/v0.1.2/dozen_plots.source.json": "6baa1a937e26dfb2ee5e43d1eb26955c882252fd179e8d65bf8cee5d1c0be4d3",
+    "examples/v0.1.2/dozen_plots.compact.json": "43470b19b3f6b2a0f5b8170124f4c9ff9c864a7b639fb38912edba7e39bc74db",
+    "examples/v0.1.2/dozen_plots.full.json": "c2e6da467d8e26dd22dd7bfbcbd20d651e5a13a29e03e5ef396434add04cfb56",
+    "examples/v0.1.2/thousands_lines_cells.source.json": "0778d1c850c356b1bc9f0a9c4fc90092405c2511dd099b8730cc8fbab6a45919",
+    "examples/v0.1.2/thousands_lines_cells.compact.json": "6265b932b69d973333a146a5fc8f5acfc0676ecf0ec39b23877861a9307b16a5",
+    "examples/v0.1.2/thousands_lines_cells.full.json": "1e5391a040f1f90fe612d4697e95841e50111f14009fb002eea08bdb6a140417",
+    "examples/v0.1.2/implied_pair.source.json": "2628f17742dce2a986845a03475830e1d6ed3334b3b3cccb049f7a4c49af1ba2",
+    "examples/v0.1.2/implied_pair.compact.json": "2e082e020ed1c317a62dd89111fde353d26081054d8cda549c1df754c853739b",
+    "examples/v0.1.2/implied_pair.full.json": "5ef82493850327c7a62732be84f3eeec6769d73bf820a917b2ed5b72df8cfe00"
+  },
+  "tokenizer_candidates": [
+    {
+      "path": "/private/tmp/biodes_reading_prep1_EppfTuyW/tokenizer",
+      "repo": "nirwan1265/biodes-intent-1.5b-r3",
+      "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+      "matches": true,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "matches": true
+        },
+        "tokenizer_config.json": {
+          "sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+          "expected_sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+          "matches": true
+        },
+        "chat_template.jinja": {
+          "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "expected_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "matches": true
+        }
+      },
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n"
+    }
+  ],
+  "tokenizer": {
+    "path": "/private/tmp/biodes_reading_prep1_EppfTuyW/tokenizer",
+    "repo": "nirwan1265/biodes-intent-1.5b-r3",
+    "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+    "matches": true,
+    "files": {
+      "tokenizer.json": {
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "matches": true
+      },
+      "tokenizer_config.json": {
+        "sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+        "expected_sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+        "matches": true
+      },
+      "chat_template.jinja": {
+        "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "expected_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "matches": true
+      }
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n"
+  },
+  "prompt_tokens": 460,
+  "rows": [
+    {
+      "example": "ambiguous_nitrogen",
+      "question_tokens": 9,
+      "compact_tokens": 325,
+      "full_tokens": 1314,
+      "input_tokens": 482,
+      "input_sha256": "e2806b52b65d40ce2327392bb14d0fdaab1d2fa00450d4a07a6fdf8da03a3ff6",
+      "input_framing_tokens": 13,
+      "training_tokens": 809,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "mouse_knockout_mating",
+      "question_tokens": 28,
+      "compact_tokens": 509,
+      "full_tokens": 1318,
+      "input_tokens": 501,
+      "input_sha256": "938cde5eed464e52feba40a36143021fd22e0ae918dea704117176548712cd4d",
+      "input_framing_tokens": 13,
+      "training_tokens": 1012,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "nested_repeated_units",
+      "question_tokens": 23,
+      "compact_tokens": 363,
+      "full_tokens": 1103,
+      "input_tokens": 496,
+      "input_sha256": "477f7fcfc81f84de16efad4db49e936818ebac8bad9fe1fd182526e7cf3b509a",
+      "input_framing_tokens": 13,
+      "training_tokens": 861,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "nitrogen_efficiency",
+      "question_tokens": 12,
+      "compact_tokens": 194,
+      "full_tokens": 621,
+      "input_tokens": 485,
+      "input_sha256": "e6e25c38d809dc510c806aaf31e167a34df33c2ec01084ab1f97d6a4a0761808",
+      "input_framing_tokens": 13,
+      "training_tokens": 681,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "nitrogen_rate",
+      "question_tokens": 30,
+      "compact_tokens": 372,
+      "full_tokens": 1030,
+      "input_tokens": 503,
+      "input_sha256": "66cb6711d4eb53591680f4f90878997e962289ce549d0142721e6eb70db1ddcc",
+      "input_framing_tokens": 13,
+      "training_tokens": 877,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "sorghum_explicit_selfing",
+      "question_tokens": 30,
+      "compact_tokens": 491,
+      "full_tokens": 1206,
+      "input_tokens": 503,
+      "input_sha256": "c5884430c5dd01681aeda14ea449d6c636627acca29a6f26aae6e8434a3fe1b9",
+      "input_framing_tokens": 13,
+      "training_tokens": 996,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "sorghum_inbreeding",
+      "question_tokens": 21,
+      "compact_tokens": 303,
+      "full_tokens": 859,
+      "input_tokens": 494,
+      "input_sha256": "00ba951adc33ff84c25bc15304babcf16f92bfcbee3e44fe78f8905b372d1c0d",
+      "input_framing_tokens": 13,
+      "training_tokens": 799,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "unnamed_levels",
+      "question_tokens": 8,
+      "compact_tokens": 145,
+      "full_tokens": 623,
+      "input_tokens": 481,
+      "input_sha256": "554d4e6b107bc8ed233eb2696091c235af3d39b56dbf2f5e33430751069eb0c7",
+      "input_framing_tokens": 13,
+      "training_tokens": 628,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "power_percentages",
+      "question_tokens": 22,
+      "compact_tokens": 89,
+      "full_tokens": 484,
+      "input_tokens": 495,
+      "input_sha256": "9d096bd2a233a781a2408c8bc651d8a735886010818663ff7cf691e24d60ca8c",
+      "input_framing_tokens": 13,
+      "training_tokens": 586,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "dozen_plots",
+      "question_tokens": 7,
+      "compact_tokens": 98,
+      "full_tokens": 440,
+      "input_tokens": 480,
+      "input_sha256": "27063bac247270e81d769c841ec374311a7c655889d36cfeca010ee839961593",
+      "input_framing_tokens": 13,
+      "training_tokens": 580,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "thousands_lines_cells",
+      "question_tokens": 19,
+      "compact_tokens": 173,
+      "full_tokens": 754,
+      "input_tokens": 492,
+      "input_sha256": "52da8f9bb3724ab8ae39fc5ece49eb0691bd380ebc374ed79a79f2a9c5b362ed",
+      "input_framing_tokens": 13,
+      "training_tokens": 667,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "implied_pair",
+      "question_tokens": 10,
+      "compact_tokens": 146,
+      "full_tokens": 511,
+      "input_tokens": 483,
+      "input_sha256": "72779df27070ab0fd58f59fce59e5e07e6c15b82160558bb44028f68abe11497",
+      "input_framing_tokens": 13,
+      "training_tokens": 631,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    }
+  ],
+  "dev_questions": [
+    {
+      "id": "pq_0066",
+      "question_tokens": 67,
+      "student": {
+        "input_tokens": 540,
+        "input_sha256": "659d855508cdc87108390f46da08bf235df102b135aa4aa90a40999475654360",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1467,
+        "input_sha256": "ebf6d4e7e43469801313d3bd298fb919954681cdd241f18d25511d1993e7a418",
+        "input_framing_tokens": 33
+      }
+    },
+    {
+      "id": "pq_1486",
+      "question_tokens": 57,
+      "student": {
+        "input_tokens": 530,
+        "input_sha256": "16e590bb918da25c920fae0846d03618c6273603a5232fa68f0df932ba4b9e57",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1457,
+        "input_sha256": "762e37f77634c3fe19894353b7671896757a58b3b17fec7605284ec6c2ede447",
+        "input_framing_tokens": 33
+      }
+    }
+  ],
+  "fixture_output_p95": 509,
+  "gates": {
+    "prompt_le_512": true,
+    "all_fixture_training_budgets": true,
+    "fixture_p95_output_le_640": true,
+    "all_fixture_outputs_le_700": true,
+    "dev_questions_le_384": true
+  },
+  "method": "Exact encode(add_special_tokens=False), minified JSON; actual apply_chat_template. Framing is total minus separately counted content, including assistant stop framing for training. Teacher messages counted here with r3 only; teacher-native counts are checked separately in the dry run."
+}

@@ -1,0 +1,317 @@
+{
+  "canonical_sha256": "9cf2b954abc6333b8473cf353ad709943ea27aade1d2a0f6a086a2ca5c796cb3",
+  "decoder_sha256": "94ff101d063431ba2cb56b73c6247aabc303d8eddeac99054d9455f546029b8e",
+  "policy": {
+    "schema_version": "0.1.3",
+    "decoder_profile": "xgrammar-r1",
+    "equivalent_unions": [
+      {
+        "path": "/$defs/text/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/reference/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/integer/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/nonnegative/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/number/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/boolean/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/request/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/factor_role/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/scale/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/unit_role/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/organism_role/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/outcome_type/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/count_kind/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/count_scope/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/mating/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/generation_basis/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/advancement/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/stage_kind/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/goal/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/goal_role/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/power_name/properties/e",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/ambiguity/properties/evidence",
+        "branch_types": [
+          [
+            "object",
+            "string"
+          ],
+          [
+            "array"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      },
+      {
+        "path": "/$defs/quote",
+        "branch_types": [
+          [
+            "string"
+          ],
+          [
+            "object"
+          ]
+        ],
+        "reason": "Disjoint JSON types prove oneOf equals anyOf here"
+      }
+    ],
+    "deferred_constraints": [
+      {
+        "path": "/$defs/ambiguity/properties/alternatives/uniqueItems",
+        "canonical_value": true,
+        "decoder_enforced": false,
+        "post_generation": "hard_rejection"
+      }
+    ],
+    "serialization": "properties order; canonical validation remains order-independent"
+  }
+}

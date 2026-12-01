@@ -82,7 +82,7 @@ def validate(document):
     def review(code, path, message):
         report["review"].append({"code": code, "path": path, "message": message})
 
-    schema_path = (SCHEMA_PATH.parent / f"study_reading.v{version}.schema.json") if version in ("0.1.1", "0.1.2") else SCHEMA_PATH
+    schema_path = (SCHEMA_PATH.parent / f"study_reading.v{version}.schema.json") if version in ("0.1.1", "0.1.2", "0.1.3") else SCHEMA_PATH
     schema = read_json(schema_path)
     Draft202012Validator.check_schema(schema)
     for issue in Draft202012Validator(schema).iter_errors(document):
@@ -117,8 +117,8 @@ def validate(document):
             if not math.isfinite(value):
                 error("nonfinite_number", path, "Number must be finite.")
                 continue
-            if version in ("0.1.1", "0.1.2"):
-                if version == "0.1.2":
+            if version in ("0.1.1", "0.1.2", "0.1.3"):
+                if version in ("0.1.2", "0.1.3"):
                     import normalization_v2 as numeric_rules
                 else:
                     import normalization as numeric_rules
@@ -128,7 +128,7 @@ def validate(document):
                 if options and not matching:
                     error("number_not_supported", path, "Value does not match the cited arithmetic under this field's quantity/proportion semantics.")
                 elif not options:
-                    if (version == "0.1.2" and fact["status"] == "explicit"
+                    if (version in ("0.1.2", "0.1.3") and fact["status"] == "explicit"
                             and not numeric_rules.has_numeric_expression(text, fact["evidence"])):
                         error("number_without_evidence", path, "An explicit numeric fact requires a numeric expression in its own quoted evidence. Omit the value or mark a genuine interpretation implied for review.")
                     elif version == "0.1.1":
@@ -312,8 +312,8 @@ def validate(document):
         for j, _ in enumerate(s["unsupported"]):
             review("unsupported", base + f"/unsupported/{j}", "Retain this request; do not substitute a supported workflow.")
 
-    if version in ("0.1.1", "0.1.2"):
-        if version == "0.1.2":
+    if version in ("0.1.1", "0.1.2", "0.1.3"):
+        if version in ("0.1.2", "0.1.3"):
             import normalization_v2 as numeric_rules
         else:
             import normalization as numeric_rules

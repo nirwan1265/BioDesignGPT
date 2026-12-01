@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.3",
+  "state": "frozen",
+  "inherits": "CONTRACT.v0.1.2.json",
+  "sha256": {
+    "schemas/study_reading.v0.1.3.schema.json": "018d439a76eb5b5cdf72706a595a30cc65a780637b19df2b5729ddcbead67b5a",
+    "schemas/study_reading.compact.v0.1.3.schema.json": "9cf2b954abc6333b8473cf353ad709943ea27aade1d2a0f6a086a2ca5c796cb3",
+    "schemas/study_reading.decoder.v0.1.3.xgrammar-r1.schema.json": "94ff101d063431ba2cb56b73c6247aabc303d8eddeac99054d9455f546029b8e",
+    "DECODER.v0.1.3.xgrammar-r1.json": "bb7fff6d80cfe0afdaa2558bd7cffcd22f56f1b7be26bcfa919ae3ddf9912908",
+    "ANNOTATION.v0.1.3.md": "17782e20689873ad2f89a0a730662ef27117c221f831ec7ca3dacda744cd98e1",
+    "pilot_v013/decoder_profile.py": "b1b8a310c967ed3abf842db675c4732921900a98392da3bd9f69973596974bc8"
+  }
+}
