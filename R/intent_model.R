@@ -131,6 +131,27 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
                                response = intent$response, missing = intent$missing,
                                unsupported_label = intent$unsupported_label)
   rules_goals <- unlist(spec$analysis$goals)
+  # a factor the rules read from a word that also sits inside the response the model read ("nitrogen" in
+  # "nitrogen efficiency") can be read two ways: measured (part of the response) or applied (a compared factor).
+  # Nothing is decided by word lists: both readings are kept (analysis.readings) and the user picks one. The one
+  # used first follows the model: when the word appears nowhere else in the question, the measured reading.
+  rv <- tolower(intent$response$evidence %||% "")
+  if (nzchar(rv) && length(spec$factors)) {
+    qt <- tolower(question)
+    esc <- function(x) gsub("([][{}()+*^$|\\?.])", "\\\\\\1", x)
+    for (k in rev(seq_along(spec$factors))) {
+      f <- spec$factors[[k]]; w <- tolower(f$name %||% "")
+      if (!nzchar(w) || length(unlist(f$levels)) || !grepl(sprintf("\\b%s\\b", esc(w)), rv, perl = TRUE)) next
+      n_all <- lengths(regmatches(qt, gregexpr(sprintf("\\b%s\\b", esc(w)), qt, perl = TRUE)))
+      n_in <- lengths(regmatches(qt, gregexpr(rv, qt, fixed = TRUE)))
+      measured_first <- n_all <= n_in
+      spec$analysis$readings <- c(spec$analysis$readings, list(list(
+        factor = f, response = intent$response$evidence, used = if (measured_first) "measured" else "applied",
+        measured = sprintf("%s is part of what you measure (%s); it is not varied", f$name, intent$response$evidence),
+        applied = sprintf("%s is varied on purpose (%s levels) and %s is compared between them", f$name, f$n_levels %||% "?", intent$response$evidence))))
+      if (measured_first) spec$factors <- spec$factors[-k]
+    }
+  }
   # the rules found no factors ("testing a new gene for pregnancy"): the factors the model reads become the design's
   # factors (the vocabulary's name when it has one, else the model's word; levels when it copied them), and the
   # response it reads becomes the primary outcome when the rules found none; each is listed as read by the model
