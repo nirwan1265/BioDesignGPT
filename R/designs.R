@@ -127,9 +127,6 @@ write_design_package <- function(book, spec, outdir = "studyforge_run",
   paths <- character()
   layout <- file.path(outdir, "field_layout.csv")
   utils::write.csv(book, layout, row.names = FALSE)
-  # a selfing scheme: the generation-by-generation plan that makes the lines in the layout
-  pp <- population_plan(spec)
-  if (!is.null(pp)) utils::write.csv(pp, file.path(outdir, "population_plan.csv"), row.names = FALSE)
   paths <- c(paths, layout)
 
   meta <- book
@@ -406,12 +403,6 @@ layout_from_spec <- function(spec, seed = 42) {
 #' @export
 fill_layout_defaults <- function(spec, reps = FALSE, practice = NULL) {
   tag <- "assumed default (rules.tsv layout_default)"
-  # a selfing scheme (population_plan): the final inbred lines are the entries, replicated as line trials usually are
-  spec <- .sf_lines_as_entries(spec)
-  if (isTRUE(reps) && is.null(spec$design$reps) && !is.null(population_plan(spec))) {
-    v <- .sf_layout_default("design.reps@breeding_lines", spec)
-    if (!is.null(v)) { spec$design$reps <- as.integer(v); spec$assumptions[["design.reps"]] <- "assumed default: 2 replicates per line (rules.tsv layout_default design.reps@breeding_lines)" }
-  }
   if (isTRUE(reps) && is.null(spec$design$reps)) {
     med <- suppressWarnings(as.numeric(practice$summary$reps_median))
     npg <- suppressWarnings(as.numeric(spec$power$n_per_group))

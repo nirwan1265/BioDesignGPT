@@ -131,26 +131,6 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
                                response = intent$response, missing = intent$missing,
                                unsupported_label = intent$unsupported_label)
   rules_goals <- unlist(spec$analysis$goals)
-  # a factor the rules read from a word that only ever appears inside the response the model read ("nitrogen" in
-  # "nitrogen efficiency") is part of the measurement, not a treatment: dropped unless the text names its levels
-  rev <- tolower(paste(intent$response$evidence %||% "", intent$response$name %||% ""))
-  if (nzchar(trimws(rev)) && length(spec$factors)) {
-    qt <- tolower(question)
-    only_in_response <- function(f) {
-      w <- tolower(f$name %||% ""); if (!nzchar(w) || length(unlist(f$levels))) return(FALSE)
-      pat <- sprintf("\\b%s\\b", gsub("([.|()^${}+*?\\[\\]\\\\])", "\\\\\\1", w))
-      n_all <- lengths(regmatches(qt, gregexpr(pat, qt, perl = TRUE)))
-      ev <- tolower(intent$response$evidence %||% "")
-      n_ev <- if (nzchar(ev)) lengths(regmatches(qt, gregexpr(gsub("([.|()^${}+*?\\[\\]\\\\])", "\\\\\\1", ev), qt, perl = TRUE))) else 0
-      n_all > 0 && grepl(pat, ev, perl = TRUE) && n_all <= n_ev
-    }
-    drop <- vapply(spec$factors, only_in_response, logical(1))
-    if (any(drop)) {
-      spec$analysis$note <- paste(c(spec$analysis$note, sprintf("%s is part of the response (%s), not a factor (intent model)",
-        paste(vapply(spec$factors[drop], `[[`, "", "name"), collapse = ", "), intent$response$evidence %||% "")), collapse = "; ")
-      spec$factors <- spec$factors[!drop]
-    }
-  }
   # the rules found no factors ("testing a new gene for pregnancy"): the factors the model reads become the design's
   # factors (the vocabulary's name when it has one, else the model's word; levels when it copied them), and the
   # response it reads becomes the primary outcome when the rules found none; each is listed as read by the model

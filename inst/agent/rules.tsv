@@ -2113,7 +2113,7 @@ factor	water	word	water treatment		curated terminology
 factor	water	word	deficit irrigation		curated terminology
 factor	water	word	well-watered vs water-stressed		curated terminology
 factor	water	word	managed drought		curated terminology
-factor	nitrogen	regex	\bnitrogen\b(?!\s+(?:use\s+)?(?:efficiency|content|uptake|concentration|accumulation|remobili[sz]ation|status|balance|isotope|fixation rate)\b)	the word nitrogen, not when it is part of a trait (nitrogen use efficiency, nitrogen content, nitrogen uptake)	curated terminology; narrowed 2026-11-30
+factor	nitrogen	word	nitrogen		curated terminology
 factor	nitrogen	word	n fertilizer		curated terminology
 factor	nitrogen	word	nitrogen rate		curated terminology
 factor	nitrogen	word	nitrogen fertilization		curated terminology
@@ -3343,7 +3343,7 @@ cue	n_units_per_unit	regex	(?<![A-Za-z0-9.]){N}\s+(?:tagged |bagged |spaced )?(?
 cue	n_cells_per_animal	regex	{N}\s+(?:neurons|cells)\s+(?:from|per|each|of)\s+(?:one\s+)?(?:[a-z-]+\s+)?(?:mouse|animal|donor|sample)|(?:about |~)?{N}\s+cells each	cells sampled per animal or donor (single cell)	rules
 cue	n_and_n_mice	regex	(?:from )?{N}\s+[a-z-]+\s+and\s+\d+\s+[a-z-]+\s+mice	"4 treated and 4 control mice"	rules
 cue	pens_of_n	regex	pens? of {N}	"pens of 10" (animals per pen)	rules
-cue	n_generations	regex	(?:for|after|over)\s+{N}\s+(?:generations?|cycles?)|{N}\s+(?:generations?|cycles?)\s+of\s+(?:selfing|inbreeding|self-pollination|ssd|sib[- ]mating)|selfed\s+(?:for\s+)?{N}\s+(?:times|generations?)	"for 6 generations", "for 5 generation", "5 generations of selfing", "selfed 5 times"	rules
+cue	n_generations	regex	(?:for|after)\s+{N}\s+generations	"for 6 generations"	rules
 cue	filial_generation	regex	(?:to|until|the|at|in) (?:the )?f(\d+)\b	"to the F6" (filial generation)	rules
 cue	n_males_and_n_females	regex	{N}\s+males and\s+{N}\s+females	parents: "10 males and 20 females"	rules
 cue	n_founders	regex	{N}\s+founders	NAM founders (parents = founders + 1)	rules
@@ -3376,7 +3376,7 @@ cue	whole_plot_irrigation	regex	linear-move|pivot|can't randomi|cannot randomi|d
 cue	water_factor	regex	irrigation|drought|water(?:ed|ing)? (?:levels?|regimes?|treatments?)|well-watered|water-stressed|water stress	a water / drought factor is stated	rules
 cue	water_two_levels	regex	vs\.? |versus|drought plots|control and drought|well-watered	water factor stated as a two-level contrast	rules
 cue	line_source	regex	sprinkler line|line-source|line source	line-source irrigation gradient	rules
-cue	nitrogen_factor	regex	nitrogen(?!\s+(?:use\s+)?(?:efficiency|content|uptake|concentration|accumulation|remobili[sz]ation|status|balance|isotope|fixation rate)\b)	a nitrogen factor is stated; not when the word is part of a trait (nitrogen use efficiency, nitrogen content, nitrogen uptake)	rules
+cue	nitrogen_factor	regex	nitrogen	a nitrogen factor is stated	rules
 cue	temperature_factor	regex	\d+ ?c (?:vs|versus)|temperature|heat stress	a temperature factor is stated	rules
 cue	chamber_word	regex	chamber	chambers mentioned (temperature/CO2 applied per chamber)	rules
 cue	co2_factor	regex	co2	a CO2 factor is stated	rules
@@ -4141,9 +4141,6 @@ mapping_assay		value	eqtl	a mapping assay: listed in any system when the text na
 mapping_assay		value	pool_seq	a mapping assay: listed in any system when the text names it (field, greenhouse and animal studies map traits too)	curated terminology (paper questions)
 mating	selfing	regex	\bself\b(?!-(?:administ\w*|graft\w*|sampl\w*|report\w*|renew\w*|assembl\w*|organi[sz]\w*|compatib\w*|incompatib\w*))	self, self-pollinated, self-fertilised, self-crossed ...; not self-administration, self-grafted, self-sampled, self-renewal, self-compatibility (those are not a selfing population)	curated terminology (round 3)
 mating	backcross	regex	\bintrogression\b(?!\s+(?:scans?|signals?|analys[ie]s|mapping of wild|from wild))	introgression populations and lines (backcross-derived); not an introgression scan or analysis of natural populations	curated terminology (round 3)
-mating	selfing	word	inbreeding	inbreeding a line or population by selfing	Biodes 2026-11-30 (app question: sorghum inbreeding for 5 generations)
-mating	selfing	word	inbred for		Biodes 2026-11-30
-mating	selfing	word	self-pollinated		Biodes 2026-11-30
 factor_levels	time/list	regex	\b(?:at|on|after|from|(?:sampled|collected|harvested|taken)(?:\s+at)?)\s+(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?(?:\s*(?:h|hr|hrs|hours?|min|mins|minutes?|d|days?|weeks?|wk|wks|months?|mo|years?|dpi|hpi|dpa|daa|dap|das|dag|hpf|dpf|hai|dai|wpi|mpi|hpt|dpt|weeks? post[- ]\w+|days? post[- ]\w+|hours? post[- ]\w+))?(?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+and\s+|\s+or\s+|\s+vs\.?\s+|\s+versus\s+)\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?(?:\s*(?:h|hr|hrs|hours?|min|mins|minutes?|d|days?|weeks?|wk|wks|months?|mo|years?|dpi|hpi|dpa|daa|dap|das|dag|hpf|dpf|hai|dai|wpi|mpi|hpt|dpt|weeks? post[- ]\w+|days? post[- ]\w+|hours? post[- ]\w+))?)+)\s*(?:h|hr|hrs|hours?|min|mins|minutes?|d|days?|weeks?|wk|wks|months?|mo|years?|dpi|hpi|dpa|daa|dap|das|dag|hpf|dpf|hai|dai|wpi|mpi|hpt|dpt|weeks? post[- ]\w+|days? post[- ]\w+|hours? post[- ]\w+)\b	numbers then a time unit: "at 0, 6, 12 and 24 h", "at 1 and 5 dpi", "at 5, 10, 15 and 20 DPA" (one level per number); "sampled 0, 20 and 40 days after" without "at"	curated terminology (paper questions)
 factor_levels	time/list	regex	\b(?:days?|weeks?|months?|hours?|time ?points?)\s+(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?(?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+and\s+|\s+or\s+|\s+vs\.?\s+|\s+versus\s+)\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)+)\b(?!\s*%|\s+(?!after|post|of|later|in|and|or|to|at|for|with|from)[a-z])	a time unit then numbers: "gestation days 0, 60, 150 and 240"	curated terminology (paper questions)
 factor_levels	time/count	regex	\b(?:at|over|across|in)\s+({N})\s+(?:\w+\s+)?(?:times|time ?points|sampling (?:times|points|dates)|collection (?:times|points)|harvest (?:times|dates)|timepoints)\b	"sampled at four times", "at 3 time points", "at four culture times"	curated terminology (paper questions)
@@ -4651,10 +4648,6 @@ layout_default	power.reps_range	word	3-12	replicate counts a power sweep covers 
 layout_default	design.reps	word	4	replicates per group used only on the use-defaults path (fill_layout_defaults(reps = TRUE)) when the published-practice median is unavailable; always recorded in spec$assumptions. term design.reps[@ASSAY]	draw 5 coverage
 layout_default	design.reps@rnaseq	word	3	replicates per group used only on the use-defaults path (fill_layout_defaults(reps = TRUE)) when the published-practice median is unavailable; always recorded in spec$assumptions. term design.reps[@ASSAY]	draw 5 coverage
 layout_default	design.reps@gwas	word	2	replicates per group used only on the use-defaults path (fill_layout_defaults(reps = TRUE)) when the published-practice median is unavailable; always recorded in spec$assumptions. term design.reps[@ASSAY]	draw 5 coverage
-layout_default	population.lines	word	200	stated default: inbred lines carried to the last generation and evaluated (RIL mapping populations are typically 150-300 lines; Bernardo 2010, Breeding for Quantitative Traits in Plants)	Biodes 2026-11-30
-layout_default	population.start	word	F1	stated default: selfing starts from the F1 of a cross between two parents (say 'from one genotype' or 'from a population' otherwise)	Biodes 2026-11-30
-layout_default	population.loss_per_generation	word	0.05	stated default: share of plants lost per generation (failed germination, no seed, off-types); the plan starts with extra plants to cover it	Biodes 2026-11-30
-layout_default	design.reps@breeding_lines	word	2	stated default: replicates per line in the evaluation trial (line trials usually use 2 replicates in an alpha lattice)	Biodes 2026-11-30
 panel_assay		word	gwas	an assay whose units are lines/individuals of a panel or population: the spec always has a genotype factor (level count asked when not stated)	draw 5 coverage
 panel_assay		word	eqtl	an assay whose units are lines/individuals of a panel or population: the spec always has a genotype factor (level count asked when not stated)	draw 5 coverage
 panel_assay		word	qtl_mapping	an assay whose units are lines/individuals of a panel or population: the spec always has a genotype factor (level count asked when not stated)	draw 5 coverage
@@ -4738,8 +4731,6 @@ mating_property	sib_mating	word	candidate=mapping_population	what a stated matin
 mating_property	backcross	word	candidate=mapping_population	what a stated mating implies: population.FIELD=value is set on the spec; candidate=DESIGN puts that catalog design forward; parents_offset=k means a stated parent count is founders+k	moved from local_agent.R code
 mating_property	diallel	word	candidate=diallel	what a stated mating implies: population.FIELD=value is set on the spec; candidate=DESIGN puts that catalog design forward; parents_offset=k means a stated parent count is founders+k	moved from local_agent.R code
 mating_property	nc_design	word	candidate=nc_design	what a stated mating implies: population.FIELD=value is set on the spec; candidate=DESIGN puts that catalog design forward; parents_offset=k means a stated parent count is founders+k	moved from local_agent.R code
-mating_property	selfing	word	population.type=inbred_lines	what selfing for several generations implies: inbred lines (RILs when started from a cross)	Biodes 2026-11-30
-mating_property	selfing	word	candidate=inbreeding_plan	the selfing scheme generation by generation (population_plan), then a trial of the final lines	Biodes 2026-11-30
 factor_levels	time/pair	regex	\bbefore\s+and\s+(?:at|after)\s+(?!(?:several|multiple|various|repeated|serial|successive|two|three|four|five|\d)\b)(?:the\s+|an?\s+)?(?:end of\s+(?:the\s+)?)?[a-z][a-z-]*\b	"sampled before and after vaccination" = 2 times; "before and at two times after" or "before and after 24 h" are not this row	stated-count pass 1 (dev/dev2/train misses)
 factor_levels	time/interval	regex	\b(?:sampled|collected|harvested|taken|measured|profiled|[a-z]{2,}s)\s+every\s+(\d+(?:\.\d+)?)\s*(h|hrs?|hours?|days?|weeks?)\s+(?:over|for|across|during|throughout)\s+(?:a\s+|the\s+|one\s+|({N})\s*)(h|hrs?|hours?|days?|weeks?)\b	"sampled every 4 h over 24 h" = 6: span / step, the start point not counted again; a treatment given every N h ("vibration every 3 h") is not a sampling	stated-count pass 1 (dev/dev2/train misses)
 factor_levels	time/range	regex	\bsampled\s+(?:weekly\s+from\s+week|daily\s+from\s+day|monthly\s+from\s+month)\s+(\d+)\s+(?:to|until|through)\s+(?:(?:week|day|month)\s+)?(\d+)\b	"sampled weekly from week 3 to week 17" = 15: both named ends are sampled	stated-count pass 1 (dev/dev2/train misses)

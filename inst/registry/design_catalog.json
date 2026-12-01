@@ -471,27 +471,6 @@
       "analysis_note": "treatment = line, treatment2 = family; the QTL scan is a separate step on line BLUPs. Original model text: y ~ family + QTL + (1|line) + design terms"
     },
     {
-      "id": "inbreeding_plan",
-      "name": "Inbreeding by selfing (single seed descent), then a trial of the final lines",
-      "engine": "population_plan(): plants per generation, bagging, expected homozygosity; then alpha lattice (or rcbd for few lines) of the final lines",
-      "requires": [
-        "generations",
-        "lines"
-      ],
-      "use_when": "Lines are made homozygous by several generations of selfing (or sib mating) and the last generation is phenotyped.",
-      "strength": "Each line descends from one plant per generation, so lines stay distinct and nearly homozygous (1 - 0.5^g after g selfings).",
-      "tradeoff": "One season per generation unless off-season nurseries are used; lines are lost along the way; outcrossing without bagging breaks homozygosity.",
-      "model": "y ~ rep + (1 | rep:block) + (1 | treatment)",
-      "systems": [
-        "breeding_genetics"
-      ],
-      "example_sources": [
-        "Bernardo R (2010) Breeding for Quantitative Traits in Plants, 2nd ed.",
-        "Brim CA (1966) Crop Sci 6:220 (single seed descent)"
-      ],
-      "analysis_note": "treatment = line (the final inbred lines are the entries); line variance gives heritability and line BLUPs rank the lines or feed a QTL scan"
-    },
-    {
       "id": "met_fa",
       "name": "Multi-environment trial with factor-analytic GxE model",
       "engine": "make_design('alpha') per environment + mixed model FA(k)",
