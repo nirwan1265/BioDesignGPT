@@ -227,6 +227,7 @@
       es <- if (length(p)) { pp <- as.numeric(p[-1][nzchar(p[-1])][1:2]); pp <- ifelse(pp > 1, pp / 100, pp); abs(pwr::ES.h(pp[1], pp[2])) } else 0.5
       n <- pwr::pwr.2p.test(h = es, sig.level = alpha, power = target)$n
       out <- list(method = "pwr.2p.test", effect_size_name = "h", effect_size = round(es, 4), n_per_group = ceiling(n), source = src(length(p) > 0))
+      if (length(p)) { out$p_reference <- pp[1]; out$p_treatment <- pp[2] }   # kept so the app can show and edit them
     } else if (k == 2 && !ytype %in% c("binary", "nominal", "ordinal", "count")) {
       d <- .sf_pwr_effect(t, "d")
       mdd <- spec$power$minimum_detectable_difference; sd <- spec$power$residual_sd
