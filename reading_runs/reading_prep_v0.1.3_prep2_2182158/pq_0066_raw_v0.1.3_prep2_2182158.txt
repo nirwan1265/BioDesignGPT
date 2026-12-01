@@ -1,0 +1,207 @@
+{
+  "v": "0.1.3",
+  "r": [
+    {
+      "id": "reading_a",
+      "label": "Reading supported by the stated facts",
+      "study": {
+        "organisms": [
+          {
+            "id": "cobb_breeder_cocks",
+            "name": {
+              "e": "Cobb breeder cocks"
+            },
+            "role": {
+              "v": "study_subject",
+              "e": "Cobb breeder cocks"
+            }
+          }
+        ],
+        "setting": {
+          "v": "laboratory",
+          "e": "randomly assigned to a control diet or a diet with 10 g/kg Astragalus polysaccharide"
+        },
+        "factors": [
+          {
+            "id": "diet",
+            "name": {
+              "e": "diet"
+            },
+            "role": {
+              "v": "applied",
+              "e": "diet with 10 g/kg Astragalus polysaccharide"
+            },
+            "scale": {
+              "v": "categorical",
+              "e": "control diet or a diet with 10 g/kg Astragalus polysaccharide"
+            },
+            "levels": [
+              {
+                "e": "control diet"
+              },
+              {
+                "e": "diet with 10 g/kg Astragalus polysaccharide"
+              }
+            ],
+            "levels_complete": {
+              "v": true,
+              "e": "control diet or a diet with 10 g/kg Astragalus polysaccharide"
+            },
+            "unit": {
+              "e": "cages"
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "cages",
+            "name": {
+              "e": "cages"
+            },
+            "role": {
+              "v": "housing",
+              "e": "4 replicate cages per diet with 8 birds each"
+            },
+            "parent": {
+              "v": "diet",
+              "e": "diet"
+            }
+          },
+          {
+            "id": "birds",
+            "name": {
+              "e": "birds"
+            },
+            "role": {
+              "v": "observation",
+              "e": "8 birds each"
+            },
+            "parent": {
+              "v": "cages",
+              "e": "cages"
+            }
+          }
+        ],
+        "responses": [
+          {
+            "id": "testis_small_rna",
+            "name": {
+              "e": "testis small RNA-seq"
+            },
+            "measured_on": {
+              "v": "birds",
+              "e": "one bird per cage is sampled for testis small RNA-seq"
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "total_birds",
+            "kind": {
+              "v": "subsamples",
+              "e": "8 birds each"
+            },
+            "amount": {
+              "e": "8 birds"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "8 birds each"
+            },
+            "unit": {
+              "e": "birds"
+            },
+            "per": [
+              {
+                "e": "cages"
+              }
+            ]
+          },
+          {
+            "id": "total_cages",
+            "kind": {
+              "v": "units",
+              "e": "4 replicate cages per diet"
+            },
+            "amount": {
+              "e": "4 replicate cages"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "4 replicate cages per diet"
+            },
+            "unit": {
+              "e": "cages"
+            },
+            "per": [
+              {
+                "e": "diet"
+              }
+            ]
+          },
+          {
+            "id": "sampled_birds",
+            "kind": {
+              "v": "subsamples",
+              "e": "one bird per cage is sampled"
+            },
+            "amount": {
+              "e": "one bird"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "one bird per cage"
+            },
+            "unit": {
+              "e": "birds"
+            },
+            "per": [
+              {
+                "e": "cages"
+              }
+            ]
+          }
+        ],
+        "population": {
+          "n_lines": {
+            "e": "64 day-old Cobb breeder cocks"
+          }
+        },
+        "stages": [
+          {
+            "id": "diet_assignment",
+            "name": {
+              "e": "diet assignment"
+            },
+            "kind": {
+              "v": "treatment",
+              "e": "randomly assigned to a control diet or a diet with 10 g/kg Astragalus polysaccharide"
+            },
+            "participants": [
+              {
+                "v": "cages",
+                "e": "4 replicate cages per diet with 8 birds each"
+              }
+            ]
+          },
+          {
+            "id": "sampling",
+            "name": {
+              "e": "sampling"
+            },
+            "kind": {
+              "v": "measurement",
+              "e": "one bird per cage is sampled for testis small RNA-seq"
+            },
+            "participants": [
+              {
+                "v": "birds",
+                "e": "one bird per cage is sampled for testis small RNA-seq"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

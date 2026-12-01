@@ -1,0 +1,173 @@
+{
+  "v": "0.1.3",
+  "r": [
+    {
+      "id": "reading_a",
+      "label": "Reading supported by the stated facts",
+      "study": {
+        "organisms": [
+          {
+            "id": "maize",
+            "name": {
+              "e": "Maize"
+            },
+            "role": {
+              "v": "study_subject",
+              "e": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions"
+            }
+          }
+        ],
+        "setting": {
+          "e": "walk-in growth chamber"
+        },
+        "factors": [
+          {
+            "id": "genotype",
+            "name": {
+              "e": "genotype"
+            },
+            "role": {
+              "v": "measured",
+              "e": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions"
+            },
+            "levels": [
+              {
+                "e": "B73"
+              },
+              {
+                "e": "Mo17"
+              },
+              {
+                "e": "reciprocal hybrids"
+              },
+              {
+                "e": "backcross/selfed descendants"
+              },
+              {
+                "e": "mop1 mutant versions"
+              }
+            ],
+            "levels_complete": {
+              "v": true,
+              "e": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions"
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "plants",
+            "name": {
+              "e": "plants"
+            },
+            "role": {
+              "v": "observation",
+              "e": "second leaf at 9 days"
+            }
+          }
+        ],
+        "responses": [
+          {
+            "id": "wgbseq",
+            "name": {
+              "e": "WGBS"
+            },
+            "measured_on": {
+              "v": "plants",
+              "e": "second leaf at 9 days"
+            },
+            "stage": {
+              "e": "second leaf at 9 days"
+            }
+          },
+          {
+            "id": "rnaseq",
+            "name": {
+              "e": "RNA-seq"
+            },
+            "measured_on": {
+              "v": "plants",
+              "e": "second leaf at 9 days"
+            },
+            "stage": {
+              "e": "second leaf at 9 days"
+            }
+          }
+        ],
+        "assays": [
+          {
+            "id": "wgbseq",
+            "name": {
+              "e": "WGBS"
+            },
+            "sample_unit": {
+              "v": "plants",
+              "e": "second leaf at 9 days"
+            },
+            "stage": {
+              "e": "second leaf at 9 days"
+            }
+          },
+          {
+            "id": "rnaseq",
+            "name": {
+              "e": "RNA-seq"
+            },
+            "sample_unit": {
+              "v": "plants",
+              "e": "second leaf at 9 days"
+            },
+            "stage": {
+              "e": "second leaf at 9 days"
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "wgbseq_replicates",
+            "kind": {
+              "v": "replicates",
+              "e": "2 biological replicates"
+            },
+            "amount": {
+              "e": "2"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "2 biological replicates"
+            },
+            "unit": {
+              "e": "plants"
+            },
+            "per": [
+              {
+                "e": "genotype"
+              }
+            ]
+          },
+          {
+            "id": "rnaseq_replicates",
+            "kind": {
+              "v": "replicates",
+              "e": "3"
+            },
+            "amount": {
+              "e": "3"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "3"
+            },
+            "unit": {
+              "e": "plants"
+            },
+            "per": [
+              {
+                "e": "genotype"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

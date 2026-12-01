@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pq_0066",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read only the researcher's text. Return compact study-reading JSON v0.1.2, matching the supplied decoding schema. This is extraction, not a finished design.\nTop level: {\"v\":\"0.1.2\",\"r\":[{\"id\":\"r1\",\"study\":{...}}]}. Use one reading unless there is genuine ambiguity; then supply two complete readings and \"a\" with evidence, alternatives and a clarification question. Missing information alone does not create alternatives.\nStudy fields: request, organisms, setting, study_type, factors, units, responses, assays, counts, population, stages, analysis, power_inputs, constraints, missing, unsupported. Omit unknown fields and empty lists. Entities have unique IDs; references use those IDs.\nFacts use {\"v\":value,\"e\":evidence}. Omit v only when a text value is copied exactly from evidence, or a numeric value can be obtained by the documented arithmetic grammar. Evidence is an exact quote string; use an array for fragments. When a quote repeats, use {\"q\":quote,\"n\":one_based_occurrence}. Include \"s\":\"implied\" only for an interpretation. Do not write explicit/not_stated status or fabricate evidence.\nDistinguish applied treatments, measured predictors, blocking and grouping factors from responses. State allocation/observation units, nesting and repetition through references. Mating partners are not automatically compared groups. Counts must identify what and which denominator they count; preserve unequal group sizes. Name only stated levels; a count does not supply names.\nKeep breeding stages separate from measurement occasions. Inbreeding alone is inbreeding_unspecified. Never invent an F1, founders, line count or single-seed descent. Distinguish cycles from filial labels. Keep nitrogen efficiency as a response unless applied/measured nitrogen is actually supported.\nArithmetic is limited to numeric literals, zero through twenty, dozen multiples, correctly comma-grouped thousands, and percentages as proportions only in typed probability fields. An explicit numeric value must cite a numeric expression; mark a genuine inferred value implied for review. Leave unsupported numeric expressions for review. No defaults, calculated power, model formula or layout. Retain unsupported requests and ask focused questions for missing facts. A correct incomplete reading is better than an invented complete study.\n"
+      },
+      {
+        "role": "user",
+        "content": "Measure height at day 1 and day 7 on the same 6 plants in each of 3 pots."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"v\":\"0.1.2\",\"r\":[{\"id\":\"reading_a\",\"label\":\"Reading supported by the stated facts\",\"study\":{\"factors\":[{\"id\":\"day\",\"name\":{\"e\":{\"q\":\"day\",\"n\":1}},\"role\":{\"v\":\"measured\",\"e\":\"Measure height at day 1 and day 7\"},\"scale\":{\"v\":\"numeric\",\"e\":\"day 1 and day 7\"},\"levels\":[{\"e\":\"1\"},{\"e\":\"7\"}],\"levels_complete\":{\"v\":true,\"e\":\"day 1 and day 7\"},\"unit\":{\"e\":{\"q\":\"day\",\"n\":1}},\"within_unit\":{\"v\":true,\"e\":\"on the same 6 plants\"},\"observed_on\":{\"v\":\"plants\",\"e\":\"on the same 6 plants\"}}],\"units\":[{\"id\":\"pots\",\"name\":{\"e\":\"pots\"},\"role\":{\"v\":\"housing\",\"e\":\"pots\"}},{\"id\":\"plants\",\"name\":{\"e\":\"plants\"},\"role\":{\"v\":\"observation\",\"e\":[\"Measure height\",\"plants\"]},\"parent\":{\"v\":\"pots\",\"e\":\"plants in each of 3 pots\"}}],\"responses\":[{\"id\":\"height\",\"name\":{\"e\":\"height\"},\"measured_on\":{\"v\":\"plants\",\"e\":\"on the same 6 plants\"}}],\"counts\":[{\"id\":\"plant_count\",\"kind\":{\"v\":\"subsamples\",\"e\":\"plants in each of 3 pots\"},\"amount\":{\"e\":\"6 plants\"},\"scope\":{\"v\":\"per_unit\",\"e\":\"plants in each of 3 pots\"},\"unit\":{\"e\":\"plants\"},\"per\":[{\"e\":\"pots\"}]},{\"id\":\"pot_count\",\"kind\":{\"v\":\"units\",\"e\":\"pots\"},\"amount\":{\"e\":\"3 pots\"},\"scope\":{\"v\":\"total\",\"e\":\"3 pots\"},\"unit\":{\"e\":\"pots\"}}]}}]}"
+      },
+      {
+        "role": "user",
+        "content": "Self 20 sorghum F1 lines for 5 selfing cycles by single seed descent, then measure nitrogen efficiency in the final generation."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"v\":\"0.1.2\",\"r\":[{\"id\":\"reading_a\",\"label\":\"Reading supported by the stated facts\",\"study\":{\"request\":{\"v\":\"design\",\"e\":\"Self 20 sorghum F1 lines for 5 selfing cycles by single seed descent, then measure nitrogen efficiency in the final generation.\",\"s\":\"implied\"},\"organisms\":[{\"id\":\"sorghum\",\"name\":{\"e\":\"sorghum\"},\"role\":{\"v\":\"study_subject\",\"e\":\"sorghum\",\"s\":\"implied\"}}],\"units\":[{\"id\":\"lines\",\"name\":{\"e\":\"lines\"},\"role\":{\"v\":\"lineage\",\"e\":\"lines\"},\"organism\":{\"v\":\"sorghum\",\"e\":\"sorghum F1 lines\"}}],\"responses\":[{\"id\":\"efficiency\",\"name\":{\"e\":\"nitrogen efficiency\"},\"measured_on\":{\"v\":\"lines\",\"e\":\"final generation\",\"s\":\"implied\"},\"stage\":{\"v\":\"measure\",\"e\":\"then measure nitrogen efficiency in the final generation\"}}],\"counts\":[{\"id\":\"line_count\",\"kind\":{\"e\":\"lines\"},\"amount\":{\"e\":\"20 sorghum F1 lines\"},\"scope\":{\"v\":\"total\",\"e\":\"20 sorghum F1 lines\"},\"unit\":{\"e\":\"lines\"},\"stage\":{\"v\":\"advance\",\"e\":\"Self 20 sorghum F1 lines\"}}],\"population\":{\"mating\":{\"v\":\"selfing\",\"e\":\"Self\"},\"starting_material\":{\"e\":\"sorghum F1 lines\"},\"n_lines\":{\"e\":\"20 sorghum F1 lines\"},\"generations\":{\"e\":\"5 selfing cycles\"},\"generation_basis\":{\"v\":\"cycles\",\"e\":\"selfing cycles\"},\"self_generations\":{\"e\":\"5 selfing cycles\"},\"advancement\":{\"v\":\"single_seed_descent\",\"e\":\"single seed descent\"},\"stage\":{\"v\":\"advance\",\"e\":\"Self 20 sorghum F1 lines for 5 selfing cycles\"}},\"stages\":[{\"id\":\"advance\",\"name\":{\"e\":\"selfing\"},\"kind\":{\"v\":\"advancement\",\"e\":\"Self\"},\"participants\":[{\"v\":\"lines\",\"e\":\"20 sorghum F1 lines\"}]},{\"id\":\"measure\",\"name\":{\"v\":\"final generation measurement\",\"e\":\"measure nitrogen efficiency in the final generation\"},\"kind\":{\"v\":\"measurement\",\"e\":\"measure\"},\"after\":[{\"v\":\"advance\",\"e\":\"then measure\"}],\"participants\":[{\"v\":\"lines\",\"e\":\"final generation\",\"s\":\"implied\"}]}]}}]}"
+      },
+      {
+        "role": "user",
+        "content": "64 day-old Cobb breeder cocks randomly assigned to a control diet or a diet with 10 g/kg Astragalus polysaccharide, 4 replicate cages per diet with 8 birds each; at 40 weeks one bird per cage is sampled for testis small RNA-seq. What's my n?"
+      }
+    ],
+    "input_tokens": 1467,
+    "input_sha256": "84c68d622a6b5fc5d65952838fd0a2a9611228ecea1eff4b13743fcb9cc2dfc4",
+    "input_framing_tokens": 33,
+    "instructions_and_shots_tokens": 1367,
+    "question_tokens": 67,
+    "passed": true
+  },
+  {
+    "id": "pq_1486",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read only the researcher's text. Return compact study-reading JSON v0.1.2, matching the supplied decoding schema. This is extraction, not a finished design.\nTop level: {\"v\":\"0.1.2\",\"r\":[{\"id\":\"r1\",\"study\":{...}}]}. Use one reading unless there is genuine ambiguity; then supply two complete readings and \"a\" with evidence, alternatives and a clarification question. Missing information alone does not create alternatives.\nStudy fields: request, organisms, setting, study_type, factors, units, responses, assays, counts, population, stages, analysis, power_inputs, constraints, missing, unsupported. Omit unknown fields and empty lists. Entities have unique IDs; references use those IDs.\nFacts use {\"v\":value,\"e\":evidence}. Omit v only when a text value is copied exactly from evidence, or a numeric value can be obtained by the documented arithmetic grammar. Evidence is an exact quote string; use an array for fragments. When a quote repeats, use {\"q\":quote,\"n\":one_based_occurrence}. Include \"s\":\"implied\" only for an interpretation. Do not write explicit/not_stated status or fabricate evidence.\nDistinguish applied treatments, measured predictors, blocking and grouping factors from responses. State allocation/observation units, nesting and repetition through references. Mating partners are not automatically compared groups. Counts must identify what and which denominator they count; preserve unequal group sizes. Name only stated levels; a count does not supply names.\nKeep breeding stages separate from measurement occasions. Inbreeding alone is inbreeding_unspecified. Never invent an F1, founders, line count or single-seed descent. Distinguish cycles from filial labels. Keep nitrogen efficiency as a response unless applied/measured nitrogen is actually supported.\nArithmetic is limited to numeric literals, zero through twenty, dozen multiples, correctly comma-grouped thousands, and percentages as proportions only in typed probability fields. An explicit numeric value must cite a numeric expression; mark a genuine inferred value implied for review. Leave unsupported numeric expressions for review. No defaults, calculated power, model formula or layout. Retain unsupported requests and ask focused questions for missing facts. A correct incomplete reading is better than an invented complete study.\n"
+      },
+      {
+        "role": "user",
+        "content": "Measure height at day 1 and day 7 on the same 6 plants in each of 3 pots."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"v\":\"0.1.2\",\"r\":[{\"id\":\"reading_a\",\"label\":\"Reading supported by the stated facts\",\"study\":{\"factors\":[{\"id\":\"day\",\"name\":{\"e\":{\"q\":\"day\",\"n\":1}},\"role\":{\"v\":\"measured\",\"e\":\"Measure height at day 1 and day 7\"},\"scale\":{\"v\":\"numeric\",\"e\":\"day 1 and day 7\"},\"levels\":[{\"e\":\"1\"},{\"e\":\"7\"}],\"levels_complete\":{\"v\":true,\"e\":\"day 1 and day 7\"},\"unit\":{\"e\":{\"q\":\"day\",\"n\":1}},\"within_unit\":{\"v\":true,\"e\":\"on the same 6 plants\"},\"observed_on\":{\"v\":\"plants\",\"e\":\"on the same 6 plants\"}}],\"units\":[{\"id\":\"pots\",\"name\":{\"e\":\"pots\"},\"role\":{\"v\":\"housing\",\"e\":\"pots\"}},{\"id\":\"plants\",\"name\":{\"e\":\"plants\"},\"role\":{\"v\":\"observation\",\"e\":[\"Measure height\",\"plants\"]},\"parent\":{\"v\":\"pots\",\"e\":\"plants in each of 3 pots\"}}],\"responses\":[{\"id\":\"height\",\"name\":{\"e\":\"height\"},\"measured_on\":{\"v\":\"plants\",\"e\":\"on the same 6 plants\"}}],\"counts\":[{\"id\":\"plant_count\",\"kind\":{\"v\":\"subsamples\",\"e\":\"plants in each of 3 pots\"},\"amount\":{\"e\":\"6 plants\"},\"scope\":{\"v\":\"per_unit\",\"e\":\"plants in each of 3 pots\"},\"unit\":{\"e\":\"plants\"},\"per\":[{\"e\":\"pots\"}]},{\"id\":\"pot_count\",\"kind\":{\"v\":\"units\",\"e\":\"pots\"},\"amount\":{\"e\":\"3 pots\"},\"scope\":{\"v\":\"total\",\"e\":\"3 pots\"},\"unit\":{\"e\":\"pots\"}}]}}]}"
+      },
+      {
+        "role": "user",
+        "content": "Self 20 sorghum F1 lines for 5 selfing cycles by single seed descent, then measure nitrogen efficiency in the final generation."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"v\":\"0.1.2\",\"r\":[{\"id\":\"reading_a\",\"label\":\"Reading supported by the stated facts\",\"study\":{\"request\":{\"v\":\"design\",\"e\":\"Self 20 sorghum F1 lines for 5 selfing cycles by single seed descent, then measure nitrogen efficiency in the final generation.\",\"s\":\"implied\"},\"organisms\":[{\"id\":\"sorghum\",\"name\":{\"e\":\"sorghum\"},\"role\":{\"v\":\"study_subject\",\"e\":\"sorghum\",\"s\":\"implied\"}}],\"units\":[{\"id\":\"lines\",\"name\":{\"e\":\"lines\"},\"role\":{\"v\":\"lineage\",\"e\":\"lines\"},\"organism\":{\"v\":\"sorghum\",\"e\":\"sorghum F1 lines\"}}],\"responses\":[{\"id\":\"efficiency\",\"name\":{\"e\":\"nitrogen efficiency\"},\"measured_on\":{\"v\":\"lines\",\"e\":\"final generation\",\"s\":\"implied\"},\"stage\":{\"v\":\"measure\",\"e\":\"then measure nitrogen efficiency in the final generation\"}}],\"counts\":[{\"id\":\"line_count\",\"kind\":{\"e\":\"lines\"},\"amount\":{\"e\":\"20 sorghum F1 lines\"},\"scope\":{\"v\":\"total\",\"e\":\"20 sorghum F1 lines\"},\"unit\":{\"e\":\"lines\"},\"stage\":{\"v\":\"advance\",\"e\":\"Self 20 sorghum F1 lines\"}}],\"population\":{\"mating\":{\"v\":\"selfing\",\"e\":\"Self\"},\"starting_material\":{\"e\":\"sorghum F1 lines\"},\"n_lines\":{\"e\":\"20 sorghum F1 lines\"},\"generations\":{\"e\":\"5 selfing cycles\"},\"generation_basis\":{\"v\":\"cycles\",\"e\":\"selfing cycles\"},\"self_generations\":{\"e\":\"5 selfing cycles\"},\"advancement\":{\"v\":\"single_seed_descent\",\"e\":\"single seed descent\"},\"stage\":{\"v\":\"advance\",\"e\":\"Self 20 sorghum F1 lines for 5 selfing cycles\"}},\"stages\":[{\"id\":\"advance\",\"name\":{\"e\":\"selfing\"},\"kind\":{\"v\":\"advancement\",\"e\":\"Self\"},\"participants\":[{\"v\":\"lines\",\"e\":\"20 sorghum F1 lines\"}]},{\"id\":\"measure\",\"name\":{\"v\":\"final generation measurement\",\"e\":\"measure nitrogen efficiency in the final generation\"},\"kind\":{\"v\":\"measurement\",\"e\":\"measure\"},\"after\":[{\"v\":\"advance\",\"e\":\"then measure\"}],\"participants\":[{\"v\":\"lines\",\"e\":\"final generation\",\"s\":\"implied\"}]}]}}]}"
+      },
+      {
+        "role": "user",
+        "content": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions, in a walk-in growth chamber; second leaf at 9 days for WGBS with 2 biological replicates and RNA-seq with 3."
+      }
+    ],
+    "input_tokens": 1457,
+    "input_sha256": "f3715ce441a327e29a6a08f06fb8b8491a0c9b64b2fae380a58b04fcf36c3640",
+    "input_framing_tokens": 33,
+    "instructions_and_shots_tokens": 1367,
+    "question_tokens": 57,
+    "passed": true
+  }
+]
