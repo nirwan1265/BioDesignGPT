@@ -7,9 +7,9 @@ minified output size passed (largest and nearest-rank p95 519 r3 tokens).
 The committed results are in `../reading_runs/reading_prep_v0.1.4_prep4_2193493/`.
 The automatic stop rule therefore applies: no more prompt tuning on 0.1.4.
 Nirwan's semantic review template is still pending; do not claim a formal
-semantic score. See [the reduced first-stage proposal](STAGE1_PROPOSAL.md) for
-scope, deterministic linking, StudySpec boundary, token estimate and the next
-fresh-dev evaluation. The pilot remains blocked.
+semantic score. See [the reduced first-stage preparation](stage1/README.md) for the approved
+contract, deterministic linking, StudySpec boundary, token measurement and six
+pinned fresh dev questions. Its GPU job has not been submitted. The pilot remains blocked.
 
 ## Predeclared prep4 decision and teacher stop rule
 

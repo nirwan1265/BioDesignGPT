@@ -1,0 +1,82 @@
+{
+  "schema_version": "stage1.0.1",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection_rule": "Manual purposive six-case development sample from prompt text only, selected before stage-one generation. Exclude all prep2/prep3/prep4 IDs and source papers; exclude structural near twins of the five reannotated synthetic examples. No protected split, paper methods or teacher answer read. One pass, no replacement. Distinct source papers and varied factor/unit/count structures. This is not an independent human test or generalization estimate.",
+  "excluded_prior_ids": [
+    "pq_0066",
+    "pq_0113",
+    "pq_0358",
+    "pq_0733",
+    "pq_0809",
+    "pq_0849",
+    "pq_1047",
+    "pq_1086",
+    "pq_1089",
+    "pq_1096",
+    "pq_1142",
+    "pq_1486"
+  ],
+  "questions": [
+    {
+      "id": "pq_0842",
+      "paper": "paper_0842",
+      "split": "dev",
+      "prompt": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates.",
+      "prompt_sha256": "edbcaadf94443f266835682d6fc6910981f0b3be7e220e0ccbbc265ed0731f16",
+      "source_line": 179,
+      "source_line_sha256": "2029266e462eb4187e3c88ceb16e81cb71a97cdc49a43d35c37555ec1a0ce6c4",
+      "selection_reason": "Grapevine rootstock, iron and nitrate ratio in hydroponic pots; multi-factor allocation and plant/pot hierarchy."
+    },
+    {
+      "id": "pq_0861",
+      "paper": "paper_0861",
+      "split": "dev",
+      "prompt": "chickens vaccinated with ILTV vaccine vs diluent, controls kept in a separate room, MeDIP of 2 birds per group. is 2 birds and separate rooms a problem?",
+      "prompt_sha256": "c6c33b011dbcef1368931fef1476f72cb45dfeb0c25df66d158d693be718e64e",
+      "source_line": 181,
+      "source_line_sha256": "0bb5994ccd35b81094373d6e51b6de90914f6223be633434b85f80fc1e3156c3",
+      "selection_reason": "Vaccination comparison with separate-room confounding and a small assay sample."
+    },
+    {
+      "id": "pq_0910",
+      "paper": "paper_0910",
+      "split": "dev",
+      "prompt": "Salinity adaptation in Tunisian Medicago truncatula: 39 resequenced genotypes, 15 seeds each planted fully randomised in four field gardens (two saline, two non-saline), aboveground biomass at flowering as fitness.",
+      "prompt_sha256": "8728528b30b7ac28352152967264497264e68b81fcb4c69fd717fd0ea8e76d1d",
+      "source_line": 189,
+      "source_line_sha256": "0337d1737eab69ee2304b679c731eca9515393c9219b5b5e0b9e087565a76371",
+      "selection_reason": "Diversity-panel genotypes across four field gardens with saline/non-saline grouping and plants per genotype."
+    },
+    {
+      "id": "pq_1057",
+      "paper": "paper_1057",
+      "split": "dev",
+      "prompt": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h, 3 biological replicates.",
+      "prompt_sha256": "aaec444935ec3e6eb1aac0343a1a0477756a97219fb5ff53f58a4ebdd1d76fde",
+      "source_line": 208,
+      "source_line_sha256": "986fa39d70e0790e952bc86ca9c444f4d14299120a99be255c25bc9eed371cf4",
+      "selection_reason": "Chicken follicle cell treatment with FSH versus PBS and explicitly stated biological replicates."
+    },
+    {
+      "id": "pq_1082",
+      "paper": "paper_1082",
+      "split": "dev",
+      "prompt": "weaning study in piglets: 3 litters, within each litter half weaned at day 21 into the nursery and half left with the sow, then ileum scRNA-seq. how many piglets per group do I sequence?",
+      "prompt_sha256": "e710593fe1f99297438db7d538b81adea46dcbc8d3356a37691323757127b90f",
+      "source_line": 216,
+      "source_line_sha256": "012499ab325051b19a7d7b5377fbf5ef24b9a9b915722a2e36b632f95f919954",
+      "selection_reason": "Within-litter piglet weaning assignment, sow/nursery context and an unanswered sequencing count."
+    },
+    {
+      "id": "pq_1185",
+      "paper": "paper_1185",
+      "split": "dev",
+      "prompt": "Anthracnose resistance and agronomic traits in 318 accessions of the Sudan sorghum core collection, completely randomised plots at 2 locations, GWAS. How many replicate plots?",
+      "prompt_sha256": "6508be3431460ca7d33a98bae743c22ed12cad28090e12ab4c3bca32e3577119",
+      "source_line": 239,
+      "source_line_sha256": "da8992cecb8a7851d6e69c56a0f4d8b9c7ff880ae7717423b53961b5ac1575cd",
+      "selection_reason": "Sorghum association study at two locations with unresolved plot replication."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": "stage1.0.1",
+  "valid": true,
+  "canonical_pass": true,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/factors/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/factors/1/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/1/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/missing/0/e"
+    }
+  ],
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "typed_relationships",
+      "text": "Design this: assign stimulus to wells, block wells by batch, and sample cells within wells."
+    },
+    "request": {
+      "name": "design",
+      "e": "Design this",
+      "evidence": {
+        "quote": "Design this",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 11
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 11
+        }
+      }
+    },
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "stimulus",
+        "name_evidence": {
+          "quote": "stimulus",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 20,
+              "end": 28
+            }
+          ],
+          "span": {
+            "start": 20,
+            "end": 28
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "assigned_to": {
+          "name": "wells",
+          "evidence": {
+            "quote": "assign stimulus to wells",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 13,
+                "end": 37
+              }
+            ],
+            "span": {
+              "start": 13,
+              "end": 37
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "batch",
+        "name_evidence": {
+          "quote": "batch",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 54,
+              "end": 59
+            }
+          ],
+          "span": {
+            "start": 54,
+            "end": 59
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "observed_on": {
+          "name": "wells",
+          "evidence": {
+            "quote": "block wells by batch",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 39,
+                "end": 59
+              }
+            ],
+            "span": {
+              "start": 39,
+              "end": 59
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "wells",
+        "name_evidence": {
+          "quote": "assign stimulus to wells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 13,
+              "end": 37
+            }
+          ],
+          "span": {
+            "start": 13,
+            "end": 37
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "cells",
+        "name_evidence": {
+          "quote": "cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 72,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 72,
+            "end": 77
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "wells",
+          "evidence": {
+            "quote": "cells within wells",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 72,
+                "end": 90
+              }
+            ],
+            "span": {
+              "start": 72,
+              "end": 90
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [],
+    "missing": [
+      {
+        "question": "Which stimulus levels are assigned?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

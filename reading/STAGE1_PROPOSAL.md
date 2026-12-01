@@ -2,6 +2,18 @@
 
 Status: proposal after prep4 job 2193493. No model training, new GPU run, StudySpec compiler, app change or pilot authorization. The owner still holds the fresh human test separately. Do not use prep2–prep4 dev answers as labels or prompt examples.
 
+> **Approved refinements (stage-one 0.1):** The implemented preparation is in
+> [stage1/README.md](stage1/README.md). Exact evidence is required for copied
+> names, levels, count amounts and requests. Quotes for roles, completeness,
+> relationship targets, count what/per and missing questions are optional; an
+> omitted quote is explicitly `interpreted` and flagged for review. Link targets
+> must reuse the declared name string exactly. Each unlinked name gets its own
+> diagnostic with suggested nearby declared names, never an automatic repair.
+> Genuine competing meanings produce an unresolved ambiguity question at
+> this stage; complete alternative StudySpecs require a later stage or review.
+> The earlier illustrative shape below is a design sketch; the versioned schema
+> and validated synthetic examples in stage1/ are authoritative.
+
 ## Why change the contract
 
 Prep4 generated six schema-valid answers, but zero canonically passed. Its minified output size passed (largest and nearest-rank p95 519 r3 tokens). The saved validation reports contain 21 hard errors: seven invalid/wrong-kind references, four duplicate IDs, five invalid/filled `missing` pointers and five absent quotes. This is a diagnostic census, not a counterfactual score: removing model-supplied IDs may eliminate those specific ID-writing opportunities, but it cannot prove the extracted relationships or meaning are correct. The review template has no submitted human decisions. The 4/6 canonical bar was missed, so stop prompt tuning under the predeclared rule.
