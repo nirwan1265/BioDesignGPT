@@ -1,0 +1,515 @@
+{
+  "schema_version": "0.1.4",
+  "preparation_version": "prep4",
+  "run_id": "2193493",
+  "passed": true,
+  "versions": {
+    "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "jsonschema": "4.26.0",
+    "huggingface-hub": "2.5.0",
+    "vllm": "0.33.0",
+    "xgrammar": "0.2.8",
+    "torch": "2.14.0"
+  },
+  "pilot_authorized": false,
+  "input_sha256": {
+    "PROMPT_PROPOSAL.v0.1.3.txt": "5e2350a592fcaaa20823d7ab89a7b3b63558607ac7dca4cd0968cd84f678c58e",
+    "schemas/study_reading.compact.v0.1.3.schema.json": "9cf2b954abc6333b8473cf353ad709943ea27aade1d2a0f6a086a2ca5c796cb3",
+    "pilot/dev_questions.v0.1.2.prep1.json": "a45018f41c2763efe9f75a4f129a81ea3b9adb4729eac89f900d5cf39777e7df",
+    "pilot/tokenizer.v0.1.2.prep1.json": "68873a9947e0d81940692fee5df8bc398995876e7851fc8493f8dd9a96257d3a",
+    "schemas/study_reading.decoder.v0.1.3.xgrammar-r2.schema.json": "b28e06014a11377fcfc196f9cdf9a6a323cac8fe57d10c851b977c4f544abbf6",
+    "DECODER.v0.1.3.xgrammar-r2.json": "103e8646a34d2765c9eda5296bbe5258930fdab59a74cf7b4e63b2c079165f71",
+    "pilot_v013/decoder_profile.py": "b1b8a310c967ed3abf842db675c4732921900a98392da3bd9f69973596974bc8",
+    "pilot_v013/decoder_profile_r2.py": "be55ea64e0036e65c964c624ea4aa93013f2ae0279f49594dc760f38b852d85a",
+    "pilot_v013/pilot_support_v013.py": "2ecb3310f836613b57c77e1dddb6b27b0f063e909c686b6d2b2991bb65ab5be7",
+    "pilot_v013/measure_pilot_tokens_v013.py": "88ded9ad360cb0739a1f5dc09ab0d53c08abb16322eca61b1b7e40a0469780ac",
+    "pilot_v013/schema_probes_v013.py": "c1fb96ab7e21c4ddafc64a768a8f8bc333044a452a55fdf70a31f56563f4a246",
+    "pilot_v013/dry_run_v013.py": "84385276148f667da922b23de29b250fb8ebdf09c144e6f14b1de0900c4ab110",
+    "pilot_v013/prepare.slurm": "259619468cc2aeb2b12b5b9aa758f1a96c4d1b15ee725764e7b852112a5afdb0",
+    "codec.py": "49ea37efb15e0e6ea296e900e0cf0b7e4e028380560a87f8f13b112b2990cc6a",
+    "validate.py": "22192da40dd676f86096230a4b343bcfab4e442007413ebef8ac8a194690780f",
+    "normalization.py": "288c2a23aeb827ddb0761a312714bacb05e7014b3a119492b8a6cb2352b4ebd4",
+    "normalization_v2.py": "7645be2fb5d7732a605a86ae69d44d0c5af33826a769a3e95bf5d4dafe0edff4",
+    "CONTRACT.v0.1.1.json": "c9893b1eeddfc1921ca977f404887eaaecf226dddb244358d7304cb2675c6f59",
+    "schemas/study_reading.v0.1.0.schema.json": "72e13c497dcc324284fb6f31131bee8f6d83cde3dfb57baa2f5fbb960746b296",
+    "schemas/study_reading.v0.1.1.schema.json": "d7cb9f747207ee42d58365d06351a5e31adffb5485b917f8b239334710d757fe",
+    "schemas/study_reading.compact.v0.1.1.schema.json": "7382952fcaa094652b0bc7bb4037633122c73a168cc8892b49a5ef0b819b64df",
+    "number_rules.v1.json": "0284f93ab1f111f5102bd471c2b3a945ee6058c772a256562d67decfa431a401",
+    "ANNOTATION.md": "93920b9057140d90115bb3806d8777500de876a9844d1aebe9b2b3fbd5f6ede9",
+    "ANNOTATION.v0.1.1.md": "a31130277465c933153c46dc6e7350a87c217905d1c8d475e01cd3966dd319c4",
+    "CONTRACT.v0.1.2.json": "7c4a39a1c6966eb2228b64220348186caf251c9d2890974488af3d5e099c79a9",
+    "schemas/study_reading.v0.1.2.schema.json": "83d0a7e64eaba0739795f50a0405eaa75a61e1abed9e784f052b6e603fd0f2fe",
+    "schemas/study_reading.compact.v0.1.2.schema.json": "a2d0d213ba32f6a04d683822701fe90475a5c2b6d8cb1d437c63e4553ab8a64d",
+    "number_rules.v2.json": "87db9fa7a427508fde82cd330f33d92786cc060f4db407bf16158b5134e22c58",
+    "ANNOTATION.v0.1.2.md": "6d87e63b32755f72609d20f5fae5cde8dc7ffbe4d2ada7b25f396ca6fe682e5c",
+    "CONTRACT.v0.1.3.json": "c91965355ad7d1ee2a89accef66d0964c167d52f6d040da6be98897fc0c99c68",
+    "schemas/study_reading.v0.1.3.schema.json": "018d439a76eb5b5cdf72706a595a30cc65a780637b19df2b5729ddcbead67b5a",
+    "schemas/study_reading.decoder.v0.1.3.xgrammar-r1.schema.json": "94ff101d063431ba2cb56b73c6247aabc303d8eddeac99054d9455f546029b8e",
+    "DECODER.v0.1.3.xgrammar-r1.json": "bb7fff6d80cfe0afdaa2558bd7cffcd22f56f1b7be26bcfa919ae3ddf9912908",
+    "ANNOTATION.v0.1.3.md": "17782e20689873ad2f89a0a730662ef27117c221f831ec7ca3dacda744cd98e1",
+    "examples/ambiguous_nitrogen.json": "f3acf230a5a4fa680ab3a1557e2689cb522280b7fd066ffd9eeff4b24842ce92",
+    "examples/mouse_knockout_mating.json": "8207e8cc88ccaa78e8464a6b64ef2ea8b74e6f131ed99090d60c7d65fa250ac4",
+    "examples/nested_repeated_units.json": "8a3f4106e5e63336483983116bddd57232e1740771cad4efb50689815e1885f6",
+    "examples/nitrogen_efficiency.json": "a772baee54e89793efbba82f2b2fb02a15a512426a47c897274787f10eeb42d8",
+    "examples/nitrogen_rate.json": "85bfff1f0175f2771b8aefaa67f6a942b18655ee79dfcb73db49a0f584814740",
+    "examples/sorghum_explicit_selfing.json": "e9b50eda180d29ce0cb247b0cbc3a670304d5fbc28aa82de0e0f256235f33bca",
+    "examples/sorghum_inbreeding.json": "cd46759bb23f3b5b22277bd1039f69f3e89d635baf3d95be747c6274baa570fa",
+    "examples/unnamed_levels.json": "6d858fcd481558f6c43227c7e310bf75dc448a1a5558fcb0b9b08f279ddd11d4",
+    "examples/v0.1.2/power_percentages.source.json": "81aa653de2ae09869ac2475597706eb8ea5e83de2f5672e48c2f343069e3db35",
+    "examples/v0.1.2/power_percentages.compact.json": "303c9cbc9916ec4045aecd64596256a95357d9a8ab577570cfb645695ce78ad6",
+    "examples/v0.1.2/power_percentages.full.json": "13a8ca14b8b5705038437fde771bcf94e0bfcf6cfa17f3cfe54bc06960f051e5",
+    "examples/v0.1.2/dozen_plots.source.json": "6baa1a937e26dfb2ee5e43d1eb26955c882252fd179e8d65bf8cee5d1c0be4d3",
+    "examples/v0.1.2/dozen_plots.compact.json": "43470b19b3f6b2a0f5b8170124f4c9ff9c864a7b639fb38912edba7e39bc74db",
+    "examples/v0.1.2/dozen_plots.full.json": "c2e6da467d8e26dd22dd7bfbcbd20d651e5a13a29e03e5ef396434add04cfb56",
+    "examples/v0.1.2/thousands_lines_cells.source.json": "0778d1c850c356b1bc9f0a9c4fc90092405c2511dd099b8730cc8fbab6a45919",
+    "examples/v0.1.2/thousands_lines_cells.compact.json": "6265b932b69d973333a146a5fc8f5acfc0676ecf0ec39b23877861a9307b16a5",
+    "examples/v0.1.2/thousands_lines_cells.full.json": "1e5391a040f1f90fe612d4697e95841e50111f14009fb002eea08bdb6a140417",
+    "examples/v0.1.2/implied_pair.source.json": "2628f17742dce2a986845a03475830e1d6ed3334b3b3cccb049f7a4c49af1ba2",
+    "examples/v0.1.2/implied_pair.compact.json": "2e082e020ed1c317a62dd89111fde353d26081054d8cda549c1df754c853739b",
+    "examples/v0.1.2/implied_pair.full.json": "5ef82493850327c7a62732be84f3eeec6769d73bf820a917b2ed5b72df8cfe00",
+    "pilot_prep3/PROMPT.v0.1.3.prep3.txt": "b63dfea568e4a5dbc56b2a1d37afdbc9bab9f8fcd1dfeb77557d9c8604840005",
+    "pilot_prep3/dev_questions.v0.1.3.prep3.json": "c5102ba1bd398009c41af1af0cfef12c5152d66d8613b8df77ff5ddd3bc38158",
+    "pilot_prep3/dry_run_prep3.py": "48f4949c8f8cc3bb35b9600448b8f35947a97de9bf3a4ddf3ea832dd03fd1a0c",
+    "pilot_prep3/examples/material_assays.v0.1.3.prep3.compact.json": "5ecb40ae0500b33aa7dcf4cb430a41ede82d9ad98c5a8d8d06f84ba95102cb29",
+    "pilot_prep3/examples/material_assays.v0.1.3.prep3.full.json": "e7e6705f4ee763544dba15d26244c1148be500b37b0c81146cb87bad2a87a43e",
+    "pilot_prep3/examples/material_assays.v0.1.3.prep3.source.json": "f60bbb9eb1860a5c32c63b41b67909ccff89590de21d95b07a71e5a82dd569f5",
+    "pilot_prep3/examples/tank_allocation.v0.1.3.prep3.compact.json": "2266a71ddae8e9bd12d40e4721ad059e99ea85f437a0382847da3e86d4156b6a",
+    "pilot_prep3/examples/tank_allocation.v0.1.3.prep3.full.json": "d90b05b8484fe5f84b8d8d666d21f4d100f5f2d1efe74116a01c9b388f840940",
+    "pilot_prep3/examples/tank_allocation.v0.1.3.prep3.source.json": "e7f543a8bfa9ac30093614aae0be44beb97ede0d626b13249da58a936c2e2dbe",
+    "pilot_prep3/measure_tokens_prep3.py": "86e2534302087660817b4a7893a2f0c437520eccf88749c5b7d0bf18b64e98e3",
+    "pilot_prep3/prepare.slurm": "adae3a3de26ce519526a7a768ffc1f3d00fcb603fc488a4a84c618211e3e9d53",
+    "pilot_prep3/support_prep3.py": "c8ee82b50dd94ab745cb3bb7b9399046ab4ccce1c4c6ce659396bb73c017778c",
+    "pilot_prep3/verify_selection.py": "64d83e97be0502287dd39c78b2f06c264d9b9d400cb680f903aa90931c5d4749",
+    "pilot_prep3/INPUTS.v0.1.3.prep3.json": "07f732890437207de9efc7af3b48c98cae3477a401817aead23a21b6b3ae0e17",
+    "schemas/study_reading.v0.1.4.schema.json": "d00132a0e6b6391e6565141861111689d592c85fce7cfec40fd47c8d5a23284e",
+    "schemas/study_reading.compact.v0.1.4.schema.json": "5d02c6e8cc0a689a74347dfed19576dd22a8bd1cd3144dfe48c65fa6397ee0eb",
+    "ANNOTATION.v0.1.4.md": "e34ed12a8ffd2e5e5af2914667cbd72070d6847a49b0c8cf960f060f2d997819",
+    "v014/codec_v014.py": "6e752eb22e9b2207db6844cff84ece9bb545a799b71ce435d18452458ace10dd",
+    "v014/contract_v014.py": "2e4de8987402188ff87b1bf6b6b19ad59321371ef38188f9c9dee5b07ed21c1f",
+    "v014/evidence_v014.py": "2705050ad56c89fa17b11438c45e3558afd972b6984dc246bf5affe823d0caf6",
+    "v014/structure_v014.py": "61e41bb883ffc6ae1484ef2cabd2e21251ebebc47e378bd0363d23f7dc646c49",
+    "v014/validate_v014.py": "4c44cd217b4b81ed6ceae9016458e858cc3d1a3b428d540faf73e9f82427d44b",
+    "examples/v0.1.4/multiple_errors.compact.json": "88fe5f8834ae28ed75ad135f2b0320069e42756a2131c280c355922bb62461ed",
+    "examples/v0.1.4/multiple_errors.preflight.json": "558f280d04b97bd4abf09c6722da1f0f47514fe3cf571dfa57de50bbe1a8df68",
+    "examples/v0.1.4/multiple_errors.source.json": "6ab0cd4f5425a69ce14f6053d5b371768970fb1c8cb23b000d717706bd6a53b8",
+    "examples/v0.1.4/numeric_boundary.compact.json": "a2d88c34c58cbe706d4888d5ea38e79863833b4c4096c17a7dbd46b0ae5387be",
+    "examples/v0.1.4/numeric_boundary.full.json": "c560ff9738b78740e1e7df9f4ac4f7c6775a264755ee07e558ea57fa7af05a86",
+    "examples/v0.1.4/numeric_boundary.source.json": "4f482db3402e7d44bbbcceabdc1ab6d182f767120616ff0ed9bf4168a69e40bb",
+    "examples/v0.1.4/selected_occurrence.compact.json": "8a0fa414d18a2123ea98225decb7695f12c4f40908bef639a516b635c9c2e587",
+    "examples/v0.1.4/selected_occurrence.full.json": "f25210f8a631b7330f36c4985dd704fee969a0a3a95508e49f0e48be00425f5e",
+    "examples/v0.1.4/selected_occurrence.source.json": "8c5c1c8d580cb53fcd8ea22edcae049135f7019c7b99a9cb65d7e46c38882609",
+    "examples/v0.1.4/typed_relationships.compact.json": "0a1f39db3d9e638a09012e073518c1427118377fd5d4d43331b1f15c22809805",
+    "examples/v0.1.4/typed_relationships.full.json": "0137729f498ee8edddc7be14e70d0c4541efc437a1516b5201d85d7a6135e826",
+    "examples/v0.1.4/typed_relationships.source.json": "e5a48ceb2ac3be07422e84d2b54120f9deccb5851d2cf6397d7cc63591359fb5",
+    "examples/v0.1.4/unresolved_number.compact.json": "6c512fd1b20b76b8bfbed3970837545f3994cb6c129474fa1f15286ad3d6b657",
+    "examples/v0.1.4/unresolved_number.full.json": "03c1daebb99a8fcf8d82e18bdd0771187e85b1a5deade38646122cd910117459",
+    "examples/v0.1.4/unresolved_number.source.json": "9d906a3aa5c7472bee91547d92ad8c943b5567eccc307054a9a4436a490f4895",
+    "CONTRACT.v0.1.4.json": "a180f13d5c04799e7b94f424234bddc3685a3c8ddaac1a7b0b1477efb74e5d49",
+    "DECODER.v0.1.4.xgrammar-r1.json": "4feb3daeafa446e06098f9e260b1fea7c488896170494307d0ef520e160695c6",
+    "pilot_prep4/PROMPT.v0.1.4.prep4.txt": "5f28e4e3b396ebd3b5227fbc4137fbf38baa1caa17f86c553425de91ff7bb496",
+    "pilot_prep4/decoder_profile_v014.py": "3cdc0649f9476bbf955a62d6d6e7ab8ae36faf2649bd47a8e89d4ba8be177290",
+    "pilot_prep4/dev_questions.v0.1.4.prep4.json": "756f6d63dda4bb4e0c60098cf4cec3c16665d4b5d96d12dedd685b382a2c4a32",
+    "pilot_prep4/dry_run_prep4.py": "fc992bc2914a241a4c4cad786aba5ee8f661656b11e89f09df1fb733a170f317",
+    "pilot_prep4/measure_tokens_prep4.py": "83a99de9ebbd5e0e0ce52c2ed10db19a0e1ce84583a355b7fed0ee3d13838ada",
+    "pilot_prep4/prepare.slurm": "cf13ba5a6ab3471e3247b8245b2d37d416912bdb75c686d6e17766c545bbf6ea",
+    "pilot_prep4/review_prep4.py": "901be2e04d6ffacb6bdbffac75e0a3e029f8a2fda1f2e821d3d1562630b08b00",
+    "pilot_prep4/schema_probes_prep4.py": "e0da0cfc1467e44c0eed3a224b1eb31ea48f6cfb83ee7efba6b3e3c8aa7498c7",
+    "pilot_prep4/support_prep4.py": "00ace9a54e5cdaab4e18cb16a6a5880f89a9f6f731808c3e5d3c0640e754a5b1",
+    "pilot_prep4/verify_selection.py": "167e4a611a9978dde89418d67fa9ff904d4de723914b625cfa89e34171b924d1",
+    "schemas/study_reading.decoder.v0.1.4.xgrammar-r1.schema.json": "ba3331c70f0c6bb170fcd8e0f643057553fd80b934fc75c2cdcd85646e3f939d",
+    "pilot_prep4/INPUTS.v0.1.4.prep4.json": "37ddd172befd7ad5452fe83dc20f1168f5b4fd19f95a140f17b03233717275b1"
+  },
+  "tokenizer_candidates": [
+    {
+      "path": "/gpfs_common/share01/maize/ntanduk/intent_pack/biodes-intent-1.5b-r3_2168779/hf",
+      "repo": "nirwan1265/biodes-intent-1.5b-r3",
+      "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+      "matches": true,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+          "matches": true
+        },
+        "tokenizer_config.json": {
+          "sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+          "expected_sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+          "matches": true
+        },
+        "chat_template.jinja": {
+          "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "expected_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "matches": true
+        }
+      },
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n"
+    }
+  ],
+  "tokenizer": {
+    "path": "/gpfs_common/share01/maize/ntanduk/intent_pack/biodes-intent-1.5b-r3_2168779/hf",
+    "repo": "nirwan1265/biodes-intent-1.5b-r3",
+    "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+    "matches": true,
+    "files": {
+      "tokenizer.json": {
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "expected_sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "matches": true
+      },
+      "tokenizer_config.json": {
+        "sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+        "expected_sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+        "matches": true
+      },
+      "chat_template.jinja": {
+        "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "expected_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "matches": true
+      }
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n"
+  },
+  "prompt_tokens": 417,
+  "rows": [
+    {
+      "example": "ambiguous_nitrogen",
+      "question_tokens": 9,
+      "compact_tokens": 325,
+      "full_tokens": 1853,
+      "input_tokens": 439,
+      "input_sha256": "c3580f1f1d705549c51be9e2e8b9faddfaf4637b0cdce8d3f10ffd99dc106472",
+      "input_framing_tokens": 13,
+      "training_tokens": 766,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "mouse_knockout_mating",
+      "question_tokens": 28,
+      "compact_tokens": 509,
+      "full_tokens": 2283,
+      "input_tokens": 458,
+      "input_sha256": "81b6b5f177c1659701cb068918604cadb5f913e3d68f053b208050cf428f97df",
+      "input_framing_tokens": 13,
+      "training_tokens": 969,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "nested_repeated_units",
+      "question_tokens": 23,
+      "compact_tokens": 363,
+      "full_tokens": 1910,
+      "input_tokens": 453,
+      "input_sha256": "f1097c29bf07e35b82fd7dd77fb883157e41341f690e69b7c0a03330d9aced47",
+      "input_framing_tokens": 13,
+      "training_tokens": 818,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "nitrogen_efficiency",
+      "question_tokens": 12,
+      "compact_tokens": 194,
+      "full_tokens": 957,
+      "input_tokens": 442,
+      "input_sha256": "9a2cf8467aeccb9cbf043ce87f212f07392af2f45c8f740a22b51f843aadc796",
+      "input_framing_tokens": 13,
+      "training_tokens": 638,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "nitrogen_rate",
+      "question_tokens": 30,
+      "compact_tokens": 372,
+      "full_tokens": 1810,
+      "input_tokens": 460,
+      "input_sha256": "38e0b0446afc5f61ea67120cb57846697277115641fe59b574bb42b27b201189",
+      "input_framing_tokens": 13,
+      "training_tokens": 834,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "sorghum_explicit_selfing",
+      "question_tokens": 30,
+      "compact_tokens": 491,
+      "full_tokens": 2074,
+      "input_tokens": 460,
+      "input_sha256": "3ab53e39f64c832be6797995cfe3ae62457432cfa1327ebf60a8fbdcd8e8ca33",
+      "input_framing_tokens": 13,
+      "training_tokens": 953,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "sorghum_inbreeding",
+      "question_tokens": 21,
+      "compact_tokens": 303,
+      "full_tokens": 1261,
+      "input_tokens": 451,
+      "input_sha256": "eb0cd70f57dac69d99251c36b7b889b6a7a0568dc9d7895bfae84293f9d0e88c",
+      "input_framing_tokens": 13,
+      "training_tokens": 756,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "unnamed_levels",
+      "question_tokens": 8,
+      "compact_tokens": 145,
+      "full_tokens": 841,
+      "input_tokens": 438,
+      "input_sha256": "1c0d04a9632c7c50d171427da686aa161b737b33598916c2bb6043de997ec363",
+      "input_framing_tokens": 13,
+      "training_tokens": 585,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "power_percentages",
+      "question_tokens": 22,
+      "compact_tokens": 89,
+      "full_tokens": 613,
+      "input_tokens": 452,
+      "input_sha256": "e578c3053808f7a57db047fbaf033d8853e503e4261dc8f5094fd0913af99a16",
+      "input_framing_tokens": 13,
+      "training_tokens": 543,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "dozen_plots",
+      "question_tokens": 7,
+      "compact_tokens": 98,
+      "full_tokens": 625,
+      "input_tokens": 437,
+      "input_sha256": "48411d3c0194c949ffb7fb63fbbeadcd680c72a60b5f63ac31e62f0c5a9f6595",
+      "input_framing_tokens": 13,
+      "training_tokens": 537,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "thousands_lines_cells",
+      "question_tokens": 19,
+      "compact_tokens": 173,
+      "full_tokens": 1119,
+      "input_tokens": 449,
+      "input_sha256": "670e41f45342a7ac79fdef37f7d855f85bce7b5c72af12307ac7c07e9eaf56a7",
+      "input_framing_tokens": 13,
+      "training_tokens": 624,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "implied_pair",
+      "question_tokens": 10,
+      "compact_tokens": 146,
+      "full_tokens": 791,
+      "input_tokens": 440,
+      "input_sha256": "5156f680f577026eb1da04ef2371e642e89d32ac0260224534e9c26e72e604b2",
+      "input_framing_tokens": 13,
+      "training_tokens": 588,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "numeric_boundary",
+      "question_tokens": 16,
+      "compact_tokens": 91,
+      "full_tokens": 532,
+      "input_tokens": 446,
+      "input_sha256": "1b8c4c83bc6e0c90adbbbdb34efa5413e28e1ac3437cee9e88ff105c9a09995a",
+      "input_framing_tokens": 13,
+      "training_tokens": 539,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "unresolved_number",
+      "question_tokens": 8,
+      "compact_tokens": 51,
+      "full_tokens": 354,
+      "input_tokens": 438,
+      "input_sha256": "89eead123a8ec69ddcba4f4f78009555d7cb2bdb6a8cfefc6ed226aa23dd1460",
+      "input_framing_tokens": 13,
+      "training_tokens": 491,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "selected_occurrence",
+      "question_tokens": 8,
+      "compact_tokens": 57,
+      "full_tokens": 407,
+      "input_tokens": 438,
+      "input_sha256": "89eead123a8ec69ddcba4f4f78009555d7cb2bdb6a8cfefc6ed226aa23dd1460",
+      "input_framing_tokens": 13,
+      "training_tokens": 497,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "typed_relationships",
+      "question_tokens": 19,
+      "compact_tokens": 213,
+      "full_tokens": 1182,
+      "input_tokens": 449,
+      "input_sha256": "c8ad49290c4a2288f8ed093399e1034ec6087e341624ab11982e7e245764c7ad",
+      "input_framing_tokens": 13,
+      "training_tokens": 664,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "multiple_errors",
+      "question_tokens": 10,
+      "compact_tokens": 136,
+      "full_tokens": 755,
+      "input_tokens": 440,
+      "input_sha256": "f9d611e59f35a57c7ac4e97d41943784de57eab9023e4067e523d02ec8f4c6b0",
+      "input_framing_tokens": 13,
+      "training_tokens": 578,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "tank_allocation",
+      "question_tokens": 37,
+      "compact_tokens": 495,
+      "full_tokens": 2277,
+      "input_tokens": 467,
+      "input_sha256": "1db613cbbb0ab03e8057350f04b044663318499ff6d5750f2f9edd81dc48eab3",
+      "input_framing_tokens": 13,
+      "training_tokens": 964,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "material_assays",
+      "question_tokens": 44,
+      "compact_tokens": 615,
+      "full_tokens": 2843,
+      "input_tokens": 474,
+      "input_sha256": "47fad38743db74306b84b85f6964e4ff1623e2fd25c175072cc41e30daaa50f5",
+      "input_framing_tokens": 13,
+      "training_tokens": 1091,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    },
+    {
+      "example": "typed_relationships",
+      "question_tokens": 19,
+      "compact_tokens": 213,
+      "full_tokens": 1182,
+      "input_tokens": 449,
+      "input_sha256": "c8ad49290c4a2288f8ed093399e1034ec6087e341624ab11982e7e245764c7ad",
+      "input_framing_tokens": 13,
+      "training_tokens": 664,
+      "training_framing_tokens": 15,
+      "training_budget_pass": true
+    }
+  ],
+  "dev_questions": [
+    {
+      "id": "pq_0849",
+      "question_tokens": 36,
+      "student": {
+        "input_tokens": 466,
+        "input_sha256": "68bf4fb8d17a7adbc03ed81739f880b5047f2ec06822a046089f9f18957d7ea2",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1919,
+        "input_sha256": "2dfb9e6341b1dc5c31a26401241a9d92f3be608a22319fe3782cd08f50ddc965",
+        "input_framing_tokens": 43
+      }
+    },
+    {
+      "id": "pq_1047",
+      "question_tokens": 40,
+      "student": {
+        "input_tokens": 470,
+        "input_sha256": "f3f6eaae761397eeee55c1688b594c6826cd094d866ff751f0047f7b8fbba9c6",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1923,
+        "input_sha256": "a2523b09743214c5051127b1c3d8ff791e18d94d36ad46ca5d5f8633c40f2671",
+        "input_framing_tokens": 43
+      }
+    },
+    {
+      "id": "pq_1086",
+      "question_tokens": 52,
+      "student": {
+        "input_tokens": 482,
+        "input_sha256": "c1104b8033dcebfbfc3c6cd4e608a15f105de0aece0c6f215f44f05c0e5e75dd",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1935,
+        "input_sha256": "a54970f8c44af817bf23e89037778e5256ac9b427eae6d62b623f6bcae8f6763",
+        "input_framing_tokens": 43
+      }
+    },
+    {
+      "id": "pq_1089",
+      "question_tokens": 44,
+      "student": {
+        "input_tokens": 474,
+        "input_sha256": "d312116fd9d893066f63c8daa0132787fcc870cb1ccc6f08966a505a1404c67f",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1927,
+        "input_sha256": "8c2f873f1543b442dfb912f1a8c04f5f7accd6ba101e79a6029cad088020beb3",
+        "input_framing_tokens": 43
+      }
+    },
+    {
+      "id": "pq_1096",
+      "question_tokens": 44,
+      "student": {
+        "input_tokens": 474,
+        "input_sha256": "d5d1bda61b10527760efe7359676f8d3bc8e2d0dfa6cf8c54d2cb3402ced52af",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1927,
+        "input_sha256": "cd7931853d15ecd2a0f341e44106b822d1ad7c16d50ee11dd63af41f8503a591",
+        "input_framing_tokens": 43
+      }
+    },
+    {
+      "id": "pq_1142",
+      "question_tokens": 55,
+      "student": {
+        "input_tokens": 485,
+        "input_sha256": "17ebfb4902be87edeebc9382228ec5c71376a2f4706e981c39a3856467497b68",
+        "input_framing_tokens": 13
+      },
+      "teacher_messages_with_r3_tokenizer": {
+        "input_tokens": 1938,
+        "input_sha256": "d0962676f6d4d00571c0743158516d2710876511ee360108dd8b444fb88fa01e",
+        "input_framing_tokens": 43
+      }
+    }
+  ],
+  "teaching_examples_included": true,
+  "fixture_output_p95": 509,
+  "gates": {
+    "prompt_le_512": true,
+    "all_fixture_training_budgets": true,
+    "fixture_p95_output_le_640": true,
+    "all_fixture_outputs_le_700": true,
+    "dev_questions_le_384": true
+  },
+  "method": "Exact encode(add_special_tokens=False), minified JSON; actual apply_chat_template. Framing is total minus separately counted content, including assistant stop framing for training. Teacher messages counted here with r3 only; teacher-native counts are checked separately in the dry run."
+}

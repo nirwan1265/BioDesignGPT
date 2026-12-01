@@ -1,0 +1,1051 @@
+{
+  "id": "pq_1096",
+  "split": "dev",
+  "evaluation_group": "main",
+  "source": {
+    "id": "pq_1096",
+    "text": "How many replicates for ribosome profiling and poly(A) tail-length profiling of Drosophila stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos?"
+  },
+  "elapsed_seconds": 20.00943628512323,
+  "teacher_prompt_tokens": 1927,
+  "teacher_output_tokens": 420,
+  "output_token_ids": [
+    4913,
+    85,
+    3252,
+    15,
+    13,
+    16,
+    13,
+    19,
+    2198,
+    81,
+    66582,
+    307,
+    3252,
+    81,
+    16,
+    2198,
+    1502,
+    3252,
+    31899,
+    435,
+    16,
+    2198,
+    54965,
+    22317,
+    2035,
+    22317,
+    85,
+    3252,
+    13611,
+    2368,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    58640,
+    75891,
+    66582,
+    307,
+    3252,
+    67,
+    3630,
+    5127,
+    10524,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    30975,
+    28503,
+    267,
+    1134,
+    66582,
+    307,
+    3252,
+    20743,
+    16,
+    18,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    18,
+    297,
+    56778,
+    58640,
+    15314,
+    22317,
+    85,
+    3252,
+    96959,
+    2198,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    18,
+    297,
+    56778,
+    9207,
+    36828,
+    307,
+    3252,
+    20743,
+    16,
+    19,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    19,
+    297,
+    56778,
+    58640,
+    15314,
+    22317,
+    85,
+    3252,
+    96959,
+    2198,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    19,
+    297,
+    56778,
+    9207,
+    36828,
+    307,
+    3252,
+    30162,
+    90209,
+    5857,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    30162,
+    18805,
+    58640,
+    15314,
+    22317,
+    85,
+    3252,
+    96959,
+    2198,
+    68,
+    3252,
+    30162,
+    18805,
+    9207,
+    36828,
+    307,
+    3252,
+    8858,
+    884,
+    436,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    15,
+    12,
+    16,
+    305,
+    88773,
+    58640,
+    15314,
+    22317,
+    85,
+    3252,
+    96959,
+    2198,
+    68,
+    3252,
+    15,
+    12,
+    16,
+    305,
+    88773,
+    30975,
+    28503,
+    48821,
+    1047,
+    72,
+    82,
+    22317,
+    84157,
+    66582,
+    307,
+    3252,
+    1897,
+    45926,
+    69,
+    2198,
+    33939,
+    22317,
+    85,
+    3252,
+    395,
+    2119,
+    367,
+    2198,
+    68,
+    3252,
+    1897,
+    31454,
+    55086,
+    58640,
+    83,
+    68,
+    90869,
+    66582,
+    37591,
+    22317,
+    85,
+    3252,
+    267,
+    1134,
+    2198,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    18,
+    297,
+    56778,
+    11,
+    6430,
+    220,
+    16,
+    19,
+    297,
+    56778,
+    11,
+    21985,
+    18805,
+    323,
+    220,
+    15,
+    12,
+    16,
+    305,
+    88773,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    4074,
+    2198,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    18,
+    297,
+    56778,
+    11,
+    6430,
+    220,
+    16,
+    19,
+    297,
+    56778,
+    11,
+    21985,
+    18805,
+    323,
+    220,
+    15,
+    12,
+    16,
+    305,
+    88773,
+    30975,
+    60,
+    36828,
+    307,
+    3252,
+    33435,
+    266,
+    604,
+    2198,
+    33939,
+    22317,
+    85,
+    3252,
+    54465,
+    2198,
+    68,
+    3252,
+    33435,
+    4346,
+    8,
+    9787,
+    29325,
+    55086,
+    58640,
+    18347,
+    66582,
+    37591,
+    22317,
+    85,
+    3252,
+    267,
+    1134,
+    2198,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    18,
+    297,
+    56778,
+    11,
+    6430,
+    220,
+    16,
+    19,
+    297,
+    56778,
+    11,
+    21985,
+    18805,
+    323,
+    220,
+    15,
+    12,
+    16,
+    305,
+    88773,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    4074,
+    2198,
+    68,
+    3252,
+    20743,
+    220,
+    16,
+    18,
+    297,
+    56778,
+    11,
+    6430,
+    220,
+    16,
+    19,
+    297,
+    56778,
+    11,
+    21985,
+    18805,
+    323,
+    220,
+    15,
+    12,
+    16,
+    305,
+    88773,
+    30975,
+    13989,
+    28503,
+    79,
+    6283,
+    277,
+    88,
+    62,
+    33939,
+    22317,
+    85,
+    3252,
+    1897,
+    45926,
+    69,
+    2198,
+    68,
+    3252,
+    1897,
+    31454,
+    55086,
+    323,
+    9861,
+    4346,
+    8,
+    9787,
+    29325,
+    55086,
+    30975,
+    1335,
+    30616,
+    66582,
+    2343,
+    58528,
+    44859,
+    2198,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    369,
+    1817,
+    6430,
+    323,
+    55086,
+    943,
+    7521,
+    25439,
+    3417,
+    13989,
+    151645
+  ],
+  "stop_reason": null,
+  "raw_json_valid": true,
+  "compact_schema_valid": true,
+  "full_valid": false,
+  "canonical_pass": false,
+  "review_required": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "r3_raw_output_tokens": 408,
+  "length_check_basis": "r3_minified_output_tokens",
+  "compact_size_pass": true,
+  "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "decision": null
+  },
+  "canonical_errors": [],
+  "r3_minified_output_tokens": 408,
+  "full": {
+    "schema_version": "0.1.4",
+    "evidence_policy": "lexical_numeric_v1",
+    "source": {
+      "id": "pq_1096",
+      "text": "How many replicates for ribosome profiling and poly(A) tail-length profiling of Drosophila stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos?"
+    },
+    "readings": [
+      {
+        "id": "r1",
+        "label": "Reading r1",
+        "study": {
+          "request": {
+            "value": "sample_size",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "How many replicates",
+                "requested_occurrence": null,
+                "resolution": "resolved",
+                "candidates": [
+                  {
+                    "start": 0,
+                    "end": 19
+                  }
+                ],
+                "span": {
+                  "start": 0,
+                  "end": 19
+                }
+              }
+            ]
+          },
+          "organisms": [
+            {
+              "id": "drosophila",
+              "name": {
+                "value": "Drosophila",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "Drosophila",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 80,
+                        "end": 90
+                      }
+                    ],
+                    "span": {
+                      "start": 80,
+                      "end": 90
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "setting": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "study_type": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "factors": [],
+          "units": [],
+          "responses": [],
+          "assays": [],
+          "counts": [],
+          "population": null,
+          "stages": [
+            {
+              "id": "stage13",
+              "name": {
+                "value": "stage 13 oocytes",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "stage 13 oocytes",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 91,
+                        "end": 107
+                      }
+                    ],
+                    "span": {
+                      "start": 91,
+                      "end": 107
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "value": "sampling",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "stage 13 oocytes",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 91,
+                        "end": 107
+                      }
+                    ],
+                    "span": {
+                      "start": 91,
+                      "end": 107
+                    }
+                  }
+                ]
+              },
+              "after": [],
+              "participants": []
+            },
+            {
+              "id": "stage14",
+              "name": {
+                "value": "stage 14 oocytes",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "stage 14 oocytes",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 109,
+                        "end": 125
+                      }
+                    ],
+                    "span": {
+                      "start": 109,
+                      "end": 125
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "value": "sampling",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "stage 14 oocytes",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 109,
+                        "end": 125
+                      }
+                    ],
+                    "span": {
+                      "start": 109,
+                      "end": 125
+                    }
+                  }
+                ]
+              },
+              "after": [],
+              "participants": []
+            },
+            {
+              "id": "activated_eggs",
+              "name": {
+                "value": "activated eggs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "activated eggs",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 127,
+                        "end": 141
+                      }
+                    ],
+                    "span": {
+                      "start": 127,
+                      "end": 141
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "value": "sampling",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "activated eggs",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 127,
+                        "end": 141
+                      }
+                    ],
+                    "span": {
+                      "start": 127,
+                      "end": 141
+                    }
+                  }
+                ]
+              },
+              "after": [],
+              "participants": []
+            },
+            {
+              "id": "embryos",
+              "name": {
+                "value": "0-1 h embryos",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "0-1 h embryos",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 146,
+                        "end": 159
+                      }
+                    ],
+                    "span": {
+                      "start": 146,
+                      "end": 159
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "value": "sampling",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "0-1 h embryos",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 146,
+                        "end": 159
+                      }
+                    ],
+                    "span": {
+                      "start": 146,
+                      "end": 159
+                    }
+                  }
+                ]
+              },
+              "after": [],
+              "participants": []
+            }
+          ],
+          "analysis": {
+            "goals": [
+              {
+                "id": "riboprof",
+                "goal": {
+                  "value": "association",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "ribosome profiling",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 24,
+                          "end": 42
+                        }
+                      ],
+                      "span": {
+                        "start": 24,
+                        "end": 42
+                      }
+                    }
+                  ]
+                },
+                "terms": [
+                  {
+                    "factor": {
+                      "value": "stages",
+                      "status": "explicit",
+                      "evidence": [
+                        {
+                          "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+                          "requested_occurrence": null,
+                          "resolution": "resolved",
+                          "candidates": [
+                            {
+                              "start": 91,
+                              "end": 159
+                            }
+                          ],
+                          "span": {
+                            "start": 91,
+                            "end": 159
+                          }
+                        }
+                      ]
+                    },
+                    "role": {
+                      "value": "group",
+                      "status": "explicit",
+                      "evidence": [
+                        {
+                          "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+                          "requested_occurrence": null,
+                          "resolution": "resolved",
+                          "candidates": [
+                            {
+                              "start": 91,
+                              "end": 159
+                            }
+                          ],
+                          "span": {
+                            "start": 91,
+                            "end": 159
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "response": {
+                  "value": null,
+                  "status": "not_stated",
+                  "evidence": []
+                },
+                "comparison": {
+                  "value": null,
+                  "status": "not_stated",
+                  "evidence": []
+                }
+              },
+              {
+                "id": "polyatail",
+                "goal": {
+                  "value": "association",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "poly(A) tail-length profiling",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 47,
+                          "end": 76
+                        }
+                      ],
+                      "span": {
+                        "start": 47,
+                        "end": 76
+                      }
+                    }
+                  ]
+                },
+                "terms": [
+                  {
+                    "factor": {
+                      "value": "stages",
+                      "status": "explicit",
+                      "evidence": [
+                        {
+                          "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+                          "requested_occurrence": null,
+                          "resolution": "resolved",
+                          "candidates": [
+                            {
+                              "start": 91,
+                              "end": 159
+                            }
+                          ],
+                          "span": {
+                            "start": 91,
+                            "end": 159
+                          }
+                        }
+                      ]
+                    },
+                    "role": {
+                      "value": "group",
+                      "status": "explicit",
+                      "evidence": [
+                        {
+                          "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+                          "requested_occurrence": null,
+                          "resolution": "resolved",
+                          "candidates": [
+                            {
+                              "start": 91,
+                              "end": 159
+                            }
+                          ],
+                          "span": {
+                            "start": 91,
+                            "end": 159
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "response": {
+                  "value": null,
+                  "status": "not_stated",
+                  "evidence": []
+                },
+                "comparison": {
+                  "value": null,
+                  "status": "not_stated",
+                  "evidence": []
+                }
+              }
+            ],
+            "primary_goal": {
+              "value": "riboprof",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "ribosome profiling and poly(A) tail-length profiling",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 24,
+                      "end": 76
+                    }
+                  ],
+                  "span": {
+                    "start": 24,
+                    "end": 76
+                  }
+                }
+              ]
+            }
+          },
+          "power_inputs": [],
+          "constraints": [],
+          "missing": [
+            {
+              "path": "/counts",
+              "question": "How many replicates for each stage and profiling type?"
+            }
+          ],
+          "unsupported": []
+        }
+      }
+    ],
+    "ambiguities": [],
+    "normalizations": []
+  },
+  "validation": {
+    "schema_version": "0.1.4",
+    "valid": false,
+    "canonical_pass": false,
+    "evidence_resolved": true,
+    "values_resolved": true,
+    "review_required": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "reference",
+        "path": "/readings/0/study/analysis/goals/0/terms/0/factor",
+        "message": "Unknown or wrong-kind reference 'stages'; expected ['factors']."
+      },
+      {
+        "code": "reference",
+        "path": "/readings/0/study/analysis/goals/1/terms/0/factor",
+        "message": "Unknown or wrong-kind reference 'stages'; expected ['factors']."
+      }
+    ],
+    "review": [],
+    "evidence_spans": [
+      {
+        "path": "/readings/0/study/request/evidence/0",
+        "quote": "How many replicates",
+        "start": 0,
+        "end": 19
+      },
+      {
+        "path": "/readings/0/study/organisms/0/name/evidence/0",
+        "quote": "Drosophila",
+        "start": 80,
+        "end": 90
+      },
+      {
+        "path": "/readings/0/study/stages/0/name/evidence/0",
+        "quote": "stage 13 oocytes",
+        "start": 91,
+        "end": 107
+      },
+      {
+        "path": "/readings/0/study/stages/0/kind/evidence/0",
+        "quote": "stage 13 oocytes",
+        "start": 91,
+        "end": 107
+      },
+      {
+        "path": "/readings/0/study/stages/1/name/evidence/0",
+        "quote": "stage 14 oocytes",
+        "start": 109,
+        "end": 125
+      },
+      {
+        "path": "/readings/0/study/stages/1/kind/evidence/0",
+        "quote": "stage 14 oocytes",
+        "start": 109,
+        "end": 125
+      },
+      {
+        "path": "/readings/0/study/stages/2/name/evidence/0",
+        "quote": "activated eggs",
+        "start": 127,
+        "end": 141
+      },
+      {
+        "path": "/readings/0/study/stages/2/kind/evidence/0",
+        "quote": "activated eggs",
+        "start": 127,
+        "end": 141
+      },
+      {
+        "path": "/readings/0/study/stages/3/name/evidence/0",
+        "quote": "0-1 h embryos",
+        "start": 146,
+        "end": 159
+      },
+      {
+        "path": "/readings/0/study/stages/3/kind/evidence/0",
+        "quote": "0-1 h embryos",
+        "start": 146,
+        "end": 159
+      },
+      {
+        "path": "/readings/0/study/analysis/goals/0/goal/evidence/0",
+        "quote": "ribosome profiling",
+        "start": 24,
+        "end": 42
+      },
+      {
+        "path": "/readings/0/study/analysis/goals/0/terms/0/factor/evidence/0",
+        "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+        "start": 91,
+        "end": 159
+      },
+      {
+        "path": "/readings/0/study/analysis/goals/0/terms/0/role/evidence/0",
+        "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+        "start": 91,
+        "end": 159
+      },
+      {
+        "path": "/readings/0/study/analysis/goals/1/goal/evidence/0",
+        "quote": "poly(A) tail-length profiling",
+        "start": 47,
+        "end": 76
+      },
+      {
+        "path": "/readings/0/study/analysis/goals/1/terms/0/factor/evidence/0",
+        "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+        "start": 91,
+        "end": 159
+      },
+      {
+        "path": "/readings/0/study/analysis/goals/1/terms/0/role/evidence/0",
+        "quote": "stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos",
+        "start": 91,
+        "end": 159
+      },
+      {
+        "path": "/readings/0/study/analysis/primary_goal/evidence/0",
+        "quote": "ribosome profiling and poly(A) tail-length profiling",
+        "start": 24,
+        "end": 76
+      }
+    ],
+    "structural_checks_complete": true
+  },
+  "mechanically_valid": false
+}

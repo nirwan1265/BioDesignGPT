@@ -1,0 +1,957 @@
+{
+  "id": "pq_1142",
+  "split": "dev",
+  "evaluation_group": "main",
+  "source": {
+    "id": "pq_1142",
+    "text": "Ossabaw minipigs of two genotypes at a metabolic-syndrome risk locus, ischaemia/reperfusion with or without ischaemic preconditioning, randomised and blinded, infarct size as outcome. About how many pigs per group?"
+  },
+  "elapsed_seconds": 17.395872915163636,
+  "teacher_prompt_tokens": 1938,
+  "teacher_output_tokens": 365,
+  "output_token_ids": [
+    4913,
+    85,
+    3252,
+    15,
+    13,
+    16,
+    13,
+    19,
+    2198,
+    81,
+    66582,
+    307,
+    3252,
+    81,
+    16,
+    2198,
+    1502,
+    3252,
+    31899,
+    435,
+    16,
+    2198,
+    54965,
+    22317,
+    2035,
+    22317,
+    85,
+    3252,
+    13611,
+    2368,
+    2198,
+    68,
+    3252,
+    10494,
+    1246,
+    1657,
+    48810,
+    817,
+    1874,
+    7521,
+    51193,
+    75891,
+    66582,
+    307,
+    3252,
+    1065,
+    573,
+    14462,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    46,
+    778,
+    370,
+    672,
+    1308,
+    573,
+    14462,
+    30975,
+    28503,
+    69,
+    21161,
+    66582,
+    307,
+    3252,
+    4370,
+    4156,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    4370,
+    4156,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    4074,
+    287,
+    2198,
+    68,
+    3252,
+    19789,
+    4081,
+    21830,
+    58640,
+    42564,
+    66582,
+    68,
+    3252,
+    4370,
+    4156,
+    518,
+    264,
+    40761,
+    1331,
+    88,
+    303,
+    6648,
+    5214,
+    78157,
+    9207,
+    28503,
+    5481,
+    2771,
+    4470,
+    22317,
+    85,
+    3252,
+    1065,
+    573,
+    14462,
+    2198,
+    68,
+    3252,
+    46,
+    778,
+    370,
+    672,
+    1308,
+    573,
+    14462,
+    315,
+    1378,
+    4081,
+    21830,
+    9207,
+    36828,
+    307,
+    3252,
+    83,
+    34220,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    285,
+    6447,
+    21925,
+    10758,
+    712,
+    54565,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    391,
+    3440,
+    2198,
+    68,
+    3252,
+    285,
+    6447,
+    21925,
+    10758,
+    712,
+    54565,
+    448,
+    476,
+    2041,
+    374,
+    6447,
+    8111,
+    79438,
+    287,
+    58640,
+    391,
+    3440,
+    2346,
+    22317,
+    85,
+    3252,
+    1065,
+    573,
+    14462,
+    2198,
+    68,
+    3252,
+    285,
+    6447,
+    21925,
+    10758,
+    712,
+    54565,
+    448,
+    476,
+    2041,
+    374,
+    6447,
+    8111,
+    79438,
+    287,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    85,
+    3252,
+    1065,
+    573,
+    14462,
+    2198,
+    68,
+    3252,
+    285,
+    6447,
+    21925,
+    10758,
+    712,
+    54565,
+    448,
+    476,
+    2041,
+    374,
+    6447,
+    8111,
+    79438,
+    287,
+    30975,
+    28503,
+    25643,
+    66582,
+    307,
+    3252,
+    1065,
+    573,
+    14462,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    1065,
+    573,
+    14462,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    86703,
+    2198,
+    68,
+    3252,
+    46,
+    778,
+    370,
+    672,
+    1308,
+    573,
+    14462,
+    30975,
+    28503,
+    71000,
+    66582,
+    307,
+    3252,
+    13573,
+    277,
+    302,
+    2368,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    13573,
+    277,
+    302,
+    1379,
+    58640,
+    2660,
+    39312,
+    4470,
+    22317,
+    85,
+    3252,
+    1065,
+    573,
+    14462,
+    2198,
+    68,
+    3252,
+    13573,
+    277,
+    302,
+    1379,
+    438,
+    15274,
+    30975,
+    28503,
+    30616,
+    66582,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    15,
+    9612,
+    37819,
+    2198,
+    7841,
+    3252,
+    4340,
+    1657,
+    4081,
+    21830,
+    525,
+    7707,
+    7521,
+    36828,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    16,
+    14,
+    42564,
+    2198,
+    7841,
+    3252,
+    3838,
+    525,
+    279,
+    5866,
+    315,
+    374,
+    6447,
+    21925,
+    10758,
+    712,
+    54565,
+    6380,
+    7521,
+    36828,
+    2343,
+    58528,
+    44859,
+    14,
+    15,
+    14,
+    6045,
+    2198,
+    7841,
+    3252,
+    10494,
+    1246,
+    1657,
+    48810,
+    817,
+    1874,
+    7521,
+    25439,
+    3417,
+    13989,
+    151645
+  ],
+  "stop_reason": null,
+  "raw_json_valid": true,
+  "compact_schema_valid": true,
+  "full_valid": false,
+  "canonical_pass": false,
+  "review_required": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "r3_raw_output_tokens": 364,
+  "length_check_basis": "r3_minified_output_tokens",
+  "compact_size_pass": true,
+  "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "decision": null
+  },
+  "canonical_errors": [],
+  "r3_minified_output_tokens": 364,
+  "full": {
+    "schema_version": "0.1.4",
+    "evidence_policy": "lexical_numeric_v1",
+    "source": {
+      "id": "pq_1142",
+      "text": "Ossabaw minipigs of two genotypes at a metabolic-syndrome risk locus, ischaemia/reperfusion with or without ischaemic preconditioning, randomised and blinded, infarct size as outcome. About how many pigs per group?"
+    },
+    "readings": [
+      {
+        "id": "r1",
+        "label": "Reading r1",
+        "study": {
+          "request": {
+            "value": "sample_size",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "About how many pigs per group?",
+                "requested_occurrence": null,
+                "resolution": "resolved",
+                "candidates": [
+                  {
+                    "start": 184,
+                    "end": 214
+                  }
+                ],
+                "span": {
+                  "start": 184,
+                  "end": 214
+                }
+              }
+            ]
+          },
+          "organisms": [
+            {
+              "id": "minipigs",
+              "name": {
+                "value": "Ossabaw minipigs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "Ossabaw minipigs",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 0,
+                        "end": 16
+                      }
+                    ],
+                    "span": {
+                      "start": 0,
+                      "end": 16
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "setting": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "study_type": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "factors": [
+            {
+              "id": "genotype",
+              "name": {
+                "value": "genotype",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "genotype",
+                    "requested_occurrence": null,
+                    "resolution": "absent",
+                    "candidates": [],
+                    "span": null
+                  }
+                ]
+              },
+              "role": {
+                "value": "grouping",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two genotypes",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 20,
+                        "end": 33
+                      }
+                    ],
+                    "span": {
+                      "start": 20,
+                      "end": 33
+                    }
+                  }
+                ]
+              },
+              "scale": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "levels": [
+                {
+                  "value": "genotype at a metabolic-syndrome risk locus",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "genotype at a metabolic-syndrome risk locus",
+                      "requested_occurrence": null,
+                      "resolution": "absent",
+                      "candidates": [],
+                      "span": null
+                    }
+                  ]
+                }
+              ],
+              "levels_complete": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "n_levels": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "applied_to": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "within_unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "observed_on": {
+                "value": "minipigs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "Ossabaw minipigs of two genotypes",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 0,
+                        "end": 33
+                      }
+                    ],
+                    "span": {
+                      "start": 0,
+                      "end": 33
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "treatment",
+              "name": {
+                "value": "ischaemia/reperfusion",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "ischaemia/reperfusion",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 70,
+                        "end": 91
+                      }
+                    ],
+                    "span": {
+                      "start": 70,
+                      "end": 91
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": "applied",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "ischaemia/reperfusion with or without ischaemic preconditioning",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 70,
+                        "end": 133
+                      }
+                    ],
+                    "span": {
+                      "start": 70,
+                      "end": 133
+                    }
+                  }
+                ]
+              },
+              "scale": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "levels": [],
+              "levels_complete": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "n_levels": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "applied_to": {
+                "value": "minipigs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "ischaemia/reperfusion with or without ischaemic preconditioning",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 70,
+                        "end": 133
+                      }
+                    ],
+                    "span": {
+                      "start": 70,
+                      "end": 133
+                    }
+                  }
+                ]
+              },
+              "within_unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "observed_on": {
+                "value": "minipigs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "ischaemia/reperfusion with or without ischaemic preconditioning",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 70,
+                        "end": 133
+                      }
+                    ],
+                    "span": {
+                      "start": 70,
+                      "end": 133
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "units": [
+            {
+              "id": "minipigs",
+              "name": {
+                "value": "minipigs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "minipigs",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 8,
+                        "end": 16
+                      }
+                    ],
+                    "span": {
+                      "start": 8,
+                      "end": 16
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": "experimental",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "Ossabaw minipigs",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 0,
+                        "end": 16
+                      }
+                    ],
+                    "span": {
+                      "start": 0,
+                      "end": 16
+                    }
+                  }
+                ]
+              },
+              "organism": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "parent": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "responses": [
+            {
+              "id": "infarct_size",
+              "name": {
+                "value": "infarct size",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "infarct size",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 159,
+                        "end": 171
+                      }
+                    ],
+                    "span": {
+                      "start": 159,
+                      "end": 171
+                    }
+                  }
+                ]
+              },
+              "type": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "primary": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "measured_on": {
+                "value": "minipigs",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "infarct size as outcome",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 159,
+                        "end": 182
+                      }
+                    ],
+                    "span": {
+                      "start": 159,
+                      "end": 182
+                    }
+                  }
+                ]
+              },
+              "stage": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "assays": [],
+          "counts": [],
+          "population": null,
+          "stages": [],
+          "analysis": {
+            "goals": [],
+            "primary_goal": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          "power_inputs": [],
+          "constraints": [],
+          "missing": [
+            {
+              "path": "/factors/0/n_levels",
+              "question": "How many genotypes are compared?"
+            },
+            {
+              "path": "/factors/1/levels",
+              "question": "What are the levels of ischaemia/reperfusion treatment?"
+            },
+            {
+              "path": "/counts/0/amount",
+              "question": "About how many pigs per group?"
+            }
+          ],
+          "unsupported": []
+        }
+      }
+    ],
+    "ambiguities": [],
+    "normalizations": []
+  },
+  "validation": {
+    "schema_version": "0.1.4",
+    "valid": false,
+    "canonical_pass": false,
+    "evidence_resolved": false,
+    "values_resolved": true,
+    "review_required": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/readings/0/study/factors/0/name/evidence/0",
+        "message": "No exact quote at eligible lexical/numeric boundaries. No spelling/case repair is allowed."
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/readings/0/study/factors/0/levels/0/evidence/0",
+        "message": "No exact quote at eligible lexical/numeric boundaries. No spelling/case repair is allowed."
+      },
+      {
+        "code": "duplicate_entity_id",
+        "path": "/readings/0/study",
+        "message": "Entity IDs must be unique within one reading, across entity types."
+      },
+      {
+        "code": "missing_pointer",
+        "path": "/readings/0/study/missing/2",
+        "message": "Missing pointer must resolve within this study."
+      }
+    ],
+    "review": [],
+    "evidence_spans": [
+      {
+        "path": "/readings/0/study/request/evidence/0",
+        "quote": "About how many pigs per group?",
+        "start": 184,
+        "end": 214
+      },
+      {
+        "path": "/readings/0/study/organisms/0/name/evidence/0",
+        "quote": "Ossabaw minipigs",
+        "start": 0,
+        "end": 16
+      },
+      {
+        "path": "/readings/0/study/factors/0/role/evidence/0",
+        "quote": "two genotypes",
+        "start": 20,
+        "end": 33
+      },
+      {
+        "path": "/readings/0/study/factors/0/observed_on/evidence/0",
+        "quote": "Ossabaw minipigs of two genotypes",
+        "start": 0,
+        "end": 33
+      },
+      {
+        "path": "/readings/0/study/factors/1/name/evidence/0",
+        "quote": "ischaemia/reperfusion",
+        "start": 70,
+        "end": 91
+      },
+      {
+        "path": "/readings/0/study/factors/1/role/evidence/0",
+        "quote": "ischaemia/reperfusion with or without ischaemic preconditioning",
+        "start": 70,
+        "end": 133
+      },
+      {
+        "path": "/readings/0/study/factors/1/applied_to/evidence/0",
+        "quote": "ischaemia/reperfusion with or without ischaemic preconditioning",
+        "start": 70,
+        "end": 133
+      },
+      {
+        "path": "/readings/0/study/factors/1/observed_on/evidence/0",
+        "quote": "ischaemia/reperfusion with or without ischaemic preconditioning",
+        "start": 70,
+        "end": 133
+      },
+      {
+        "path": "/readings/0/study/units/0/name/evidence/0",
+        "quote": "minipigs",
+        "start": 8,
+        "end": 16
+      },
+      {
+        "path": "/readings/0/study/units/0/role/evidence/0",
+        "quote": "Ossabaw minipigs",
+        "start": 0,
+        "end": 16
+      },
+      {
+        "path": "/readings/0/study/responses/0/name/evidence/0",
+        "quote": "infarct size",
+        "start": 159,
+        "end": 171
+      },
+      {
+        "path": "/readings/0/study/responses/0/measured_on/evidence/0",
+        "quote": "infarct size as outcome",
+        "start": 159,
+        "end": 182
+      }
+    ],
+    "structural_checks_complete": true
+  },
+  "mechanically_valid": false
+}

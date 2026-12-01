@@ -1,0 +1,1549 @@
+{
+  "id": "pq_1086",
+  "split": "dev",
+  "evaluation_group": "main",
+  "source": {
+    "id": "pq_1086",
+    "text": "Rats bidirectionally selected for alcohol preference: two replicate high-drinking lines and two replicate low-drinking lines, whole-genome sequencing of 10 rats per line (5 male, 5 female). Is that enough to find selected loci?"
+  },
+  "elapsed_seconds": 24.818092768080533,
+  "teacher_prompt_tokens": 1935,
+  "teacher_output_tokens": 521,
+  "output_token_ids": [
+    4913,
+    85,
+    3252,
+    15,
+    13,
+    16,
+    13,
+    19,
+    2198,
+    81,
+    66582,
+    307,
+    3252,
+    81,
+    16,
+    2198,
+    1502,
+    3252,
+    31899,
+    435,
+    16,
+    2198,
+    54965,
+    22317,
+    2035,
+    22317,
+    85,
+    3252,
+    13611,
+    2368,
+    2198,
+    68,
+    3252,
+    3872,
+    429,
+    3322,
+    311,
+    1477,
+    4091,
+    1329,
+    72,
+    7521,
+    51193,
+    75891,
+    66582,
+    307,
+    3252,
+    62937,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    62937,
+    30975,
+    28503,
+    69,
+    21161,
+    66582,
+    307,
+    3252,
+    3612,
+    15736,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    3612,
+    15736,
+    21933,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    4074,
+    287,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    1550,
+    18643,
+    15736,
+    5128,
+    323,
+    1378,
+    45013,
+    3347,
+    18643,
+    15736,
+    5128,
+    58640,
+    42564,
+    66582,
+    68,
+    3252,
+    11892,
+    18643,
+    15736,
+    36509,
+    68,
+    3252,
+    10303,
+    18643,
+    15736,
+    9207,
+    28503,
+    5481,
+    2771,
+    4470,
+    22317,
+    85,
+    3252,
+    7969,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    1550,
+    18643,
+    15736,
+    5128,
+    323,
+    1378,
+    45013,
+    3347,
+    18643,
+    15736,
+    5128,
+    30975,
+    28503,
+    25643,
+    66582,
+    307,
+    3252,
+    7969,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    7969,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    1056,
+    424,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    1550,
+    18643,
+    15736,
+    5128,
+    323,
+    1378,
+    45013,
+    3347,
+    18643,
+    15736,
+    5128,
+    9207,
+    36828,
+    307,
+    3252,
+    62937,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    62937,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    86703,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    31410,
+    817,
+    1555,
+    58640,
+    3765,
+    22317,
+    85,
+    3252,
+    7969,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    31410,
+    817,
+    1555,
+    9207,
+    36828,
+    307,
+    3252,
+    11553,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    11553,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    5481,
+    8768,
+    2198,
+    68,
+    3252,
+    20,
+    8593,
+    11,
+    220,
+    20,
+    8778,
+    58640,
+    3765,
+    22317,
+    85,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    20,
+    8593,
+    11,
+    220,
+    20,
+    8778,
+    30975,
+    28503,
+    44859,
+    66582,
+    307,
+    3252,
+    1056,
+    1288,
+    1690,
+    2198,
+    15314,
+    22317,
+    85,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    58640,
+    6045,
+    22317,
+    68,
+    3252,
+    19789,
+    58640,
+    4186,
+    22317,
+    85,
+    3252,
+    712,
+    6288,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    1550,
+    18643,
+    15736,
+    5128,
+    323,
+    1378,
+    45013,
+    3347,
+    18643,
+    15736,
+    5128,
+    58640,
+    3843,
+    22317,
+    85,
+    3252,
+    7969,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    58640,
+    712,
+    66582,
+    85,
+    3252,
+    3612,
+    15736,
+    2198,
+    68,
+    3252,
+    19789,
+    45013,
+    1550,
+    18643,
+    15736,
+    5128,
+    323,
+    1378,
+    45013,
+    3347,
+    18643,
+    15736,
+    5128,
+    9207,
+    60,
+    36828,
+    307,
+    3252,
+    62937,
+    5678,
+    6528,
+    2198,
+    15314,
+    22317,
+    85,
+    3252,
+    25643,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    31410,
+    817,
+    1555,
+    58640,
+    6045,
+    22317,
+    68,
+    3252,
+    16,
+    15,
+    58640,
+    4186,
+    22317,
+    85,
+    3252,
+    712,
+    14832,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    31410,
+    817,
+    1555,
+    58640,
+    3843,
+    22317,
+    85,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    31410,
+    58640,
+    712,
+    66582,
+    85,
+    3252,
+    7969,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    31410,
+    817,
+    1555,
+    9207,
+    60,
+    36828,
+    307,
+    3252,
+    11553,
+    3180,
+    2198,
+    15314,
+    22317,
+    85,
+    3252,
+    25643,
+    2198,
+    68,
+    3252,
+    20,
+    8593,
+    11,
+    220,
+    20,
+    8778,
+    58640,
+    6045,
+    22317,
+    68,
+    3252,
+    20,
+    58640,
+    4186,
+    22317,
+    85,
+    3252,
+    712,
+    14832,
+    2198,
+    68,
+    3252,
+    20,
+    8593,
+    11,
+    220,
+    20,
+    8778,
+    58640,
+    3843,
+    22317,
+    85,
+    3252,
+    11553,
+    2198,
+    68,
+    3252,
+    20,
+    8593,
+    11,
+    220,
+    20,
+    8778,
+    58640,
+    712,
+    66582,
+    85,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    20,
+    8593,
+    11,
+    220,
+    20,
+    8778,
+    9207,
+    13989,
+    28503,
+    30616,
+    66582,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    15,
+    9612,
+    37819,
+    2198,
+    7841,
+    3252,
+    4340,
+    1657,
+    16163,
+    21933,
+    5866,
+    7521,
+    36828,
+    2343,
+    58528,
+    44859,
+    14,
+    17,
+    2687,
+    2417,
+    2198,
+    7841,
+    3252,
+    19439,
+    1760,
+    817,
+    1128,
+    7521,
+    25439,
+    3417,
+    13989,
+    151645
+  ],
+  "stop_reason": null,
+  "raw_json_valid": true,
+  "compact_schema_valid": true,
+  "full_valid": false,
+  "canonical_pass": false,
+  "review_required": true,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "r3_raw_output_tokens": 519,
+  "length_check_basis": "r3_minified_output_tokens",
+  "compact_size_pass": true,
+  "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "decision": null
+  },
+  "canonical_errors": [],
+  "r3_minified_output_tokens": 519,
+  "full": {
+    "schema_version": "0.1.4",
+    "evidence_policy": "lexical_numeric_v1",
+    "source": {
+      "id": "pq_1086",
+      "text": "Rats bidirectionally selected for alcohol preference: two replicate high-drinking lines and two replicate low-drinking lines, whole-genome sequencing of 10 rats per line (5 male, 5 female). Is that enough to find selected loci?"
+    },
+    "readings": [
+      {
+        "id": "r1",
+        "label": "Reading r1",
+        "study": {
+          "request": {
+            "value": "sample_size",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "Is that enough to find selected loci?",
+                "requested_occurrence": null,
+                "resolution": "resolved",
+                "candidates": [
+                  {
+                    "start": 190,
+                    "end": 227
+                  }
+                ],
+                "span": {
+                  "start": 190,
+                  "end": 227
+                }
+              }
+            ]
+          },
+          "organisms": [
+            {
+              "id": "rats",
+              "name": {
+                "value": "rats",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "rats",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 156,
+                        "end": 160
+                      }
+                    ],
+                    "span": {
+                      "start": 156,
+                      "end": 160
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "setting": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "study_type": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "factors": [
+            {
+              "id": "drinking",
+              "name": {
+                "value": "drinking preference",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "drinking preference",
+                    "requested_occurrence": null,
+                    "resolution": "absent",
+                    "candidates": [],
+                    "span": null
+                  }
+                ]
+              },
+              "role": {
+                "value": "grouping",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 124
+                      }
+                    ],
+                    "span": {
+                      "start": 54,
+                      "end": 124
+                    }
+                  }
+                ]
+              },
+              "scale": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "levels": [
+                {
+                  "value": "high-drinking",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "high-drinking",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 68,
+                          "end": 81
+                        }
+                      ],
+                      "span": {
+                        "start": 68,
+                        "end": 81
+                      }
+                    }
+                  ]
+                },
+                {
+                  "value": "low-drinking",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "low-drinking",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 106,
+                          "end": 118
+                        }
+                      ],
+                      "span": {
+                        "start": 106,
+                        "end": 118
+                      }
+                    }
+                  ]
+                }
+              ],
+              "levels_complete": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "n_levels": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "applied_to": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "within_unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "observed_on": {
+                "value": "lines",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 124
+                      }
+                    ],
+                    "span": {
+                      "start": 54,
+                      "end": 124
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "units": [
+            {
+              "id": "lines",
+              "name": {
+                "value": "lines",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "lines",
+                    "requested_occurrence": null,
+                    "resolution": "ambiguous",
+                    "candidates": [
+                      {
+                        "start": 82,
+                        "end": 87
+                      },
+                      {
+                        "start": 119,
+                        "end": 124
+                      }
+                    ],
+                    "span": null
+                  }
+                ]
+              },
+              "role": {
+                "value": "lineage",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 124
+                      }
+                    ],
+                    "span": {
+                      "start": 54,
+                      "end": 124
+                    }
+                  }
+                ]
+              },
+              "organism": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "parent": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            },
+            {
+              "id": "rats",
+              "name": {
+                "value": "rats",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "rats",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 156,
+                        "end": 160
+                      }
+                    ],
+                    "span": {
+                      "start": 156,
+                      "end": 160
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": "experimental",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "10 rats per line",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 153,
+                        "end": 169
+                      }
+                    ],
+                    "span": {
+                      "start": 153,
+                      "end": 169
+                    }
+                  }
+                ]
+              },
+              "organism": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "parent": {
+                "value": "lines",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "10 rats per line",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 153,
+                        "end": 169
+                      }
+                    ],
+                    "span": {
+                      "start": 153,
+                      "end": 169
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sex",
+              "name": {
+                "value": "sex",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "sex",
+                    "requested_occurrence": null,
+                    "resolution": "absent",
+                    "candidates": [],
+                    "span": null
+                  }
+                ]
+              },
+              "role": {
+                "value": "observation",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "5 male, 5 female",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 171,
+                        "end": 187
+                      }
+                    ],
+                    "span": {
+                      "start": 171,
+                      "end": 187
+                    }
+                  }
+                ]
+              },
+              "organism": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "parent": {
+                "value": "rats",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "5 male, 5 female",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 171,
+                        "end": 187
+                      }
+                    ],
+                    "span": {
+                      "start": 171,
+                      "end": 187
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "responses": [],
+          "assays": [],
+          "counts": [
+            {
+              "id": "line_reps",
+              "kind": {
+                "value": "replicates",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two replicate",
+                    "requested_occurrence": null,
+                    "resolution": "ambiguous",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 67
+                      },
+                      {
+                        "start": 92,
+                        "end": 105
+                      }
+                    ],
+                    "span": null
+                  }
+                ]
+              },
+              "amount": {
+                "value": null,
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two",
+                    "requested_occurrence": null,
+                    "resolution": "ambiguous",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 57
+                      },
+                      {
+                        "start": 92,
+                        "end": 95
+                      }
+                    ],
+                    "span": null
+                  }
+                ]
+              },
+              "scope": {
+                "value": "per_group",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 124
+                      }
+                    ],
+                    "span": {
+                      "start": 54,
+                      "end": 124
+                    }
+                  }
+                ]
+              },
+              "unit": {
+                "value": "lines",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "two replicate",
+                    "requested_occurrence": null,
+                    "resolution": "ambiguous",
+                    "candidates": [
+                      {
+                        "start": 54,
+                        "end": 67
+                      },
+                      {
+                        "start": 92,
+                        "end": 105
+                      }
+                    ],
+                    "span": null
+                  }
+                ]
+              },
+              "per": [
+                {
+                  "value": "drinking",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 54,
+                          "end": 124
+                        }
+                      ],
+                      "span": {
+                        "start": 54,
+                        "end": 124
+                      }
+                    }
+                  ]
+                }
+              ],
+              "stage": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "at_levels": []
+            },
+            {
+              "id": "rats_per_line",
+              "kind": {
+                "value": "units",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "10 rats per line",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 153,
+                        "end": 169
+                      }
+                    ],
+                    "span": {
+                      "start": 153,
+                      "end": 169
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "value": 10,
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "10",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 153,
+                        "end": 155
+                      }
+                    ],
+                    "span": {
+                      "start": 153,
+                      "end": 155
+                    }
+                  }
+                ]
+              },
+              "scope": {
+                "value": "per_unit",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "10 rats per line",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 153,
+                        "end": 169
+                      }
+                    ],
+                    "span": {
+                      "start": 153,
+                      "end": 169
+                    }
+                  }
+                ]
+              },
+              "unit": {
+                "value": "rats",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "10 rats",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 153,
+                        "end": 160
+                      }
+                    ],
+                    "span": {
+                      "start": 153,
+                      "end": 160
+                    }
+                  }
+                ]
+              },
+              "per": [
+                {
+                  "value": "lines",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "10 rats per line",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 153,
+                          "end": 169
+                        }
+                      ],
+                      "span": {
+                        "start": 153,
+                        "end": 169
+                      }
+                    }
+                  ]
+                }
+              ],
+              "stage": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "at_levels": []
+            },
+            {
+              "id": "sex_count",
+              "kind": {
+                "value": "units",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "5 male, 5 female",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 171,
+                        "end": 187
+                      }
+                    ],
+                    "span": {
+                      "start": 171,
+                      "end": 187
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "value": null,
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "5",
+                    "requested_occurrence": null,
+                    "resolution": "ambiguous",
+                    "candidates": [
+                      {
+                        "start": 171,
+                        "end": 172
+                      },
+                      {
+                        "start": 179,
+                        "end": 180
+                      }
+                    ],
+                    "span": null
+                  }
+                ]
+              },
+              "scope": {
+                "value": "per_unit",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "5 male, 5 female",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 171,
+                        "end": 187
+                      }
+                    ],
+                    "span": {
+                      "start": 171,
+                      "end": 187
+                    }
+                  }
+                ]
+              },
+              "unit": {
+                "value": "sex",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "5 male, 5 female",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 171,
+                        "end": 187
+                      }
+                    ],
+                    "span": {
+                      "start": 171,
+                      "end": 187
+                    }
+                  }
+                ]
+              },
+              "per": [
+                {
+                  "value": "rats",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "5 male, 5 female",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 171,
+                          "end": 187
+                        }
+                      ],
+                      "span": {
+                        "start": 171,
+                        "end": 187
+                      }
+                    }
+                  ]
+                }
+              ],
+              "stage": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "at_levels": []
+            }
+          ],
+          "population": null,
+          "stages": [],
+          "analysis": {
+            "goals": [],
+            "primary_goal": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          "power_inputs": [],
+          "constraints": [],
+          "missing": [
+            {
+              "path": "/factors/0/n_levels",
+              "question": "How many drinking preference levels?"
+            },
+            {
+              "path": "/counts/2/scope",
+              "question": "Sex count per what?"
+            }
+          ],
+          "unsupported": []
+        }
+      }
+    ],
+    "ambiguities": [],
+    "normalizations": []
+  },
+  "validation": {
+    "schema_version": "0.1.4",
+    "valid": false,
+    "canonical_pass": false,
+    "evidence_resolved": false,
+    "values_resolved": false,
+    "review_required": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/readings/0/study/factors/0/name/evidence/0",
+        "message": "No exact quote at eligible lexical/numeric boundaries. No spelling/case repair is allowed."
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/readings/0/study/units/2/name/evidence/0",
+        "message": "No exact quote at eligible lexical/numeric boundaries. No spelling/case repair is allowed."
+      },
+      {
+        "code": "duplicate_entity_id",
+        "path": "/readings/0/study",
+        "message": "Entity IDs must be unique within one reading, across entity types."
+      },
+      {
+        "code": "missing_not_empty",
+        "path": "/readings/0/study/missing/1",
+        "message": "Missing pointer targets an already supplied value."
+      }
+    ],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/readings/0/study/units/0/name/evidence/0",
+        "message": "All candidate spans retained; human resolution required before training or downstream use."
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/readings/0/study/counts/0/kind/evidence/0",
+        "message": "All candidate spans retained; human resolution required before training or downstream use."
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/readings/0/study/counts/0/amount/evidence/0",
+        "message": "All candidate spans retained; human resolution required before training or downstream use."
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/readings/0/study/counts/0/unit/evidence/0",
+        "message": "All candidate spans retained; human resolution required before training or downstream use."
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/readings/0/study/counts/2/amount/evidence/0",
+        "message": "All candidate spans retained; human resolution required before training or downstream use."
+      },
+      {
+        "code": "value_unresolved",
+        "path": "/readings/0/study/counts/0/amount",
+        "message": "Numeric value has not been derived; do not insert a default or train on this record."
+      },
+      {
+        "code": "value_unresolved",
+        "path": "/readings/0/study/counts/2/amount",
+        "message": "Numeric value has not been derived; do not insert a default or train on this record."
+      }
+    ],
+    "evidence_spans": [
+      {
+        "path": "/readings/0/study/request/evidence/0",
+        "quote": "Is that enough to find selected loci?",
+        "start": 190,
+        "end": 227
+      },
+      {
+        "path": "/readings/0/study/organisms/0/name/evidence/0",
+        "quote": "rats",
+        "start": 156,
+        "end": 160
+      },
+      {
+        "path": "/readings/0/study/factors/0/role/evidence/0",
+        "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+        "start": 54,
+        "end": 124
+      },
+      {
+        "path": "/readings/0/study/factors/0/levels/0/evidence/0",
+        "quote": "high-drinking",
+        "start": 68,
+        "end": 81
+      },
+      {
+        "path": "/readings/0/study/factors/0/levels/1/evidence/0",
+        "quote": "low-drinking",
+        "start": 106,
+        "end": 118
+      },
+      {
+        "path": "/readings/0/study/factors/0/observed_on/evidence/0",
+        "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+        "start": 54,
+        "end": 124
+      },
+      {
+        "path": "/readings/0/study/units/0/role/evidence/0",
+        "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+        "start": 54,
+        "end": 124
+      },
+      {
+        "path": "/readings/0/study/units/1/name/evidence/0",
+        "quote": "rats",
+        "start": 156,
+        "end": 160
+      },
+      {
+        "path": "/readings/0/study/units/1/role/evidence/0",
+        "quote": "10 rats per line",
+        "start": 153,
+        "end": 169
+      },
+      {
+        "path": "/readings/0/study/units/1/parent/evidence/0",
+        "quote": "10 rats per line",
+        "start": 153,
+        "end": 169
+      },
+      {
+        "path": "/readings/0/study/units/2/role/evidence/0",
+        "quote": "5 male, 5 female",
+        "start": 171,
+        "end": 187
+      },
+      {
+        "path": "/readings/0/study/units/2/parent/evidence/0",
+        "quote": "5 male, 5 female",
+        "start": 171,
+        "end": 187
+      },
+      {
+        "path": "/readings/0/study/counts/0/scope/evidence/0",
+        "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+        "start": 54,
+        "end": 124
+      },
+      {
+        "path": "/readings/0/study/counts/0/per/0/evidence/0",
+        "quote": "two replicate high-drinking lines and two replicate low-drinking lines",
+        "start": 54,
+        "end": 124
+      },
+      {
+        "path": "/readings/0/study/counts/1/kind/evidence/0",
+        "quote": "10 rats per line",
+        "start": 153,
+        "end": 169
+      },
+      {
+        "path": "/readings/0/study/counts/1/amount/evidence/0",
+        "quote": "10",
+        "start": 153,
+        "end": 155
+      },
+      {
+        "path": "/readings/0/study/counts/1/scope/evidence/0",
+        "quote": "10 rats per line",
+        "start": 153,
+        "end": 169
+      },
+      {
+        "path": "/readings/0/study/counts/1/unit/evidence/0",
+        "quote": "10 rats",
+        "start": 153,
+        "end": 160
+      },
+      {
+        "path": "/readings/0/study/counts/1/per/0/evidence/0",
+        "quote": "10 rats per line",
+        "start": 153,
+        "end": 169
+      },
+      {
+        "path": "/readings/0/study/counts/2/kind/evidence/0",
+        "quote": "5 male, 5 female",
+        "start": 171,
+        "end": 187
+      },
+      {
+        "path": "/readings/0/study/counts/2/scope/evidence/0",
+        "quote": "5 male, 5 female",
+        "start": 171,
+        "end": 187
+      },
+      {
+        "path": "/readings/0/study/counts/2/unit/evidence/0",
+        "quote": "5 male, 5 female",
+        "start": 171,
+        "end": 187
+      },
+      {
+        "path": "/readings/0/study/counts/2/per/0/evidence/0",
+        "quote": "5 male, 5 female",
+        "start": 171,
+        "end": 187
+      }
+    ],
+    "structural_checks_complete": true
+  },
+  "mechanically_valid": false
+}

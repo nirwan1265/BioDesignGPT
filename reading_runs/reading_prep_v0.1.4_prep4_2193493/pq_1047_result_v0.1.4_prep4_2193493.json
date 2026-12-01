@@ -1,0 +1,1187 @@
+{
+  "id": "pq_1047",
+  "split": "dev",
+  "evaluation_group": "main",
+  "source": {
+    "id": "pq_1047",
+    "text": "Stem rust GWAS on 594 wheat genetic resources: in each environment a resolvable incomplete block design with two complete replicates, naturally occurring Pgt inoculum. How many environments?"
+  },
+  "elapsed_seconds": 20.61944950837642,
+  "teacher_prompt_tokens": 1923,
+  "teacher_output_tokens": 432,
+  "output_token_ids": [
+    4913,
+    85,
+    3252,
+    15,
+    13,
+    16,
+    13,
+    19,
+    2198,
+    81,
+    66582,
+    307,
+    3252,
+    81,
+    16,
+    2198,
+    1502,
+    3252,
+    31899,
+    435,
+    16,
+    2198,
+    54965,
+    22317,
+    2035,
+    22317,
+    85,
+    3252,
+    34484,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    21737,
+    7521,
+    51193,
+    75891,
+    66582,
+    307,
+    3252,
+    86,
+    19963,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    86,
+    19963,
+    30975,
+    28503,
+    69,
+    21161,
+    66582,
+    307,
+    3252,
+    4370,
+    5298,
+    35569,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    4370,
+    5298,
+    4963,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    4074,
+    287,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    58640,
+    42564,
+    66582,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    9207,
+    13989,
+    28503,
+    25643,
+    66582,
+    307,
+    3252,
+    4370,
+    5298,
+    35569,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    4370,
+    5298,
+    4963,
+    58640,
+    5778,
+    22317,
+    85,
+    3252,
+    1056,
+    424,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    30975,
+    28503,
+    395,
+    942,
+    66582,
+    307,
+    3252,
+    70,
+    16123,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    62565,
+    1911,
+    58640,
+    13611,
+    14832,
+    22317,
+    85,
+    3252,
+    4370,
+    5298,
+    35569,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    58640,
+    20743,
+    22317,
+    85,
+    3252,
+    70,
+    16123,
+    35238,
+    2198,
+    68,
+    3252,
+    77,
+    71147,
+    30865,
+    393,
+    5178,
+    85918,
+    16496,
+    30975,
+    28503,
+    44859,
+    66582,
+    307,
+    3252,
+    4370,
+    5298,
+    35569,
+    3180,
+    2198,
+    15314,
+    22317,
+    85,
+    3252,
+    25643,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    58640,
+    6045,
+    22317,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    58640,
+    3843,
+    22317,
+    85,
+    3252,
+    4370,
+    5298,
+    35569,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    30975,
+    28503,
+    44441,
+    22317,
+    76,
+    1095,
+    22317,
+    85,
+    3252,
+    258,
+    20512,
+    16100,
+    4907,
+    53434,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    30975,
+    1335,
+    267,
+    1134,
+    66582,
+    307,
+    3252,
+    70,
+    16123,
+    35238,
+    2198,
+    606,
+    22317,
+    68,
+    3252,
+    77,
+    71147,
+    30865,
+    393,
+    5178,
+    85918,
+    16496,
+    58640,
+    15314,
+    22317,
+    85,
+    3252,
+    96959,
+    2198,
+    68,
+    3252,
+    77,
+    71147,
+    30865,
+    393,
+    5178,
+    85918,
+    16496,
+    58640,
+    91135,
+    66582,
+    85,
+    3252,
+    4370,
+    5298,
+    35569,
+    2198,
+    68,
+    3252,
+    20,
+    24,
+    19,
+    33053,
+    18929,
+    4963,
+    9207,
+    13989,
+    28503,
+    30616,
+    66582,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    15,
+    9612,
+    37819,
+    2198,
+    7841,
+    3252,
+    4340,
+    1657,
+    21737,
+    7521,
+    36828,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    15,
+    14,
+    42564,
+    2198,
+    7841,
+    3252,
+    23085,
+    18929,
+    4963,
+    525,
+    5230,
+    7521,
+    36828,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    15,
+    14,
+    42564,
+    27675,
+    2198,
+    7841,
+    3252,
+    11526,
+    678,
+    18929,
+    4963,
+    10007,
+    7521,
+    36828,
+    2343,
+    58528,
+    69,
+    21161,
+    14,
+    15,
+    14,
+    5481,
+    2771,
+    4470,
+    2198,
+    7841,
+    3252,
+    9967,
+    5298,
+    4963,
+    13166,
+    389,
+    1128,
+    7521,
+    36828,
+    2343,
+    58528,
+    395,
+    942,
+    14,
+    15,
+    14,
+    9995,
+    415,
+    973,
+    2198,
+    7841,
+    3252,
+    18327,
+    415,
+    973,
+    817,
+    4573,
+    7521,
+    36828,
+    2343,
+    58528,
+    395,
+    942,
+    14,
+    15,
+    14,
+    9995,
+    415,
+    973,
+    27675,
+    2198,
+    7841,
+    3252,
+    11526,
+    678,
+    28541,
+    973,
+    10007,
+    7521,
+    25439,
+    3417,
+    13989,
+    151645
+  ],
+  "stop_reason": null,
+  "raw_json_valid": true,
+  "compact_schema_valid": true,
+  "full_valid": false,
+  "canonical_pass": false,
+  "review_required": true,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "r3_raw_output_tokens": 431,
+  "length_check_basis": "r3_minified_output_tokens",
+  "compact_size_pass": true,
+  "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "decision": null
+  },
+  "canonical_errors": [],
+  "r3_minified_output_tokens": 431,
+  "full": {
+    "schema_version": "0.1.4",
+    "evidence_policy": "lexical_numeric_v1",
+    "source": {
+      "id": "pq_1047",
+      "text": "Stem rust GWAS on 594 wheat genetic resources: in each environment a resolvable incomplete block design with two complete replicates, naturally occurring Pgt inoculum. How many environments?"
+    },
+    "readings": [
+      {
+        "id": "r1",
+        "label": "Reading r1",
+        "study": {
+          "request": {
+            "value": "analysis",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "How many environments?",
+                "requested_occurrence": null,
+                "resolution": "resolved",
+                "candidates": [
+                  {
+                    "start": 168,
+                    "end": 190
+                  }
+                ],
+                "span": {
+                  "start": 168,
+                  "end": 190
+                }
+              }
+            ]
+          },
+          "organisms": [
+            {
+              "id": "wheat",
+              "name": {
+                "value": "wheat",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "wheat",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 22,
+                        "end": 27
+                      }
+                    ],
+                    "span": {
+                      "start": 22,
+                      "end": 27
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "setting": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "study_type": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "factors": [
+            {
+              "id": "genetic_resources",
+              "name": {
+                "value": "genetic resources",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 28,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 28,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": "grouping",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "594 wheat genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 18,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 18,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "scale": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "levels": [
+                {
+                  "value": "594 wheat genetic resources",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "594 wheat genetic resources",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 18,
+                          "end": 45
+                        }
+                      ],
+                      "span": {
+                        "start": 18,
+                        "end": 45
+                      }
+                    }
+                  ]
+                }
+              ],
+              "levels_complete": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "n_levels": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "applied_to": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "within_unit": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "observed_on": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "units": [
+            {
+              "id": "genetic_resources",
+              "name": {
+                "value": "genetic resources",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 28,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 28,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "role": {
+                "value": "lineage",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "594 wheat genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 18,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 18,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "organism": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "parent": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              }
+            }
+          ],
+          "responses": [],
+          "assays": [
+            {
+              "id": "gwas",
+              "name": {
+                "value": "GWAS",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "GWAS",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 10,
+                        "end": 14
+                      }
+                    ],
+                    "span": {
+                      "start": 10,
+                      "end": 14
+                    }
+                  }
+                ]
+              },
+              "sample_unit": {
+                "value": "genetic_resources",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "594 wheat genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 18,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 18,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "stage": {
+                "value": "gwas_stage",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "naturally occurring Pgt inoculum",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 134,
+                        "end": 166
+                      }
+                    ],
+                    "span": {
+                      "start": 134,
+                      "end": 166
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "counts": [
+            {
+              "id": "genetic_resources_count",
+              "kind": {
+                "value": "units",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "594 wheat genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 18,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 18,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "value": 594,
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "594",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 18,
+                        "end": 21
+                      }
+                    ],
+                    "span": {
+                      "start": 18,
+                      "end": 21
+                    }
+                  }
+                ]
+              },
+              "scope": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "unit": {
+                "value": "genetic_resources",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "594 wheat genetic resources",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 18,
+                        "end": 45
+                      }
+                    ],
+                    "span": {
+                      "start": 18,
+                      "end": 45
+                    }
+                  }
+                ]
+              },
+              "per": [],
+              "stage": {
+                "value": null,
+                "status": "not_stated",
+                "evidence": []
+              },
+              "at_levels": []
+            }
+          ],
+          "population": {
+            "mating": {
+              "value": "inbreeding_unspecified",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "594 wheat genetic resources",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 18,
+                      "end": 45
+                    }
+                  ],
+                  "span": {
+                    "start": 18,
+                    "end": 45
+                  }
+                }
+              ]
+            },
+            "starting_material": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "parents": [],
+            "n_founders": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "n_lines": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "generations": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "generation_basis": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "self_generations": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "backcross_generations": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "filial_generation": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "advancement": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          "stages": [
+            {
+              "id": "gwas_stage",
+              "name": {
+                "value": "naturally occurring Pgt inoculum",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "naturally occurring Pgt inoculum",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 134,
+                        "end": 166
+                      }
+                    ],
+                    "span": {
+                      "start": 134,
+                      "end": 166
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "value": "sampling",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "naturally occurring Pgt inoculum",
+                    "requested_occurrence": null,
+                    "resolution": "resolved",
+                    "candidates": [
+                      {
+                        "start": 134,
+                        "end": 166
+                      }
+                    ],
+                    "span": {
+                      "start": 134,
+                      "end": 166
+                    }
+                  }
+                ]
+              },
+              "after": [],
+              "participants": [
+                {
+                  "value": "genetic_resources",
+                  "status": "explicit",
+                  "evidence": [
+                    {
+                      "quote": "594 wheat genetic resources",
+                      "requested_occurrence": null,
+                      "resolution": "resolved",
+                      "candidates": [
+                        {
+                          "start": 18,
+                          "end": 45
+                        }
+                      ],
+                      "span": {
+                        "start": 18,
+                        "end": 45
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "analysis": {
+            "goals": [],
+            "primary_goal": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          "power_inputs": [],
+          "constraints": [],
+          "missing": [
+            {
+              "path": "/factors/0/n_levels",
+              "question": "How many environments?"
+            },
+            {
+              "path": "/factors/0/levels",
+              "question": "Which genetic resources are included?"
+            },
+            {
+              "path": "/factors/0/levels_complete",
+              "question": "Are all genetic resources listed?"
+            },
+            {
+              "path": "/factors/0/observed_on",
+              "question": "Genetic resources observed on what?"
+            },
+            {
+              "path": "/assays/0/replicates",
+              "question": "Replicates per environment?"
+            },
+            {
+              "path": "/assays/0/replicates_complete",
+              "question": "Are all replicates listed?"
+            }
+          ],
+          "unsupported": []
+        }
+      }
+    ],
+    "ambiguities": [],
+    "normalizations": []
+  },
+  "validation": {
+    "schema_version": "0.1.4",
+    "valid": false,
+    "canonical_pass": false,
+    "evidence_resolved": true,
+    "values_resolved": true,
+    "review_required": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "duplicate_entity_id",
+        "path": "/readings/0/study",
+        "message": "Entity IDs must be unique within one reading, across entity types."
+      },
+      {
+        "code": "missing_not_empty",
+        "path": "/readings/0/study/missing/1",
+        "message": "Missing pointer targets an already supplied value."
+      },
+      {
+        "code": "missing_pointer",
+        "path": "/readings/0/study/missing/4",
+        "message": "Missing pointer must resolve within this study."
+      },
+      {
+        "code": "missing_pointer",
+        "path": "/readings/0/study/missing/5",
+        "message": "Missing pointer must resolve within this study."
+      }
+    ],
+    "review": [
+      {
+        "code": "starting_material",
+        "path": "/readings/0/study/population",
+        "message": "Starting material is unstated; do not introduce an F1 cross."
+      },
+      {
+        "code": "mating_unresolved",
+        "path": "/readings/0/study/population",
+        "message": "Clarify the mating method before choosing a simulator."
+      }
+    ],
+    "evidence_spans": [
+      {
+        "path": "/readings/0/study/request/evidence/0",
+        "quote": "How many environments?",
+        "start": 168,
+        "end": 190
+      },
+      {
+        "path": "/readings/0/study/organisms/0/name/evidence/0",
+        "quote": "wheat",
+        "start": 22,
+        "end": 27
+      },
+      {
+        "path": "/readings/0/study/factors/0/name/evidence/0",
+        "quote": "genetic resources",
+        "start": 28,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/factors/0/role/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/factors/0/levels/0/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/units/0/name/evidence/0",
+        "quote": "genetic resources",
+        "start": 28,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/units/0/role/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/assays/0/name/evidence/0",
+        "quote": "GWAS",
+        "start": 10,
+        "end": 14
+      },
+      {
+        "path": "/readings/0/study/assays/0/sample_unit/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/assays/0/stage/evidence/0",
+        "quote": "naturally occurring Pgt inoculum",
+        "start": 134,
+        "end": 166
+      },
+      {
+        "path": "/readings/0/study/counts/0/kind/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/counts/0/amount/evidence/0",
+        "quote": "594",
+        "start": 18,
+        "end": 21
+      },
+      {
+        "path": "/readings/0/study/counts/0/unit/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/population/mating/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      },
+      {
+        "path": "/readings/0/study/stages/0/name/evidence/0",
+        "quote": "naturally occurring Pgt inoculum",
+        "start": 134,
+        "end": 166
+      },
+      {
+        "path": "/readings/0/study/stages/0/kind/evidence/0",
+        "quote": "naturally occurring Pgt inoculum",
+        "start": 134,
+        "end": 166
+      },
+      {
+        "path": "/readings/0/study/stages/0/participants/0/evidence/0",
+        "quote": "594 wheat genetic resources",
+        "start": 18,
+        "end": 45
+      }
+    ],
+    "structural_checks_complete": true
+  },
+  "mechanically_valid": false
+}
