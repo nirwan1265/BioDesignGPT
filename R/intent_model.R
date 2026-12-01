@@ -135,8 +135,11 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
   # factors (the vocabulary's name when it has one, else the model's word; levels when it copied them), and the
   # response it reads becomes the primary outcome when the rules found none; each is listed as read by the model
   if (!length(spec$factors)) {
+    # in a comparison (not association or prediction), a gene or line tagged as a marker is the compared factor
+    roles <- c("treatment", "dose", "modifier", "group", "time",
+               if ((g %||% "") %in% c("treatment_effect", "interaction", "trend", "survival", "time_course")) "marker")
     for (t in terms) {
-      if (!(t$role %||% "") %in% c("treatment", "dose", "modifier", "group", "time")) next
+      if (!(t$role %||% "") %in% roles) next
       w <- tolower(trimws(t$factor %||% "")); if (!nzchar(w)) next
       v <- .sf_find_all(tolower(paste(w, t$evidence %||% "")), "factor")
       nm <- if (length(v)) v[1] else w
