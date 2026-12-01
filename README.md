@@ -11,6 +11,88 @@
   <img src="docs/bio_suite.svg" alt="BioCore at the center, shared by four heads: Biodes designs the experiment, Simitall simulates the data, Bioana analyzes the results, Biopaint makes the figures" width="860">
 </p>
 
+## Current state (read this first, 2026-11-30)
+
+This section is a plain description of how Biodes works today, what is learned and what is hand-written, and
+where it fails. It is written so someone new to the project can judge it.
+
+### How a question becomes a design
+
+```
+question
+  |-- intent model (learned)   -> analysis goal, the factors in that goal with their roles, the response
+  |     Qwen2.5-1.5B + LoRA, fine-tuned here (intent/); served on Hugging Face (nirwan1265/biodes-intent)
+  |
+  |-- rule extractor (hand-written) -> organism, setting/system, study type, assays, factors and level counts,
+  |     units, replicates, blocks, locations, population/mating, power numbers ...
+  |     R/local_agent.R, R/general_extract.R + inst/agent/rules.tsv (about 6,100 rows: word lists and regex patterns)
+  |
+  `-- merge (R/intent_model.R .sf_apply_intent)
+        the model decides analysis.goals and the interaction factors; its goal terms must map to a factor the
+        rules found (by name, level, vocabulary) or they are noted; if the rules found no factors, the model's
+        factors and response are used; a word that is both a factor and inside the response is kept as two
+        readings (measured / applied) for the user to pick
+  -> StudySpec -> deterministic engine: design choice (design_catalog.json), randomized layout (agricolae),
+     analysis model, a-priori power (pwr), setup hazards, questions to ask -> study folder (study_spec.json,
+     field_layout.csv, sample_metadata_template.tsv) -> Simitall (simulate) -> Bioana (analyse)
+```
+
+### What is learned and what is hand-written
+
+| part | how it is made | where |
+|---|---|---|
+| analysis goal, goal factors and roles, response | fine-tuned model (intent model) | `intent/`, `R/intent_model.R` |
+| everything else read from text (organism, setting, factors, levels, unit, assays, counts, population) | hand-written word lists and regex patterns | `inst/agent/rules.tsv`, `R/local_agent.R`, `R/general_extract.R` |
+| design choice, layout, model, power, hazards | deterministic R code and registries | `R/designs.R`, `R/regression.R`, `inst/registry/` |
+| published practice (replicates, depth) | metadata of ~95,000 studies and ~32,600 methods sections | `data-raw/evidence/` |
+
+An older optional reader (Qwen2.5-32B + LoRA, sections below) can also fill stated facts; the app does not use it.
+
+### The intent model
+
+- Schema `intent/intent_schema.json`: `analysis_goal` (23 goals), `secondary_goals`, `evidence_status`,
+  `goal_terms` [factor, role, levels, evidence], `response`, `requested_comparison`, `missing`.
+- Data: questions derived from paper methods sections, labelled by a teacher (Qwen2.5-32B, schema-constrained,
+  two passes, checked by `intent/common.py check`), plus generated minimal pairs, rare goals and confusable
+  cue-word questions (`intent/generate_*.py`). Test sets are never used for training.
+- Student: Qwen2.5-1.5B-Instruct + LoRA (`llm/train_lora.py`). Round 3 (served): goal accuracy 98.8% on held-out
+  test questions, 93.3% on 30 hand-written questions (rules alone: 62.8% and 16.7%). Full tables in
+  [`intent/README.md`](intent/README.md).
+- It only reads the goal, the goal factors and the response. It does not read levels reliably, the
+  experimental unit, the setting, assays, counts, or crossing/selfing schemes.
+
+### Known failures (examples typed into the app)
+
+- "sorghum genotype inbreeding for 5 generations, the last generation checked for nitrogen efficiency": Biodes has
+  no builder for selfing/inbreeding schemes; the rules read "generation" as a 3-level treatment, and "nitrogen"
+  (from "nitrogen efficiency") as a 2-level factor. The model read the response correctly; the app now offers the
+  two readings of "nitrogen" but the scheme itself is not designed.
+- "female mice, knockout vs wild-type ... mated with a wild-type male": the rules add sex as a factor from "male".
+- Defaults that do not fit the organism (e.g. the experimental unit "one plant / pot" shown for a mouse study when
+  none is stated).
+- Many rows of `rules.tsv` were added to fix particular questions. They work for those wordings and fail for
+  others; adding more rows does not make Biodes understand new questions. This is the main limit of the project.
+
+### What would remove the dependence on rules
+
+1. Extend the model's output from the goal to the whole study: factors with levels and roles (applied, measured,
+   blocking, grouping), experimental unit, setting, assays, counts, and population/mating schemes (crosses,
+   selfing generations, sib mating), each with the words it came from.
+2. Build training data for that schema the same way as the intent data (paper questions + teacher labels +
+   generated contrastive questions), with hand-written test sets the teacher never sees.
+3. Let Biodes build designs from that structured output, and use the rules only to check it (a number must appear
+   in the text, a level must be named), not to read the question.
+4. Add the design builders that are missing (selfing/SSD schemes, crossing plans) as general functions driven by
+   that output, not by word lists.
+
+### The app
+
+[BioCore](https://github.com/nirwan1265/BioCore) (Shiny; live at nirwan1265.github.io/BioCore) runs Biodes,
+Simitall and Bioana. On the Design page: the design in one sentence, Biodes's questions with answer boxes
+(answers are added to the text and the study is designed again), the two readings when there are two, and an
+editable plan (every value with its source, range and explanation; changes go back to Biodes as fixes through
+`studyforge_ask(fix = ...)`). The Simulate page lets every simulation value be changed the same way.
+
 ## The suite
 
 One shared core, four heads. Each head reads the same StudySpec and cites the same rules, so the design, the simulation, the analysis and the figures can't contradict each other.
@@ -194,10 +276,10 @@ experiments. 43,933 were linked to their papers, the factor structure was recove
 conditions, replication, pooling and statistics were extracted from **32,606 open-access methods sections**. This
 layer supplies the published-practice tables above and the material for steps 3 and 4.
 
-### 2. Rules and vocabulary: one table, no hard-coded words
+### 2. Rules and vocabulary: one table of word lists and patterns
 
-Everything Biodes knows about words lives in [`inst/agent/rules.tsv`](inst/agent/rules.tsv): **4,030 rows** in 60
-categories, covering 235 organisms, 319 outcomes, assays, factors, units, settings, the named patterns the rule
+Everything the rule extractor knows about words lives in [`inst/agent/rules.tsv`](inst/agent/rules.tsv): **about 6,100 rows** today
+(4,030 when this section was first written) in about 60 categories, covering 235 organisms, 319 outcomes, assays, factors, units, settings, the named patterns the rule
 extractor uses, and the reader's vocabulary. R and Python read the same file; the statistics live in code.
 Rows can be proposed by anyone, including other AIs: `training/rules_tool.py` checks them and fires each one on
 ~48,600 labelled training prompts, and rows that disagree with the labels are rejected. The latest batch of 2,804

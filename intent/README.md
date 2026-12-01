@@ -213,7 +213,13 @@ survival, and in the app "testing a new gene for disease" → association. Round
 git fetch origin && git reset --hard origin/main
 JOB=$(sbatch --parsable intent/generate_r3.slurm)                    # confusable dev + train; r2 scored on v3
 RUN=r3 sbatch --dependency=afterok:$JOB intent/train_student.slurm   # 1.5B r3, scored on everything
+RUN=r3 sbatch intent/package.slurm                                    # pack r3 (merged weights + GGUF + prompt.json)
 ```
+
+What the model reads, and what it does not: the analysis goal, the factors in the goal (with roles and, when it
+copies them, levels) and the response. It does not read the experimental unit, the setting, assays, counts or
+crossing/selfing schemes; those still come from the rules (see the main README, "Current state"). Extending the
+schema to the whole study is the next step that would reduce the rules.
 
 Results (goal accuracy; 1.5B students; r2 scored with its own v2 prompt):
 
@@ -231,8 +237,9 @@ rarely copies levels like "low and high phosphorus". r3 is the served model (`bi
 
 ## Step 5: pack for CPU, publish, use in Biodes
 
-The 1.5B r2 student is the one served (7B r2 is a bit better on new wording, 87.5% vs 79% on hand-written v2,
-but takes several times longer per question on a CPU; it stays on the cluster as the reference).
+The 1.5B student is the one served: r2 first, now r3 (`nirwan1265/biodes-intent-1.5b-r3`, set by the Space variable
+`MODEL_REPO`). The 7B r2 is a bit better on some new wording but several times slower; it stays on the cluster as
+the reference.
 
 ```bash
 # once, on the LOGIN node: llama.cpp's converter
