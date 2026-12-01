@@ -63,10 +63,14 @@ An older optional reader (Qwen2.5-32B + LoRA, sections below) can also fill stat
 
 ### Known failures (examples typed into the app)
 
-- "sorghum genotype inbreeding for 5 generations, the last generation checked for nitrogen efficiency": Biodes has
-  no builder for selfing/inbreeding schemes; the rules read "generation" as a 3-level treatment, and "nitrogen"
-  (from "nitrogen efficiency") as a 2-level factor. The model read the response correctly; the app now offers the
-  two readings of "nitrogen" but the scheme itself is not designed.
+- "sorghum genotype inbreeding for 5 generations, the last generation checked for nitrogen efficiency": the rules read
+  "generation" as a 3-level treatment and "nitrogen" (from "nitrogen efficiency") as a 2-level factor, and they do
+  not write the selfing scheme into the plan (`population.mating = selfing`, `population.generations = 5`). The
+  breeding machinery already exists in Simitall: `simulate_breeding()` (F1, F2, backcross/NIL, selfing/RIL by single
+  seed descent, sib mating, DH, NAM, MAGIC; `self_generations`, `n_offspring`), `inst/suite/mating_schemes.tsv`
+  (maps `population.mating` to a scheme), `breeding_expectations()` and `summarize_breeding_population()`. What is
+  missing is Biodes reading the scheme from the question. The model read the response correctly; the app offers the
+  two readings of "nitrogen".
 - "female mice, knockout vs wild-type ... mated with a wild-type male": the rules add sex as a factor from "male".
 - Defaults that do not fit the organism (e.g. the experimental unit "one plant / pot" shown for a mouse study when
   none is stated).
@@ -82,8 +86,9 @@ An older optional reader (Qwen2.5-32B + LoRA, sections below) can also fill stat
    generated contrastive questions), with hand-written test sets the teacher never sees.
 3. Let Biodes build designs from that structured output, and use the rules only to check it (a number must appear
    in the text, a level must be named), not to read the question.
-4. Add the design builders that are missing (selfing/SSD schemes, crossing plans) as general functions driven by
-   that output, not by word lists.
+4. Write the population and mating scheme the model reads into `spec$population` (mating, generations, founders,
+   lines), so Simitall's existing `simulate_breeding()` and `mating_schemes.tsv` simulate it, and show the scheme
+   (with `breeding_expectations()`) in the app. No word lists.
 
 ### The app
 
