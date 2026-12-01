@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.1.4",
+  "preparation_version": "prep4",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection_rule": "Manual purposive selection from dev question text only, pinned before prompt preparation or generation. Choose six distinct source papers covering observational fertility grouping, incomplete-block GWAS, replicated selection lines, augmented mapping, developmental-stage profiling, and randomized genotype/intervention outcome study. Exclude every prep2/prep3 ID/paper and exact teaching-example text; manually screen structural near-twins of nested-housing independent-n, named descendants with unequal assay replication, crossed orchard/storage time, repeated animal sampling, matched farm pairs and dose-series designs. The new typed wells relationship example is also excluded. No labels, paper methods or protected splits read. Fresh means unused in whole-study preparation, not guaranteed unseen by the pretrained teacher or an independent test. Not random or representative; do not replace failures. Structural distinctness is a documented manual judgement, not a similarity guarantee.",
+  "excluded_prior": [
+    {
+      "id": "pq_0113",
+      "paper": "paper_0113",
+      "prompt_sha256": "5cafc95842adb2469468c1b1bc8db286c0962b2adb009e3ad60b653002582bcc"
+    },
+    {
+      "id": "pq_0358",
+      "paper": "paper_0358",
+      "prompt_sha256": "5448525e015ee9d8606b9ad5ef387384fd3d29992ffc45b0164ced05019148e6"
+    },
+    {
+      "id": "pq_0733",
+      "paper": "paper_0733",
+      "prompt_sha256": "14e568d7a6596f7992e780187c2f8abb36197d2f7717ebadfb6b18a2bad28512"
+    },
+    {
+      "id": "pq_0809",
+      "paper": "paper_0809",
+      "prompt_sha256": "81a87231f72f6f41c28aa430d62979ea0a9054ea106962b637e916faad88ca53"
+    },
+    {
+      "id": "pq_0066",
+      "paper": "paper_0066",
+      "prompt_sha256": "c482ea039d6e6ee3e249c77da1f52f2a51d368e87194e440d8ead2cfa90ab516"
+    },
+    {
+      "id": "pq_1486",
+      "paper": "paper_1486",
+      "prompt_sha256": "413587c66c949020cf71defb7f852487bdeb2f2ec770e573a9889ce52a5cd875"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pq_0849",
+      "split": "dev",
+      "paper": "paper_0849",
+      "evaluation_group": "main",
+      "prompt": "lncRNA-seq of the utero-vaginal junction from hens with long vs short duration of fertility after a single insemination, 7 hens per group.",
+      "prompt_sha256": "5f9f1c667c87ec30a4b0fbb804eea3526b093f937a3d565ad5a8465eb02a51b2",
+      "source_line": 180,
+      "source_line_sha256": "b86f5e6acbf739eddf876a1cebc046c0fcf43a6b0ee3296b548da62fbf7298e9",
+      "selection_reason": "Observational fertility-duration groups after insemination, one assay and explicit hens per group; no assigned diet/housing or descendants."
+    },
+    {
+      "id": "pq_1047",
+      "split": "dev",
+      "paper": "paper_1047",
+      "evaluation_group": "main",
+      "prompt": "Stem rust GWAS on 594 wheat genetic resources: in each environment a resolvable incomplete block design with two complete replicates, naturally occurring Pgt inoculum. How many environments?",
+      "prompt_sha256": "9e03abce92bc06dd09b55416ac656c1d76748e85389522fbb47537b3f4a8260a",
+      "source_line": 207,
+      "source_line_sha256": "5100a2ac42a7e53fc2da5328c7a206fe87f8f5cec2651210783db078b2374a3b",
+      "selection_reason": "GWAS with resolvable incomplete blocks and an unknown number of environments; no time-course or nested-housing independence question."
+    },
+    {
+      "id": "pq_1086",
+      "split": "dev",
+      "paper": "paper_1086",
+      "evaluation_group": "main",
+      "prompt": "Rats bidirectionally selected for alcohol preference: two replicate high-drinking lines and two replicate low-drinking lines, whole-genome sequencing of 10 rats per line (5 male, 5 female). Is that enough to find selected loci?",
+      "prompt_sha256": "8ac02b59213bade1e746c59ff4d477c1630d77d614928376c864fb9a85c30d17",
+      "source_line": 217,
+      "source_line_sha256": "3a324220555261094e1f5613138bc301e36ca50f5f32270f6890b00324a1e75b",
+      "selection_reason": "Bidirectional selection with replicate lines and sex-balanced genomic sampling; no named-descendant panel or unequal assay replication."
+    },
+    {
+      "id": "pq_1089",
+      "split": "dev",
+      "paper": "paper_1089",
+      "evaluation_group": "main",
+      "prompt": "For a chloride exclusion screen of a grapevine rootstock mapping population (rooted cuttings in pots, 50 mM NaCl, augmented design with repeated checks, leaf chloride), how many cuttings per genotype?",
+      "prompt_sha256": "df404739db564e31bb2d78f7885ff2563f161ff0d8c50c42e99d91e60d98f36b",
+      "source_line": 218,
+      "source_line_sha256": "31f9a636da21ea8f78b3337f2f081680cc554d3e11b6f1aeb9d0ca7986fab59f",
+      "selection_reason": "Augmented mapping-population screen with repeated checks and an unknown cutting count; not a crossed storage/time or descendant-assay design."
+    },
+    {
+      "id": "pq_1096",
+      "split": "dev",
+      "paper": "paper_1096",
+      "evaluation_group": "main",
+      "prompt": "How many replicates for ribosome profiling and poly(A) tail-length profiling of Drosophila stage 13 oocytes, stage 14 oocytes, activated eggs and 0-1 h embryos?",
+      "prompt_sha256": "446e61c45edf5f84dfa482826d41729794ca7eb657490b521fc8e73370c567ba",
+      "source_line": 221,
+      "source_line_sha256": "59e3b1eba3e438be61e65b1b33c9590200663e980eed34d359dd248b49f13044",
+      "selection_reason": "Developmental-stage ribosome/poly(A) profiling with unknown replication, including an embryo age interval; not repeated individual sampling or unequal assay counts."
+    },
+    {
+      "id": "pq_1142",
+      "split": "dev",
+      "paper": "paper_1142",
+      "evaluation_group": "main",
+      "prompt": "Ossabaw minipigs of two genotypes at a metabolic-syndrome risk locus, ischaemia/reperfusion with or without ischaemic preconditioning, randomised and blinded, infarct size as outcome. About how many pigs per group?",
+      "prompt_sha256": "9e3fdd87e03de903793b2c30b886d0fa1b1f87972d4c4e21004c8fd0cc232a67",
+      "source_line": 230,
+      "source_line_sha256": "479e88055eaaf174c4d7ddf01e16fae157e5ddd674034abbadb801e6075eb13e",
+      "selection_reason": "Genotype and preconditioning with randomisation/blinding, continuous infarct outcome and prospective animal-number request; not observational matched pairs or a dose series."
+    }
+  ]
+}

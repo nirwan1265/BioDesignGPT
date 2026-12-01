@@ -1,7 +1,7 @@
 # Study-reading 0.1.4: evidence resolution and complete mechanical diagnostics
 
-This is an implementation candidate for review, not a deployed reader or a
-validated teacher run. Canonical and compact 0.1.0–0.1.3 files, validators,
+This is the 0.1.4 contract pinned for prep4 preparation, not a deployed reader or
+a validated teacher run. Canonical and compact 0.1.0–0.1.3 files, validators,
 arithmetic modules, prompts and run outputs remain unchanged. No historical
 answer is upgraded or re-scored automatically.
 
@@ -22,6 +22,39 @@ is not permission to evaluate ranges/fractions or extend arithmetic rule v2.
 Whole malformed/unsupported expressions may be quoted but cannot silently yield
 a new quantity. Unsupported arithmetic with an omitted value remains pending.
 No biological vocabulary or model-tokenizer boundaries are used.
+
+## One numeric-boundary rule: arithmetic core versus surrounding text
+
+A quote may not cut a **numeric expression**: an optional ASCII sign, digits
+(including decimals, comma groups and exponents), a digit-to-digit range, ratio
+or fraction, and an optional `%` or whitespace-separated `percent` suffix.
+The numeric core is indivisible on both its left and right edges. A sign begins
+that core only at a lexical boundary; a hyphen beside a word is a connector,
+not a negative sign. Units and word connectors are outside this arithmetic core.
+The ordinary Unicode word-boundary rule still applies to adjoining letters.
+This is syntax, not a vocabulary of units or biological terms.
+
+| Source | Short quote | Eligible? | Reason / recommended evidence |
+|---|---|---|---|
+| `-10`, `+10`, `6.25`, `1,000`, `3e-2` | `10`, `10`, `25`, `000`, `2` respectively | No | Quote the whole signed/decimal/grouped/exponent expression |
+| `10% loss`, `10 % loss`, `10%loss`, `10 percent loss` | `10` | No | Percentage suffix belongs to the expression; quote `10%`, `10 %` or `10 percent` exactly |
+| `25°C`, `25 °C`, `25 C` | `25` | Yes | Unit symbol/separated unit is outside the numeric core; prefer `25°C` or the full exact quantity phrase |
+| `25C`, `C25`, `B73` | `25`, `73` | No | Cannot cut an alphanumeric word/identifier |
+| `1-2 weeks`, `1–2 weeks`, `1/2`, `1:2` | either endpoint | No | Digit-to-digit operator joins one expression; quote the full range/fraction/ratio, preferably with context |
+| `day-14`, `14-day`, `5-fold` | `14`, `5` | Yes | Word-to-number/number-to-word hyphen is a connector, not an arithmetic operator |
+| `day-14` | `-14` | No | Starts inside the word context; this is not evidence for negative fourteen |
+| `on day -14`, `at +25°C` | `14`, `25` | No | Separated sign is part of the numeric core; quote `-14` / `+25°C` |
+| `(14)`, `day 14`, `14 days` | `14` | Yes | Surrounding punctuation or whitespace separates the number |
+
+Teachers should **quote the whole numeric expression, e.g. `10%`, `1-2 weeks`**,
+preferably including units/context to avoid repetitions. Eligibility is only an
+evidence check: it does not parse units, compute a range, or authorize deriving a
+quantity from an unsupported expression. Arithmetic v2 remains unchanged.
+
+This preparation closes two attachment edges: `10` is also excluded from
+`10%loss`, where a word touches `%`, and `-14` cannot treat the word connector
+in `day-14` as a minus sign. The implementation candidate's manifest is refreshed
+for prep4; no 0.1.0–0.1.3 bytes or historical results change.
 
 Matches are ordered by start offset. In 0.1.4, `n` selects among **eligible**
 matches, not raw substring occurrences. An explicit `n=1` is accepted for one
@@ -119,6 +152,7 @@ accepted output. The CLI exits 2 for hard errors, 3 for unresolved evidence/valu
 review, and 0 for canonical_pass. `--strict` validation also exits 3 for other
 review flags. Exit 0 still requires semantic review and does not authorize a job.
 
-No decoder schema/profile, prompt tuning, fresh dev selection or prep4 SLURM job
-is included. Those require the reviewed contract and the predeclared stop rule in
-PILOT_PLAN.md. The six prep3 questions must not be used to tune another prompt.
+Prep4 preparation, its versioned decoder, six fresh dev questions and exact
+commands are in [pilot_prep4/README.md](pilot_prep4/README.md). The predeclared
+stop rule in PILOT_PLAN.md is unchanged. The six prep3 questions are excluded
+from prep4; no new inference or pilot has run.

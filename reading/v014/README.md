@@ -1,9 +1,10 @@
-# Reading 0.1.4 implementation candidate
+# Reading 0.1.4 offline tools
 
 Read [the annotation contract](../ANNOTATION.v0.1.4.md) for exact evidence,
 pending-record and eligibility meanings. These version-isolated tools leave
-older validators, model behavior and run results untouched. There is no 0.1.4
-teacher/decoder result, deployment or training run.
+older validators, model behavior and run results untouched. Prep4 scripts and the decoder profile are in [pilot_prep4](../pilot_prep4/README.md).
+There is no new teacher result, deployment or training run; the owner reported
+a successful local XGrammar shape check before preparation.
 
 | File | Purpose |
 |---|---|
@@ -15,7 +16,7 @@ teacher/decoder result, deployment or training run.
 | `../schemas/study_reading{,.compact}.v0.1.4.schema.json` | Canonical candidate metadata; model-facing shape changes only its version |
 | `../examples/v0.1.4/` | Synthetic invariants and relationship example, including deliberately invalid diagnostics |
 | `../tests/test_v014.py` | Boundary, provenance, round-trip, pending, typed-reference and preflight regression tests |
-| `../CONTRACT.v0.1.4.json` | Review-candidate hashes, including shared code dependencies |
+| `../CONTRACT.v0.1.4.json` | Prep4 contract hashes, including shared code dependencies |
 
 From the BioDesignGPT checkout, using the existing reading dependencies:
 
@@ -38,6 +39,5 @@ not a training-export command. Both require explicit files and never discover
 input data. CLI output is stdout; the caller must use new version/job-named files
 and exclusive creation if saving it.
 
-Local verification: all 199 reading tests passed (169 existing and 30 new).
-This verifies the software contract and regressions, not XGrammar/vLLM support
-for 0.1.4 or teacher semantic accuracy; those have not been measured.
+The preceding candidate passed 199 reading tests. See the prep4 README for
+the updated verification. Software tests do not establish teacher semantic accuracy.

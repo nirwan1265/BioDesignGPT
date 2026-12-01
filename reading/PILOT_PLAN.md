@@ -5,8 +5,8 @@
 Recorded before any prep4 question selection or generation. The owner accepted
 numeric-aware lexical evidence resolution, unresolved matches retained for review
 and excluded from training, strict relationship types, and full-error preflight
-for 0.1.4. The implementation is a review candidate; no prep4 job has been written
-or submitted. The 60-question pilot remains blocked.
+for 0.1.4. The implementation and [prep4 scripts](pilot_prep4/README.md) are now prepared
+and pinned; the job has not been submitted. The 60-question pilot remains blocked.
 
 Prep4 uses **six fresh dev questions**, one pass per question, without repair,
 retry, replacing failures or selecting a better completion. Freeze the reviewed
@@ -67,10 +67,11 @@ field accuracy AND full-study coverage so the smaller schema is not credited
 for silently omitting work. Stronger-teacher memory fit needs a measured smoke
 check; nominal weight size alone is insufficient.
 
-Current preference to investigate first: **the reduced first-stage reading**.
+Agreed first fallback to investigate: **the reduced first-stage reading**.
 The observed outputs expose graph/reference, unsupported-fact and size problems;
 a smaller task is a plausible structural change, not a demonstrated solution.
-Compare all three before selecting one. Agreement filtering alone is not a cure
+If prep4 misses the bar, investigate this option first while comparing the other
+two before bulk labelling. Agreement filtering alone is not a cure
 for systematic shared errors. The free 1.5B serving target remains unchanged.
 
 ## Recorded prep2/prep3 evidence

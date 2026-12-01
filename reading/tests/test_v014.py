@@ -252,7 +252,7 @@ class Version014Tests(unittest.TestCase):
 
     def test_new_contract_hashes_cover_code_and_shared_dependencies(self):
         manifest = read_json(ROOT / 'CONTRACT.v0.1.4.json')
-        self.assertEqual(manifest['state'], 'implementation_candidate')
+        self.assertEqual(manifest['state'], 'pinned_for_prep4_preparation')
         for name, digest in manifest['sha256'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest, name)
         for name in ('codec.py', 'validate.py', 'normalization_v2.py', 'v014/evidence_v014.py', 'v014/validate_v014.py'):

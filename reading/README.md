@@ -1,6 +1,8 @@
-# Study reading: 0.1.4 implementation candidate
+# Study reading: 0.1.4 / prep4 preparation
 
-**Current work:** [0.1.4 contract and offline tools](v014/README.md), with exact
+**Current run preparation:** [prep4 commands and files](pilot_prep4/README.md).
+Six fresh dev questions are pinned for one pass each; only the owner submits.
+The [0.1.4 contract and offline tools](v014/README.md) provide exact
 lexical/numeric evidence resolution, reviewable ambiguous matches, strict
 relationships and full-error preflight. Older contracts, validators and run
 outputs are unchanged. This candidate has no teacher/decoder run or deployment.
@@ -8,7 +10,7 @@ outputs are unchanged. This candidate has no teacher/decoder run or deployment.
 The [prep4 stop rule](PILOT_PLAN.md) is recorded before running: six fresh dev
 questions, at least 4/6 canonical passes AND 4/6 human semantic acceptances. If
 either threshold is missed, stop prompt tuning and compare the three substantive
-alternatives. Prep4 has not been selected or submitted; the 60-question pilot
+alternatives. Prep4 is prepared but has not been submitted; the 60-question pilot
 remains blocked. The [committed audit](audits/README.md) preserves prep2/prep3's
 original failed results without repairs or re-scoring.
 

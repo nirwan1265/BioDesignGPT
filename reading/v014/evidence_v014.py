@@ -8,7 +8,7 @@ POLICY = 'lexical_numeric_v1'
 # Percentages, signed/exponent numbers, numeric ranges, fractions and ratios
 # are not silently shortened to one of their digits or endpoints.
 NUMBER = r'[+-]?(?:\d+(?:,\d+)*(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?'
-ATOMS = re.compile(r'(?<![\w.])' + NUMBER + r'(?:\s*[-–—/:]\s*' + NUMBER + r')*(?:\s*(?:%|percent\b))?(?!\w)', re.I)
+ATOMS = re.compile(r'(?<![\w.])' + NUMBER + r'(?:\s*[-–—/:]\s*' + NUMBER + r')*(?:\s*%|(?!\w)(?:\s+percent\b)?)', re.I)
 
 
 def word_char(char):
@@ -32,6 +32,9 @@ def candidate_spans(text, quote):
     result = []
     for span in raw_spans(text, quote):
         a, b = span['start'], span['end']
+        # A connector beside a word is not evidence for a signed number.
+        if a and quote[0] in '+-' and word_char(text[a - 1]):
+            continue
         if a and word_char(quote[0]) and word_char(text[a - 1]):
             continue
         if b < len(text) and word_char(quote[-1]) and word_char(text[b]):

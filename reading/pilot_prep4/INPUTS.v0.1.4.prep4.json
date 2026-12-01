@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.4",
+  "preparation_version": "prep4",
+  "sha256": {
+    "DECODER.v0.1.4.xgrammar-r1.json": "4feb3daeafa446e06098f9e260b1fea7c488896170494307d0ef520e160695c6",
+    "pilot_prep4/PROMPT.v0.1.4.prep4.txt": "5f28e4e3b396ebd3b5227fbc4137fbf38baa1caa17f86c553425de91ff7bb496",
+    "pilot_prep4/decoder_profile_v014.py": "3cdc0649f9476bbf955a62d6d6e7ab8ae36faf2649bd47a8e89d4ba8be177290",
+    "pilot_prep4/dev_questions.v0.1.4.prep4.json": "756f6d63dda4bb4e0c60098cf4cec3c16665d4b5d96d12dedd685b382a2c4a32",
+    "pilot_prep4/dry_run_prep4.py": "fc992bc2914a241a4c4cad786aba5ee8f661656b11e89f09df1fb733a170f317",
+    "pilot_prep4/measure_tokens_prep4.py": "83a99de9ebbd5e0e0ce52c2ed10db19a0e1ce84583a355b7fed0ee3d13838ada",
+    "pilot_prep4/prepare.slurm": "cf13ba5a6ab3471e3247b8245b2d37d416912bdb75c686d6e17766c545bbf6ea",
+    "pilot_prep4/review_prep4.py": "901be2e04d6ffacb6bdbffac75e0a3e029f8a2fda1f2e821d3d1562630b08b00",
+    "pilot_prep4/schema_probes_prep4.py": "e0da0cfc1467e44c0eed3a224b1eb31ea48f6cfb83ee7efba6b3e3c8aa7498c7",
+    "pilot_prep4/support_prep4.py": "00ace9a54e5cdaab4e18cb16a6a5880f89a9f6f731808c3e5d3c0640e754a5b1",
+    "pilot_prep4/verify_selection.py": "167e4a611a9978dde89418d67fa9ff904d4de723914b625cfa89e34171b924d1",
+    "schemas/study_reading.decoder.v0.1.4.xgrammar-r1.schema.json": "ba3331c70f0c6bb170fcd8e0f643057553fd80b934fc75c2cdcd85646e3f939d"
+  }
+}
