@@ -1,0 +1,18 @@
+{
+  "repo": "nirwan1265/biodes-intent-1.5b-r3",
+  "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+  "files": {
+    "hf/tokenizer.json": {
+      "local": "hf_tokenizer.json",
+      "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+    },
+    "hf/tokenizer_config.json": {
+      "local": "hf_tokenizer_config.json",
+      "sha256": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952"
+    },
+    "prompt.json": {
+      "local": "prompt.json",
+      "sha256": "f111bb1b0e30cef87d3e9ca5b2e78e6239e9bffe32f6f8d1749020db9b513083"
+    }
+  }
+}

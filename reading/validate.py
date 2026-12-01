@@ -72,7 +72,8 @@ def evidence_span(text, evidence):
 
 def validate(document):
     """Return errors, review flags and resolved evidence. Valid is not semantic approval."""
-    report = {"schema_version": "0.1.0", "valid": False, "review_required": False,
+    version = document.get("schema_version") if isinstance(document, dict) else None
+    report = {"schema_version": version, "valid": False, "review_required": False,
               "errors": [], "review": [], "missing_fields": [], "evidence_spans": []}
 
     def error(code, path, message):
@@ -81,7 +82,8 @@ def validate(document):
     def review(code, path, message):
         report["review"].append({"code": code, "path": path, "message": message})
 
-    schema = read_json(SCHEMA_PATH)
+    schema_path = (SCHEMA_PATH.parent / "study_reading.v0.1.1.schema.json") if version == "0.1.1" else SCHEMA_PATH
+    schema = read_json(schema_path)
     Draft202012Validator.check_schema(schema)
     for issue in Draft202012Validator(schema).iter_errors(document):
         error("schema", pointer(issue.absolute_path), issue.message)
@@ -114,6 +116,18 @@ def validate(document):
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             if not math.isfinite(value):
                 error("nonfinite_number", path, "Number must be finite.")
+                continue
+            if version == "0.1.1":
+                from normalization import candidates, is_proportion
+                study = document["readings"][path_parts[1]]["study"]
+                options = candidates(text, fact["evidence"], is_proportion(study, path_parts[3:]))
+                matching = [c for c in options if c["value"] == Decimal(str(value))]
+                if options and not matching:
+                    error("number_not_supported", path, "Value does not match the cited arithmetic under this field's quantity/proportion semantics.")
+                elif not options:
+                    review("number_not_verified", path, "Numeric expression is outside the frozen arithmetic grammar (for example filial notation).")
+                elif len(matching) != 1:
+                    review("number_ambiguous", path, "Cite the particular numeric expression supporting this value.")
                 continue
             # Only validate generic numeric literals in the cited spans, never scan
             # elsewhere in the question for a matching number or guess what it counts.
@@ -289,6 +303,12 @@ def validate(document):
         for j, _ in enumerate(s["unsupported"]):
             review("unsupported", base + f"/unsupported/{j}", "Retain this request; do not substitute a supported workflow.")
 
+    if version == "0.1.1":
+        from normalization import expected_records
+        expected = expected_records(document)
+        supplied = sorted(document["normalizations"], key=lambda n: n["path"])
+        if supplied != expected:
+            error("normalization_provenance", "/normalizations", "Derived normalization records must exactly match recomputed evidence, arithmetic, spans and target paths.")
     report["valid"] = not report["errors"]
     report["review_required"] = bool(report["review"])
     return report

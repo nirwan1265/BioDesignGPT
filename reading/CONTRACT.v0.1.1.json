@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.1",
+  "state": "frozen",
+  "sha256": {
+    "schemas/study_reading.v0.1.0.schema.json": "72e13c497dcc324284fb6f31131bee8f6d83cde3dfb57baa2f5fbb960746b296",
+    "schemas/study_reading.v0.1.1.schema.json": "d7cb9f747207ee42d58365d06351a5e31adffb5485b917f8b239334710d757fe",
+    "schemas/study_reading.compact.v0.1.1.schema.json": "7382952fcaa094652b0bc7bb4037633122c73a168cc8892b49a5ef0b819b64df",
+    "number_rules.v1.json": "0284f93ab1f111f5102bd471c2b3a945ee6058c772a256562d67decfa431a401",
+    "ANNOTATION.md": "93920b9057140d90115bb3806d8777500de876a9844d1aebe9b2b3fbd5f6ede9",
+    "ANNOTATION.v0.1.1.md": "a31130277465c933153c46dc6e7350a87c217905d1c8d475e01cd3966dd319c4"
+  }
+}

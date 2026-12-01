@@ -1,0 +1,9 @@
+example,question_chars,question_tokens,full_0_1_0_tokens,full_0_1_1_tokens,compact_tokens
+ambiguous_nitrogen,48,9,1310,1314,325
+mouse_knockout_mating,121,28,1314,1318,509
+nested_repeated_units,73,23,1099,1103,363
+nitrogen_efficiency,49,12,617,621,194
+nitrogen_rate,125,30,1026,1030,372
+sorghum_explicit_selfing,127,30,1202,1206,491
+sorghum_inbreeding,106,21,855,859,303
+unnamed_levels,41,8,574,623,145

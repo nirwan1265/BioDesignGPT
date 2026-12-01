@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1.1",
+  "run_id": "local_dOHwCWlC",
+  "tokenizer": {
+    "repo": "nirwan1265/biodes-intent-1.5b-r3",
+    "revision": "d2cd1b554afa39505534cae6150b556ffb532064",
+    "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+  },
+  "method": "Minified UTF-8 JSON, ensure_ascii=False, add_special_tokens=False; outputs only. Source is supplied by the caller for compact expansion.",
+  "prompt_proposal_tokens": 434,
+  "prompt_proposal_sha256": "cbfab4ccbfb845023e0f49cbd8e4e2746e6997bcc9fc276deb4ffc60591b8d54",
+  "fixture_sha256": {
+    "ambiguous_nitrogen": "f3acf230a5a4fa680ab3a1557e2689cb522280b7fd066ffd9eeff4b24842ce92",
+    "mouse_knockout_mating": "8207e8cc88ccaa78e8464a6b64ef2ea8b74e6f131ed99090d60c7d65fa250ac4",
+    "nested_repeated_units": "8a3f4106e5e63336483983116bddd57232e1740771cad4efb50689815e1885f6",
+    "nitrogen_efficiency": "a772baee54e89793efbba82f2b2fb02a15a512426a47c897274787f10eeb42d8",
+    "nitrogen_rate": "85bfff1f0175f2771b8aefaa67f6a942b18655ee79dfcb73db49a0f584814740",
+    "sorghum_explicit_selfing": "e9b50eda180d29ce0cb247b0cbc3a670304d5fbc28aa82de0e0f256235f33bca",
+    "sorghum_inbreeding": "cd46759bb23f3b5b22277bd1039f69f3e89d635baf3d95be747c6274baa570fa",
+    "unnamed_levels": "6d858fcd481558f6c43227c7e310bf75dc448a1a5558fcb0b9b08f279ddd11d4"
+  },
+  "rows": [
+    {
+      "example": "ambiguous_nitrogen",
+      "question_chars": 48,
+      "question_tokens": 9,
+      "full_0_1_0_tokens": 1310,
+      "full_0_1_1_tokens": 1314,
+      "compact_tokens": 325
+    },
+    {
+      "example": "mouse_knockout_mating",
+      "question_chars": 121,
+      "question_tokens": 28,
+      "full_0_1_0_tokens": 1314,
+      "full_0_1_1_tokens": 1318,
+      "compact_tokens": 509
+    },
+    {
+      "example": "nested_repeated_units",
+      "question_chars": 73,
+      "question_tokens": 23,
+      "full_0_1_0_tokens": 1099,
+      "full_0_1_1_tokens": 1103,
+      "compact_tokens": 363
+    },
+    {
+      "example": "nitrogen_efficiency",
+      "question_chars": 49,
+      "question_tokens": 12,
+      "full_0_1_0_tokens": 617,
+      "full_0_1_1_tokens": 621,
+      "compact_tokens": 194
+    },
+    {
+      "example": "nitrogen_rate",
+      "question_chars": 125,
+      "question_tokens": 30,
+      "full_0_1_0_tokens": 1026,
+      "full_0_1_1_tokens": 1030,
+      "compact_tokens": 372
+    },
+    {
+      "example": "sorghum_explicit_selfing",
+      "question_chars": 127,
+      "question_tokens": 30,
+      "full_0_1_0_tokens": 1202,
+      "full_0_1_1_tokens": 1206,
+      "compact_tokens": 491
+    },
+    {
+      "example": "sorghum_inbreeding",
+      "question_chars": 106,
+      "question_tokens": 21,
+      "full_0_1_0_tokens": 855,
+      "full_0_1_1_tokens": 859,
+      "compact_tokens": 303
+    },
+    {
+      "example": "unnamed_levels",
+      "question_chars": 41,
+      "question_tokens": 8,
+      "full_0_1_0_tokens": 574,
+      "full_0_1_1_tokens": 623,
+      "compact_tokens": 145
+    }
+  ]
+}
