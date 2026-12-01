@@ -14,10 +14,10 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 from codec import compact, expand
 from validate import read_json
-from decoder_profile import DECODER, PROFILE, derive, ordered
+from decoder_profile_r2 import DECODER, PROFILE, derive, ordered
 
 VERSION = "0.1.3"
-PREP = "prep1"
+PREP = "prep2"
 PROMPT = ROOT / "PROMPT_PROPOSAL.v0.1.3.txt"
 SCHEMA = ROOT / "schemas/study_reading.compact.v0.1.3.schema.json"
 SELECTION = ROOT / "pilot/dev_questions.v0.1.2.prep1.json"
@@ -121,7 +121,7 @@ def input_hashes():
     expected = read_json(PROFILE)
     if expected["policy"] != policy or expected["canonical_sha256"] != sha(SCHEMA) or expected["decoder_sha256"] != sha(DECODER):
         raise ValueError("Decoder profile/hash mismatch")
-    paths = [PROMPT, SCHEMA, SELECTION, TOKENIZER_MANIFEST, DECODER, PROFILE, HERE / "decoder_profile.py"]
+    paths = [PROMPT, SCHEMA, SELECTION, TOKENIZER_MANIFEST, DECODER, PROFILE, HERE / "decoder_profile.py", HERE / "decoder_profile_r2.py"]
     paths += [HERE / n for n in ("pilot_support_v013.py", "measure_pilot_tokens_v013.py", "schema_probes_v013.py", "dry_run_v013.py", "prepare.slurm")]
     paths += [ROOT / n for n in ("codec.py", "validate.py", "normalization.py", "normalization_v2.py")]
     for version in ("0.1.1", "0.1.2", "0.1.3"):

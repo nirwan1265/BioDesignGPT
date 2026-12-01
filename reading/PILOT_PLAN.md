@@ -3,7 +3,11 @@
 The owner accepted 0.1.2 and authorized preparation steps 1 and 2 only. After
 job 2174509 stopped at enforcement, the owner approved **0.1.3 / xgrammar-r1**:
 path/order fixes, provably equivalent union conversions, and mandatory hard
-post-generation rejection of duplicate alternatives. Current scripts and commands
+post-generation rejection of duplicate alternatives. The independent r1 check
+then found four escaped-path failures. The requested
+**xgrammar-r2** narrows generated missing-field paths to the documented ASCII
+character set while preserving canonical 0.1.3 and frozen r1. Have the reviewer
+rerun XGrammar locally before submitting another GPU job. Current scripts and commands
 are in [pilot_v013/](pilot_v013/README.md); historical `pilot/` files are unchanged.
 Local token measurement and software tests have run. The revised cluster check
 and two teacher answers still await submission. No 60-question pilot has
@@ -24,11 +28,14 @@ On the cluster, the proposed checks are:
 1. Record the installed vLLM 0.33 build, structured-output backend/version,
    tokenizer/model revision, schema hash and generation settings. Confirm the
    actual versions rather than relying on an environment name.
-2. Reproduce and hash-check the explicit xgrammar-r1 decoder projection, then
+2. Reproduce and hash-check the explicit xgrammar-r2 decoder projection, then
    compile it through `structured_outputs`, with no plain-generation fallback.
    Capture failures/warnings. Retain strict unions and `uniqueItems` in canonical
    validation. The 23 decoder unions are converted only after disjoint-type proof;
-   only alternatives uniqueness is deferred to a mandatory hard check.
+   only alternatives uniqueness is deferred to a mandatory hard check. Record the
+   decoder-only path narrowing separately: seven probes must pass, including
+   rejection of Unicode and four escaped-character paths that remain canonically
+   allowed. These are narrowing checks, not canonical enforcement.
 3. Test backend grammar acceptance/token masking with known valid and deliberately
    invalid fixture continuations: unknown keys in closed objects, wrong types,
    invalid enum values, malformed IDs (`pattern`), and each union branch. Use

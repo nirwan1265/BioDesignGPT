@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 from pilot_support_v013 import (VERSION, PREP, SCHEMA, SELECTION, SHOTS, TEACHER, artifact,
     chat_counts, count, dumps, fingerprint_tokenizer, input_hashes, load_tokenizer,
     messages, offline, p95, questions, run_directory, sha, versions, write_json, fixtures)
-from decoder_profile import DECODER, PROFILE
+from decoder_profile_r2 import DECODER, PROFILE
 from schema_probes_v013 import build_probes, check_probes, walk
 from validate import read_json, validate, _unique_object
 from codec import expand
@@ -162,7 +162,7 @@ def run(directory, run_id, report):
         "structured_outputs_config": {"backend": "xgrammar", "disable_any_whitespace": False}}
     report["engine_settings"] = engine_kwargs
     report["sampling_settings"] = {"temperature": 0.0, "max_tokens": 1536, "seed": 1265,
-                                    "structured_outputs": "versioned xgrammar-r1 decoder schema; canonical validation mandatory", "shots": list(SHOTS), "passes_per_question": 1}
+                                    "structured_outputs": "versioned xgrammar-r2 decoder schema; canonical validation mandatory", "shots": list(SHOTS), "passes_per_question": 1}
     schema = read_json(DECODER)
     feature_counts = {k: sum(k in node for _, node in walk(schema)) for k in ("oneOf", "anyOf", "$ref", "pattern", "uniqueItems")}
     probes = build_probes(schema)
@@ -184,6 +184,10 @@ def run(directory, run_id, report):
             backend.compile_grammar(StructuredOutputOptions.JSON, dumps(schema), stop_token_ids={tok.eos_token_id})
             enforcement["compile_passed"] = True
             enforcement["probes"] = check_probes(probes, lambda s, text: accept_complete(backend, s, text, tok.eos_token_id))
+            enforcement["probe_categories"] = {
+                category: {"total": sum(p["classification"] == category for p in enforcement["probes"]),
+                           "passed": sum(p["classification"] == category and p["passed"] for p in enforcement["probes"])}
+                for category in ("decoder_enforcement", "documented_decoder_narrowing")}
             enforcement["post_generation_checks"] = post_generation_checks(
                 r3_tok, lambda text: accept_complete(backend, schema, text, tok.eos_token_id))
             for probe in probes:

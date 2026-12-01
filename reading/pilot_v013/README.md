@@ -1,17 +1,21 @@
-# Reading 0.1.3: XGrammar r1 dry run
+# Reading 0.1.3: XGrammar r2 dry run
 
 This is the versioned response to the owner's report from job **2174509**:
 604/612 probes and 3/3 masks passed, but generation correctly did not start.
-The original `pilot/` and frozen 0.1.2 files are preserved. Use this folder for
-the next run. No 60-question pilot, training or deployment is started here.
+The subsequent r1 check passed 613/617 probes; four escaped-path probes failed.
+The original `pilot/`, frozen 0.1.2/0.1.3 contracts and r1 artifacts are preserved.
+Use this folder for the next run, after the independent local XGrammar check.
+No 60-question pilot, training or deployment is started here.
 
 ## What changed
 
 - Canonical compact/full **0.1.3** keep the previous facts and numeric rules.
   The slash-prefix path regex is now `^/[\s\S]*$`, covering complete paths and
   newline characters. Ambiguity `required` and `properties` orders match.
-- `decoder_profile.py` derives the separately versioned **xgrammar-r1** decoder
-  schema. All 23 `oneOf` unions become `anyOf` only after a disjoint-type proof.
+- Frozen `decoder_profile.py` supplies the r1 projection. New
+  `decoder_profile_r2.py` derives the separately versioned **xgrammar-r2** decoder
+  schema with a documented field-path narrowing (below). All 23 `oneOf` unions
+  become `anyOf` only after a disjoint-type proof.
   Overlapping branches block derivation, including integer versus number.
 - Only alternatives-array `uniqueItems` is deferred. It remains in both
   canonical schemas and is a mandatory **hard rejection** after generation.
@@ -19,32 +23,54 @@ the next run. No 60-question pilot, training or deployment is started here.
 - Witnesses, public few-shot examples and fixture probes use `properties` order.
   Canonical JSON can still have any key order. Raw generated answers are never
   reordered or cleaned up to pass validation.
-- Reports distinguish **617 decoder probes**, **3 mask probes**, and **2 mandatory
+- Reports distinguish **610 decoder-enforcement probes**, **7 documented path-narrowing
+  probes**, **3 mask probes**, and **2 mandatory
   post-generation counterexamples**. Duplicate acceptance is recorded with
   `decoder_enforced: false`, never counted as passing decoder enforcement.
   Both schema hashes, the profile hash and transformation audit are recorded.
 
-The decoder schema is deliberately less restrictive only for the one documented
-uniqueness check. All other unexpected unsupported features or probe failures
-still block generation. Canonical validity and human review remain authoritative.
+The decoder path pattern is `^/[A-Za-z0-9_~/.-]*$`. It covers current schema
+field names, array indices and JSON Pointer separators/escapes. Unicode,
+whitespace, backslashes and quotes are excluded from generated missing-field
+paths; question text and evidence quotes are unaffected. Canonical 0.1.3 retains
+`^/[\s\S]*$` unchanged. This is a documented narrowing, not equivalence.
+Canonical acceptance of escaped paths remains covered by unit tests. The seven
+path probes separately record `classification: documented_decoder_narrowing`
+and `canonical_expected: true`; five expect decoder rejection (Unicode and the
+four escaped paths). All seven must pass, but are not claimed as canonical
+enforcement. The post-generation uniqueness check remains mandatory.
 
-Local verification: **145 tests passed**, with no skips, and the SLURM script
-passes `bash -n`. Pinned-r3 token measurement also passed: 460 prompt tokens and
-89–509 compact tokens across the twelve fixtures. The exact report is
-[tokens_v0.1.3_prep1_local_DfabebkW.json](../reports/tokens_v0.1.3_prep1_local_DfabebkW.json).
-No vLLM inference, XGrammar runtime check or cluster job was run locally; the
-new decoder must pass the actual cluster gate before generating answers.
+Local verification: **153 tests passed**, with no skips; `bash -n prepare.slurm`
+also passed. Pinned-r3 measurement passed: 460 prompt tokens and 89–509 compact
+output tokens across all twelve fixtures. See
+[tokens_v0.1.3_prep2_local_hdqrp0eM.json](../reports/tokens_v0.1.3_prep2_local_hdqrp0eM.json).
+Token measurement remains mandatory on the cluster before decoder work. The tagged vLLM
+0.33.0 source helper returned `False` for the r2 decoder and `True` for canonical
+0.1.3 (which retains uniqueness). See the provenance and limitations in
+[backend_features_v0.1.3_prep2_local_hdqrp0eM.json](../reports/backend_features_v0.1.3_prep2_local_hdqrp0eM.json).
+Only the unchanged helper AST, its two helper functions and its constant were
+executed locally; neither installed vLLM nor XGrammar was run. The cluster script
+rechecks the installed helper and real grammar/masks before generation.
+
+**Before submitting a GPU job:** have the independent reviewer rerun XGrammar
+0.2.8 against `schemas/study_reading.decoder.v0.1.3.xgrammar-r2.schema.json` and
+`schema_probes_v013.build_probes()`. Preserve schema property order when
+serializing; do not sort keys. Expect 617/617 probes, including all twelve
+fixtures and the seven separately classified narrowing probes. A local result
+is still not a substitute for the vLLM mask and post-generation gates.
 
 | File | Purpose |
 |---|---|
 | `prepare.slurm` | One offline GPU job: measure tokens, check decoder and mandatory rejection paths, then conditionally generate two dev answers |
 | `measure_pilot_tokens_v013.py` | R3 hashes, prompt, actual chat framing, twelve upgraded fixtures and token-budget checks |
 | `pilot_support_v013.py` | Isolated 0.1.3 settings, immutable artifact names, contract/profile verification and fixture/message preparation |
+| `decoder_profile_r2.py` | R2 derivation with documented field-path narrowing; reuses frozen r1 union proof and ordering |
 | `decoder_profile.py` | Deterministic projection, union-disjointness proof, exact deferred-constraint allowlist and pre-generation key ordering |
 | `schema_probes_v013.py` | Witnesses in properties order; full-schema and feature-specific probes, including slash-path edge cases |
 | `dry_run_v013.py` | Actual vLLM 0.33/XGrammar checks, strict canonical post-validation and pending human review |
-| `../DECODER.v0.1.3.xgrammar-r1.json` | Both schema hashes plus the exact transformation/deferred-check policy |
+| `../DECODER.v0.1.3.xgrammar-r2.json` | Both schema hashes plus the transformation, deferral and narrowing policy; r1 retained unchanged |
 | `../CONTRACT.v0.1.3.json`, `../ANNOTATION.v0.1.3.md` | Frozen versioned contract and its annotation/acceptance rules |
+| `../tests/test_decoder_r2.py` | Narrowing, canonical acceptance, fixture compatibility and active-profile checks |
 | `../tests/test_v013.py` | Regression tests for the projection, ordering, compatibility and actual rejection pipeline |
 
 The two dev questions and R3 tokenizer manifest are reused read-only from
@@ -86,7 +112,7 @@ XGrammar version is recorded and its behavior is tested, not assumed.
 1. `tokens_...json`: `passed: true`, pinned tokenizer/config/template match, and
    the original token budgets pass. Every source/script/profile hash is checked
    again before decoder work. The teacher's native input budgets are also checked.
-2. `enforcement_...json`: `passed: true`, all 617 decoder probes and 3 mask probes
+2. `enforcement_...json`: `passed: true`, all 610 enforcement probes, 7 narrowing probes and 3 mask probes
    pass, both post-generation counterexamples have `post_generation_rejected:
    true`, and the **derived** decoder has no backend-declared unsupported feature.
    The canonical schema's unsupported uniqueness feature is reported separately;
@@ -109,9 +135,9 @@ projection would require another explicit version and review.
 Default outputs for a new job `JOBID`:
 
 ```text
-/gpfs_common/share01/maize/ntanduk/reading_runs/reading_prep_v0.1.3_prep1_JOBID/
-logs/reading-prep_v0.1.3_prep1_JOBID.out
-logs/reading-prep_v0.1.3_prep1_JOBID.err
+/gpfs_common/share01/maize/ntanduk/reading_runs/reading_prep_v0.1.3_prep2_JOBID/
+logs/reading-prep_v0.1.3_prep2_JOBID.out
+logs/reading-prep_v0.1.3_prep2_JOBID.err
 ```
 
 Copy the **whole run folder and both logs** back to the Mac, even for a failure.

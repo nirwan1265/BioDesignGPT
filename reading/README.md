@@ -3,7 +3,10 @@
 Use [pilot_v013/prepare.slurm](pilot_v013/prepare.slurm) for the current dry run;
 [pilot_v013/README.md](pilot_v013/README.md) has the exact commands. Version 0.1.3
 fixes decoder path matching and witness ordering and adds an explicit XGrammar
-projection. Duplicate alternatives remain a canonical validation error; only
+projection. The current **xgrammar-r2** decoder narrows only generated missing-field
+paths to the documented ASCII character set; canonical 0.1.3 and r1 are unchanged.
+Have the reviewer rerun the local decoder check before a GPU job. Duplicate
+alternatives remain a canonical validation error; only
 that check is deferred until after generation. Historical 0.1.2 files and the
 original `pilot/` scripts are preserved.
 
@@ -25,9 +28,9 @@ fixtures, not an independent model test.
 | File | Purpose |
 |---|---|
 | `schemas/study_reading{,.compact}.v0.1.3.schema.json` | Current canonical contracts, retaining strict unions and alternative uniqueness |
-| `schemas/study_reading.decoder.v0.1.3.xgrammar-r1.schema.json`, `DECODER.v0.1.3.xgrammar-r1.json` | Explicit decoder projection, both hashes and transformation audit |
+| `schemas/study_reading.decoder.v0.1.3.xgrammar-r2.schema.json`, `DECODER.v0.1.3.xgrammar-r2.json` | Current decoder projection, hashes and explicit path narrowing; frozen r1 retained |
 | `ANNOTATION.v0.1.3.md`, `CONTRACT.v0.1.3.json` | Current frozen conventions and hashes |
-| `pilot_v013/`, `tests/test_v013.py` | Current run path and tests for projection, ordering, compatibility and mandatory rejection |
+| `pilot_v013/`, `tests/test_v013.py`, `tests/test_decoder_r2.py` | Current run path and tests for projection, ordering, compatibility and mandatory rejection |
 | `schemas/study_reading.compact.v0.1.2.schema.json` | Retained 0.1.2 sparse model output |
 | `schemas/study_reading.v0.1.2.schema.json` | Full canonical record with rule-version-2 normalization provenance |
 | `schemas/*v0.1.1.schema.json` | Retained original compact/full schemas, unchanged |

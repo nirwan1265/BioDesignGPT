@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.3",
+  "preparation_version": "prep2",
+  "run_id": "local_hdqrp0eM",
+  "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.33.0/vllm/v1/structured_output/backend_xgrammar.py",
+  "source_sha256": "e18418480f4d4e33a5a427a0c3713f68e5466737f2cba2e6b8707226d0373c17",
+  "method": "Executed unchanged AST nodes for the helper, its two helpers and constant from tagged vLLM source; vLLM and XGrammar are not installed locally. Not a decoder runtime test. Cluster rechecks installed helper.",
+  "extracted_symbols": [
+    "STRING_SUPPORTED_FORMATS",
+    "_has_pattern_and_length_bounds",
+    "_schema_types",
+    "has_xgrammar_unsupported_json_features"
+  ],
+  "canonical_unsupported": true,
+  "decoder_unsupported": false,
+  "decoder_sha256": "b28e06014a11377fcfc196f9cdf9a6a323cac8fe57d10c851b977c4f544abbf6"
+}

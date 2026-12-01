@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=reading-prep
-#SBATCH --output=logs/reading-prep_v0.1.3_prep1_%j.out
-#SBATCH --error=logs/reading-prep_v0.1.3_prep1_%j.err
+#SBATCH --output=logs/reading-prep_v0.1.3_prep2_%j.out
+#SBATCH --error=logs/reading-prep_v0.1.3_prep2_%j.err
 #SBATCH --open-mode=append
 #SBATCH --no-requeue
 #SBATCH --partition=gpu_partners
@@ -33,4 +33,4 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
     --out-root "$OUT_ROOT" --run-id "$RUN_ID" "${EXTRA[@]}"
 "$PY" reading/pilot_v013/dry_run_v013.py --out-root "$OUT_ROOT" --run-id "$RUN_ID"
 echo "Technical checks finished. Human review is still pending; the 60-question pilot is not authorized."
-echo "Return: $OUT_ROOT/reading_prep_v0.1.3_prep1_$RUN_ID and both logs/reading-prep_v0.1.3_prep1_$RUN_ID logs."
+echo "Return: $OUT_ROOT/reading_prep_v0.1.3_prep2_$RUN_ID and both logs/reading-prep_v0.1.3_prep2_$RUN_ID logs."

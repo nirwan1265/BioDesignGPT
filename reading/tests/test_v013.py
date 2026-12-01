@@ -167,7 +167,7 @@ class Version013Tests(unittest.TestCase):
         hashes = support.input_hashes()
         for p in (support.SCHEMA, DECODER, PROFILE):
             self.assertEqual(hashes[str(p.relative_to(ROOT))], support.sha(p))
-        self.assertEqual(support.run_tag("2174509"), "v0.1.3_prep1_2174509")
+        self.assertEqual(support.run_tag("2174509"), "v0.1.3_prep2_2174509")
 
 
 if __name__ == "__main__":

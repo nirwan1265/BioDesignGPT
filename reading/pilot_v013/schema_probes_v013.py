@@ -2,7 +2,7 @@
 import copy
 from jsonschema import Draft202012Validator
 from pilot_support_v013 import dumps, fixtures
-from decoder_profile import ordered
+from decoder_profile_r2 import ordered, CANONICAL_PATH_PATTERN, DECODER_PATH_PATTERN
 
 
 def walk(value, path=""):
@@ -45,9 +45,9 @@ def witness(node, root):
         return rows
     if kind == "string":
         pattern = node.get("pattern")
-        if pattern not in (None, "^[a-z][a-z0-9_]*$", r"^/[\s\S]*$"):
+        if pattern not in (None, "^[a-z][a-z0-9_]*$", CANONICAL_PATH_PATTERN, DECODER_PATH_PATTERN):
             raise ValueError("Add a reviewed witness for the new pattern")
-        return "/a" if pattern == r"^/[\s\S]*$" else "a" * max(1, node.get("minLength", 0))
+        return "/a" if pattern in (CANONICAL_PATH_PATTERN, DECODER_PATH_PATTERN) else "a" * max(1, node.get("minLength", 0))
     if kind in ("number", "integer"):
         return node.get("minimum", 1)
     if kind == "boolean":
@@ -65,13 +65,17 @@ def build_probes(schema):
     """
     probes = []
 
-    def add(name, node, value, expected, feature, full=False):
+    def add(name, node, value, expected, feature, full=False, narrowing=False):
         target = schema if full else {"$schema": schema["$schema"], "$defs": schema["$defs"], **node}
         actual = Draft202012Validator(target).is_valid(value)
         if actual != expected:
             raise ValueError(f"Invalid probe expectation: {name}")
         probes.append({"name": name, "schema": target, "text": dumps(ordered(value, target)),
-                       "expected": expected, "feature": feature, "full_schema": full})
+                       "expected": expected, "feature": feature, "full_schema": full,
+                       "classification": "documented_decoder_narrowing" if narrowing else "decoder_enforcement"})
+        if narrowing:
+            canonical_node = {**node, "pattern": CANONICAL_PATH_PATTERN}
+            probes[-1]["canonical_expected"] = Draft202012Validator(canonical_node).is_valid(value)
 
     for f in fixtures():
         add("fixture/" + f["name"], schema, f["compact"], True, "full_fixture", True)
@@ -98,9 +102,11 @@ def build_probes(schema):
         if "pattern" in node:
             add(path + "/valid_pattern", node, witness(node, schema), True, "pattern")
             add(path + "/invalid_pattern", node, "Bad-ID!", False, "pattern")
-            if node["pattern"] == r"^/[\s\S]*$":
+            if node["pattern"] in (CANONICAL_PATH_PATTERN, DECODER_PATH_PATTERN):
+                narrowed = node["pattern"] == DECODER_PATH_PATTERN
                 for i, value in enumerate(("/", "/a/b", "/é", "/a\nb", "/a\r\nb", "/a\\b", '/a"b')):
-                    add(path + f"/edge_{i}", node, value, True, "path_edge")
+                    add(path + f"/edge_{i}", node, value, not narrowed or i < 2,
+                        "path_narrowing" if narrowed else "path_edge", narrowing=narrowed)
         if "enum" in node:
             for i, value in enumerate(node["enum"]):
                 add(path + f"/enum_{i}", node, value, True, "enum")
