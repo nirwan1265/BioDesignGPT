@@ -1,0 +1,209 @@
+{
+  "v": "0.1.3",
+  "r": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "v": "analysis",
+          "e": "Compare"
+        },
+        "organisms": [
+          {
+            "id": "barley",
+            "name": {
+              "e": "barley"
+            }
+          }
+        ],
+        "factors": [
+          {
+            "id": "material",
+            "name": {
+              "v": "genetic material",
+              "e": "barley lines A and B and their unspecified selfed descendants"
+            },
+            "role": {
+              "v": "grouping",
+              "e": "lines A and B and their unspecified selfed descendants"
+            },
+            "levels": [
+              {
+                "e": {
+                  "q": "A",
+                  "n": 1
+                }
+              },
+              {
+                "e": "B"
+              }
+            ],
+            "levels_complete": {
+              "v": false,
+              "e": "unspecified selfed descendants"
+            },
+            "observed_on": {
+              "v": "lines",
+              "e": "barley lines"
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "lines",
+            "name": {
+              "e": "lines"
+            },
+            "role": {
+              "v": "lineage",
+              "e": "lines A and B"
+            }
+          },
+          {
+            "id": "tissue",
+            "name": {
+              "e": "leaf tissue"
+            },
+            "role": {
+              "v": "sampling",
+              "e": "collect leaf tissue"
+            }
+          }
+        ],
+        "assays": [
+          {
+            "id": "rna",
+            "name": {
+              "e": "RNA-seq"
+            },
+            "sample_unit": {
+              "v": "tissue",
+              "e": "leaf tissue for RNA-seq"
+            },
+            "stage": {
+              "v": "rna_sampling",
+              "e": [
+                "day 12",
+                "RNA-seq"
+              ]
+            }
+          },
+          {
+            "id": "atac",
+            "name": {
+              "e": "ATAC-seq"
+            },
+            "sample_unit": {
+              "v": "tissue",
+              "e": "collect leaf tissue for RNA-seq with 2 biological replicates and ATAC-seq"
+            },
+            "stage": {
+              "v": "atac_sampling",
+              "e": [
+                "day 12",
+                "ATAC-seq"
+              ]
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "rna_reps",
+            "kind": {
+              "v": "replicates",
+              "e": {
+                "q": "biological replicates",
+                "n": 1
+              }
+            },
+            "amount": {
+              "e": "2 biological replicates"
+            },
+            "stage": {
+              "v": "rna_sampling",
+              "e": "RNA-seq with 2 biological replicates"
+            }
+          },
+          {
+            "id": "atac_reps",
+            "kind": {
+              "v": "replicates",
+              "e": {
+                "q": "biological replicates",
+                "n": 2
+              }
+            },
+            "amount": {
+              "e": "3 biological replicates"
+            },
+            "stage": {
+              "v": "atac_sampling",
+              "e": "ATAC-seq with 3 biological replicates"
+            }
+          }
+        ],
+        "population": {
+          "mating": {
+            "v": "selfing",
+            "e": "selfed descendants"
+          }
+        },
+        "stages": [
+          {
+            "id": "rna_sampling",
+            "name": {
+              "e": [
+                "RNA-seq",
+                "day 12"
+              ]
+            },
+            "kind": {
+              "v": "sampling",
+              "e": "collect leaf tissue"
+            },
+            "participants": [
+              {
+                "v": "tissue",
+                "e": "leaf tissue"
+              }
+            ]
+          },
+          {
+            "id": "atac_sampling",
+            "name": {
+              "e": [
+                "ATAC-seq",
+                "day 12"
+              ]
+            },
+            "kind": {
+              "v": "sampling",
+              "e": "collect leaf tissue"
+            },
+            "participants": [
+              {
+                "v": "tissue",
+                "e": "leaf tissue"
+              }
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "path": "/factors/0/n_levels",
+            "question": "Which selfed descendants and how many material groups?"
+          },
+          {
+            "path": "/counts/0/scope",
+            "question": "Replicates per what for RNA-seq?"
+          },
+          {
+            "path": "/counts/1/scope",
+            "question": "Replicates per what for ATAC-seq?"
+          }
+        ]
+      }
+    }
+  ]
+}

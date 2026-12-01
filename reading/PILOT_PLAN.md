@@ -1,5 +1,20 @@
 # Teacher-labelling pilot — plan only
 
+## Authorized prep3 amendment
+
+After reported prep2 job 2182158 passed decoder checks but both answers failed
+canonical evidence checks, the owner authorized six single-pass dev answers:
+four structurally different cases as the main diagnostic and the original two
+as regressions. The new prompt/examples, pinned selection and exact commands
+are in [pilot_prep3/README.md](pilot_prep3/README.md). Use minified r3 output size
+for the teacher target gate; retain raw counts and the 1,536 generation cap.
+Schema/validator/decoder contracts remain unchanged. No repairs or retries.
+The raw prep2 folder has not yet arrived for independent review. The 60-question
+pilot below is still a plan, not authorized work. A six-case technical pass
+still needs human review and does not establish generalization or serving fit.
+
+The following preserves the earlier two-question preparation and pilot proposal.
+
 The owner accepted 0.1.2 and authorized preparation steps 1 and 2 only. After
 job 2174509 stopped at enforcement, the owner approved **0.1.3 / xgrammar-r1**:
 path/order fixes, provably equivalent union conversions, and mandatory hard

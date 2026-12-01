@@ -1,0 +1,182 @@
+{
+  "v": "0.1.3",
+  "r": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "v": "sample_size",
+          "e": "What is my independent n?"
+        },
+        "organisms": [
+          {
+            "id": "fish_species",
+            "name": {
+              "e": {
+                "q": "fish",
+                "n": 1
+              }
+            }
+          }
+        ],
+        "factors": [
+          {
+            "id": "treat",
+            "name": {
+              "e": {
+                "q": "treatment",
+                "n": 1
+              }
+            },
+            "role": {
+              "v": "applied",
+              "e": "Randomly assign 6 tanks to each treatment"
+            },
+            "applied_to": {
+              "v": "tanks",
+              "e": "Randomly assign 6 tanks"
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "tanks",
+            "name": {
+              "e": "tanks"
+            },
+            "role": {
+              "v": "experimental",
+              "e": "Randomly assign 6 tanks"
+            }
+          },
+          {
+            "id": "fish",
+            "name": {
+              "e": {
+                "q": "fish",
+                "n": 2
+              }
+            },
+            "role": {
+              "v": "sampling",
+              "e": "sample one fish"
+            },
+            "parent": {
+              "v": "tanks",
+              "e": "5 fish per tank"
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "rep",
+            "kind": {
+              "v": "replicates",
+              "e": "Randomly assign 6 tanks to each treatment"
+            },
+            "amount": {
+              "e": "6 tanks"
+            },
+            "scope": {
+              "v": "per_group",
+              "e": {
+                "q": "each treatment",
+                "n": 1
+              }
+            },
+            "unit": {
+              "v": "tanks",
+              "e": "6 tanks"
+            },
+            "per": [
+              {
+                "v": "treat",
+                "e": {
+                  "q": "treatment",
+                  "n": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "housed",
+            "kind": {
+              "v": "units",
+              "e": "5 fish per tank"
+            },
+            "amount": {
+              "e": "5 fish"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "5 fish per tank"
+            },
+            "unit": {
+              "v": "fish",
+              "e": "5 fish"
+            },
+            "per": [
+              {
+                "v": "tanks",
+                "e": "5 fish per tank"
+              }
+            ]
+          },
+          {
+            "id": "sampled",
+            "kind": {
+              "v": "subsamples",
+              "e": "sample one fish per tank"
+            },
+            "amount": {
+              "e": "one fish"
+            },
+            "scope": {
+              "v": "per_unit",
+              "e": "one fish per tank"
+            },
+            "unit": {
+              "v": "fish",
+              "e": "one fish"
+            },
+            "per": [
+              {
+                "v": "tanks",
+                "e": "one fish per tank"
+              }
+            ],
+            "stage": {
+              "v": "sample",
+              "e": "day 14"
+            }
+          }
+        ],
+        "stages": [
+          {
+            "id": "sample",
+            "name": {
+              "e": "day 14"
+            },
+            "kind": {
+              "v": "sampling",
+              "e": "sample one fish per tank at day 14"
+            },
+            "participants": [
+              {
+                "v": "fish",
+                "e": "sample one fish"
+              }
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "path": "/factors/0/levels",
+            "question": "Which treatments are compared?"
+          }
+        ]
+      }
+    }
+  ]
+}

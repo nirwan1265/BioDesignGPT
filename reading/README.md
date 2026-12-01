@@ -1,5 +1,14 @@
 # Study reading: frozen contract 0.1.3
 
+**Current authorized run: prep3, six dev questions.** Four structurally different
+cases are the main signal; the original two are regressions. See
+[pilot_prep3/README.md](pilot_prep3/README.md) for selection, prompt/examples,
+minified target-size scoring and exact commands. Canonical 0.1.3, validators,
+xgrammar-r2 and older run scripts are unchanged. The 60-question pilot remains
+blocked; prep2 raw-output review is pending arrival of its run folder.
+
+The following describes the preserved prep2 implementation:
+
 Use [pilot_v013/prepare.slurm](pilot_v013/prepare.slurm) for the current dry run;
 [pilot_v013/README.md](pilot_v013/README.md) has the exact commands. Version 0.1.3
 fixes decoder path matching and witness ordering and adds an explicit XGrammar
