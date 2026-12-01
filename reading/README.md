@@ -1,11 +1,18 @@
-# Study reading: frozen contract 0.1.3
+# Study reading: 0.1.4 implementation candidate
 
-**Current authorized run: prep3, six dev questions.** Four structurally different
-cases are the main signal; the original two are regressions. See
-[pilot_prep3/README.md](pilot_prep3/README.md) for selection, prompt/examples,
-minified target-size scoring and exact commands. Canonical 0.1.3, validators,
-xgrammar-r2 and older run scripts are unchanged. The 60-question pilot remains
-blocked; prep2 raw-output review is pending arrival of its run folder.
+**Current work:** [0.1.4 contract and offline tools](v014/README.md), with exact
+lexical/numeric evidence resolution, reviewable ambiguous matches, strict
+relationships and full-error preflight. Older contracts, validators and run
+outputs are unchanged. This candidate has no teacher/decoder run or deployment.
+
+The [prep4 stop rule](PILOT_PLAN.md) is recorded before running: six fresh dev
+questions, at least 4/6 canonical passes AND 4/6 human semantic acceptances. If
+either threshold is missed, stop prompt tuning and compare the three substantive
+alternatives. Prep4 has not been selected or submitted; the 60-question pilot
+remains blocked. The [committed audit](audits/README.md) preserves prep2/prep3's
+original failed results without repairs or re-scoring.
+
+Historical prep3 instructions are in [pilot_prep3/README.md](pilot_prep3/README.md).
 
 The following describes the preserved prep2 implementation:
 
@@ -27,7 +34,8 @@ schemas, rules, conventions, examples and token reports remain unchanged, and
 historical 0.1.0/0.1.1 validation is retained. These are isolated contract tools: no existing
 Biodes behavior, intent model, app, or simulator is changed.
 
-No teacher labelling or model inference has run. Following acceptance of 0.1.2,
+The two preparation dry runs generated eight teacher answers, all rejected;
+no bulk labelling or training has run. Following acceptance of 0.1.2,
 the owner authorized preparation scripts for token measurement and a two-dev-question
 decoder dry run; see [pilot/README.md](pilot/README.md). The 60-question pilot has
 not started. The owner’s separately held fresh human test has not been

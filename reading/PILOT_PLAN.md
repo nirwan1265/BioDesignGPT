@@ -1,5 +1,88 @@
 # Teacher-labelling pilot — plan only
 
+## Predeclared prep4 decision and teacher stop rule
+
+Recorded before any prep4 question selection or generation. The owner accepted
+numeric-aware lexical evidence resolution, unresolved matches retained for review
+and excluded from training, strict relationship types, and full-error preflight
+for 0.1.4. The implementation is a review candidate; no prep4 job has been written
+or submitted. The 60-question pilot remains blocked.
+
+Prep4 uses **six fresh dev questions**, one pass per question, without repair,
+retry, replacing failures or selecting a better completion. Freeze the reviewed
+contract, prompt, decoder settings, six-question selection rule and source/prompt
+hashes before generation. Select distinct source-study families not previously
+used in this whole-study work; exclude all six prep3 IDs/families and structural
+near-twins of the teaching examples. Use only the dev split, never protected
+splits or the owner's separately held fresh human test. These remain development
+cases, not a final independent test.
+
+**Both thresholds must be met:**
+
+1. **At least 4/6 canonically pass validation.** In 0.1.4 use `canonical_pass`:
+   no mechanical hard errors, all evidence resolved and no pending numeric
+   values. `valid: true` on a well-formed but unresolved review record does not
+   count. Report raw/schema validity and unresolved counts separately.
+2. **At least 4/6 are accepted on human semantic review.** Nirwan reviews all
+   six unmodified answers against the supplied question, including mechanically
+   invalid answers. Acceptance requires faithful requests, entities, roles,
+   allocation/observation relationships, quantities/denominators, timing,
+   breeding statements, assays, ambiguity and missing/unsupported information.
+   Source-supported unknowns or alternatives are allowed; invented facts,
+   consequential omissions or wrong relationships are not. A correction or an
+   unresolved review decision is not an acceptance for this bar.
+
+Use fixed denominators of six. Missing/truncated answers are not passes and are
+not replaced. Human review pending is not acceptance. Report the intersection
+(validated AND semantically accepted), as well as both separate counts; the two
+sets may differ. Only their intersection could be considered for later approved
+labels. Meeting both thresholds still does not authorize the 60-question pilot,
+training, or deployment. Token gates remain separate: 700 minified tokens per
+teacher target and p95 <=640, raw teacher cap 1,536, and eventual student serving
+limits must be measured in serving mode. Do not waive a size failure because the
+4/6 thresholds are met.
+
+**If either threshold is missed: stop prompt tuning.** No prep5 prompt iteration,
+no dropping the difficult cases, and no bulk labelling. Instead compare the three
+substantive alternatives below and request a decision before new GPU work.
+An infrastructure failure is reported as incomplete, not a teacher success or
+an excuse for automatic retry; diagnose it separately without changing prompts.
+
+## Comparison required if prep4 misses the bar
+
+These are plans and workload assumptions, not measured model-performance claims.
+No new teacher, reduced schema or agreement-filter job is authorized here.
+
+| Alternative | What must be compared | Estimated human review work |
+|---|---|---|
+| Larger free/open-weight teacher | Same full 0.1.4 contract and predeclared evaluation; measure semantic accuracy, evidence resolution, output length, runtime and actual peak GPU memory. Download only on the login node; prove fit on one 96 GB GPU with context/KV/runtime overhead before claiming compatibility. Quantization may be needed; no specific candidate is selected yet. | Assume 4–5 minutes per full reading: 24–30 minutes for six, or 67–83 hours per 1,000 candidate labels, before correction/adjudication. A stronger teacher may reduce corrections, but that saving is not established. |
+| Reduced first-stage reading | Limit stage one to request, organisms, factors, units, counts and missing. Compare accuracy on those shared fields and separately record information deferred to later stages. Retain raw source and do not drop breeding, timing, response, assay or power information from the eventual study; no downstream design until required later stages are complete. | Planning hypothesis: 2–3 minutes per stage-one reading, or 12–18 minutes for six / 33–50 hours per 1,000. Later-stage review is additional; this is not a whole-study cost claim. |
+| Two-pass agreement filter | Two predeclared nonidentical views, not two identical greedy calls. Require both canonical passes and semantic agreement after entity alignment; preserve conflicts and invalid outputs. Never choose one convenient answer. Shared mistakes can survive agreement. Measure retention and errors by study structure; keep semantic review of every retained label. | Assume 5–8 minutes to review a retained pair. For N candidates and retained fraction a: N*a*5–8 minutes, plus audits of disagreements. At a hypothetical 60% retention of 1,000 candidates, 600 retained labels require 50–80 hours; 1,000 retained labels require 83–133 hours and more generation. Retention is unknown. |
+
+These estimates exclude selection, engineering, downloads, annotation corrections
+and later-stage work. Record actual review minutes and correction counts in the
+comparison; do not extrapolate savings from agreement or parameter count alone.
+Use a common newly reserved dev comparison set and a fixed rubric. Report shared
+field accuracy AND full-study coverage so the smaller schema is not credited
+for silently omitting work. Stronger-teacher memory fit needs a measured smoke
+check; nominal weight size alone is insufficient.
+
+Current preference to investigate first: **the reduced first-stage reading**.
+The observed outputs expose graph/reference, unsupported-fact and size problems;
+a smaller task is a plausible structural change, not a demonstrated solution.
+Compare all three before selecting one. Agreement filtering alone is not a cure
+for systematic shared errors. The free 1.5B serving target remains unchanged.
+
+## Recorded prep2/prep3 evidence
+
+Both raw run folders are now available and have been independently checked at
+the software level. The committed [audit](audits/README.md) reproduces all eight
+saved results and checks their input hashes. Original results remain 0/2 in
+prep2, and 0/4 main plus 0/2 regression in prep3. No historical answer has been
+repaired or re-scored under 0.1.4. Human semantic acceptance is separate.
+
+The following retains the historical preparation and larger-pilot proposal.
+
 ## Authorized prep3 amendment
 
 After reported prep2 job 2182158 passed decoder checks but both answers failed
@@ -9,8 +92,8 @@ as regressions. The new prompt/examples, pinned selection and exact commands
 are in [pilot_prep3/README.md](pilot_prep3/README.md). Use minified r3 output size
 for the teacher target gate; retain raw counts and the 1,536 generation cap.
 Schema/validator/decoder contracts remain unchanged. No repairs or retries.
-The raw prep2 folder has not yet arrived for independent review. The 60-question
-pilot below is still a plan, not authorized work. A six-case technical pass
+At prep3 preparation time the raw prep2 folder had not arrived; it has since
+been audited as recorded above. The 60-question pilot below remains unauthorized. A six-case technical pass
 still needs human review and does not establish generalization or serving fit.
 
 The following preserves the earlier two-question preparation and pilot proposal.

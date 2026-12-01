@@ -1,0 +1,26 @@
+{
+  "v": "0.1.4",
+  "r": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "counts": [
+          {
+            "id": "n",
+            "kind": {
+              "v": "units",
+              "e": "chambers"
+            },
+            "amount": {
+              "e": {
+                "q": "three",
+                "n": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

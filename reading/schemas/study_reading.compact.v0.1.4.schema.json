@@ -1,0 +1,1326 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "r"
+  ],
+  "properties": {
+    "v": {
+      "const": "0.1.4"
+    },
+    "r": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reading"
+      },
+      "minItems": 1,
+      "maxItems": 2
+    },
+    "a": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ambiguity"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:biodes:study-reading:compact:0.1.4",
+  "title": "Biodes study reading compact 0.1.4",
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": "string",
+          "minLength": 1
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "integer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "nonnegative": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "number": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": "number"
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "boolean": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": "boolean"
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "design",
+            "sample_size",
+            "analysis",
+            "other"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "factor_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "applied",
+            "measured",
+            "blocking",
+            "grouping"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "categorical",
+            "numeric"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "unit_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "experimental",
+            "observation",
+            "sampling",
+            "housing",
+            "parent",
+            "lineage"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "organism_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "study_subject",
+            "host",
+            "pathogen",
+            "symbiont",
+            "other"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "outcome_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "continuous",
+            "binary",
+            "count",
+            "ordinal",
+            "nominal",
+            "survival",
+            "compositional"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "count_kind": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "replicates",
+            "units",
+            "blocks",
+            "locations",
+            "seasons",
+            "subsamples",
+            "lines",
+            "founders"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "count_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "total",
+            "per_group",
+            "per_combination",
+            "per_unit",
+            "per_stage"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "mating": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "selfing",
+            "sib_mating",
+            "biparental",
+            "f2",
+            "backcross",
+            "ril",
+            "dh",
+            "nam",
+            "magic",
+            "inbreeding_unspecified",
+            "other"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "generation_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "cycles",
+            "filial_label"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "advancement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "single_seed_descent",
+            "sib_mating",
+            "bulk",
+            "other"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "stage_kind": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "mating",
+            "advancement",
+            "treatment",
+            "measurement",
+            "sampling",
+            "other"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "treatment_effect",
+            "interaction",
+            "time_course",
+            "trend",
+            "survival",
+            "regression",
+            "association",
+            "qtl_mapping",
+            "genomic_prediction",
+            "variance_components",
+            "ranking",
+            "differential_abundance",
+            "community_composition",
+            "alpha_diversity",
+            "cell_composition",
+            "transcript_usage",
+            "biomarker_classification",
+            "coexpression_network",
+            "correlation",
+            "agreement",
+            "expected_ratio",
+            "none_stated",
+            "unsupported"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "goal_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "treatment",
+            "modifier",
+            "time",
+            "dose",
+            "group",
+            "covariate",
+            "adjustment",
+            "marker"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "power_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "enum": [
+            "alpha",
+            "target_power",
+            "minimum_detectable_difference",
+            "residual_sd",
+            "cv",
+            "p_reference",
+            "p_treatment",
+            "attrition",
+            "target_hazard_ratio",
+            "effect_size",
+            "event_probability"
+          ]
+        },
+        "e": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "s": {
+          "const": "implied"
+        }
+      },
+      "required": [
+        "e"
+      ]
+    },
+    "organism": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/organism_role"
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/unit_role"
+        },
+        "organism": {
+          "$ref": "#/$defs/reference"
+        },
+        "parent": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "factor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/factor_role"
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "levels_complete": {
+          "$ref": "#/$defs/boolean"
+        },
+        "n_levels": {
+          "$ref": "#/$defs/integer"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "applied_to": {
+          "$ref": "#/$defs/reference"
+        },
+        "within_unit": {
+          "$ref": "#/$defs/boolean"
+        },
+        "observed_on": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "type": {
+          "$ref": "#/$defs/outcome_type"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "primary": {
+          "$ref": "#/$defs/boolean"
+        },
+        "measured_on": {
+          "$ref": "#/$defs/reference"
+        },
+        "stage": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "assay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "sample_unit": {
+          "$ref": "#/$defs/reference"
+        },
+        "stage": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "kind": {
+          "$ref": "#/$defs/count_kind"
+        },
+        "amount": {
+          "$ref": "#/$defs/integer"
+        },
+        "scope": {
+          "$ref": "#/$defs/count_scope"
+        },
+        "unit": {
+          "$ref": "#/$defs/reference"
+        },
+        "per": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "stage": {
+          "$ref": "#/$defs/reference"
+        },
+        "at_levels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "factor": {
+                "$ref": "#/$defs/reference"
+              },
+              "level": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "mating": {
+          "$ref": "#/$defs/mating"
+        },
+        "starting_material": {
+          "$ref": "#/$defs/text"
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "n_founders": {
+          "$ref": "#/$defs/integer"
+        },
+        "n_lines": {
+          "$ref": "#/$defs/integer"
+        },
+        "generations": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "generation_basis": {
+          "$ref": "#/$defs/generation_basis"
+        },
+        "self_generations": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "backcross_generations": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "filial_generation": {
+          "$ref": "#/$defs/integer"
+        },
+        "advancement": {
+          "$ref": "#/$defs/advancement"
+        },
+        "stage": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "$ref": "#/$defs/stage_kind"
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      }
+    },
+    "goal_term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "factor": {
+          "$ref": "#/$defs/reference"
+        },
+        "role": {
+          "$ref": "#/$defs/goal_role"
+        }
+      }
+    },
+    "analysis_goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "goal": {
+          "$ref": "#/$defs/goal"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/goal_term"
+          }
+        },
+        "response": {
+          "$ref": "#/$defs/reference"
+        },
+        "comparison": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "power_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/power_name"
+        },
+        "amount": {
+          "$ref": "#/$defs/number"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "question"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/[\\s\\S]*$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/request"
+        },
+        "organisms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/organism"
+          }
+        },
+        "setting": {
+          "$ref": "#/$defs/text"
+        },
+        "study_type": {
+          "$ref": "#/$defs/text"
+        },
+        "factors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/factor"
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/response"
+          }
+        },
+        "assays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assay"
+          }
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "population": {
+          "$ref": "#/$defs/population"
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stage"
+          }
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "goals": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/analysis_goal"
+              }
+            },
+            "primary_goal": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        },
+        "power_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/power_input"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/missing"
+          }
+        },
+        "unsupported": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "study"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "study": {
+          "$ref": "#/$defs/study"
+        }
+      }
+    },
+    "ambiguity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "alternatives",
+        "question"
+      ],
+      "properties": {
+        "evidence": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "quote": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "q": {
+              "type": "string",
+              "minLength": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "q",
+            "n"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,10 @@
-# Prep2 job 2182158: raw review pending
+# Prep2 job 2182158: review status
+
+Update: raw files have arrived and the software audit reproduced both original
+validation failures. See [the committed audit](../audits/README.md), which also
+records additional hidden failures. No answer was repaired or re-scored.
+
+The following preserves the earlier owner-provided report and availability note.
 
 The owner reports successful decoder enforcement, two schema-valid JSON answers
 with normal stop reasons, and two failed canonical evidence checks:

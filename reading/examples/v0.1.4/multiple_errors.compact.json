@@ -1,0 +1,58 @@
+{
+  "v": "0.1.4",
+  "r": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "v": "design",
+          "e": "please plan"
+        },
+        "factors": [
+          {
+            "id": "drug",
+            "name": {
+              "e": "drug"
+            },
+            "role": {
+              "v": "applied",
+              "e": "receive drug"
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "wells",
+            "name": {
+              "e": "wells"
+            },
+            "parent": {
+              "v": "drug",
+              "e": "drug"
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "n",
+            "amount": {
+              "v": 7,
+              "e": "two"
+            }
+          }
+        ],
+        "missing": [
+          {
+            "path": "/factors/0/role",
+            "question": "Which role?"
+          },
+          {
+            "path": "/units/0/tissues",
+            "question": "Which tissues?"
+          }
+        ]
+      }
+    }
+  ]
+}

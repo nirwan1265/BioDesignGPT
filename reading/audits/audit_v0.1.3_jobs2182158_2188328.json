@@ -1,0 +1,972 @@
+{
+  "purpose": "Read-only diagnostics; original scores unchanged; no alternate acceptance score computed",
+  "runs": [
+    {
+      "prep": "prep2",
+      "job": "2182158",
+      "input_hash_mismatches": [],
+      "records": [
+        {
+          "id": "pq_0066",
+          "source": {
+            "id": "pq_0066",
+            "text": "64 day-old Cobb breeder cocks randomly assigned to a control diet or a diet with 10 g/kg Astragalus polysaccharide, 4 replicate cages per diet with 8 birds each; at 40 weeks one bird per cage is sampled for testis small RNA-seq. What's my n?"
+          },
+          "raw_sha256": "84477c9c512275505e3ce66d6a3d39c21dfd51213004e6de93a747f3eb59f0b2",
+          "stored_result_sha256": "eb4c6e3df298b23833b3ecaa9f88d7720a1b3c89d6a26444fb0742de963a62c7",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 1182,
+            "r3_minified_output_tokens": 670,
+            "error": "Repeated quote needs an explicit occurrence: 'diet'"
+          },
+          "ambiguous_quotes": [
+            {
+              "path": "/r/0/study/factors/0/name/e/0",
+              "quote": "diet",
+              "raw_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ]
+            },
+            {
+              "path": "/r/0/study/units/0/parent/e/0",
+              "quote": "diet",
+              "raw_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ]
+            },
+            {
+              "path": "/r/0/study/counts/1/per/0/e/0",
+              "quote": "diet",
+              "raw_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  61,
+                  65
+                ],
+                [
+                  71,
+                  75
+                ],
+                [
+                  138,
+                  142
+                ]
+              ]
+            }
+          ],
+          "absent_quotes": [
+            {
+              "path": "/r/0/study/stages/0/name/e/0",
+              "quote": "diet assignment",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/stages/1/name/e/0",
+              "quote": "sampling",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            }
+          ],
+          "bad_parents": [
+            {
+              "path": "/units/0/parent",
+              "value": "diet",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "other_bad_references": [
+            {
+              "path": "/counts/1/per/0",
+              "value": "diet",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "filled_missing": [],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": []
+        },
+        {
+          "id": "pq_1486",
+          "source": {
+            "id": "pq_1486",
+            "text": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions, in a walk-in growth chamber; second leaf at 9 days for WGBS with 2 biological replicates and RNA-seq with 3."
+          },
+          "raw_sha256": "1908e4f2d37467a27cf445c1695fcb33ea63f96c676fbc6f355d876ce093142d",
+          "stored_result_sha256": "11b01401097c7f4fd72edfadb52cd23d5e1a1fa40339131ff4aa5bec129da5cf",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 955,
+            "r3_minified_output_tokens": 529,
+            "error": "Quote or requested occurrence is absent from the source."
+          },
+          "ambiguous_quotes": [
+            {
+              "path": "/r/0/study/counts/1/kind/e/0",
+              "quote": "3",
+              "raw_spans": [
+                [
+                  8,
+                  9
+                ],
+                [
+                  209,
+                  210
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  209,
+                  210
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  209,
+                  210
+                ]
+              ]
+            },
+            {
+              "path": "/r/0/study/counts/1/amount/e/0",
+              "quote": "3",
+              "raw_spans": [
+                [
+                  8,
+                  9
+                ],
+                [
+                  209,
+                  210
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  209,
+                  210
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  209,
+                  210
+                ]
+              ]
+            },
+            {
+              "path": "/r/0/study/counts/1/scope/e/0",
+              "quote": "3",
+              "raw_spans": [
+                [
+                  8,
+                  9
+                ],
+                [
+                  209,
+                  210
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  209,
+                  210
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  209,
+                  210
+                ]
+              ]
+            }
+          ],
+          "absent_quotes": [
+            {
+              "path": "/r/0/study/factors/0/name/e/0",
+              "quote": "genotype",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/units/0/name/e/0",
+              "quote": "plants",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/counts/0/unit/e/0",
+              "quote": "plants",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/counts/0/per/0/e/0",
+              "quote": "genotype",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/counts/1/unit/e/0",
+              "quote": "plants",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/counts/1/per/0/e/0",
+              "quote": "genotype",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            }
+          ],
+          "bad_parents": [],
+          "other_bad_references": [
+            {
+              "path": "/assays/0/stage",
+              "value": "second leaf at 9 days",
+              "expected": [
+                "stages"
+              ],
+              "is_factor": false
+            },
+            {
+              "path": "/assays/1/stage",
+              "value": "second leaf at 9 days",
+              "expected": [
+                "stages"
+              ],
+              "is_factor": false
+            },
+            {
+              "path": "/responses/0/stage",
+              "value": "second leaf at 9 days",
+              "expected": [
+                "stages"
+              ],
+              "is_factor": false
+            },
+            {
+              "path": "/responses/1/stage",
+              "value": "second leaf at 9 days",
+              "expected": [
+                "stages"
+              ],
+              "is_factor": false
+            },
+            {
+              "path": "/counts/0/per/0",
+              "value": "genotype",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            },
+            {
+              "path": "/counts/1/per/0",
+              "value": "genotype",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "filled_missing": [],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": [
+            "rnaseq",
+            "wgbseq"
+          ]
+        }
+      ]
+    },
+    {
+      "prep": "prep3",
+      "job": "2188328",
+      "input_hash_mismatches": [],
+      "records": [
+        {
+          "id": "pq_0066",
+          "source": {
+            "id": "pq_0066",
+            "text": "64 day-old Cobb breeder cocks randomly assigned to a control diet or a diet with 10 g/kg Astragalus polysaccharide, 4 replicate cages per diet with 8 birds each; at 40 weeks one bird per cage is sampled for testis small RNA-seq. What's my n?"
+          },
+          "raw_sha256": "c0462912ef15c84e28a9d0b92d3ccb8cc3295403a4e793757313582c1ff5cfc6",
+          "stored_result_sha256": "bfb5e4f9833c3c001ccf3cf36cd59d7280f3555db7eb431ab7a72b38bbde5f9f",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 563,
+            "r3_minified_output_tokens": 563,
+            "error": "Repeated quote needs an explicit occurrence: '4'"
+          },
+          "ambiguous_quotes": [
+            {
+              "path": "/r/0/study/counts/0/amount/e/0",
+              "quote": "4",
+              "raw_spans": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  116,
+                  117
+                ],
+                [
+                  165,
+                  166
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  116,
+                  117
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  116,
+                  117
+                ]
+              ]
+            }
+          ],
+          "absent_quotes": [
+            {
+              "path": "/r/0/study/stages/0/name/e/0",
+              "quote": "sampling",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            }
+          ],
+          "bad_parents": [
+            {
+              "path": "/units/0/parent",
+              "value": "diet",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "other_bad_references": [],
+          "filled_missing": [],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": []
+        },
+        {
+          "id": "pq_0113",
+          "source": {
+            "id": "pq_0113",
+            "text": "Apple fruit microbiome after harvest: three orchard treatments (integrated pest management, low input, untreated) crossed with two storage types (regular cold vs controlled atmosphere), fruit sampled over storage time for 16S and ITS amplicon sequencing, 3 biological replicates. How do I analyse it?"
+          },
+          "raw_sha256": "846d1b9cb6ea866bddcc89745f56c54e4d9c893a1c54e57d44984116c70c8546",
+          "stored_result_sha256": "d8f744d1228dac363e47f1938f1c65a261b7e64d05a8af9b268277809828ce22",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 666,
+            "r3_minified_output_tokens": 341,
+            "error": "Repeated quote needs an explicit occurrence: 'fruit'"
+          },
+          "ambiguous_quotes": [
+            {
+              "path": "/r/0/study/units/0/name/e/0",
+              "quote": "fruit",
+              "raw_spans": [
+                [
+                  6,
+                  11
+                ],
+                [
+                  186,
+                  191
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  6,
+                  11
+                ],
+                [
+                  186,
+                  191
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  6,
+                  11
+                ],
+                [
+                  186,
+                  191
+                ]
+              ]
+            }
+          ],
+          "absent_quotes": [
+            {
+              "path": "/r/0/study/assays/0/name/e/0",
+              "quote": "16S amplicon sequencing",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            }
+          ],
+          "bad_parents": [],
+          "other_bad_references": [],
+          "filled_missing": [],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": []
+        },
+        {
+          "id": "pq_0358",
+          "source": {
+            "id": "pq_0358",
+            "text": "Ligature-induced periodontitis in 36 rhesus macaques across four age groups (young, adolescent, adult, aged), 9 per group; oral swabs for microbiome and gingival biopsies at baseline, 2 weeks, 3 months and 5 months. How do I model the repeated samples?"
+          },
+          "raw_sha256": "c8af26b478502fbc46626fc1a58b5c533eeb43d20a7877139558b4737be0c6b6",
+          "stored_result_sha256": "152f83f5cf1ca54c458c65da70dfa8a730401907a2d324e069abf4226831d3b1",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 928,
+            "r3_minified_output_tokens": 928,
+            "error": "Expanded record invalid: [{\"code\": \"number_not_supported\", \"path\": \"/readings/0/study/counts/1/amount\", \"message\": \"Value does not match the cited arithmetic under this field's quantity/proportion semantics.\"}, {\"code\": \"reference\", \"path\": \"/readings/0/study/units/0/parent\", \"message\": \"Unknown or wrong-kind reference 'age'; expected ['units'].\"}, {\"code\": \"missing_not_empty\", \"path\": \"/readings/0/study/missing/0\", \"message\": \"Missing pointer targets an already supplied value.\"}]"
+          },
+          "ambiguous_quotes": [],
+          "absent_quotes": [],
+          "bad_parents": [
+            {
+              "path": "/units/0/parent",
+              "value": "age",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "other_bad_references": [],
+          "filled_missing": [
+            {
+              "path": "/factors/1/levels",
+              "question": "Are there different types of samples (oral swabs and gingival biopsies) at each time point?",
+              "supplied": [
+                {
+                  "e": "baseline"
+                },
+                {
+                  "e": "2 weeks"
+                },
+                {
+                  "e": "3 months"
+                },
+                {
+                  "e": "5 months"
+                }
+              ]
+            }
+          ],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": []
+        },
+        {
+          "id": "pq_0733",
+          "source": {
+            "id": "pq_0733",
+            "text": "MeDIP-seq of PBMCs from high- vs low-milk-yield Holstein cows, chosen as case-control pairs within each of 4 commercial farms, 3 pairs sequenced."
+          },
+          "raw_sha256": "74f6000c6e749153f76cda64010d06ace799dda319a9cb0fa53fb77c9d521ee7",
+          "stored_result_sha256": "a58d4dbb0c0cf9b30884c610568c29eaf115cb0ad551ccc993598b34abc1a4fa",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 468,
+            "r3_minified_output_tokens": 468,
+            "error": "Expanded record invalid: [{\"code\": \"reference\", \"path\": \"/readings/0/study/units/1/parent\", \"message\": \"Unknown or wrong-kind reference 'farm'; expected ['units'].\"}, {\"code\": \"reference\", \"path\": \"/readings/0/study/factors/1/observed_on\", \"message\": \"Unknown or wrong-kind reference 'farms'; expected ['units'].\"}, {\"code\": \"reference\", \"path\": \"/readings/0/study/counts/1/unit\", \"message\": \"Unknown or wrong-kind reference 'farm'; expected ['units'].\"}, {\"code\": \"missing_not_empty\", \"path\": \"/readings/0/study/missing/1\", \"message\": \"Missing pointer targets an already supplied value.\"}]"
+          },
+          "ambiguous_quotes": [],
+          "absent_quotes": [],
+          "bad_parents": [
+            {
+              "path": "/units/1/parent",
+              "value": "farm",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "other_bad_references": [
+            {
+              "path": "/factors/1/observed_on",
+              "value": "farms",
+              "expected": [
+                "units"
+              ],
+              "is_factor": false
+            },
+            {
+              "path": "/counts/1/unit",
+              "value": "farm",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "filled_missing": [
+            {
+              "path": "/counts/0/scope",
+              "question": "Pairs per farm or per milk yield level?",
+              "supplied": {
+                "v": "per_group",
+                "e": "3 pairs sequenced"
+              }
+            }
+          ],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": []
+        },
+        {
+          "id": "pq_0809",
+          "source": {
+            "id": "pq_0809",
+            "text": "Duplex sequencing of bone marrow and liver from male MutaMouse given benzo[b]fluoranthene at 0, 6.25, 12.5, 25, 50 or 100 mg/kg/day for 28 days, 8 mice per dose."
+          },
+          "raw_sha256": "77b6e97165b76822f4fd59a51ec18780d4cf024ad03d99c61f46f2a8c714ae4b",
+          "stored_result_sha256": "6391d48de77224d3edfcb9a7bb11e7e9094441337ab0f2d0fe8458ca6e60fc24",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 469,
+            "r3_minified_output_tokens": 469,
+            "error": "Repeated quote needs an explicit occurrence: '0'"
+          },
+          "ambiguous_quotes": [
+            {
+              "path": "/r/0/study/factors/0/levels/0/e/0",
+              "quote": "0",
+              "raw_spans": [
+                [
+                  93,
+                  94
+                ],
+                [
+                  113,
+                  114
+                ],
+                [
+                  119,
+                  120
+                ],
+                [
+                  120,
+                  121
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  93,
+                  94
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  93,
+                  94
+                ]
+              ]
+            },
+            {
+              "path": "/r/0/study/factors/0/levels/3/e/0",
+              "quote": "25",
+              "raw_spans": [
+                [
+                  98,
+                  100
+                ],
+                [
+                  108,
+                  110
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  98,
+                  100
+                ],
+                [
+                  108,
+                  110
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  108,
+                  110
+                ]
+              ]
+            }
+          ],
+          "absent_quotes": [],
+          "bad_parents": [
+            {
+              "path": "/units/0/parent",
+              "value": "dose",
+              "expected": [
+                "units"
+              ],
+              "is_factor": true
+            }
+          ],
+          "other_bad_references": [
+            {
+              "path": "/assays/0/sample_unit",
+              "value": "tissue",
+              "expected": [
+                "units"
+              ],
+              "is_factor": false
+            },
+            {
+              "path": "/stages/0/participants/0",
+              "value": "tissue",
+              "expected": [
+                "units"
+              ],
+              "is_factor": false
+            }
+          ],
+          "filled_missing": [],
+          "invalid_missing": [
+            {
+              "path": "/assays/0/tissues",
+              "question": "Which tissues are sampled for duplex sequencing?"
+            }
+          ],
+          "noncopied_levels": [
+            {
+              "path": "/factors/0/levels/0",
+              "value": "0 mg/kg/day",
+              "quotes": [
+                "0"
+              ]
+            },
+            {
+              "path": "/factors/0/levels/1",
+              "value": "6.25 mg/kg/day",
+              "quotes": [
+                "6.25"
+              ]
+            },
+            {
+              "path": "/factors/0/levels/2",
+              "value": "12.5 mg/kg/day",
+              "quotes": [
+                "12.5"
+              ]
+            },
+            {
+              "path": "/factors/0/levels/3",
+              "value": "25 mg/kg/day",
+              "quotes": [
+                "25"
+              ]
+            },
+            {
+              "path": "/factors/0/levels/4",
+              "value": "50 mg/kg/day",
+              "quotes": [
+                "50"
+              ]
+            },
+            {
+              "path": "/factors/0/levels/5",
+              "value": "100 mg/kg/day",
+              "quotes": [
+                "100"
+              ]
+            }
+          ],
+          "duplicate_ids": []
+        },
+        {
+          "id": "pq_1486",
+          "source": {
+            "id": "pq_1486",
+            "text": "Maize B73, Mo17, their reciprocal hybrids and backcross/selfed descendants, plus mop1 mutant versions, in a walk-in growth chamber; second leaf at 9 days for WGBS with 2 biological replicates and RNA-seq with 3."
+          },
+          "raw_sha256": "e58d2a37391866b67cd048763c3bffc439e540e66d5ac3d468363109fab143f9",
+          "stored_result_sha256": "6024c3502c1fcd4fa2cce9c1bc011fd8c25d133b30257b6ef3b8871f924a0801",
+          "original_evaluation_reproduced": true,
+          "original_validation": {
+            "raw_json_valid": true,
+            "compact_schema_valid": true,
+            "full_valid": false,
+            "technical_pass": false,
+            "r3_raw_output_tokens": 703,
+            "r3_minified_output_tokens": 703,
+            "error": "Quote or requested occurrence is absent from the source."
+          },
+          "ambiguous_quotes": [
+            {
+              "path": "/r/0/study/counts/1/kind/e/0",
+              "quote": "3",
+              "raw_spans": [
+                [
+                  8,
+                  9
+                ],
+                [
+                  209,
+                  210
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  209,
+                  210
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  209,
+                  210
+                ]
+              ]
+            },
+            {
+              "path": "/r/0/study/counts/1/amount/e/0",
+              "quote": "3",
+              "raw_spans": [
+                [
+                  8,
+                  9
+                ],
+                [
+                  209,
+                  210
+                ]
+              ],
+              "word_boundary_spans": [
+                [
+                  209,
+                  210
+                ]
+              ],
+              "numeric_aware_lexical_spans": [
+                [
+                  209,
+                  210
+                ]
+              ]
+            }
+          ],
+          "absent_quotes": [
+            {
+              "path": "/r/0/study/organisms/0/name/e/0",
+              "quote": "maize",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/units/0/name/e/0",
+              "quote": "lines",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/counts/0/at_levels/0/level/e/0",
+              "quote": "genetic material",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/counts/1/at_levels/0/level/e/0",
+              "quote": "genetic material",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            },
+            {
+              "path": "/r/0/study/stages/0/name/e/0",
+              "quote": "sampling",
+              "raw_spans": [],
+              "word_boundary_spans": [],
+              "numeric_aware_lexical_spans": []
+            }
+          ],
+          "bad_parents": [],
+          "other_bad_references": [
+            {
+              "path": "/population/stage",
+              "value": "mop1_mutant",
+              "expected": [
+                "stages"
+              ],
+              "is_factor": false
+            }
+          ],
+          "filled_missing": [],
+          "invalid_missing": [],
+          "noncopied_levels": [],
+          "duplicate_ids": []
+        }
+      ]
+    }
+  ]
+}

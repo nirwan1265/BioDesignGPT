@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.1.4",
+  "evidence_policy": "lexical_numeric_v1",
+  "source": {
+    "id": "selected_occurrence",
+    "text": "Use three chambers today and three tomorrow."
+  },
+  "readings": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "organisms": [],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [],
+        "units": [],
+        "responses": [],
+        "assays": [],
+        "counts": [
+          {
+            "id": "n",
+            "kind": {
+              "value": "units",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "chambers",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 10,
+                      "end": 18
+                    }
+                  ],
+                  "span": {
+                    "start": 10,
+                    "end": 18
+                  }
+                }
+              ]
+            },
+            "amount": {
+              "value": 3,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "three",
+                  "requested_occurrence": 2,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 4,
+                      "end": 9
+                    },
+                    {
+                      "start": 29,
+                      "end": 34
+                    }
+                  ],
+                  "span": {
+                    "start": 29,
+                    "end": 34
+                  }
+                }
+              ]
+            },
+            "scope": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "per": [],
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "at_levels": []
+          }
+        ],
+        "population": null,
+        "stages": [],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": [],
+  "normalizations": [
+    {
+      "path": "/readings/0/study/counts/0/amount",
+      "rule_version": "2",
+      "input": "three",
+      "value": 3,
+      "operations": [
+        "number_words"
+      ],
+      "span": {
+        "start": 29,
+        "end": 34
+      }
+    }
+  ]
+}

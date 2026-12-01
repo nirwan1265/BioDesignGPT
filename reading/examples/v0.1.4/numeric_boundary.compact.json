@@ -1,0 +1,38 @@
+{
+  "v": "0.1.4",
+  "r": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "units": [
+          {
+            "id": "vessels",
+            "name": {
+              "e": {
+                "q": "vessels",
+                "n": 2
+              }
+            }
+          }
+        ],
+        "counts": [
+          {
+            "id": "allocated",
+            "kind": {
+              "v": "units",
+              "e": "12 vessels allocated"
+            },
+            "amount": {
+              "e": "12"
+            },
+            "unit": {
+              "v": "vessels",
+              "e": "12 vessels allocated"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

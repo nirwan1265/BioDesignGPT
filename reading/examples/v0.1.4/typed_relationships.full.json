@@ -1,0 +1,404 @@
+{
+  "schema_version": "0.1.4",
+  "evidence_policy": "lexical_numeric_v1",
+  "source": {
+    "id": "typed_relationships",
+    "text": "Design this: assign stimulus to wells, block wells by batch, and sample cells within wells."
+  },
+  "readings": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "value": "design",
+          "status": "explicit",
+          "evidence": [
+            {
+              "quote": "Design this",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 0,
+                  "end": 11
+                }
+              ],
+              "span": {
+                "start": 0,
+                "end": 11
+              }
+            }
+          ]
+        },
+        "organisms": [],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [
+          {
+            "id": "stimulus",
+            "name": {
+              "value": "stimulus",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "stimulus",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 20,
+                      "end": 28
+                    }
+                  ],
+                  "span": {
+                    "start": 20,
+                    "end": 28
+                  }
+                }
+              ]
+            },
+            "role": {
+              "value": "applied",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "assign stimulus to wells",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 13,
+                      "end": 37
+                    }
+                  ],
+                  "span": {
+                    "start": 13,
+                    "end": 37
+                  }
+                }
+              ]
+            },
+            "scale": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "levels": [],
+            "levels_complete": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "n_levels": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "applied_to": {
+              "value": "wells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "assign stimulus to wells",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 13,
+                      "end": 37
+                    }
+                  ],
+                  "span": {
+                    "start": 13,
+                    "end": 37
+                  }
+                }
+              ]
+            },
+            "within_unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "observed_on": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          {
+            "id": "batch",
+            "name": {
+              "value": "batch",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "batch",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 54,
+                      "end": 59
+                    }
+                  ],
+                  "span": {
+                    "start": 54,
+                    "end": 59
+                  }
+                }
+              ]
+            },
+            "role": {
+              "value": "blocking",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "block wells by batch",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 39,
+                      "end": 59
+                    }
+                  ],
+                  "span": {
+                    "start": 39,
+                    "end": 59
+                  }
+                }
+              ]
+            },
+            "scale": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "levels": [],
+            "levels_complete": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "n_levels": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "applied_to": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "within_unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "observed_on": {
+              "value": "wells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "block wells by batch",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 39,
+                      "end": 59
+                    }
+                  ],
+                  "span": {
+                    "start": 39,
+                    "end": 59
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "wells",
+            "name": {
+              "value": "wells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "wells",
+                  "requested_occurrence": 1,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 32,
+                      "end": 37
+                    },
+                    {
+                      "start": 45,
+                      "end": 50
+                    },
+                    {
+                      "start": 85,
+                      "end": 90
+                    }
+                  ],
+                  "span": {
+                    "start": 32,
+                    "end": 37
+                  }
+                }
+              ]
+            },
+            "role": {
+              "value": "experimental",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "assign stimulus to wells",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 13,
+                      "end": 37
+                    }
+                  ],
+                  "span": {
+                    "start": 13,
+                    "end": 37
+                  }
+                }
+              ]
+            },
+            "organism": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "parent": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          },
+          {
+            "id": "cells",
+            "name": {
+              "value": "cells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "cells",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 72,
+                      "end": 77
+                    }
+                  ],
+                  "span": {
+                    "start": 72,
+                    "end": 77
+                  }
+                }
+              ]
+            },
+            "role": {
+              "value": "sampling",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sample cells",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 65,
+                      "end": 77
+                    }
+                  ],
+                  "span": {
+                    "start": 65,
+                    "end": 77
+                  }
+                }
+              ]
+            },
+            "organism": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "parent": {
+              "value": "wells",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "cells within wells",
+                  "requested_occurrence": null,
+                  "resolution": "resolved",
+                  "candidates": [
+                    {
+                      "start": 72,
+                      "end": 90
+                    }
+                  ],
+                  "span": {
+                    "start": 72,
+                    "end": 90
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "responses": [],
+        "assays": [],
+        "counts": [],
+        "population": null,
+        "stages": [],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [
+          {
+            "path": "/factors/0/levels",
+            "question": "Which stimulus levels are assigned?"
+          }
+        ],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": [],
+  "normalizations": []
+}

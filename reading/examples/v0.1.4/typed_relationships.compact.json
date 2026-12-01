@@ -1,0 +1,80 @@
+{
+  "v": "0.1.4",
+  "r": [
+    {
+      "id": "r1",
+      "label": "Reading r1",
+      "study": {
+        "request": {
+          "v": "design",
+          "e": "Design this"
+        },
+        "factors": [
+          {
+            "id": "stimulus",
+            "name": {
+              "e": "stimulus"
+            },
+            "role": {
+              "v": "applied",
+              "e": "assign stimulus to wells"
+            },
+            "applied_to": {
+              "v": "wells",
+              "e": "assign stimulus to wells"
+            }
+          },
+          {
+            "id": "batch",
+            "name": {
+              "e": "batch"
+            },
+            "role": {
+              "v": "blocking",
+              "e": "block wells by batch"
+            },
+            "observed_on": {
+              "v": "wells",
+              "e": "block wells by batch"
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "wells",
+            "name": {
+              "e": {
+                "q": "wells",
+                "n": 1
+              }
+            },
+            "role": {
+              "v": "experimental",
+              "e": "assign stimulus to wells"
+            }
+          },
+          {
+            "id": "cells",
+            "name": {
+              "e": "cells"
+            },
+            "role": {
+              "v": "sampling",
+              "e": "sample cells"
+            },
+            "parent": {
+              "v": "wells",
+              "e": "cells within wells"
+            }
+          }
+        ],
+        "missing": [
+          {
+            "path": "/factors/0/levels",
+            "question": "Which stimulus levels are assigned?"
+          }
+        ]
+      }
+    }
+  ]
+}
