@@ -1,0 +1,271 @@
+{
+  "schema_version": "0.1.0",
+  "source": {
+    "id": "sorghum_inbreeding",
+    "text": "sorghum genotype inbreeding for 5 generations, then the last generation is checked for nitrogen efficiency"
+  },
+  "readings": [
+    {
+      "id": "reading_a",
+      "label": "Reading supported by the stated facts",
+      "study": {
+        "request": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "organisms": [
+          {
+            "id": "sorghum",
+            "name": {
+              "value": "sorghum",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sorghum",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "study_subject",
+              "status": "implied",
+              "evidence": [
+                {
+                  "quote": "sorghum",
+                  "occurrence": 1
+                }
+              ]
+            }
+          }
+        ],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [],
+        "units": [],
+        "responses": [
+          {
+            "id": "nitrogen_efficiency",
+            "name": {
+              "value": "nitrogen efficiency",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "type": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "primary": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "measured_on": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "stage": {
+              "value": "phenotype",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "the last generation is checked for nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            }
+          }
+        ],
+        "assays": [],
+        "counts": [],
+        "population": {
+          "mating": {
+            "value": "inbreeding_unspecified",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "inbreeding",
+                "occurrence": 1
+              }
+            ]
+          },
+          "starting_material": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "parents": [],
+          "n_founders": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "n_lines": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "generations": {
+            "value": 5,
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "5 generations",
+                "occurrence": 1
+              }
+            ]
+          },
+          "generation_basis": {
+            "value": "cycles",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "for 5 generations",
+                "occurrence": 1
+              }
+            ]
+          },
+          "self_generations": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "backcross_generations": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "filial_generation": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "advancement": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "stage": {
+            "value": "inbreed",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "inbreeding for 5 generations",
+                "occurrence": 1
+              }
+            ]
+          }
+        },
+        "stages": [
+          {
+            "id": "inbreed",
+            "name": {
+              "value": "inbreeding",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "inbreeding",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "kind": {
+              "value": "advancement",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "inbreeding",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "after": [],
+            "participants": []
+          },
+          {
+            "id": "phenotype",
+            "name": {
+              "value": "last generation assessment",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "the last generation is checked for nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "kind": {
+              "value": "measurement",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "checked for nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "after": [
+              {
+                "value": "inbreed",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "then the last generation",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            ],
+            "participants": []
+          }
+        ],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [
+          {
+            "path": "/population/starting_material",
+            "question": "What material are you starting from?"
+          },
+          {
+            "path": "/units",
+            "question": "What are the independent units, and how many lines will be maintained?"
+          },
+          {
+            "path": "/analysis/goals",
+            "question": "What comparison or estimate should nitrogen efficiency answer?"
+          }
+        ],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": []
+}

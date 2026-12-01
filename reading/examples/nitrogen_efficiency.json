@@ -1,0 +1,209 @@
+{
+  "schema_version": "0.1.0",
+  "source": {
+    "id": "nitrogen_efficiency",
+    "text": "Measure nitrogen efficiency in 12 sorghum plants."
+  },
+  "readings": [
+    {
+      "id": "reading_a",
+      "label": "Reading supported by the stated facts",
+      "study": {
+        "request": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "organisms": [
+          {
+            "id": "sorghum",
+            "name": {
+              "value": "sorghum",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sorghum",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "study_subject",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sorghum plants",
+                  "occurrence": 1
+                }
+              ]
+            }
+          }
+        ],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [],
+        "units": [
+          {
+            "id": "plants",
+            "name": {
+              "value": "plants",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "observation",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "Measure nitrogen efficiency in 12 sorghum plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "organism": {
+              "value": "sorghum",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sorghum plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "parent": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "responses": [
+          {
+            "id": "efficiency",
+            "name": {
+              "value": "nitrogen efficiency",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "type": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "primary": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "measured_on": {
+              "value": "plants",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "in 12 sorghum plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "assays": [],
+        "counts": [
+          {
+            "id": "plant_count",
+            "kind": {
+              "value": "units",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 12,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "12 sorghum plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "scope": {
+              "value": "total",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "12 sorghum plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": "plants",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "plants",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "per": [],
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "at_levels": []
+          }
+        ],
+        "population": null,
+        "stages": [],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": []
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": "0.1.0",
+  "source": {
+    "id": "nitrogen_rate",
+    "text": "Apply nitrogen at 0 and 50 kg N/ha to independently randomized plots, with 4 plots per rate, and compare nitrogen efficiency."
+  },
+  "readings": [
+    {
+      "id": "reading_a",
+      "label": "Reading supported by the stated facts",
+      "study": {
+        "request": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "organisms": [],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [
+          {
+            "id": "nitrogen_rate",
+            "name": {
+              "value": "nitrogen rate",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "nitrogen",
+                  "occurrence": 1
+                },
+                {
+                  "quote": "rate",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "applied",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "Apply nitrogen",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "scale": {
+              "value": "numeric",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "0 and 50 kg N/ha",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "levels": [
+              {
+                "value": "0",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "0",
+                    "occurrence": 1
+                  }
+                ]
+              },
+              {
+                "value": "50",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "50",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            ],
+            "levels_complete": {
+              "value": true,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "0 and 50",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "n_levels": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": "kg N/ha",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "kg N/ha",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "applied_to": {
+              "value": "plots",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "to independently randomized plots",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "within_unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "observed_on": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "units": [
+          {
+            "id": "plots",
+            "name": {
+              "value": "plots",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "plots",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "experimental",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "independently randomized plots",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "organism": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "parent": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "responses": [
+          {
+            "id": "efficiency",
+            "name": {
+              "value": "nitrogen efficiency",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "type": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "primary": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "measured_on": {
+              "value": "plots",
+              "status": "implied",
+              "evidence": [
+                {
+                  "quote": "plots",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "assays": [],
+        "counts": [
+          {
+            "id": "replicate_count",
+            "kind": {
+              "value": "replicates",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "independently randomized plots",
+                  "occurrence": 1
+                },
+                {
+                  "quote": "4 plots per rate",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 4,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "4 plots",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "scope": {
+              "value": "per_group",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "per rate",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": "plots",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "plots",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "per": [
+              {
+                "value": "nitrogen_rate",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "per rate",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            ],
+            "stage": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "at_levels": []
+          }
+        ],
+        "population": null,
+        "stages": [],
+        "analysis": {
+          "goals": [
+            {
+              "id": "compare",
+              "goal": {
+                "value": "treatment_effect",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "compare nitrogen efficiency",
+                    "occurrence": 1
+                  }
+                ]
+              },
+              "terms": [
+                {
+                  "factor": {
+                    "value": "nitrogen_rate",
+                    "status": "explicit",
+                    "evidence": [
+                      {
+                        "quote": "nitrogen at 0 and 50 kg N/ha",
+                        "occurrence": 1
+                      }
+                    ]
+                  },
+                  "role": {
+                    "value": "treatment",
+                    "status": "explicit",
+                    "evidence": [
+                      {
+                        "quote": "Apply nitrogen",
+                        "occurrence": 1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "response": {
+                "value": "efficiency",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "nitrogen efficiency",
+                    "occurrence": 1
+                  }
+                ]
+              },
+              "comparison": {
+                "value": "compare nitrogen efficiency",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "compare nitrogen efficiency",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": []
+}

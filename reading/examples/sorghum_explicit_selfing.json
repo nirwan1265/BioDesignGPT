@@ -1,0 +1,405 @@
+{
+  "schema_version": "0.1.0",
+  "source": {
+    "id": "sorghum_explicit_selfing",
+    "text": "Self 20 sorghum F1 lines for 5 selfing cycles by single seed descent, then measure nitrogen efficiency in the final generation."
+  },
+  "readings": [
+    {
+      "id": "reading_a",
+      "label": "Reading supported by the stated facts",
+      "study": {
+        "request": {
+          "value": "design",
+          "status": "implied",
+          "evidence": [
+            {
+              "quote": "Self 20 sorghum F1 lines for 5 selfing cycles by single seed descent, then measure nitrogen efficiency in the final generation.",
+              "occurrence": 1
+            }
+          ]
+        },
+        "organisms": [
+          {
+            "id": "sorghum",
+            "name": {
+              "value": "sorghum",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sorghum",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "study_subject",
+              "status": "implied",
+              "evidence": [
+                {
+                  "quote": "sorghum",
+                  "occurrence": 1
+                }
+              ]
+            }
+          }
+        ],
+        "setting": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "study_type": {
+          "value": null,
+          "status": "not_stated",
+          "evidence": []
+        },
+        "factors": [],
+        "units": [
+          {
+            "id": "lines",
+            "name": {
+              "value": "lines",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "role": {
+              "value": "lineage",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "organism": {
+              "value": "sorghum",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "sorghum F1 lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "parent": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            }
+          }
+        ],
+        "responses": [
+          {
+            "id": "efficiency",
+            "name": {
+              "value": "nitrogen efficiency",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "nitrogen efficiency",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "type": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "unit": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "primary": {
+              "value": null,
+              "status": "not_stated",
+              "evidence": []
+            },
+            "measured_on": {
+              "value": "lines",
+              "status": "implied",
+              "evidence": [
+                {
+                  "quote": "final generation",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "stage": {
+              "value": "measure",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "then measure nitrogen efficiency in the final generation",
+                  "occurrence": 1
+                }
+              ]
+            }
+          }
+        ],
+        "assays": [],
+        "counts": [
+          {
+            "id": "line_count",
+            "kind": {
+              "value": "lines",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "amount": {
+              "value": 20,
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "20 sorghum F1 lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "scope": {
+              "value": "total",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "20 sorghum F1 lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "unit": {
+              "value": "lines",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "per": [],
+            "stage": {
+              "value": "advance",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "Self 20 sorghum F1 lines",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "at_levels": []
+          }
+        ],
+        "population": {
+          "mating": {
+            "value": "selfing",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "Self",
+                "occurrence": 1
+              }
+            ]
+          },
+          "starting_material": {
+            "value": "sorghum F1 lines",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "sorghum F1 lines",
+                "occurrence": 1
+              }
+            ]
+          },
+          "parents": [],
+          "n_founders": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "n_lines": {
+            "value": 20,
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "20 sorghum F1 lines",
+                "occurrence": 1
+              }
+            ]
+          },
+          "generations": {
+            "value": 5,
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "5 selfing cycles",
+                "occurrence": 1
+              }
+            ]
+          },
+          "generation_basis": {
+            "value": "cycles",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "selfing cycles",
+                "occurrence": 1
+              }
+            ]
+          },
+          "self_generations": {
+            "value": 5,
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "5 selfing cycles",
+                "occurrence": 1
+              }
+            ]
+          },
+          "backcross_generations": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "filial_generation": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          },
+          "advancement": {
+            "value": "single_seed_descent",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "single seed descent",
+                "occurrence": 1
+              }
+            ]
+          },
+          "stage": {
+            "value": "advance",
+            "status": "explicit",
+            "evidence": [
+              {
+                "quote": "Self 20 sorghum F1 lines for 5 selfing cycles",
+                "occurrence": 1
+              }
+            ]
+          }
+        },
+        "stages": [
+          {
+            "id": "advance",
+            "name": {
+              "value": "selfing",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "selfing",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "kind": {
+              "value": "advancement",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "Self",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "after": [],
+            "participants": [
+              {
+                "value": "lines",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "20 sorghum F1 lines",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "measure",
+            "name": {
+              "value": "final generation measurement",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "measure nitrogen efficiency in the final generation",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "kind": {
+              "value": "measurement",
+              "status": "explicit",
+              "evidence": [
+                {
+                  "quote": "measure",
+                  "occurrence": 1
+                }
+              ]
+            },
+            "after": [
+              {
+                "value": "advance",
+                "status": "explicit",
+                "evidence": [
+                  {
+                    "quote": "then measure",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            ],
+            "participants": [
+              {
+                "value": "lines",
+                "status": "implied",
+                "evidence": [
+                  {
+                    "quote": "final generation",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "analysis": {
+          "goals": [],
+          "primary_goal": {
+            "value": null,
+            "status": "not_stated",
+            "evidence": []
+          }
+        },
+        "power_inputs": [],
+        "constraints": [],
+        "missing": [],
+        "unsupported": []
+      }
+    }
+  ],
+  "ambiguities": []
+}
