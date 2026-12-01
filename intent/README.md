@@ -213,12 +213,33 @@ survival, and in the app "testing a new gene for disease" → association. Round
 git fetch origin && git reset --hard origin/main
 JOB=$(sbatch --parsable intent/generate_r3.slurm)                    # confusable dev + train; r2 scored on v3
 RUN=r3 sbatch --dependency=afterok:$JOB intent/train_student.slurm   # 1.5B r3, scored on everything
+RUN=r3 sbatch intent/package.slurm                                    # pack r3 (merged weights + GGUF + prompt.json)
 ```
+
+What the model reads, and what it does not: the analysis goal, the factors in the goal (with roles and, when it
+copies them, levels) and the response. It does not read the experimental unit, the setting, assays, counts or
+crossing/selfing schemes; those still come from the rules (see the main README, "Current state"). Extending the
+schema to the whole study is the next step that would reduce the rules.
+
+Results (goal accuracy; 1.5B students; r2 scored with its own v2 prompt):
+
+| set | rules | r2 | r3 | r2 7B |
+|---|---|---|---|---|
+| hand-written v3 (30) | 16.7% | 73.3% | 93.3% | 90.0% |
+| hand-written v2 (24) | 12.5% | 79.2% | 83.3% | 87.5% |
+| hand-written v1 (32) | 53.1% | 93.8% | 90.6% | 96.9% |
+| eval_test (344) | 62.8% | 98.0% | 98.8% | 98.0% |
+| eval_dev | 43% | 96.9% | 96.7% (now with 148 confusable questions) | 98.3% |
+
+Confusable data kept: train 1,111 of 1,740, dev 148 of 232. r3 still misses: a stress described as "smaller loss in
+transgenic" (interaction), "delay wilting" (survival), "consistent ranking from site to site" (interaction), and it
+rarely copies levels like "low and high phosphorus". r3 is the served model (`biodes-intent-1.5b-r3`).
 
 ## Step 5: pack for CPU, publish, use in Biodes
 
-The 1.5B r2 student is the one served (7B r2 is a bit better on new wording, 87.5% vs 79% on hand-written v2,
-but takes several times longer per question on a CPU; it stays on the cluster as the reference).
+The 1.5B student is the one served: r2 first, now r3 (`nirwan1265/biodes-intent-1.5b-r3`, set by the Space variable
+`MODEL_REPO`). The 7B r2 is a bit better on some new wording but several times slower; it stays on the cluster as
+the reference.
 
 ```bash
 # once, on the LOGIN node: llama.cpp's converter

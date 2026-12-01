@@ -188,16 +188,18 @@
   ytype <- spec$primary_outcome$type %||% "continuous"
   t <- tolower(text %||% spec$sf_question %||% "")
   pw <- spec$power %||% list()
-  alpha <- pw$alpha %||% .sf_pwr_effect(t, "alpha") %||% 0.05
-  target <- .sf_pwr_effect(t, "target") %||% 0.8; if (target > 1) target <- target / 100
+  alpha <- as.numeric(pw$alpha %||% .sf_pwr_effect(t, "alpha") %||% 0.05)
+  target <- as.numeric(pw$target %||% .sf_pwr_effect(t, "target") %||% 0.8); if (target > 1) target <- target / 100
   src <- function(stated) {
     if (!stated) return("Cohen's convention")
     r <- .sf_rules_rows("power_source"); k <- which(vapply(r$pattern, grepl, logical(1), x = t, perl = TRUE))
     if (length(k)) r$term[k[1]] else "stated"
   }
   out <- NULL
-  k_levels <- function() { f <- Filter(function(f) !(f$name %in% c(.sf_within_factors(spec), unlist(spec$analysis$sf_adjust_factors))), spec$factors %||% list())
-    if (length(f) == 1) as.numeric(f[[1]]$n_levels %||% length(f[[1]]$levels)) else NA }
+  # the compared factor: the only one, or with several crossed the first (the treatment the goal is about); the
+  # other crossed factors then share its units (fill_layout_defaults divides n per group by their level count)
+  cmp <- Filter(function(f) !(f$name %in% c(.sf_within_factors(spec), unlist(spec$analysis$sf_adjust_factors))), spec$factors %||% list())
+  k_levels <- function() { if (!length(cmp)) return(NA); as.numeric(cmp[[1]]$n_levels %||% length(cmp[[1]]$levels)) }
   if (!is.null(spec$analysis$correlation)) {
     r <- .sf_pwr_effect(t, "r"); es <- r %||% 0.3
     n <- pwr::pwr.r.test(r = es, sig.level = alpha, power = target)$n
@@ -219,10 +221,13 @@
     out <- list(method = "pwr.chisq.test", effect_size_name = "w", effect_size = es, df = df, n_total = ceiling(n), source = src(!is.null(w)))
   } else if (!is.na(k <- k_levels()) && k >= 2) {
     if (identical(ytype, "binary") && k == 2) {
-      p <- .sf_grab(t, "pwr_proportions")
+      # the two expected proportions: set in the spec (power.p_reference, power.p_treatment), else read from the text
+      pp <- suppressWarnings(as.numeric(c(pw$p_reference, pw$p_treatment)))
+      p <- if (length(pp) == 2 && !anyNA(pp)) c("", pp) else .sf_grab(t, "pwr_proportions")
       es <- if (length(p)) { pp <- as.numeric(p[-1][nzchar(p[-1])][1:2]); pp <- ifelse(pp > 1, pp / 100, pp); abs(pwr::ES.h(pp[1], pp[2])) } else 0.5
       n <- pwr::pwr.2p.test(h = es, sig.level = alpha, power = target)$n
       out <- list(method = "pwr.2p.test", effect_size_name = "h", effect_size = round(es, 4), n_per_group = ceiling(n), source = src(length(p) > 0))
+      if (length(p)) { out$p_reference <- pp[1]; out$p_treatment <- pp[2] }   # kept so the app can show and edit them
     } else if (k == 2 && !ytype %in% c("binary", "nominal", "ordinal", "count")) {
       d <- .sf_pwr_effect(t, "d")
       mdd <- spec$power$minimum_detectable_difference; sd <- spec$power$residual_sd
@@ -238,6 +243,10 @@
   }
   if (is.null(out)) return(spec)
   out$alpha <- alpha; out$power <- target
+  if (!is.null(out$n_per_group) && length(cmp)) {
+    out$factor <- cmp[[1]]$name
+    if (length(cmp) > 1) out$crossed_with <- vapply(cmp[-1], function(f) f$name %||% "", "")
+  }
   # written straight into power (Bioana contract): n is per group or total as named
   spec$power <- utils::modifyList(spec$power %||% list(), out)
   spec
