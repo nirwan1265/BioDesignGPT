@@ -26,6 +26,9 @@
       ]
     }
   ],
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
   "expanded": {
     "v": "stage1.0.2",
     "source": {

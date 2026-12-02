@@ -18,14 +18,22 @@ def summarize(run,decisions):
     if len(generated)!=len(outputs) or not generated.issubset(set(ids)):raise ValueError('duplicate/unexpected result')
     accepted={x['id'] for x in decisions['answers'] if x['decision']=='accepted'}
     if accepted-generated:raise ValueError('cannot accept missing answer')
-    canonical={x['id'] for x in outputs if x.get('canonical_pass')}
+    hard_error_free={x['id'] for x in outputs if x.get('hard_error_free')}
+    fully_resolved={x['id'] for x in outputs if x.get('fully_resolved')}
+    if run.get('summary',{}).get('hard_error_free_count')!=len(hard_error_free):
+        raise ValueError('hard-error-free summary mismatch')
+    if run.get('summary',{}).get('fully_resolved_count')!=len(fully_resolved):
+        raise ValueError('fully-resolved summary mismatch')
     complete=len(outputs)==6 and all(x['decision']!='pending' for x in decisions['answers'])
-    both=complete and len(canonical)>=4 and len(accepted)>=4
+    both=complete and len(hard_error_free)>=4 and len(accepted)>=4
     return {'version':VERSION,'job_id':run['job_id'],'reviewer':decisions['reviewer'],
-            'denominator':6,'canonical_passes':len(canonical),'semantic_acceptances':len(accepted),
-            'intersection':sorted(canonical&accepted),'both_bars_met':both,
-            'stop_prompt_tuning':complete and (len(canonical)<4 or len(accepted)<4),
-            'next_fallback':'stop_and_reassess' if complete and (len(canonical)<4 or len(accepted)<4) else None,
+            'denominator':6,'hard_error_free_count':len(hard_error_free),
+            'pending_items_by_type':run['summary']['pending_items_by_type'],
+            'review_items_by_type':run['summary']['review_items_by_type'],
+            'fully_resolved_count':len(fully_resolved),'semantic_acceptances':len(accepted),
+            'intersection':sorted(hard_error_free&accepted),'both_bars_met':both,
+            'stop_prompt_tuning':complete and (len(hard_error_free)<4 or len(accepted)<4),
+            'next_fallback':'stop_and_reassess' if complete and (len(hard_error_free)<4 or len(accepted)<4) else None,
             'size_gate_passed':run.get('summary',{}).get('size_gate_passed',False),
             'pilot_authorized':False,'training_eligible':False,'decisions':decisions['answers']}
 

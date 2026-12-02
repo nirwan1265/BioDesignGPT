@@ -25,17 +25,25 @@ class Stage102Tests(unittest.TestCase):
     self.assertTrue(Draft202012Validator(decoder_schema()).is_valid(ordered(c,decoder_schema())))
     raw=json.dumps(ordered(c,decoder_schema()),separators=(',',':'))
     self.assertTrue(evaluate(raw,s,'stop',Tokenizer())['schema_valid'])
- def test_unnamed_level_count_with_review(self):
+ def test_unnamed_level_count_is_complete_reading(self):
   d={'v':'stage1.0.2','factors':[{'name':'genotypes','e':'genotypes','role':'grouping',
       'n_levels':{'amount':39,'e':'39 genotypes'},'levels_complete':True}]}
-  r=validate(d,{'text':'39 genotypes'});self.assertTrue(r['valid']);self.assertFalse(r['canonical_pass'])
+  r=validate(d,{'text':'39 genotypes'});self.assertTrue(r['valid']);self.assertTrue(r['canonical_pass'])
   self.assertEqual(r['expanded']['factors'][0]['n_levels']['amount'],39)
   self.assertFalse(r['expanded']['factors'][0]['level_names_complete'])
-  self.assertIn('level_names_missing',{x['code'] for x in r['review']})
+  self.assertNotIn('level_names_missing',{x['code'] for x in r['review']})
+  self.assertEqual(r['pending_items_by_type'],{})
   d['factors'][0]['n_levels']['amount']=40
   self.assertIn('number_not_supported',{x['code'] for x in validate(d,{'text':'39 genotypes'})['errors']})
   d['factors'][0]['n_levels']['amount']=39;d['factors'][0]['n_levels']['e']='genotypes'
   self.assertIn('number_not_supported',{x['code'] for x in validate(d,{'text':'39 genotypes'})['errors']})
+ def test_partly_named_levels_stay_pending(self):
+  d={'v':'stage1.0.2','factors':[{'name':'genotypes','e':'genotypes','role':'grouping',
+      'levels':[{'name':'A','e':'A'}],
+      'n_levels':{'amount':3,'e':'3 genotypes'},'levels_complete':True}]}
+  r=validate(d,{'text':'3 genotypes including A'})
+  self.assertTrue(r['valid']);self.assertFalse(r['canonical_pass'])
+  self.assertEqual(r['pending_items_by_type'],{'level_names_missing':1})
  def test_named_levels_and_count_agree(self):
   d={'v':'stage1.0.2','factors':[{'name':'diet','e':'diet','role':'applied',
       'levels':[{'name':'A','e':'A'},{'name':'B','e':'B'}],
@@ -51,6 +59,7 @@ class Stage102Tests(unittest.TestCase):
     'counts':[{'amount':5,'e':'5 plants per pot','what':'plants','per':'pot'}]}
   r=validate(d,{'text':'5 plants per pot; pots randomised'});self.assertTrue(r['valid']);self.assertFalse(r['canonical_pass'])
   self.assertEqual({x['target'] for x in r['review'] if x['code']=='count_name_unresolved'},{'plants','pot'})
+  self.assertEqual(r['pending_items_by_type'],{'count_name_unresolved':2})
   self.assertIsNone(r['expanded']['counts'][0]['per']['id'])
   d['counts'][0]['per']='pots'
   r=validate(d,{'text':'5 plants per pot; pots randomised'});self.assertTrue(r['valid'])
@@ -96,9 +105,23 @@ class Stage102Tests(unittest.TestCase):
   self.assertEqual(verify_inputs(),read(HERE/'INPUTS.stage1.0.2.json')['sha256'])
   self.assertEqual((TEACHER,REVISION),('Qwen/Qwen2.5-72B-Instruct-AWQ','698703eae6604af048a3d2f509995dc302088217'))
   ids=[q['id'] for q in selection()['questions']]
-  rows=[{'id':x,'canonical_pass':i<4,'minified_tokens':500} for i,x in enumerate(ids)]
-  summary=summarize(rows);self.assertTrue(summary['canonical_bar_met']);self.assertTrue(summary['size_gate_passed'])
+  rows=[{'id':x,'hard_error_free':i<4,'fully_resolved':False,'canonical_pass':False,
+         'pending_items_by_type':{'count_name_unresolved':1} if i<4 else {},
+         'validation':{'review':[{'code':'count_name_unresolved'}]} if i<4 else {},
+         'minified_tokens':500} for i,x in enumerate(ids)]
+  summary=summarize(rows);self.assertTrue(summary['hard_error_free_bar_met']);self.assertTrue(summary['size_gate_passed'])
+  self.assertEqual(summary['hard_error_free_count'],4)
+  self.assertEqual(summary['pending_items_by_type'],{'count_name_unresolved':4})
+  self.assertEqual(summary['fully_resolved_count'],0)
   run={'version':'stage1_0.2','job_id':'x','answers':rows,'summary':summary}
   decisions={'version':'stage1_0.2','job_id':'x','reviewer':'Nirwan Tandukar','answers':[{'id':x,'decision':'accepted' if i>=2 else 'rejected','reason':'checked'} for i,x in enumerate(ids)]}
   reviewed=review_summary(run,decisions);self.assertTrue(reviewed['both_bars_met']);self.assertEqual(len(reviewed['intersection']),2);self.assertFalse(reviewed['pilot_authorized'])
+  self.assertEqual(reviewed['fully_resolved_count'],0)
+ def test_pending_does_not_erase_hard_error_free(self):
+  d={'v':'stage1.0.2','units':[{'name':'pots','e':'pots','role':'experimental'}],
+    'counts':[{'amount':5,'e':'5 plants per pot','what':'plants','per':'pot'}]}
+  source={'text':'5 plants per pot; pots randomised'}
+  out=evaluate(json.dumps(ordered(d,decoder_schema()),separators=(',',':')),source,'stop',Tokenizer())
+  self.assertTrue(out['hard_error_free']);self.assertFalse(out['fully_resolved'])
+  self.assertEqual(out['pending_items_by_type'],{'count_name_unresolved':2})
 if __name__=='__main__':unittest.main()

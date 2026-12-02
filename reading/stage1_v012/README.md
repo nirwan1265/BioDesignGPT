@@ -16,8 +16,11 @@ free-text missing/ambiguity. It contains no model-managed IDs or JSON paths.
 - `factors[].n_levels` is `{ "amount": integer, "e": exact numeric quote }`.
   It records a known total even if no level names are given. Named levels
   remain a separate list. The validator verifies the number against its own
-  quote, rejects a total smaller than the named list, and flags missing level
-  names for review. `levels_complete: true` may mean the total is known; the
+  quote and rejects a total smaller than the named list. When no names are
+  stated and the numeric evidence resolves, their absence is complete as a
+  reading and creates no pending item. A partly named list with fewer names
+  than the stated total is pending review. `levels_complete: true` may mean
+  the total is known; the
   expanded `level_names_complete` is **false** until all names are present.
   A count alone cannot create a layout or named treatment levels.
 - `counts[].what` and optional `counts[].per` are literal exact substrings of
@@ -32,10 +35,12 @@ free-text missing/ambiguity. It contains no model-managed IDs or JSON paths.
   Wrong relationship roles, cycles, and unlinked structural targets remain
   hard errors. The model must not write an unknown sample size as zero.
 
-An unresolved count name or level identity gives `valid: true` only if there
-are no hard errors, but **blocks `canonical_pass` and training eligibility**.
-All `interpreted` and ambiguous evidence flags still need owner review. Even a
-canonical reading is not semantically accepted without human sign-off.
+An unresolved count name or partly named level list gives `valid: true` only
+if there are no hard errors, but still blocks `canonical_pass`. A fully
+resolved reading may have no named level identities if the question gave only
+their total; it cannot become a layout on that basis. All `interpreted` and
+ambiguous evidence flags still need owner review. No reading is training
+eligible or semantically accepted without human sign-off.
 
 The partial StudySpec mapping is the same as [stage-one 0.1](../stage1/README.md):
 request and organisms are tentative context; factors and units can be mapped
@@ -67,11 +72,17 @@ source-file hashes. No test split or owner's fresh human test set was read.
 This development sample tests the new contract; it is not an independent test.
 No replacement, answer repair, retry or prompt tuning on these six is allowed.
 
-The predeclared bars remain **at least 4/6 canonical** and **at least 4/6
-human semantic acceptances**, with all six in each denominator and the overlap
-reported. The size gate remains <=700 r3 tokens per minified answer and p95
-<=640. If the fresh run misses, stop and reassess the reader; do not tune the
-prompt on these six. Passing does not authorize the 60-question pilot.
+The predeclared bars, corrected before this fresh GPU run, are **at least 4/6
+hard-error-free** and **at least 4/6 owner semantic acceptances**, with all six
+in each denominator and the overlap reported. Hard-error-free means raw and
+schema valid, no validator hard errors, and a clean stop; pending review items
+do not fail this bar. The report separately gives the hard-error-free count,
+pending items by type, and fully resolved count (`canonical_pass`: no pending
+items). It also counts all review flags by type, including interpreted
+judgements, for workload. The size gate remains <=700 r3 tokens per minified
+answer and p95 <=640. If the fresh run misses, stop and reassess the reader;
+do not tune the prompt on these six. Passing does not authorize the
+60-question pilot. [The pilot plan](../PILOT_PLAN.md) records this scoped bar.
 
 ## Files
 
@@ -81,7 +92,7 @@ prompt on these six. Passing does not authorize the 60-question pilot.
 - `PROMPT.stage1.0.2.txt`: general annotation instructions. It teaches
   `n_levels`, literal count labels and not inventing an unknown number.
 - `examples/`: six synthetic source/compact/expanded triples; the unnamed
-  level-count example is intentionally pending review, not a valid layout.
+  level-count example is a complete reading of a stated total, not a layout.
 - `dev_questions.stage1.0.2.json`, `INPUTS.stage1.0.2.json`: frozen selection
   and input hashes.
 - `measure_tokens.py`: offline r3 token gate before any GPU generation.

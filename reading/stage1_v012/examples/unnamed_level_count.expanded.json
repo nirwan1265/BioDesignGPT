@@ -1,7 +1,7 @@
 {
   "schema_version": "stage1.0.2",
   "valid": true,
-  "canonical_pass": false,
+  "canonical_pass": true,
   "training_eligible": false,
   "human_review_required": true,
   "errors": [],
@@ -9,12 +9,6 @@
     {
       "code": "interpreted",
       "path": "/factors/0/role_e"
-    },
-    {
-      "code": "level_names_missing",
-      "path": "/factors/0/levels",
-      "total": 3,
-      "named": 0
     },
     {
       "code": "interpreted",
@@ -29,6 +23,7 @@
       "path": "/units/0/role_e"
     }
   ],
+  "pending_items_by_type": {},
   "expanded": {
     "v": "stage1.0.2",
     "source": {

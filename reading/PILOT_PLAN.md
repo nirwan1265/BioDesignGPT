@@ -1,5 +1,38 @@
 # Teacher-labelling pilot — plan only
 
+## Predeclared stage-one 0.2 fresh-run bar
+
+Recorded **before** submitting the six-question stage-one 0.2 run. This
+amendment applies only to [stage-one 0.2](stage1_v012/README.md), using the
+already fixed `dev_questions.stage1.0.2.json` selection. The historical prep4
+and stage-one 0.1 results and bars are not changed or rescored. No question is
+replaced or retried, and the pilot remains blocked.
+
+The validator reports three separate quantities for all six answers:
+
+1. **Hard-error-free count:** valid JSON and schema, a clean generation stop,
+   and zero validator hard errors. Pending review items do not fail this count.
+2. **Pending items by type:** ambiguous evidence, unresolved count labels,
+   partly named level lists and unresolved study ambiguity, counted as items.
+   All review flags, including interpreted judgements, are also reported by
+   type for the owner's workload.
+3. **Fully resolved count:** hard-error-free answers with no pending items.
+   This remains the diagnostic `canonical_pass` count, not the run's bar.
+
+An exact, supported `n_levels` quote with **no named levels** is a complete
+reading of what the question states and creates no missing-level pending item.
+If some names are given but fewer than the total, the partial list is pending.
+Neither case manufactures identities or authorizes a layout from the count.
+
+The fresh-run thresholds are **at least 4/6 hard-error-free** and **at least
+4/6 accepted by Nirwan on semantic review**. Report both denominators and the
+intersection. Pending items count toward review work and require resolution or
+sign-off before labels can be used; `valid: true` alone is not approval. The
+separate size gate remains <=700 r3 tokens per minified answer and p95 <=640.
+Passing these gates does not authorize the 60-question pilot, training or
+deployment. If either 4/6 bar fails, stop and reassess without prompt tuning
+on these six questions.
+
 ## Prep4 outcome and next design step
 
 Job 2193493 generated six raw/schema-valid answers. Zero canonically passed;
@@ -8,8 +41,9 @@ The committed results are in `../reading_runs/reading_prep_v0.1.4_prep4_2193493/
 The automatic stop rule therefore applies: no more prompt tuning on 0.1.4.
 Nirwan's semantic review template is still pending; do not claim a formal
 semantic score. See [the reduced first-stage preparation](stage1/README.md) for the approved
-contract, deterministic linking, StudySpec boundary, token measurement and six
-pinned fresh dev questions. Its GPU job has not been submitted. The pilot remains blocked.
+contract, deterministic linking and StudySpec boundary. The 32B and matched
+72B six-question jobs have completed; the stage-one 0.2 fresh job has not been
+submitted. The pilot remains blocked.
 
 ## Predeclared prep4 decision and teacher stop rule
 

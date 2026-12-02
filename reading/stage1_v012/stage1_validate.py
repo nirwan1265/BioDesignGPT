@@ -1,5 +1,6 @@
 """Validate stage-one 0.2 and retain unresolved count names for review."""
 import difflib
+from collections import Counter
 from pathlib import Path
 import sys
 from jsonschema import Draft202012Validator
@@ -9,11 +10,12 @@ sys.path.append(str(ROOT))
 sys.path.append(str(ROOT/'v014'))
 from evidence_v014 import resolve_piece, raw_evidence
 import normalization_v2 as arithmetic
+PENDING_CODES=frozenset({'evidence_ambiguous','level_names_missing','count_name_unresolved','ambiguity_unresolved'})
 
 
 def validate(document, source):
     report={'schema_version':'stage1.0.2','valid':False,'canonical_pass':False,'training_eligible':False,
-            'human_review_required':True,'errors':[],'review':[],'expanded':None}
+            'human_review_required':True,'errors':[],'review':[],'pending_items_by_type':{},'expanded':None}
     def err(code,path,**kw):report['errors'].append({'code':code,'path':path,**kw})
     def flag(code,path,**kw):report['review'].append({'code':code,'path':path,**kw})
     for name,value,schema in [('compact',document,SCHEMA),('source',source,{'type':'object','properties':{'text':{'type':'string'},'id':{'type':'string'}},'required':['text'],'additionalProperties':False})]:
@@ -50,7 +52,7 @@ def validate(document, source):
                     supported_number(n['amount'],piece,path+'/n_levels/amount')
                     if n['amount']<len(row['levels']):
                         err('level_count_below_named_levels',path+'/n_levels/amount',count=n['amount'],named=len(row['levels']))
-                    elif n['amount']>len(row['levels']):
+                    elif 0<len(row['levels'])<n['amount']:
                         pending=True;flag('level_names_missing',path+'/levels',total=n['amount'],named=len(row['levels']))
                 if x.get('levels_complete') is True and not x.get('levels') and 'n_levels' not in x:
                     err('levels_complete_without_levels',path+'/levels_complete')
@@ -121,4 +123,5 @@ def validate(document, source):
         x=document['ambiguity'];expanded['ambiguity']={'question':x['question'],'evidence':evidence(x.get('e'),'/ambiguity/e')}
         pending=True;flag('ambiguity_unresolved','/ambiguity',question=x['question'])
     report['expanded']=expanded;report['valid']=not report['errors'];report['canonical_pass']=report['valid'] and not pending
+    report['pending_items_by_type']=dict(sorted(Counter(x['code'] for x in report['review'] if x['code'] in PENDING_CODES).items()))
     return report

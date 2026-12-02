@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """One six-case stage-one teacher pass after token and decoder gates."""
 import argparse,copy,hashlib,importlib.metadata,json,math,os,subprocess,time,traceback
+from collections import Counter
 from pathlib import Path
 from jsonschema import Draft202012Validator
 from contract import HERE,SCHEMA
@@ -34,8 +35,9 @@ def ordered(value,node,root=None):
     return value
 
 def evaluate(raw,source,finish,tokenizer):
-    result={'raw_json_valid':False,'schema_valid':False,'canonical_pass':False,'technical_pass':False,
-            'finish_reason':finish,'raw_tokens':len(tokenizer.encode(raw,add_special_tokens=False)),
+    result={'raw_json_valid':False,'schema_valid':False,'hard_error_free':False,
+            'fully_resolved':False,'canonical_pass':False,'technical_pass':False,
+            'pending_items_by_type':{},'finish_reason':finish,'raw_tokens':len(tokenizer.encode(raw,add_special_tokens=False)),
             'human_review':'pending'}
     try:
         def unique(pairs):
@@ -49,8 +51,11 @@ def evaluate(raw,source,finish,tokenizer):
         Draft202012Validator(SCHEMA).validate(d);result['schema_valid']=True
         result['minified_tokens']=len(tokenizer.encode(dump(d),add_special_tokens=False))
         v=validate(d,source);result['validation']={k:x for k,x in v.items() if k!='expanded'}
-        result['expanded']=v['expanded'];result['canonical_pass']=v['canonical_pass'] and finish=='stop'
-        result['technical_pass']=result['canonical_pass'] and result['minified_tokens']<=700
+        result['expanded']=v['expanded'];result['pending_items_by_type']=v['pending_items_by_type']
+        result['hard_error_free']=v['valid'] and finish=='stop'
+        result['fully_resolved']=v['canonical_pass'] and finish=='stop'
+        result['canonical_pass']=result['fully_resolved']
+        result['technical_pass']=result['hard_error_free'] and result['minified_tokens']<=700
     except Exception as e:result['error']=str(e)
     return result
 
@@ -58,9 +63,17 @@ def summarize(rows):
     sizes=[r['minified_tokens'] for r in rows if 'minified_tokens' in r]
     complete=len(rows)==6 and len({r['id'] for r in rows})==6
     p95=sorted(sizes)[math.ceil(.95*len(sizes))-1] if sizes else None
-    canonical=sum(bool(r.get('canonical_pass')) for r in rows)
-    return {'expected':6,'attempted':len(rows),'canonical_passes':canonical,
-            'canonical_bar_met':complete and canonical>=4,'p95_minified_tokens':p95,
+    hard=sum(bool(r.get('hard_error_free')) for r in rows)
+    resolved=sum(bool(r.get('fully_resolved')) for r in rows)
+    pending=Counter();review=Counter()
+    for row in rows:
+        pending.update(row.get('pending_items_by_type',{}))
+        review.update(x['code'] for x in row.get('validation',{}).get('review',[]))
+    return {'expected':6,'attempted':len(rows),'hard_error_free_count':hard,
+            'pending_items_by_type':dict(sorted(pending.items())),
+            'review_items_by_type':dict(sorted(review.items())),
+            'fully_resolved_count':resolved,'canonical_passes':resolved,
+            'hard_error_free_bar_met':complete and hard>=4,'p95_minified_tokens':p95,
             'size_gate_passed':complete and len(sizes)==6 and max(sizes)<=700 and p95<=640,
             'semantic_acceptances':None,'human_review':'pending','pilot_authorized':False}
 
@@ -150,8 +163,8 @@ def run(directory,job):
         rows.append({k:v for k,v in r.items() if k not in ('expanded','validation','prompt','source')})
     summary=summarize(rows)
     return {'job_id':job,'version':VERSION,'teacher':TEACHER,'teacher_revision':REVISION,'answers':rows,'summary':summary,
-            'technical_pass':summary['canonical_bar_met'] and summary['size_gate_passed'],
-            'semantic_bar_met':None,'pilot_authorized':False,'stop_prompt_tuning':not summary['canonical_bar_met']}
+            'technical_pass':summary['hard_error_free_bar_met'] and summary['size_gate_passed'],
+            'semantic_bar_met':None,'pilot_authorized':False,'stop_prompt_tuning':not summary['hard_error_free_bar_met']}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out-root',required=True,type=Path);p.add_argument('--job-id',required=True);a=p.parse_args()
