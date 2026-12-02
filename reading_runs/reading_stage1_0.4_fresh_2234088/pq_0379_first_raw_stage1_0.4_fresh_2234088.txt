@@ -1,0 +1,67 @@
+{
+  "v": "stage1.0.4",
+  "request": {
+    "name": "enough to see neuro-immune effects on risk genes?",
+    "e": "enough to see neuro-immune effects on risk genes?"
+  },
+  "organisms": [
+    {
+      "name": "ipsc derived neurons",
+      "e": "ipsc derived neurons"
+    }
+  ],
+  "factors": [
+    {
+      "name": "donors",
+      "e": "2 donors",
+      "role": "grouping",
+      "n_levels": {
+        "amount": 2,
+        "e": "2 donors"
+      },
+      "observed_on": {
+        "name": "neurons",
+        "e": "ipsc derived neurons"
+      }
+    },
+    {
+      "name": "treatment",
+      "e": "inflammatory cytokine vs vehicle",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "inflammatory cytokine",
+          "e": "inflammatory cytokine"
+        },
+        {
+          "name": "vehicle",
+          "e": "vehicle"
+        }
+      ],
+      "assigned_to": {
+        "name": "neurons",
+        "e": "ipsc derived neurons"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "neurons",
+      "e": "ipsc derived neurons",
+      "role": "experimental"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 2,
+      "e": "2 replicates per donor",
+      "what": "replicates",
+      "per": "donor"
+    }
+  ],
+  "missing": [
+    {
+      "question": "Which specific risk genes are being considered?"
+    }
+  ]
+}

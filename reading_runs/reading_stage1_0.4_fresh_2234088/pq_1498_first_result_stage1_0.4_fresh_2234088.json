@@ -1,0 +1,586 @@
+{
+  "id": "pq_1498",
+  "prompt": "Nucleosome/histone ChIP-seq of 6-day-old Arabidopsis Col-0 vs fgt1 seedlings, primed with heat stress vs untreated, all genotypes per treatment on one plate, 3 biological replicates.",
+  "source": {
+    "id": "pq_1498",
+    "text": "Nucleosome/histone ChIP-seq of 6-day-old Arabidopsis Col-0 vs fgt1 seedlings, primed with heat stress vs untreated, all genotypes per treatment on one plate, 3 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 801,
+  "teacher_output_tokens": 237,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    19,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    4254,
+    12,
+    15,
+    2198,
+    68,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    4254,
+    12,
+    15,
+    36509,
+    606,
+    3252,
+    4817,
+    83,
+    16,
+    2198,
+    68,
+    3252,
+    4817,
+    83,
+    16,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    4254,
+    12,
+    15,
+    6165,
+    282,
+    5178,
+    16,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    22602,
+    18812,
+    9207,
+    36828,
+    606,
+    3252,
+    83,
+    34220,
+    2198,
+    68,
+    3252,
+    17893,
+    291,
+    448,
+    8628,
+    8464,
+    6165,
+    82820,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    7278,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    22602,
+    18812,
+    9207,
+    36828,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    7278,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    22602,
+    18812,
+    2198,
+    68,
+    3252,
+    22602,
+    18812,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    7278,
+    2198,
+    68,
+    3252,
+    541,
+    4081,
+    21830,
+    817,
+    6380,
+    389,
+    825,
+    11968,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    45,
+    22147,
+    31454,
+    7530,
+    380,
+    603,
+    910,
+    3298,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    45,
+    22147,
+    31454,
+    7530,
+    380,
+    603,
+    910,
+    3298,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    7278,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 236,
+  "human_review": "pending",
+  "minified_tokens": 236,
+  "validation": {
+    "schema_version": "stage1.0.4",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "relationship_role",
+        "path": "/factors/1/observed_on",
+        "role": "applied"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "plates"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.4",
+    "source": {
+      "id": "pq_1498",
+      "text": "Nucleosome/histone ChIP-seq of 6-day-old Arabidopsis Col-0 vs fgt1 seedlings, primed with heat stress vs untreated, all genotypes per treatment on one plate, 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Arabidopsis Col-0",
+        "name_evidence": {
+          "quote": "Arabidopsis Col-0",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 41,
+              "end": 58
+            }
+          ],
+          "span": {
+            "start": 41,
+            "end": 58
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "fgt1",
+        "name_evidence": {
+          "quote": "fgt1",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 62,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 62,
+            "end": 66
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "Arabidopsis Col-0 vs fgt1",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 41,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 41,
+            "end": 66
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "seedlings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "primed with heat stress vs untreated",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 78,
+              "end": 114
+            }
+          ],
+          "span": {
+            "start": 78,
+            "end": 114
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        },
+        "observed_on": {
+          "name": "seedlings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 158,
+              "end": 181
+            }
+          ],
+          "span": {
+            "start": 158,
+            "end": 181
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "plates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "seedlings",
+        "name_evidence": {
+          "quote": "seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 67,
+              "end": 76
+            }
+          ],
+          "span": {
+            "start": 67,
+            "end": 76
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "plates",
+        "name_evidence": {
+          "quote": "all genotypes per treatment on one plate",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 116,
+              "end": 156
+            }
+          ],
+          "span": {
+            "start": 116,
+            "end": 156
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Nucleosome/histone ChIP-seq",
+        "name_evidence": {
+          "quote": "Nucleosome/histone ChIP-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 27
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 27
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 158,
+              "end": 181
+            }
+          ],
+          "span": {
+            "start": 158,
+            "end": 181
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "factor_3",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 160,
+                "end": 181
+              }
+            ],
+            "span": {
+              "start": 160,
+              "end": 181
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "plates",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "plates",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

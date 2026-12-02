@@ -1,0 +1,22 @@
+[
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "sub-populations",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "accessions"
+    ]
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/counts/1/amount",
+    "value": 3
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/counts/2/amount",
+    "value": 4
+  }
+]

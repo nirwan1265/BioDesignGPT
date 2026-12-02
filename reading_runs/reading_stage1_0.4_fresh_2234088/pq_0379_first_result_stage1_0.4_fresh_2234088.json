@@ -1,0 +1,750 @@
+{
+  "id": "pq_0379",
+  "prompt": "ipsc derived neurons from 2 donors, treated with an inflammatory cytokine vs vehicle, rna-seq with 2 replicates per donor. enough to see neuro-immune effects on risk genes?",
+  "source": {
+    "id": "pq_0379",
+    "text": "ipsc derived neurons from 2 donors, treated with an inflammatory cytokine vs vehicle, rna-seq with 2 replicates per donor. enough to see neuro-immune effects on risk genes?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 791,
+  "teacher_output_tokens": 386,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    19,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    268,
+    1384,
+    311,
+    1490,
+    17773,
+    63583,
+    2886,
+    6239,
+    389,
+    5214,
+    20727,
+    35718,
+    262,
+    330,
+    68,
+    788,
+    330,
+    268,
+    1384,
+    311,
+    1490,
+    17773,
+    63583,
+    2886,
+    6239,
+    389,
+    5214,
+    20727,
+    47369,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    573,
+    2388,
+    14257,
+    33213,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    573,
+    2388,
+    14257,
+    33213,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    15007,
+    1087,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    17,
+    32049,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    4074,
+    287,
+    756,
+    414,
+    330,
+    77,
+    37819,
+    788,
+    341,
+    286,
+    330,
+    6045,
+    788,
+    220,
+    17,
+    345,
+    286,
+    330,
+    68,
+    788,
+    330,
+    17,
+    32049,
+    698,
+    414,
+    1153,
+    414,
+    330,
+    5481,
+    2771,
+    4470,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    811,
+    53669,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    573,
+    2388,
+    14257,
+    33213,
+    698,
+    414,
+    456,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    83,
+    34220,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    258,
+    53997,
+    82085,
+    482,
+    6165,
+    7310,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    258,
+    53997,
+    82085,
+    482,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    258,
+    53997,
+    82085,
+    482,
+    698,
+    286,
+    1153,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    19764,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    19764,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    39021,
+    2346,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    811,
+    53669,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    573,
+    2388,
+    14257,
+    33213,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    811,
+    53669,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    573,
+    2388,
+    14257,
+    33213,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    17,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    17,
+    28541,
+    973,
+    817,
+    34458,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    9995,
+    415,
+    973,
+    756,
+    414,
+    330,
+    712,
+    788,
+    330,
+    15007,
+    269,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    30616,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    7841,
+    788,
+    330,
+    23085,
+    3151,
+    5214,
+    20727,
+    525,
+    1660,
+    6509,
+    47369,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 385,
+  "human_review": "pending",
+  "minified_tokens": 225,
+  "validation": {
+    "schema_version": "stage1.0.4",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "treatment",
+          "donors",
+          "neurons"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "donor",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "donors",
+          "neurons",
+          "treatment"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.4",
+    "source": {
+      "id": "pq_0379",
+      "text": "ipsc derived neurons from 2 donors, treated with an inflammatory cytokine vs vehicle, rna-seq with 2 replicates per donor. enough to see neuro-immune effects on risk genes?"
+    },
+    "request": {
+      "name": "enough to see neuro-immune effects on risk genes?",
+      "e": "enough to see neuro-immune effects on risk genes?",
+      "evidence": {
+        "quote": "enough to see neuro-immune effects on risk genes?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 123,
+            "end": 172
+          }
+        ],
+        "span": {
+          "start": 123,
+          "end": 172
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "ipsc derived neurons",
+        "name_evidence": {
+          "quote": "ipsc derived neurons",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 20
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "donors",
+        "name_evidence": {
+          "quote": "2 donors",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 34
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 34
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "2 donors",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 26,
+                "end": 34
+              }
+            ],
+            "span": {
+              "start": 26,
+              "end": 34
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "neurons",
+          "evidence": {
+            "quote": "ipsc derived neurons",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 20
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 20
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "inflammatory cytokine vs vehicle",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 52,
+              "end": 84
+            }
+          ],
+          "span": {
+            "start": 52,
+            "end": 84
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "inflammatory cytokine",
+            "evidence": {
+              "quote": "inflammatory cytokine",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 52,
+                  "end": 73
+                }
+              ],
+              "span": {
+                "start": 52,
+                "end": 73
+              }
+            }
+          },
+          {
+            "name": "vehicle",
+            "evidence": {
+              "quote": "vehicle",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 77,
+                  "end": 84
+                }
+              ],
+              "span": {
+                "start": 77,
+                "end": 84
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "neurons",
+          "evidence": {
+            "quote": "ipsc derived neurons",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 20
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 20
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "neurons",
+        "name_evidence": {
+          "quote": "ipsc derived neurons",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 20
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 replicates per donor",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 99,
+              "end": 121
+            }
+          ],
+          "span": {
+            "start": 99,
+            "end": 121
+          }
+        },
+        "what": {
+          "name": "replicates",
+          "id": null,
+          "evidence": {
+            "quote": "replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 101,
+                "end": 111
+              }
+            ],
+            "span": {
+              "start": 101,
+              "end": 111
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "donor",
+          "id": null,
+          "evidence": {
+            "quote": "donor",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 116,
+                "end": 121
+              }
+            ],
+            "span": {
+              "start": 116,
+              "end": 121
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Which specific risk genes are being considered?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

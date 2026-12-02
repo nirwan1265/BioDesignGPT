@@ -1,0 +1,905 @@
+{
+  "id": "pq_0245",
+  "prompt": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?",
+  "source": {
+    "id": "pq_0245",
+    "text": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 807,
+  "teacher_output_tokens": 382,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    19,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    2461,
+    17112,
+    95304,
+    61019,
+    311,
+    42597,
+    24534,
+    866,
+    372,
+    1186,
+    40252,
+    7455,
+    11,
+    525,
+    220,
+    18,
+    12,
+    19,
+    2615,
+    908,
+    3322,
+    369,
+    279,
+    2613,
+    20588,
+    11,
+    700,
+    315,
+    220,
+    20,
+    18,
+    2615,
+    908,
+    3941,
+    59731,
+    789,
+    11,
+    2162,
+    661,
+    26253,
+    11,
+    10651,
+    956,
+    11,
+    1675,
+    34418,
+    11,
+    595,
+    2577,
+    404,
+    323,
+    18687,
+    277,
+    275,
+    11437,
+    372,
+    30,
+    2198,
+    68,
+    3252,
+    2461,
+    17112,
+    95304,
+    61019,
+    311,
+    42597,
+    24534,
+    866,
+    372,
+    1186,
+    40252,
+    7455,
+    11,
+    525,
+    220,
+    18,
+    12,
+    19,
+    2615,
+    908,
+    3322,
+    369,
+    279,
+    2613,
+    20588,
+    11,
+    700,
+    315,
+    220,
+    20,
+    18,
+    2615,
+    908,
+    3941,
+    59731,
+    789,
+    11,
+    2162,
+    661,
+    26253,
+    11,
+    10651,
+    956,
+    11,
+    1675,
+    34418,
+    11,
+    595,
+    2577,
+    404,
+    323,
+    18687,
+    277,
+    275,
+    11437,
+    372,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    82,
+    88526,
+    372,
+    2198,
+    68,
+    3252,
+    82,
+    88526,
+    372,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    1966,
+    40252,
+    7455,
+    2198,
+    68,
+    3252,
+    1966,
+    40252,
+    7455,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    5211,
+    908,
+    3941,
+    59731,
+    789,
+    11,
+    2162,
+    661,
+    26253,
+    11,
+    10651,
+    956,
+    11,
+    1675,
+    34418,
+    11,
+    595,
+    2577,
+    404,
+    323,
+    18687,
+    277,
+    275,
+    11437,
+    372,
+    9207,
+    36828,
+    606,
+    3252,
+    81,
+    2434,
+    2198,
+    68,
+    3252,
+    81,
+    2434,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    5211,
+    908,
+    3941,
+    59731,
+    789,
+    11,
+    2162,
+    661,
+    26253,
+    11,
+    10651,
+    956,
+    11,
+    1675,
+    34418,
+    11,
+    595,
+    2577,
+    404,
+    323,
+    18687,
+    277,
+    275,
+    11437,
+    372,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    5211,
+    908,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    1966,
+    40252,
+    7455,
+    2198,
+    68,
+    3252,
+    1966,
+    40252,
+    7455,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    20,
+    18,
+    1335,
+    68,
+    3252,
+    20,
+    18,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    5211,
+    908,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    12,
+    19,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    5211,
+    908,
+    2198,
+    712,
+    3252,
+    9004,
+    20588,
+    36509,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    18,
+    12,
+    19,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    5211,
+    908,
+    2198,
+    712,
+    3252,
+    9004,
+    20588,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    7271,
+    315,
+    364,
+    9004,
+    20588,
+    6,
+    7521,
+    36828,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    3151,
+    1372,
+    315,
+    2613,
+    20588,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2,
+    "evidence_ambiguous": 4
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 381,
+  "human_review": "pending",
+  "minified_tokens": 381,
+  "validation": {
+    "schema_version": "stage1.0.4",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/units/0/inside/name",
+        "target": "sub-populations",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": [
+          "accessions"
+        ]
+      },
+      {
+        "code": "number_not_supported",
+        "path": "/counts/1/amount",
+        "value": 3
+      },
+      {
+        "code": "number_not_supported",
+        "path": "/counts/2/amount",
+        "value": 4
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "accessions",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 86
+          },
+          {
+            "start": 125,
+            "end": 135
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "accessions",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 86
+          },
+          {
+            "start": 125,
+            "end": 135
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/1/what",
+        "quote": "accessions",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 86
+          },
+          {
+            "start": 125,
+            "end": 135
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "small races",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "races",
+          "accessions",
+          "sub-populations"
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/2/what",
+        "quote": "accessions",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 86
+          },
+          {
+            "start": 125,
+            "end": 135
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/2/per",
+        "target": "small races",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "races",
+          "accessions",
+          "sub-populations"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/1/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 4
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.4",
+    "source": {
+      "id": "pq_0245",
+      "text": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?"
+    },
+    "request": {
+      "name": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?",
+      "e": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?",
+      "evidence": {
+        "quote": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 202
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 202
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "sorghum",
+        "name_evidence": {
+          "quote": "sorghum",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 43,
+              "end": 50
+            }
+          ],
+          "span": {
+            "start": 43,
+            "end": 50
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "sub-populations",
+        "name_evidence": {
+          "quote": "sub-populations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 51,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 51,
+            "end": 66
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "accessions",
+          "evidence": {
+            "quote": "accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 125,
+                "end": 201
+              }
+            ],
+            "span": {
+              "start": 125,
+              "end": 201
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "races",
+        "name_evidence": {
+          "quote": "races",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 108,
+              "end": 113
+            }
+          ],
+          "span": {
+            "start": 108,
+            "end": 113
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "accessions",
+          "evidence": {
+            "quote": "accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 125,
+                "end": 201
+              }
+            ],
+            "span": {
+              "start": 125,
+              "end": 201
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "accessions",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 76,
+              "end": 86
+            },
+            {
+              "start": 125,
+              "end": 135
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "sub-populations",
+          "evidence": {
+            "quote": "sub-populations",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 51,
+                "end": 66
+              }
+            ],
+            "span": {
+              "start": 51,
+              "end": 66
+            }
+          },
+          "status": "quoted",
+          "id": null
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 53,
+        "evidence": {
+          "quote": "53 accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 122,
+              "end": 135
+            }
+          ],
+          "span": {
+            "start": 122,
+            "end": 135
+          }
+        },
+        "what": {
+          "name": "accessions",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "accessions",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 76,
+                "end": 86
+              },
+              {
+                "start": 125,
+                "end": 135
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "3-4 accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 72,
+              "end": 86
+            }
+          ],
+          "span": {
+            "start": 72,
+            "end": 86
+          }
+        },
+        "what": {
+          "name": "accessions",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "accessions",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 76,
+                "end": 86
+              },
+              {
+                "start": 125,
+                "end": 135
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "small races",
+          "id": null,
+          "evidence": {
+            "quote": "small races",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 102,
+                "end": 113
+              }
+            ],
+            "span": {
+              "start": 102,
+              "end": 113
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_3",
+        "amount": 4,
+        "evidence": {
+          "quote": "3-4 accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 72,
+              "end": 86
+            }
+          ],
+          "span": {
+            "start": 72,
+            "end": 86
+          }
+        },
+        "what": {
+          "name": "accessions",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "accessions",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 76,
+                "end": 86
+              },
+              {
+                "start": 125,
+                "end": 135
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "small races",
+          "id": null,
+          "evidence": {
+            "quote": "small races",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 102,
+                "end": 113
+              }
+            ],
+            "span": {
+              "start": 102,
+              "end": 113
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the definition of 'small races'?",
+        "status": "interpreted",
+        "evidence": null
+      },
+      {
+        "question": "What is the specific number of small races?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "v": "stage1.0.4",
+  "organisms": [
+    {
+      "name": "C. elegans",
+      "e": "C. elegans"
+    }
+  ],
+  "factors": [
+    {
+      "name": "genotype",
+      "e": "germline-less glp-1 vs control",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "germline-less glp-1",
+          "e": "germline-less glp-1"
+        },
+        {
+          "name": "control",
+          "e": "control"
+        }
+      ],
+      "assigned_to": {
+        "name": "day 1 adults",
+        "e": "day 1 adults"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "day 1 adults",
+      "e": "day 1 adults",
+      "role": "experimental"
+    },
+    {
+      "name": "cells",
+      "e": "Single-cell RNA-seq",
+      "role": "observation",
+      "inside": {
+        "name": "day 1 adults",
+        "e": "day 1 adults"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "name": "RNA-seq",
+      "e": "Single-cell RNA-seq"
+    }
+  ],
+  "missing": [
+    {
+      "question": "How many replicates?"
+    }
+  ]
+}

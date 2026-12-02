@@ -1,0 +1,12 @@
+[
+  {
+    "code": "relationship_role",
+    "path": "/factors/1/observed_on",
+    "role": "applied"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/per",
+    "quote": "plates"
+  }
+]

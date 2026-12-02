@@ -1,0 +1,311 @@
+{
+  "id": "pq_0406",
+  "prompt": "PRO-seq of Drosophila S2 cells with an induced double-strand break vs no break. How many replicates?",
+  "source": {
+    "id": "pq_0406",
+    "text": "PRO-seq of Drosophila S2 cells with an induced double-strand break vs no break. How many replicates?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 777,
+  "teacher_output_tokens": 127,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    19,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    328,
+    17,
+    7761,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    328,
+    17,
+    7761,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    484,
+    23967,
+    1990,
+    41628,
+    437,
+    1438,
+    2198,
+    68,
+    3252,
+    484,
+    23967,
+    1990,
+    41628,
+    437,
+    1438,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4197,
+    458,
+    35472,
+    1990,
+    41628,
+    437,
+    1438,
+    2198,
+    68,
+    3252,
+    4197,
+    458,
+    35472,
+    1990,
+    41628,
+    437,
+    1438,
+    36509,
+    606,
+    3252,
+    2152,
+    1438,
+    2198,
+    68,
+    3252,
+    2152,
+    1438,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    36691,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    9117,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    9117,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 126,
+  "human_review": "pending",
+  "minified_tokens": 126,
+  "validation": {
+    "schema_version": "stage1.0.4",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/factors/0/assigned_to/name",
+        "target": "cells",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": []
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.4",
+    "source": {
+      "id": "pq_0406",
+      "text": "PRO-seq of Drosophila S2 cells with an induced double-strand break vs no break. How many replicates?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Drosophila S2 cells",
+        "name_evidence": {
+          "quote": "Drosophila S2 cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 30
+            }
+          ],
+          "span": {
+            "start": 11,
+            "end": 30
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "induced double-strand break",
+        "name_evidence": {
+          "quote": "induced double-strand break",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 39,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 39,
+            "end": 66
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "with an induced double-strand break",
+            "evidence": {
+              "quote": "with an induced double-strand break",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 31,
+                  "end": 66
+                }
+              ],
+              "span": {
+                "start": 31,
+                "end": 66
+              }
+            }
+          },
+          {
+            "name": "no break",
+            "evidence": {
+              "quote": "no break",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 70,
+                  "end": 78
+                }
+              ],
+              "span": {
+                "start": 70,
+                "end": 78
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "cells",
+          "evidence": null,
+          "status": "interpreted",
+          "id": null
+        }
+      }
+    ],
+    "units": [],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "PRO-seq",
+        "name_evidence": {
+          "quote": "PRO-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many replicates?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}
