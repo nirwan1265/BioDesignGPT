@@ -1,0 +1,72 @@
+{
+  "v": "stage1.0.2",
+  "request": {
+    "name": "GWAS for budbreak date in apple",
+    "e": "GWAS for budbreak date in apple"
+  },
+  "organisms": [
+    {
+      "name": "apple",
+      "e": "apple"
+    }
+  ],
+  "factors": [
+    {
+      "name": "genotype",
+      "e": "283 cultivars and selections genotyped by target-enrichment sequencing",
+      "role": "grouping",
+      "n_levels": {
+        "amount": 283,
+        "e": "283 cultivars and selections"
+      },
+      "levels_complete": true,
+      "observed_on": {
+        "name": "genotype",
+        "e": "genotype"
+      }
+    },
+    {
+      "name": "year",
+      "e": "budbreak scored over several years",
+      "role": "blocking",
+      "observed_on": {
+        "name": "genotype",
+        "e": "genotype"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "genotype",
+      "e": "283 cultivars and selections",
+      "role": "experimental"
+    },
+    {
+      "name": "replicate trees",
+      "e": "replicate trees per genotype",
+      "role": "observation",
+      "inside": {
+        "name": "genotype",
+        "e": "genotype"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "name": "budbreak date",
+      "e": "budbreak date"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 283,
+      "e": "283 cultivars and selections genotyped by target-enrichment sequencing",
+      "what": "genotype"
+    }
+  ],
+  "missing": [
+    {
+      "question": "How many replicate trees and years do I need for a decent heritability?"
+    }
+  ]
+}

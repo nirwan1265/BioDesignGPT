@@ -1,0 +1,57 @@
+{
+  "v": "stage1.0.2",
+  "factors": [
+    {
+      "name": "infection",
+      "e": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h vs uninfected",
+      "role": "applied",
+      "levels": [
+        {"name": "infected", "e": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h"},
+        {"name": "uninfected", "e": "uninfected"}
+      ],
+      "assigned_to": {"name": "flasks"}
+    }
+  ],
+  "units": [
+    {
+      "name": "flasks",
+      "e": "flasks",
+      "role": "experimental"
+    },
+    {
+      "name": "NPTr cells",
+      "e": "newborn pig trachea cells (NPTr)",
+      "role": "observation",
+      "inside": {"name": "flasks"}
+    },
+    {
+      "name": "exosomes",
+      "e": "exosomes",
+      "role": "observation",
+      "inside": {"name": "NPTr cells"}
+    }
+  ],
+  "responses": [
+    {
+      "name": "rna-seq of the cells",
+      "e": "rna-seq of the cells"
+    },
+    {
+      "name": "small rna-seq of the exosomes",
+      "e": "small rna-seq of the exosomes"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 0,
+      "e": "how many replicate flasks?",
+      "what": "replicate flasks",
+      "per": "treatment"
+    }
+  ],
+  "missing": [
+    {
+      "question": "How many replicate flasks are used per treatment?"
+    }
+  ]
+}

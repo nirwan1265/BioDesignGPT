@@ -1,0 +1,816 @@
+{
+  "id": "pq_0261",
+  "prompt": "GWAS for budbreak date in apple: 283 cultivars and selections genotyped by target-enrichment sequencing, budbreak scored over several years in a field collection with replicate trees per genotype. How many replicate trees and years do I need for a decent heritability?",
+  "source": {
+    "id": "pq_0261",
+    "text": "GWAS for budbreak date in apple: 283 cultivars and selections genotyped by target-enrichment sequencing, budbreak scored over several years in a field collection with replicate trees per genotype. How many replicate trees and years do I need for a decent heritability?"
+  },
+  "teacher_input_tokens": 809,
+  "teacher_output_tokens": 446,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    17,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    62565,
+    1911,
+    369,
+    36708,
+    8960,
+    2400,
+    304,
+    23268,
+    756,
+    262,
+    330,
+    68,
+    788,
+    330,
+    62565,
+    1911,
+    369,
+    36708,
+    8960,
+    2400,
+    304,
+    23268,
+    698,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    22377,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    22377,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    4370,
+    4156,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    17,
+    23,
+    18,
+    26883,
+    1561,
+    323,
+    37399,
+    4081,
+    354,
+    32501,
+    553,
+    2169,
+    20767,
+    13851,
+    478,
+    61019,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    4074,
+    287,
+    756,
+    414,
+    330,
+    77,
+    37819,
+    788,
+    341,
+    286,
+    330,
+    6045,
+    788,
+    220,
+    17,
+    23,
+    18,
+    345,
+    286,
+    330,
+    68,
+    788,
+    330,
+    17,
+    23,
+    18,
+    26883,
+    1561,
+    323,
+    37399,
+    698,
+    414,
+    1153,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    5481,
+    2771,
+    4470,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    4370,
+    4156,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    4370,
+    4156,
+    698,
+    414,
+    456,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    3157,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    69927,
+    8960,
+    16548,
+    916,
+    3807,
+    1635,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    70356,
+    756,
+    414,
+    330,
+    5481,
+    2771,
+    4470,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    4370,
+    4156,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    4370,
+    4156,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    4370,
+    4156,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    17,
+    23,
+    18,
+    26883,
+    1561,
+    323,
+    37399,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    9995,
+    48795,
+    12408,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    9995,
+    48795,
+    12408,
+    817,
+    79185,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    77960,
+    756,
+    414,
+    330,
+    41350,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    4370,
+    4156,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    4370,
+    4156,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    71000,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    69927,
+    8960,
+    2400,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    69927,
+    8960,
+    2400,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    17,
+    23,
+    18,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    17,
+    23,
+    18,
+    26883,
+    1561,
+    323,
+    37399,
+    4081,
+    354,
+    32501,
+    553,
+    2169,
+    20767,
+    13851,
+    478,
+    61019,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    4370,
+    4156,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    30616,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    7841,
+    788,
+    330,
+    4340,
+    1657,
+    45013,
+    12408,
+    323,
+    1635,
+    653,
+    358,
+    1184,
+    369,
+    264,
+    14977,
+    1059,
+    275,
+    2897,
+    47369,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 445,
+  "human_review": "pending",
+  "minified_tokens": 270,
+  "validation": {
+    "schema_version": "stage1.0.2",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "genotype",
+        "target_kind": "unit_or_factor",
+        "candidates": [
+          "genotype",
+          "genotype"
+        ],
+        "closest_declared_names": [
+          "genotype",
+          "genotype",
+          "year"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.2",
+    "source": {
+      "id": "pq_0261",
+      "text": "GWAS for budbreak date in apple: 283 cultivars and selections genotyped by target-enrichment sequencing, budbreak scored over several years in a field collection with replicate trees per genotype. How many replicate trees and years do I need for a decent heritability?"
+    },
+    "request": {
+      "name": "GWAS for budbreak date in apple",
+      "e": "GWAS for budbreak date in apple",
+      "evidence": {
+        "quote": "GWAS for budbreak date in apple",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 31
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 31
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "apple",
+        "name_evidence": {
+          "quote": "apple",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 31
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 31
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "283 cultivars and selections genotyped by target-enrichment sequencing",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 103
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 103
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 283,
+          "evidence": {
+            "quote": "283 cultivars and selections",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 33,
+                "end": 61
+              }
+            ],
+            "span": {
+              "start": 33,
+              "end": 61
+            }
+          }
+        },
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "genotype",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 187,
+                "end": 195
+              }
+            ],
+            "span": {
+              "start": 187,
+              "end": 195
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "year",
+        "name_evidence": {
+          "quote": "budbreak scored over several years",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 105,
+              "end": 139
+            }
+          ],
+          "span": {
+            "start": 105,
+            "end": 139
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "genotype",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 187,
+                "end": 195
+              }
+            ],
+            "span": {
+              "start": 187,
+              "end": 195
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "283 cultivars and selections",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 61
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 61
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "replicate trees",
+        "name_evidence": {
+          "quote": "replicate trees per genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 167,
+              "end": 195
+            }
+          ],
+          "span": {
+            "start": 167,
+            "end": 195
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "genotype",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 187,
+                "end": 195
+              }
+            ],
+            "span": {
+              "start": 187,
+              "end": 195
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "budbreak date",
+        "name_evidence": {
+          "quote": "budbreak date",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 9,
+              "end": 22
+            }
+          ],
+          "span": {
+            "start": 9,
+            "end": 22
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 283,
+        "evidence": {
+          "quote": "283 cultivars and selections genotyped by target-enrichment sequencing",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 103
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 103
+          }
+        },
+        "what": {
+          "name": "genotype",
+          "id": null,
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 187,
+                "end": 195
+              }
+            ],
+            "span": {
+              "start": 187,
+              "end": 195
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "How many replicate trees and years do I need for a decent heritability?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}
