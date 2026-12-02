@@ -1,0 +1,64 @@
+{
+  "version": "stage1_0.4",
+  "job_id": "2234088",
+  "set": "fresh",
+  "reviewer": "Claude (AI reviewer)",
+  "reviewer_type": "delegated_ai",
+  "delegated_by": "Nirwan Tandukar",
+  "owner_review": false,
+  "denominator": 6,
+  "first_pass_hard_error_free_count": 2,
+  "after_feedback_hard_error_free_count": 2,
+  "pending_items_by_type": {
+    "count_name_unresolved": 5,
+    "evidence_ambiguous": 4
+  },
+  "review_items_by_type": {
+    "count_name_unresolved": 5,
+    "evidence_ambiguous": 4,
+    "interpreted": 25
+  },
+  "fully_resolved_count": 1,
+  "semantic_acceptances": 4,
+  "intersection": [
+    "pq_0379",
+    "pq_0493"
+  ],
+  "review_complete": true,
+  "fresh_both_bars_met": false,
+  "size_gate_passed": true,
+  "pilot_authorized": false,
+  "training_eligible": false,
+  "decisions": [
+    {
+      "id": "pq_0717",
+      "decision": "rejected",
+      "reason": "Diet (applied) and sex (grouping) and the flies-per-sample request are right, but no unit (fly or pooled sample) is declared and the three named diets are given only as a count; too thin to design from."
+    },
+    {
+      "id": "pq_1498",
+      "decision": "accepted",
+      "reason": "Genotype grouping on seedlings and priming assigned to plates, which captures that each treatment sits on its own plate (treatment confounded with plate); 3 replicates kept, though their denominator is unclear."
+    },
+    {
+      "id": "pq_0379",
+      "decision": "accepted",
+      "reason": "Two donors as a grouping factor, cytokine vs vehicle applied, 2 replicates per donor, and the 'enough?' request kept, so the donor-level replication problem is visible."
+    },
+    {
+      "id": "pq_0406",
+      "decision": "rejected",
+      "reason": "Break vs no break is right, but no unit is declared (the factor points at the organism), so nothing can be replicated; too thin to design from."
+    },
+    {
+      "id": "pq_0245",
+      "decision": "accepted",
+      "reason": "Accessions as the unit within races, 53 accessions and 3-4 per small race, with clarification questions; minor: sub-populations and races written as two factors for the same grouping."
+    },
+    {
+      "id": "pq_0493",
+      "decision": "accepted",
+      "reason": "glp-1 vs control applied to day-1 adults, cells nested inside worms, scRNA-seq response and the replicate question kept."
+    }
+  ]
+}
