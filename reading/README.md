@@ -1,6 +1,12 @@
 # Study reading: 60-question stage-one 0.5 pilot
 
-**Current preparation:** [60-question pilot](pilot_stage1_v015/README.md) uses the frozen stage-one 0.5 contract and one-retry protocol on 40 `dev` and 20 `dev2` questions. Stage-one 0.5 job `2234353` had 8/12 hard-error-free final answers and 6/12 meanings accepted in a delegated AI review. The owner's predeclared rule sends that result to a pilot. A 15-answer sample drawn only from validator-passing candidate labels must have at least 12 meaning-correct answers before larger paper labelling is considered. No pilot GPU job has been submitted here.
+**Current result:** Pilot `2243813` kept 50/60 final answers after validation,
+but the delegated AI review accepted only 11/15 sampled meanings, below the
+predeclared 12/15 gate. Bulk labelling and student training are stopped. See
+the [unit-structure reassessment](UNIT_STRUCTURE_REASSESSMENT.md) for the
+proposal and its fresh-development test plan. No new GPU run is authorized.
+
+**Pilot record:** [60-question pilot](pilot_stage1_v015/README.md) used the frozen stage-one 0.5 contract and one-retry protocol on 40 `dev` and 20 `dev2` questions. Its review and outputs remain unchanged.
 
 **Prior stage-one 0.5:** [contract and fresh-run preparation](stage1_v015/README.md) added fixed feedback guidance and numeric ranges. Its schema, prompt and validator are unchanged for the pilot.
 

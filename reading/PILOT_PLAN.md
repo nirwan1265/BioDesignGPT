@@ -1,5 +1,15 @@
 # Teacher-labelling pilot — plan only
 
+## Pilot 2243813 outcome and reassessment hold
+
+The stage-one 0.5 pilot finished with 24/60 first-pass and 50/60 final
+validator-passing answers. The predeclared sample of 15 candidate kept labels
+received a named delegated AI review: 11/15 meaning-correct (Wilson 95%
+48.0–89.1%), below the required 12/15. This is not owner sign-off. **No bulk
+paper labelling or student training is authorized.** The frozen pilot result is
+not rescored. The [unit-structure reassessment](UNIT_STRUCTURE_REASSESSMENT.md)
+is a proposal for the owner's review; it authorizes no GPU run or live change.
+
 ## Stage-one 0.5 outcome and predeclared kept-label gate
 
 Job `2234353` completed with 4/12 first-pass and 8/12 after-feedback
