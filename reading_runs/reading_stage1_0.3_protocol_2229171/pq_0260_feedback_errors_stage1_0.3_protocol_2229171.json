@@ -1,0 +1,17 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/what",
+    "quote": "hours"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/per",
+    "quote": "infected"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/counts/0/amount",
+    "value": 24
+  }
+]

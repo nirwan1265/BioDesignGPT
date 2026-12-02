@@ -1,0 +1,702 @@
+{
+  "id": "pq_1532",
+  "prompt": "scRNA-seq of adipose progenitors from intramuscular fat of 2 grain-finished steers and subcutaneous fat of 2 different steers. Can I compare the depots?",
+  "source": {
+    "id": "pq_1532",
+    "text": "scRNA-seq of adipose progenitors from intramuscular fat of 2 grain-finished steers and subcutaneous fat of 2 different steers. Can I compare the depots?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 791,
+  "teacher_output_tokens": 268,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    6713,
+    358,
+    9429,
+    279,
+    2170,
+    2412,
+    30,
+    2198,
+    68,
+    3252,
+    6713,
+    358,
+    9429,
+    279,
+    2170,
+    2412,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    5342,
+    388,
+    2198,
+    68,
+    3252,
+    5342,
+    388,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    44183,
+    44619,
+    2198,
+    68,
+    3252,
+    58788,
+    55355,
+    21366,
+    8664,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    329,
+    573,
+    960,
+    83260,
+    11905,
+    2198,
+    68,
+    3252,
+    329,
+    573,
+    960,
+    83260,
+    11905,
+    504,
+    10582,
+    55355,
+    21366,
+    8664,
+    9207,
+    36828,
+    606,
+    3252,
+    44183,
+    44619,
+    2198,
+    68,
+    3252,
+    1966,
+    10242,
+    17666,
+    8664,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    329,
+    573,
+    960,
+    83260,
+    11905,
+    2198,
+    68,
+    3252,
+    329,
+    573,
+    960,
+    83260,
+    11905,
+    504,
+    1186,
+    10242,
+    17666,
+    8664,
+    9207,
+    36828,
+    606,
+    3252,
+    5472,
+    10976,
+    943,
+    2198,
+    68,
+    3252,
+    901,
+    466,
+    2220,
+    24657,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    5342,
+    388,
+    2198,
+    68,
+    3252,
+    17,
+    23925,
+    2220,
+    24657,
+    4087,
+    388,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5342,
+    388,
+    2198,
+    68,
+    3252,
+    17,
+    23925,
+    2220,
+    24657,
+    4087,
+    388,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    329,
+    573,
+    960,
+    83260,
+    11905,
+    2198,
+    68,
+    3252,
+    329,
+    573,
+    960,
+    83260,
+    11905,
+    2198,
+    5778,
+    3252,
+    77960,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    23925,
+    2220,
+    24657,
+    4087,
+    388,
+    2198,
+    12555,
+    3252,
+    5342,
+    388,
+    36509,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    2155,
+    4087,
+    388,
+    2198,
+    12555,
+    3252,
+    5342,
+    388,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    11526,
+    279,
+    220,
+    17,
+    2155,
+    4087,
+    388,
+    1083,
+    23925,
+    2220,
+    24657,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 3
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 267,
+  "human_review": "pending",
+  "minified_tokens": 267,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/1/observed_on/e",
+        "quote": "adipose progenitors from subcutaneous fat"
+      },
+      {
+        "code": "duplicate_entity_name",
+        "path": "/factors/0/name",
+        "name": "fat depot"
+      },
+      {
+        "code": "duplicate_entity_name",
+        "path": "/factors/1/name",
+        "name": "fat depot"
+      }
+    ],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/organisms/0/e",
+        "quote": "steers",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 82
+          },
+          {
+            "start": 119,
+            "end": 125
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "steers",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 82
+          },
+          {
+            "start": 119,
+            "end": 125
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/1/what",
+        "quote": "steers",
+        "candidates": [
+          {
+            "start": 76,
+            "end": 82
+          },
+          {
+            "start": 119,
+            "end": 125
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 3
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_1532",
+      "text": "scRNA-seq of adipose progenitors from intramuscular fat of 2 grain-finished steers and subcutaneous fat of 2 different steers. Can I compare the depots?"
+    },
+    "request": {
+      "name": "Can I compare the depots?",
+      "e": "Can I compare the depots?",
+      "evidence": {
+        "quote": "Can I compare the depots?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 127,
+            "end": 152
+          }
+        ],
+        "span": {
+          "start": 127,
+          "end": 152
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "steers",
+        "name_evidence": {
+          "quote": "steers",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 76,
+              "end": 82
+            },
+            {
+              "start": 119,
+              "end": 125
+            }
+          ],
+          "span": null
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "fat depot",
+        "name_evidence": {
+          "quote": "intramuscular fat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 38,
+              "end": 55
+            }
+          ],
+          "span": {
+            "start": 38,
+            "end": 55
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "adipose progenitors",
+          "evidence": {
+            "quote": "adipose progenitors from intramuscular fat",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 13,
+                "end": 55
+              }
+            ],
+            "span": {
+              "start": 13,
+              "end": 55
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "fat depot",
+        "name_evidence": {
+          "quote": "subcutaneous fat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 87,
+              "end": 103
+            }
+          ],
+          "span": {
+            "start": 87,
+            "end": 103
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "adipose progenitors",
+          "evidence": {
+            "quote": "adipose progenitors from subcutaneous fat",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "finishing type",
+        "name_evidence": {
+          "quote": "grain-finished",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 61,
+              "end": 75
+            }
+          ],
+          "span": {
+            "start": 61,
+            "end": 75
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "steers",
+          "evidence": {
+            "quote": "2 grain-finished steers",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 59,
+                "end": 82
+              }
+            ],
+            "span": {
+              "start": 59,
+              "end": 82
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "steers",
+        "name_evidence": {
+          "quote": "2 grain-finished steers",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 82
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 82
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "adipose progenitors",
+        "name_evidence": {
+          "quote": "adipose progenitors",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 13,
+              "end": 32
+            }
+          ],
+          "span": {
+            "start": 13,
+            "end": 32
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 grain-finished steers",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 82
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 82
+          }
+        },
+        "what": {
+          "name": "steers",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "steers",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 76,
+                "end": 82
+              },
+              {
+                "start": 119,
+                "end": 125
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 different steers",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 107,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 107,
+            "end": 125
+          }
+        },
+        "what": {
+          "name": "steers",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "steers",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 76,
+                "end": 82
+              },
+              {
+                "start": 119,
+                "end": 125
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Are the 2 different steers also grain-finished?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "id": "pq_1251",
+  "prompt": "Male Sprague-Dawley rats classified by copulatory testing with ovariectomised, hormone-primed females into rapid, normal and sluggish ejaculators: how many rats per group for brain Iso-Seq?",
+  "source": {
+    "id": "pq_1251",
+    "text": "Male Sprague-Dawley rats classified by copulatory testing with ovariectomised, hormone-primed females into rapid, normal and sluggish ejaculators: how many rats per group for brain Iso-Seq?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 794,
+  "teacher_output_tokens": 178,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    63405,
+    4663,
+    9420,
+    672,
+    3179,
+    31410,
+    2198,
+    68,
+    3252,
+    36421,
+    15515,
+    4663,
+    9420,
+    672,
+    3179,
+    31410,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    35468,
+    580,
+    2914,
+    4628,
+    2198,
+    68,
+    3252,
+    85712,
+    11,
+    4622,
+    323,
+    86946,
+    63614,
+    41291,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    36421,
+    15515,
+    4663,
+    9420,
+    672,
+    3179,
+    31410,
+    21091,
+    553,
+    6162,
+    37120,
+    7497,
+    448,
+    297,
+    29165,
+    439,
+    316,
+    4056,
+    11,
+    35808,
+    12,
+    17893,
+    291,
+    27485,
+    1119,
+    11048,
+    11,
+    4622,
+    323,
+    86946,
+    63614,
+    41291,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    36421,
+    15515,
+    4663,
+    9420,
+    672,
+    3179,
+    31410,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    53060,
+    86943,
+    12,
+    20183,
+    2198,
+    68,
+    3252,
+    53060,
+    86943,
+    12,
+    20183,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    85712,
+    11,
+    4622,
+    323,
+    86946,
+    63614,
+    41291,
+    2198,
+    12555,
+    3252,
+    16753,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    5158,
+    1657,
+    31410,
+    817,
+    1874,
+    369,
+    8109,
+    86943,
+    12,
+    20183,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 177,
+  "human_review": "pending",
+  "minified_tokens": 177,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/what",
+        "quote": "groups"
+      },
+      {
+        "code": "number_not_supported",
+        "path": "/counts/0/amount",
+        "value": 3
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "groups",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "rats",
+          "ejaculation speed"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_1251",
+      "text": "Male Sprague-Dawley rats classified by copulatory testing with ovariectomised, hormone-primed females into rapid, normal and sluggish ejaculators: how many rats per group for brain Iso-Seq?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Sprague-Dawley rats",
+        "name_evidence": {
+          "quote": "Male Sprague-Dawley rats",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 24
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 24
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "ejaculation speed",
+        "name_evidence": {
+          "quote": "rapid, normal and sluggish ejaculators",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 107,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 107,
+            "end": 145
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "rats",
+          "evidence": {
+            "quote": "Male Sprague-Dawley rats classified by copulatory testing with ovariectomised, hormone-primed females into rapid, normal and sluggish ejaculators",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 145
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 145
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "rats",
+        "name_evidence": {
+          "quote": "Male Sprague-Dawley rats",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 24
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 24
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "brain Iso-Seq",
+        "name_evidence": {
+          "quote": "brain Iso-Seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 175,
+              "end": 188
+            }
+          ],
+          "span": {
+            "start": 175,
+            "end": 188
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "rapid, normal and sluggish ejaculators",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 107,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 107,
+            "end": 145
+          }
+        },
+        "what": {
+          "name": "groups",
+          "id": null,
+          "evidence": {
+            "quote": "groups",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "how many rats per group for brain Iso-Seq?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "id": "pq_0318",
+  "prompt": "Chromatin accessibility (MNase hypersensitivity) of Chinese Spring wheat 9-day seedlings vs booting spikelets, greenhouse. Replicates?",
+  "source": {
+    "id": "pq_0318",
+    "text": "Chromatin accessibility (MNase hypersensitivity) of Chinese Spring wheat 9-day seedlings vs booting spikelets, greenhouse. Replicates?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 966,
+  "teacher_output_tokens": 109,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    44923,
+    12252,
+    33053,
+    2198,
+    68,
+    3252,
+    44923,
+    12252,
+    33053,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    29571,
+    278,
+    6430,
+    2198,
+    68,
+    3252,
+    24,
+    11228,
+    10320,
+    18812,
+    6165,
+    10459,
+    287,
+    36293,
+    9942,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    44923,
+    12252,
+    33053,
+    2198,
+    68,
+    3252,
+    44923,
+    12252,
+    33053,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    40384,
+    14768,
+    39700,
+    320,
+    55181,
+    519,
+    86652,
+    47837,
+    79787,
+    68,
+    3252,
+    1143,
+    441,
+    14768,
+    39700,
+    320,
+    55181,
+    519,
+    86652,
+    47837,
+    8,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    525,
+    1483,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 108,
+  "human_review": "pending",
+  "minified_tokens": 108,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/factors/0/observed_on/name",
+        "target": "Chinese Spring wheat",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": []
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_0318",
+      "text": "Chromatin accessibility (MNase hypersensitivity) of Chinese Spring wheat 9-day seedlings vs booting spikelets, greenhouse. Replicates?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Chinese Spring wheat",
+        "name_evidence": {
+          "quote": "Chinese Spring wheat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 52,
+              "end": 72
+            }
+          ],
+          "span": {
+            "start": 52,
+            "end": 72
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "developmental stage",
+        "name_evidence": {
+          "quote": "9-day seedlings vs booting spikelets",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 73,
+              "end": 109
+            }
+          ],
+          "span": {
+            "start": 73,
+            "end": 109
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "Chinese Spring wheat",
+          "evidence": {
+            "quote": "Chinese Spring wheat",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 52,
+                "end": 72
+              }
+            ],
+            "span": {
+              "start": 52,
+              "end": 72
+            }
+          },
+          "status": "quoted",
+          "id": null
+        }
+      }
+    ],
+    "units": [],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "chromatin accessibility (MNase hypersensitivity)",
+        "name_evidence": {
+          "quote": "Chromatin accessibility (MNase hypersensitivity)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 48
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many replicates are used?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

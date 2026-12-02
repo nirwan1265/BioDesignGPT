@@ -1,0 +1,465 @@
+{
+  "id": "pq_1446",
+  "prompt": "How many mice per group for RNA-seq of cardiac fibroblasts from male fibroblast-specific TAK1 knockout vs control mice, after sham surgery or myocardial infarction?",
+  "source": {
+    "id": "pq_1446",
+    "text": "How many mice per group for RNA-seq of cardiac fibroblasts from male fibroblast-specific TAK1 knockout vs control mice, after sham surgery or myocardial infarction?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 789,
+  "teacher_output_tokens": 190,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    4340,
+    1657,
+    23627,
+    817,
+    1874,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    23627,
+    817,
+    1874,
+    58640,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    51,
+    11907,
+    16,
+    76073,
+    6165,
+    2524,
+    23627,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    51,
+    11907,
+    16,
+    76073,
+    2198,
+    68,
+    3252,
+    51,
+    11907,
+    16,
+    76073,
+    36509,
+    606,
+    3252,
+    2865,
+    2198,
+    68,
+    3252,
+    2865,
+    9207,
+    60,
+    36828,
+    606,
+    3252,
+    82,
+    84292,
+    2198,
+    68,
+    3252,
+    927,
+    309,
+    14829,
+    476,
+    94636,
+    530,
+    4132,
+    277,
+    407,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    927,
+    309,
+    14829,
+    2198,
+    68,
+    3252,
+    927,
+    309,
+    14829,
+    36509,
+    606,
+    3252,
+    2408,
+    73278,
+    530,
+    4132,
+    277,
+    407,
+    2198,
+    68,
+    3252,
+    2408,
+    73278,
+    530,
+    4132,
+    277,
+    407,
+    9207,
+    13989,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    76,
+    558,
+    2198,
+    68,
+    3252,
+    76,
+    558,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    315,
+    46245,
+    15801,
+    299,
+    2024,
+    11757,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    315,
+    46245,
+    15801,
+    299,
+    2024,
+    11757,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    23627,
+    817,
+    1874,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 189,
+  "human_review": "pending",
+  "minified_tokens": 189,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "mice",
+        "candidates": [
+          {
+            "start": 9,
+            "end": 13
+          },
+          {
+            "start": 114,
+            "end": 118
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_1446",
+      "text": "How many mice per group for RNA-seq of cardiac fibroblasts from male fibroblast-specific TAK1 knockout vs control mice, after sham surgery or myocardial infarction?"
+    },
+    "request": {
+      "name": "How many mice per group",
+      "e": "How many mice per group",
+      "evidence": {
+        "quote": "How many mice per group",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 23
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 23
+        }
+      }
+    },
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "TAK1 knockout vs control mice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 89,
+              "end": 118
+            }
+          ],
+          "span": {
+            "start": 89,
+            "end": 118
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "TAK1 knockout",
+            "evidence": {
+              "quote": "TAK1 knockout",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 89,
+                  "end": 102
+                }
+              ],
+              "span": {
+                "start": 89,
+                "end": 102
+              }
+            }
+          },
+          {
+            "name": "control",
+            "evidence": {
+              "quote": "control",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 106,
+                  "end": 113
+                }
+              ],
+              "span": {
+                "start": 106,
+                "end": 113
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_2",
+        "name": "surgery",
+        "name_evidence": {
+          "quote": "sham surgery or myocardial infarction",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 126,
+              "end": 163
+            }
+          ],
+          "span": {
+            "start": 126,
+            "end": 163
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "sham surgery",
+            "evidence": {
+              "quote": "sham surgery",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 126,
+                  "end": 138
+                }
+              ],
+              "span": {
+                "start": 126,
+                "end": 138
+              }
+            }
+          },
+          {
+            "name": "myocardial infarction",
+            "evidence": {
+              "quote": "myocardial infarction",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 142,
+                  "end": 163
+                }
+              ],
+              "span": {
+                "start": 142,
+                "end": 163
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "mice",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 9,
+              "end": 13
+            },
+            {
+              "start": 114,
+              "end": 118
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq of cardiac fibroblasts",
+        "name_evidence": {
+          "quote": "RNA-seq of cardiac fibroblasts",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 58
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 58
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many mice per group?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "job_id": "2229171",
+  "version": "stage1_0.3",
+  "set": "protocol",
+  "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "teacher_revision": "698703eae6604af048a3d2f509995dc302088217",
+  "answers": [
+    {
+      "id": "pq_0260",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 371,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1251",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 156,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1446",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 189,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1532",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 3
+      },
+      "minified_tokens": 269,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0318",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {},
+      "minified_tokens": 108,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0261",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 270,
+      "human_review": "pending"
+    }
+  ],
+  "first_pass_summary": {
+    "expected": 6,
+    "attempted": 6,
+    "hard_error_free_count": 2,
+    "pending_items_by_type": {
+      "count_name_unresolved": 4,
+      "evidence_ambiguous": 4
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 4,
+      "evidence_ambiguous": 4,
+      "interpreted": 29
+    },
+    "fully_resolved_count": 0,
+    "canonical_passes": 0,
+    "p95_minified_tokens": 270,
+    "size_gate_passed": true,
+    "semantic_acceptances": null,
+    "human_review": "pending",
+    "pilot_authorized": false
+  },
+  "after_feedback_summary": {
+    "expected": 6,
+    "attempted": 6,
+    "hard_error_free_count": 4,
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 4
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 4,
+      "interpreted": 29
+    },
+    "fully_resolved_count": 2,
+    "canonical_passes": 2,
+    "p95_minified_tokens": 371,
+    "size_gate_passed": true,
+    "semantic_acceptances": null,
+    "human_review": "pending",
+    "pilot_authorized": false
+  },
+  "first_pass_hard_error_free_rate": 0.3333333333333333,
+  "after_feedback_hard_error_free_rate": 0.6666666666666666,
+  "feedback_attempted_count": 4,
+  "feedback_hard_error_free_count": 2,
+  "validator_pass_candidate_ids": [
+    "pq_0260",
+    "pq_1251",
+    "pq_1446",
+    "pq_0261"
+  ],
+  "validator_rejected_ids": [
+    "pq_1532",
+    "pq_0318"
+  ],
+  "protocol_complete": true,
+  "fresh_technical_pass": false,
+  "fresh_bar": null,
+  "human_review": "pending",
+  "pilot_authorized": false,
+  "training_eligible": false
+}

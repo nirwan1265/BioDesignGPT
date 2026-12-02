@@ -1,0 +1,775 @@
+{
+  "id": "pq_0260",
+  "prompt": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h vs uninfected, rna-seq of the cells and small rna-seq of the exosomes. how many replicate flasks?",
+  "source": {
+    "id": "pq_0260",
+    "text": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h vs uninfected, rna-seq of the cells and small rna-seq of the exosomes. how many replicate flasks?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 808,
+  "teacher_output_tokens": 414,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    756,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    258,
+    13120,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    258,
+    3751,
+    287,
+    45297,
+    23694,
+    489,
+    1777,
+    64,
+    7761,
+    320,
+    26227,
+    1282,
+    8,
+    448,
+    3017,
+    37728,
+    14493,
+    1728,
+    6275,
+    453,
+    811,
+    372,
+    21251,
+    68,
+    369,
+    220,
+    17,
+    19,
+    71,
+    6165,
+    650,
+    13573,
+    1569,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    5212,
+    606,
+    788,
+    330,
+    13573,
+    1569,
+    497,
+    330,
+    68,
+    788,
+    330,
+    258,
+    3751,
+    287,
+    45297,
+    23694,
+    489,
+    1777,
+    64,
+    7761,
+    320,
+    26227,
+    1282,
+    8,
+    448,
+    3017,
+    37728,
+    14493,
+    1728,
+    6275,
+    453,
+    811,
+    372,
+    21251,
+    68,
+    369,
+    220,
+    17,
+    19,
+    71,
+    7115,
+    286,
+    5212,
+    606,
+    788,
+    330,
+    359,
+    13573,
+    1569,
+    497,
+    330,
+    68,
+    788,
+    330,
+    359,
+    13573,
+    1569,
+    16707,
+    414,
+    3211,
+    414,
+    330,
+    39021,
+    2346,
+    788,
+    5212,
+    606,
+    788,
+    330,
+    1489,
+    4604,
+    16707,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    1489,
+    4604,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    1489,
+    4604,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    26227,
+    1282,
+    7761,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    931,
+    15998,
+    23694,
+    489,
+    1777,
+    64,
+    7761,
+    320,
+    26227,
+    1282,
+    15752,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    77960,
+    756,
+    414,
+    330,
+    41350,
+    788,
+    5212,
+    606,
+    788,
+    330,
+    1489,
+    4604,
+    16707,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    327,
+    57275,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    327,
+    57275,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    77960,
+    756,
+    414,
+    330,
+    41350,
+    788,
+    5212,
+    606,
+    788,
+    330,
+    26227,
+    1282,
+    7761,
+    16707,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    71000,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    89231,
+    7806,
+    80,
+    315,
+    279,
+    7761,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    89231,
+    7806,
+    80,
+    315,
+    279,
+    7761,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    9004,
+    435,
+    3376,
+    7806,
+    80,
+    315,
+    279,
+    505,
+    57275,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    9004,
+    435,
+    3376,
+    7806,
+    80,
+    315,
+    279,
+    505,
+    57275,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    17,
+    19,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    17,
+    19,
+    71,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    30382,
+    756,
+    414,
+    330,
+    712,
+    788,
+    330,
+    13573,
+    1569,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    30616,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    7841,
+    788,
+    330,
+    5158,
+    1657,
+    45013,
+    1320,
+    4604,
+    47369,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 413,
+  "human_review": "pending",
+  "minified_tokens": 270,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/what",
+        "quote": "hours"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "infected"
+      },
+      {
+        "code": "number_not_supported",
+        "path": "/counts/0/amount",
+        "value": 24
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "hours",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "exosomes",
+          "NPTr cells",
+          "flasks"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "infected",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "infection",
+          "exosomes",
+          "NPTr cells"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_0260",
+      "text": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h vs uninfected, rna-seq of the cells and small rna-seq of the exosomes. how many replicate flasks?"
+    },
+    "request": null,
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "infection",
+        "name_evidence": {
+          "quote": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h vs uninfected",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 94
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 94
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "infected",
+            "evidence": {
+              "quote": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 0,
+                  "end": 80
+                }
+              ],
+              "span": {
+                "start": 0,
+                "end": 80
+              }
+            }
+          },
+          {
+            "name": "uninfected",
+            "evidence": {
+              "quote": "uninfected",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 84,
+                  "end": 94
+                }
+              ],
+              "span": {
+                "start": 84,
+                "end": 94
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "flasks",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "flasks",
+        "name_evidence": {
+          "quote": "flasks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 171,
+              "end": 177
+            }
+          ],
+          "span": {
+            "start": 171,
+            "end": 177
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "NPTr cells",
+        "name_evidence": {
+          "quote": "newborn pig trachea cells (NPTr)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 10,
+              "end": 42
+            }
+          ],
+          "span": {
+            "start": 10,
+            "end": 42
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "flasks",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "unit_3",
+        "name": "exosomes",
+        "name_evidence": {
+          "quote": "exosomes",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 142,
+              "end": 150
+            }
+          ],
+          "span": {
+            "start": 142,
+            "end": 150
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "NPTr cells",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "rna-seq of the cells",
+        "name_evidence": {
+          "quote": "rna-seq of the cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 96,
+              "end": 116
+            }
+          ],
+          "span": {
+            "start": 96,
+            "end": 116
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "small rna-seq of the exosomes",
+        "name_evidence": {
+          "quote": "small rna-seq of the exosomes",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 121,
+              "end": 150
+            }
+          ],
+          "span": {
+            "start": 121,
+            "end": 150
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 24,
+        "evidence": {
+          "quote": "24h",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 77,
+              "end": 80
+            }
+          ],
+          "span": {
+            "start": 77,
+            "end": 80
+          }
+        },
+        "what": {
+          "name": "hours",
+          "id": null,
+          "evidence": {
+            "quote": "hours",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "infected",
+          "id": null,
+          "evidence": {
+            "quote": "infected",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "how many replicate flasks?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

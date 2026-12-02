@@ -1,0 +1,17 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/1/observed_on/e",
+    "quote": "adipose progenitors from subcutaneous fat"
+  },
+  {
+    "code": "duplicate_entity_name",
+    "path": "/factors/0/name",
+    "name": "fat depot"
+  },
+  {
+    "code": "duplicate_entity_name",
+    "path": "/factors/1/name",
+    "name": "fat depot"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/what",
+    "quote": "groups"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/counts/0/amount",
+    "value": 3
+  }
+]
