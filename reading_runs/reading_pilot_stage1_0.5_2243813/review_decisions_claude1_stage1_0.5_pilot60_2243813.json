@@ -1,0 +1,25 @@
+{
+  "job_id": "2243813",
+  "version": "stage1_0.5",
+  "set": "pilot60",
+  "reviewer": "Claude (AI reviewer)",
+  "reviewer_type": "delegated_ai",
+  "delegated_by": "Nirwan Tandukar",
+  "answers": [
+    {"id": "pq_1688", "decision": "accepted", "reason": "LPS vs saline applied to pigs, 4 vs 6, three tissues; minor: the 'is it enough' request is recorded as missing rather than request."},
+    {"id": "pq_1414", "decision": "accepted", "reason": "Four sampling approaches applied to pots, 6 pots per approach, unplanted bulk-soil pots kept, both responses."},
+    {"id": "pq_8109", "decision": "rejected", "reason": "Fertility class is a property of the bull and heifers are nested within bulls, so the bull is the unit for the fertility comparison; the reading makes the heifer the experimental unit, which is the wrong answer to the question asked."},
+    {"id": "pq_1362", "decision": "rejected", "reason": "The key contrast (oestrous-cycle days vs after insemination in the same cows) is split into a day count and a one-level 'insemination' factor; the named days are not listed and the repeated sampling of the same cows is not represented."},
+    {"id": "pq_8123", "decision": "accepted", "reason": "Male vs female with 3 biological replicates and RNA-seq; minor: sex written as applied and the fixed 10% sugar diet as a one-level factor."},
+    {"id": "pq_1330", "decision": "accepted", "reason": "Congenic vs control rats with 3 biological replicates; minor: asks for age and sex although '6-week-old males' is stated, and the ChIP-seq response is missing."},
+    {"id": "pq_8034", "decision": "rejected", "reason": "Five grapevine cultivars are missing as a factor; only the temperature treatment is recorded, so a cultivar x treatment design would be lost."},
+    {"id": "pq_8142", "decision": "accepted", "reason": "Four heat treatments applied to plates, seedlings nested in plates, 4 biological replicates."},
+    {"id": "pq_8174", "decision": "rejected", "reason": "Each sample pools about 10 plants, so the pooled sample is the replicate; the reading makes the individual plant the experimental unit and the sample only housing, which would count plants as replicates."},
+    {"id": "pq_8188", "decision": "accepted", "reason": "Diet applied to dams, offspring nested in dams, offspring sex as grouping and the 'is the dam my unit' question kept, which is the correct structure."},
+    {"id": "pq_0638", "decision": "accepted", "reason": "Five cold time points on cotyledons with 3 biological replicates; minor: no response recorded and it asks for the temperature and assay although both are stated."},
+    {"id": "pq_8170", "decision": "accepted", "reason": "Polytunnel blocks, drought and antitranspirants on plots, position recorded and the confounding question kept; minor: well-watered written as its own factor instead of a level."},
+    {"id": "pq_0265", "decision": "accepted", "reason": "Mutant vs wild type applied to replicate populations with whole animals nested inside, and the 'how many populations' request kept."},
+    {"id": "pq_8117", "decision": "accepted", "reason": "About 400 accessions as a counted grouping factor with the GWAS request and both responses; minor: the unit is named 'tomato' rather than plant or plot."},
+    {"id": "pq_0065", "decision": "accepted", "reason": "wox13 vs Col-0 with 2 biological reps, each rep (a pool of explants) as the experimental unit, and the 'ok?' request kept."}
+  ]
+}
