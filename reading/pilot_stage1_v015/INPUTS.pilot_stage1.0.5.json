@@ -1,0 +1,15 @@
+{
+  "version": "stage1.0.5",
+  "set": "pilot60",
+  "sha256": {
+    "reading/pilot_stage1_v015/pilot_questions.stage1.0.5.json": "2a9c9ec7a30698309abaf8c5d940dd2bab0560eeb36511abd554861c142bb59a",
+    "reading/pilot_stage1_v015/pilot_support.py": "61e46196ad7c4cc010a1009069ee8e834a61837324977f1138265b1f17f8ee1d",
+    "reading/pilot_stage1_v015/pilot_tokens.py": "1cb5b251fac65d07f49168148285682492666e06de18fc6726a06035b735b614",
+    "reading/pilot_stage1_v015/pilot_run.py": "3e8207a69d118661ccbd878ffe68a1814fc3b684fddd4e1df942a493a2793241",
+    "reading/pilot_stage1_v015/sample_review.py": "04372cc1694880d91c1796df8e1aff39c18ed79a02c33c28273b9d6111baa36d",
+    "reading/pilot_stage1_v015/score_review.py": "b2d863c4b124735bf66a8afb6092028d7b5df25137190c318316a25cb09ce30c",
+    "reading/pilot_stage1_v015/prepare.slurm": "fb010ee0205ea2c27951e058d21b95df0099e32a39430b2ee0bcd81d8b8b661a",
+    "reading/pilot_stage1_v015/tests/test_pilot_stage1_v015.py": "39042560fa94d72d9322fa82197cad907a52d757fa6889df5b8a29208ed2607a",
+    "reading/stage1_v015/INPUTS.stage1.0.5.json": "a6c939a3406c87e4a10e71baabbba9f4ed028fc35c485103cf943983deec8036"
+  }
+}

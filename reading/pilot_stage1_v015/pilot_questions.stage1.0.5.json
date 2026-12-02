@@ -1,0 +1,619 @@
+{
+  "version": "stage1.0.5",
+  "set": "pilot60",
+  "selection_salt": "stage1.0.5/pilot60/select/v1/",
+  "selection_rule": "Exclude all committed reading dev_questions*.json and protocol_questions*.json IDs through stage-one 0.5. Rank remaining rows in each permitted development split by SHA256 of fixed salt plus question ID, choose 40 dev then 20 dev2 from distinct papers. Only question text is sent to teacher. Never read protected test splits or the owner hidden test.",
+  "source_files": {
+    "dev": {
+      "path": "training/paper_questions/splits/dev.jsonl",
+      "sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232"
+    },
+    "dev2": {
+      "path": "training/paper_questions/splits/dev2.jsonl",
+      "sha256": "13cb54a8a02a3955982b522f633c8215cbadfc8841c5bcd2fdff3f200edb8584"
+    }
+  },
+  "excluded_prior_id_count": 48,
+  "questions": [
+    {
+      "id": "pq_0638",
+      "split": "dev",
+      "paper": "paper_0638",
+      "prompt": "Cotton Ji172 cotyledons at 4 C for 0, 3, 6, 12 and 24 h, Iso-Seq plus RNA-seq, 3 biological replicates.",
+      "prompt_sha256": "386014a5ce816f102dc50ab59a9a01a5b41693fe7349e114aef83514379ff2b6",
+      "source_line": 144,
+      "source_line_sha256": "507f265ac0483b783f24e5e6db455a69c8727cb90f63444274876c55ef6d9420",
+      "selection_rank_sha256": "03d3059939d558dceca3d71ef5f95c596501fbd293f0a706a2fac3da90dd4322"
+    },
+    {
+      "id": "pq_0097",
+      "split": "dev",
+      "paper": "paper_0097",
+      "prompt": "Small RNA-seq of rice leaves from a resistant (Rb49) and a susceptible (MDJ8) line, inoculated with Xoo or mock at the 4-5 leaf stage and sampled at 0, 2, 4 and 24 h, 2 replicates each pooling 15-20 plants, field-grown.",
+      "prompt_sha256": "d00b0f706656634745ee9f38fb3ccfa1a9a31d2705312dbb61524632c403b6e7",
+      "source_line": 32,
+      "source_line_sha256": "37676482eeb2ed96f37cfd5f34e67dd8543260ec3f214a175a1ed2635d995134",
+      "selection_rank_sha256": "047c41db346e32247ba92ea6d3dffe2dc40faa2dd43176fba7b124d501128ec8"
+    },
+    {
+      "id": "pq_1182",
+      "split": "dev",
+      "paper": "paper_1182",
+      "prompt": "How many replicates for 3' Tag-seq of Drosophila heads from pan-neuronal RNAi knockdown of spliceosome factors vs control, collected at several circadian times?",
+      "prompt_sha256": "959d29f85ae80d108f6d6be7654e1af363ee0d9b96caf2885bde4ee4ffb4db25",
+      "source_line": 237,
+      "source_line_sha256": "d6eec40c9ffd953afdde914b1ca724a6202922e97323a353fdf342815501555b",
+      "selection_rank_sha256": "0497aeffbc27f0039e43548fd690c48466f2bedde5675bc72822c558a5f52b4d"
+    },
+    {
+      "id": "pq_0160",
+      "split": "dev",
+      "paper": "paper_0160",
+      "prompt": "CUT&Tag for H3K27me3 in larval leg imaginal discs of CRISPR boundary-deletion mutants vs wild type, 3 biological replicates each.",
+      "prompt_sha256": "16f3bbc5628eb9d6f616f21caeaeeb676633b6ad3963687368d7d9b573eb50dc",
+      "source_line": 48,
+      "source_line_sha256": "939c11062c1a8b1b0f588b12a8a78e6cc6a94a383c1827cd49e1337fcfb3581d",
+      "selection_rank_sha256": "04bae396ceb744fa6f15fcbeb01c31b70f3d36baf0ec82373869881c8629617b"
+    },
+    {
+      "id": "pq_1080",
+      "split": "dev",
+      "paper": "paper_1080",
+      "prompt": "Neonatal rat hypoxic-ischemic brain injury at P7-P10: sham, HIBD, HIBD + sodium butyrate gavage for 2 weeks, or HIBD + saline; histone crotonylation ChIP-seq of brain. How many pups per group for the ChIP, and should litters be split across groups?",
+      "prompt_sha256": "a0754557c04af1956a06938739302c1306656f4b246c43591e3efb153bf2e1ca",
+      "source_line": 215,
+      "source_line_sha256": "ff24da7c9fd0f7a368d9d9fc5aa63ed6f1eae30e4cf1b2b97ff157a7129da188",
+      "selection_rank_sha256": "061d9259e9c3be50868a0eb092831b29f23ba248ba913233fe06b96759eb330c"
+    },
+    {
+      "id": "pq_1011",
+      "split": "dev",
+      "paper": "paper_1011",
+      "prompt": "ATAC-seq of mouse macrophages treated with a statin vs vehicle, 2 replicates.",
+      "prompt_sha256": "dd17e2987f2512c39dc3c7683a027574af0cc50b07c8a009301f18cf9015c8d3",
+      "source_line": 201,
+      "source_line_sha256": "a04d4da60e016ebe16f4319d8b4196d7cd8acbd916756d89fc28e43fdf6ab827",
+      "selection_rank_sha256": "06238b4478653f351f4d0ae0526f34b73f8a2fe36b90a89633fe74c207be660d"
+    },
+    {
+      "id": "pq_0130",
+      "split": "dev",
+      "paper": "paper_0130",
+      "prompt": "scATAC-seq of moss (Physcomitrium) wild type vs stemin mutant during reprogramming: intact gametophores, then nuclei at 3-6 h, 10-14 h and 24-36 h after tissue disruption. Replicates?",
+      "prompt_sha256": "c71e68e7e1901c07b7683bf18497a817ea85cd5945d48d1fc915f85325739186",
+      "source_line": 39,
+      "source_line_sha256": "87658ecb2dab80db315cf3a7a0cf3dcaff6b1ba69a73f30a686c38579978aebb",
+      "selection_rank_sha256": "06e8add3fca705b0e57b578a7e60f20a036fc43c224184f95f73e1caaf1eb3e8"
+    },
+    {
+      "id": "pq_1133",
+      "split": "dev",
+      "paper": "paper_1133",
+      "prompt": "How many replicates for nascent RNA-seq of yeast Mediator tail-core separation strains after auxin-induced depletion of SAGA or TFIID subunits (3-IAA vs DMSO, 30 min)?",
+      "prompt_sha256": "300e3e6a03bc9f83866e65f5078b88e4800904fb2d727b54b82256f514a03981",
+      "source_line": 229,
+      "source_line_sha256": "59780f82d63e0d72ab0ab4104b71b03a90c1b89e7ca5e8f2dca02d2f13f28d7a",
+      "selection_rank_sha256": "08193c4bec514481491eb8a884956b8f7bd60d50083e30ffcf594a60bef34eca"
+    },
+    {
+      "id": "pq_0410",
+      "split": "dev",
+      "paper": "paper_0410",
+      "prompt": "tomato moneymaker seeds treated with a biocontrol bacterium or plain broth, then each pot gets 2000 root knot nematode J2s, roots for lncRNA seq. 3 pots per group enough?",
+      "prompt_sha256": "8dafff073831ced8ff60ce372d631f7b6c505c964893d7c644e1d9dd6bd27f8e",
+      "source_line": 99,
+      "source_line_sha256": "148ff9daa3eca9332f4137e0e2084be3f0e1ce7086118be2ce6d06b9e2afce45",
+      "selection_rank_sha256": "08fce2b1cbfc64767f92eccd2a5532a88fbbdd2dec25569e90db9a80311e5907"
+    },
+    {
+      "id": "pq_0057",
+      "split": "dev",
+      "paper": "paper_0057",
+      "prompt": "male C57BL/6J mice on chow or a western diet with fructose/glucose water for 16 weeks to model MASH, then spatial transcriptomics of liver. how many mice per diet for visium",
+      "prompt_sha256": "e73618896c3a6c73fd12b69fb12ddf7683bb48bc6e618ae6c3be6d50c53b8399",
+      "source_line": 20,
+      "source_line_sha256": "6548870138735b8dd1871b9b2c87d8f1f0233aae669bdee7c02f577db4eb140b",
+      "selection_rank_sha256": "09e67ccdedd49d8b4aa4ff8602dc7537e58f10c3c9358664f22a75f31113c5eb"
+    },
+    {
+      "id": "pq_1183",
+      "split": "dev",
+      "paper": "paper_1183",
+      "prompt": "merip-seq of rat heart after coronary ligation MI vs sham surgery. how many rats per group?",
+      "prompt_sha256": "ceb793fe6e5c28eecc40df5447e53af93c5384f590a5763dfba1db1c99955770",
+      "source_line": 238,
+      "source_line_sha256": "ea1ab90cdac79f5239283b1661c1dca2f4ecfa35322b893778351e939445f412",
+      "selection_rank_sha256": "0a7ff9dc6235ff347738fbac8bd142314aa9539f81a8925699a34c9180131c4b"
+    },
+    {
+      "id": "pq_0101",
+      "split": "dev",
+      "paper": "paper_0101",
+      "prompt": "ATAC-seq and RNA-seq of apple GL3 leaves, 12 days of drought vs well-watered, three biological replicates each made by pooling 3 plants.",
+      "prompt_sha256": "fe019998ca0cf8493b2651cb03c090a303ebc6bdb7b2b54e337e5483cd9538e1",
+      "source_line": 33,
+      "source_line_sha256": "660e022070f09df4644a8ec9e9406f790b73805237024bd77135d5a9df280050",
+      "selection_rank_sha256": "0c72a6ea62b3c379ae4995a5129f94a2f094968d6c50d8a64aa8ebf010258760"
+    },
+    {
+      "id": "pq_1276",
+      "split": "dev",
+      "paper": "paper_1276",
+      "prompt": "Potato 01-58 wild type vs StAP2-13/18 transgenic lines grown under long days in climate chambers; third fully expanded leaf sampled at ZT 0, 8, 16 and 20 for RNA-seq, 3 biological replicates of 3 seedlings each.",
+      "prompt_sha256": "78cca92ea38fbf2fa6a76a5eb4d620f19f3db1b1ced9b9e3d90bb091cddc5f99",
+      "source_line": 254,
+      "source_line_sha256": "1b4c06b571f5b567fcd3e83968b8f39757560871aac402707fa49893a59bd845",
+      "selection_rank_sha256": "0da33f45c8eaa98d264537c4358a1640d0747fdfffb0a7258be6da0018cf00c3"
+    },
+    {
+      "id": "pq_0065",
+      "split": "dev",
+      "paper": "paper_0065",
+      "prompt": "scRNA-seq of arabidopsis callus on shoot induction medium, wox13 mutant vs col-0, 2 biological reps each from pooled explants. ok?",
+      "prompt_sha256": "b91df4a1839dabd119962ba582cb5c1c15874a201c1c6f1e94364c9c8f52f14b",
+      "source_line": 22,
+      "source_line_sha256": "93cee6e3bae70eff3134a5ad07a051ced8b4451eca72f5d5500cdb8cb754aab5",
+      "selection_rank_sha256": "0e18b135bfac296608dab5c814ef1a120c5c823bced095ce3d26c6debbca75d1"
+    },
+    {
+      "id": "pq_1414",
+      "split": "dev",
+      "paper": "paper_1414",
+      "prompt": "Comparing four rhizosphere sampling approaches for barley (rinse dip, shake dip, shake vortex, shake cut) in pots of field soil in a glasshouse, randomised, 6 replicate pots per approach plus unplanted bulk-soil pots; 16S and root exudates at stem elongation.",
+      "prompt_sha256": "cadadd6136295f40952fab1349c7760bf41f9c4ffc3340b1c6b2233971395214",
+      "source_line": 283,
+      "source_line_sha256": "412c01e4d8f1e3edd9cc274767251bbd052750b06cc7deef808a8953c301f1ae",
+      "selection_rank_sha256": "101b6e6a20d8cb24555e4e6f3b12188d6b73da2fde18a750cad0efb4f780cd3d"
+    },
+    {
+      "id": "pq_0209",
+      "split": "dev",
+      "paper": "paper_0209",
+      "prompt": "small rna seq of maize seedlings in hydroponics inoculated with Herbaspirillum seropedicae or mock for 7 days, 2 biological replicas each, growth chamber. is 2 enough",
+      "prompt_sha256": "62f8b3be19000c9f05a85e8882744a4ba61bb722580e2a06b70c88f316daf814",
+      "source_line": 57,
+      "source_line_sha256": "f092fe82141259851a6a97b8b3972a672292ef928003bb1564d60d87e761ca09",
+      "selection_rank_sha256": "117fa456b900f36221d09946c41fb7457791c76a6f8bd5cd6b95b5298e8d8480"
+    },
+    {
+      "id": "pq_1362",
+      "split": "dev",
+      "paper": "paper_1362",
+      "prompt": "Milk miRNA as an early pregnancy marker: the same Holstein cows sampled on days 0, 4, 12 and 18 of an oestrous cycle and again after insemination, small RNA-seq of skim milk and milk cells. How many cows?",
+      "prompt_sha256": "377ec7be43e817a6e9c4f4fc66755be854e6ede867eb75c77273ef3da96a9a5b",
+      "source_line": 275,
+      "source_line_sha256": "40413e9e378906e4fa0c5724a4eee1d9958aaa42b1f7f791a87404cf0bb88ee9",
+      "selection_rank_sha256": "11f0ee197d07d91cea688b7f40b5e7a2add36ed262ec2f93b93300a0131fda35"
+    },
+    {
+      "id": "pq_0427",
+      "split": "dev",
+      "paper": "paper_0427",
+      "prompt": "MeRIP-seq of day 7 chicken embryonic gonads, male vs female; one gonad has too little RNA, so about 200 left gonads are pooled per sample (sexed embryos), 3 biological replicates.",
+      "prompt_sha256": "5a510cda73b1cedc643e6f3eea2a15aa06fa7f618c667c1b4a4ecb8f5f21b435",
+      "source_line": 105,
+      "source_line_sha256": "8fe21f093e6607f78412e7d25ef703a177a8f5046fa2abc4bdef2f84526a6eaf",
+      "selection_rank_sha256": "127023a17d1f7a8c94c4e22d6cc0526945dec239a0d7f82c4c13bf0dbb4b25b8"
+    },
+    {
+      "id": "pq_0051",
+      "split": "dev",
+      "paper": "paper_0051",
+      "prompt": "RNA-seq of 12 new Drosophila cell lines (Ras-transformed lines derived from muscle, glial, epithelial, neuronal and hemocyte lineages), with 3 biological replicates per line.",
+      "prompt_sha256": "f5dafd56f2c72f6c68950b082ebd7eebd27c5e5a0df671cbd220877fb047dae9",
+      "source_line": 18,
+      "source_line_sha256": "e74eb5aec7bafeffb1e84e68235e5ed9ac6db3515dd503141432d4cf7f5d4ec6",
+      "selection_rank_sha256": "12bfb5a7c522d2f8e142181ddf4564a52dfd2899073e0a9c3d29a9151881e321"
+    },
+    {
+      "id": "pq_0897",
+      "split": "dev",
+      "paper": "paper_0897",
+      "prompt": "MNase-seq and RNA-seq of mouse P19 embryonal carcinoma cells, Tdg knockout vs wild type, with or without retinoic acid. Replicates?",
+      "prompt_sha256": "4b5950ed003c1b9630db326e3078d83aad08177d340af455051d34b46bc8e012",
+      "source_line": 187,
+      "source_line_sha256": "81a7a45e0974d7f7616d5dde0049682b189bab60509296883d97c995236833ab",
+      "selection_rank_sha256": "12ec85b98ec1eea06c8b4455835acc88b656bae086b78e3d058fe1a1286fb943"
+    },
+    {
+      "id": "pq_1330",
+      "split": "dev",
+      "paper": "paper_1330",
+      "prompt": "Heart H3K4me3 ChIP-seq of SHR.BN-chr3 congenic vs SHR control rats, 6-week-old males, 3 biological replicates.",
+      "prompt_sha256": "e7deea88075174cd118b3de812ee4113f92609ec3fd2d28195d96abafbbe5d8f",
+      "source_line": 270,
+      "source_line_sha256": "09ee345eb9f379a5d6fb13502bacaf205096c83fb1984ea3054ceaa2cece91f6",
+      "selection_rank_sha256": "1364a38361a22a810710ab057771cdfd9c36b72773ea5b7aa064341b27eecf2a"
+    },
+    {
+      "id": "pq_0489",
+      "split": "dev",
+      "paper": "paper_0489",
+      "prompt": "primary rat schwann cells pulsed with cAMP analog for 30 min, then collected right away, 30 min or 3.5h after washout, plus untreated cells. PRO-seq + H3K4me3. how many replicate cultures?",
+      "prompt_sha256": "e5107409047dd24e3dd593451baebfe95bc353e4039a3b8d788f214205b20e3e",
+      "source_line": 115,
+      "source_line_sha256": "8ee08335ceb5b0cd86e5664a0e4a04efaf2bb24d4809d58c8f4903ca9a1d8cb3",
+      "selection_rank_sha256": "1627520af0b11a9dd02c923374c3d664f38a1a8ee9f3f5daeac454d604670d05"
+    },
+    {
+      "id": "pq_0692",
+      "split": "dev",
+      "paper": "paper_0692",
+      "prompt": "dendritic cell specific Ythdf2 knockout vs control mice with MC38 tumours, radiotherapy or not, sort tumour DCs for MeRIP-seq. how many mice per group, can i pool?",
+      "prompt_sha256": "a144058845038179696fe564741cceb2148615bf2179db821be0ef2a2d43d408",
+      "source_line": 153,
+      "source_line_sha256": "6884c28e7cb9eb1fba2b6577e803fd773d14e24a2ed3de7d67d33bc34391681e",
+      "selection_rank_sha256": "16814d8ce0fa72f45f79928f2263a881adaab4e0b3462bb588cf42a0130b23c1"
+    },
+    {
+      "id": "pq_0832",
+      "split": "dev",
+      "paper": "paper_0832",
+      "prompt": "Tomato GWAS under organic farming: 288 accessions at 2 locations (Spain and Italy), randomized block design with 3 blocks and one plot of 4 plants per accession per block, agronomic, fruit quality and root traits.",
+      "prompt_sha256": "10e9d0d59734c4c0cffc559a306e3cea7982e262df36553af3d54fbede39ac10",
+      "source_line": 174,
+      "source_line_sha256": "f6f805cbaacb3afdb1fe107dad8b4d715fecf6f5f63ed5fa5eef83404707e861",
+      "selection_rank_sha256": "169df936e754acfa832bb09a63551439f1a00b199e39d7ce10737dc585eb8caf"
+    },
+    {
+      "id": "pq_0040",
+      "split": "dev",
+      "paper": "paper_0040",
+      "prompt": "Cold storage of Granny Smith apples: control, 1-MCP and DPA treatments, fruit pulled out at 7 storage times, six replicates of 3 fruit per treatment and time, rating scald and sampling peel for small RNA-seq.",
+      "prompt_sha256": "c4547459bd96e10400b2734d85e614090f2644190fedc26615374ef281497aca",
+      "source_line": 14,
+      "source_line_sha256": "c41fee2b433e5d891d2bc534cce81d34fcc8cbbbc0e7ea3c97db6b68091438ed",
+      "selection_rank_sha256": "174e172d69ea63b6afc818af714513081441fd46c69b731d97843d8d9abe1b7e"
+    },
+    {
+      "id": "pq_0265",
+      "split": "dev",
+      "paper": "paper_0265",
+      "prompt": "small rna seq of c elegans males, pachytene piRNA mutants vs wild type at 25C, whole animals. how many replicate populations do i need",
+      "prompt_sha256": "67f4f98fca3088c37dbb07544b7ba78e0c3d4fe2d19d2b0ad5936fddb1e81593",
+      "source_line": 70,
+      "source_line_sha256": "06f453ad01fbd09d87fb59aa236966c787c79187f6213762cfeb25bf1b749888",
+      "selection_rank_sha256": "17705fc08192d2c65303c73446848e77032c0697c83691ee381c4e4f61fba55e"
+    },
+    {
+      "id": "pq_0622",
+      "split": "dev",
+      "paper": "paper_0622",
+      "prompt": "Phosphorus efficiency GWAS in 183 potato accessions: two plants per pot (summed as one observation), high P vs low P, randomised block design with two biological replicates in the greenhouse.",
+      "prompt_sha256": "24c3a968ff09ee498f43206101bd6aa798de8426f3999e9bdee9df4c94ae451c",
+      "source_line": 138,
+      "source_line_sha256": "358863523b854f0ad873bafd10b16d592e7e210222da464f8ff12d5fb891d65e",
+      "selection_rank_sha256": "18550ebb0a16bb2f9fb3718307cc7ac9170797f902b53c7b65f7851d4f1e6cbe"
+    },
+    {
+      "id": "pq_1258",
+      "split": "dev",
+      "paper": "paper_1258",
+      "prompt": "Wheat Cadenza TILLING lines with met1-1 mutations in different homoeologs, segregating F3 plants with 0 to 3 mutant copies, greenhouse, randomised; fourth-leaf RNA-seq on 3 biological replicates per genotype and WGBS on a subset.",
+      "prompt_sha256": "743aba268a1500f5d402e73e7f50e3dac5ea77b61708d5012f29a4f98e664310",
+      "source_line": 252,
+      "source_line_sha256": "75e6ec753381cd6866d430668e39f1c6fdc7a58061f0797524af34ab63f45480",
+      "selection_rank_sha256": "193eb7ec803094cb19dbfe7c85760228d62d854bfb6d9b9c25fa6b1b5c4dc6a7"
+    },
+    {
+      "id": "pq_0447",
+      "split": "dev",
+      "paper": "paper_0447",
+      "prompt": "money maker tomato inoculated with TYLCSV vs mock, collect leaves once yellowing shows up, small rna + degradome, 3 bio reps. should mock leaves be collected the same day?",
+      "prompt_sha256": "554a6ce36ff20a1c05a3060704c85b07df2ad7eb2ab06c5d84ce6d4a93db65c1",
+      "source_line": 109,
+      "source_line_sha256": "caac26f4a7fee4eb6d25075460e7524240aa37b38dc8e8682fe8b491a49dc361",
+      "selection_rank_sha256": "1959b537406b03b6fdd6534878f98384b09059a61da71b78e0f2049476e68032"
+    },
+    {
+      "id": "pq_1453",
+      "split": "dev",
+      "paper": "paper_1453",
+      "prompt": "Tomato Rutgers progeny from scions grafted onto MSH1-suppressed rootstock vs control grafts, entries from generations 1 to 3 in a randomised complete block design with 3 replications; young-leaf WGBS and RNA-seq of graft progeny vs controls with 3 replicates.",
+      "prompt_sha256": "9f9e81afe6814485d666ff6e42a672aac96b3e6e4f282b948ebd4ac94fdd0e20",
+      "source_line": 288,
+      "source_line_sha256": "83f03f6fbd75ab1b5df353af01a700d4bf1e4ea2c37b0748f5b70f4ef5f2b0dc",
+      "selection_rank_sha256": "1b3d5be12de5552b9064fd4e4aab89484da61fdb2ba0c3220a4aed4252b336e5"
+    },
+    {
+      "id": "pq_1215",
+      "split": "dev",
+      "paper": "paper_1215",
+      "prompt": "Leaf microbiome GWAS: 196 Arabidopsis accessions, 4 replicates each in two randomised blocks (2 per accession per block), started in a greenhouse then moved to the field; leaf 16S and ITS.",
+      "prompt_sha256": "3c0455b774f1a39a9af6285f4d3dad14fb8aa531654a39a37f232b6c0cd0895e",
+      "source_line": 246,
+      "source_line_sha256": "5d914089680c55322dec7e4aedff9d945248a36d897abc309bca25099840bc05",
+      "selection_rank_sha256": "1bf77c005e4037dbe14165491a838db4e5b87a938ba5b4987ee763cba7dd367d"
+    },
+    {
+      "id": "pq_0458",
+      "split": "dev",
+      "paper": "paper_0458",
+      "prompt": "Mouse primary hepatocytes transduced with Ad-shPer1 or Ad-GFP, then switched to complete or nutrient-restricted medium for 24 h; RNA-seq plus scATAC of livers from hepatocyte Per1 knockdown mice. How many hepatocyte isolations per condition?",
+      "prompt_sha256": "6c0d7a366626dbc045e5ad7ebd19e630f2081f000838af4ec5e96543c4e9b586",
+      "source_line": 111,
+      "source_line_sha256": "4d66c7702ba1f71c091bba757ede2ecc02a32d5f4eb7a338bfb1b6184c63f4a8",
+      "selection_rank_sha256": "1c8d613f6c58da04c48cabb6557f5ffcbdbf951e9599e0e69aafa031a88a1ce9"
+    },
+    {
+      "id": "pq_1158",
+      "split": "dev",
+      "paper": "paper_1158",
+      "prompt": "gottingen minipigs on high fat diet vs standard chow for 70 weeks, liver rna-seq and atac. how many pigs per diet?",
+      "prompt_sha256": "9d790d69eff7255c355c3c719a9aec02923504a13a2e54895d4a91f7e3cfbdd7",
+      "source_line": 234,
+      "source_line_sha256": "08e600c70de2da1d1ff19af00329db289b27c6ac825a0b67e5480e0694cf5456",
+      "selection_rank_sha256": "1cd894ab385afbc92f61aa261780e248d229ff51ccb4db336230a32ef4504045"
+    },
+    {
+      "id": "pq_0698",
+      "split": "dev",
+      "paper": "paper_0698",
+      "prompt": "For small RNA-seq of systemic GFP silencing in transgenic Nicotiana benthamiana lines, sampling the treated leaf, a systemic leaf and untreated plants, how many plants per line?",
+      "prompt_sha256": "801a6760eefa2f29aee50b44c4becbca423f8ecbcff537a4e48313446b6972e3",
+      "source_line": 155,
+      "source_line_sha256": "e7a8ca4f18e4234261e7fc821b529f759a6e05bd90798e0324dca038540b7ed6",
+      "selection_rank_sha256": "1d6e7a93c470d5f4092808a99f749dc765d680263e3f1cf3069e4178ff697637"
+    },
+    {
+      "id": "pq_0035",
+      "split": "dev",
+      "paper": "paper_0035",
+      "prompt": "isoseq of arabidopsis col-0 and atg5 mutant seedlings, grown in liquid MS then moved to normal or nitrogen-free medium for 2 days, 3 bio reps so 12 samples total. does that design work",
+      "prompt_sha256": "f46753476fdef021e9d8558d44b129e3cb1e4025dcb1542803595e16a1cc0016",
+      "source_line": 11,
+      "source_line_sha256": "63f034be7208b38fac2e27686ec02174c176ce36d5736d42b7efbb7fabdb1873",
+      "selection_rank_sha256": "1d8dd5746a67e07d86eb7fde12897072ce94b7c296e31015bde6d22273c17d4a"
+    },
+    {
+      "id": "pq_1688",
+      "split": "dev",
+      "paper": "paper_1688",
+      "prompt": "Female Yorkshire pigs given intravenous LPS (n = 4) or saline (n = 6), group-housed; RNA-seq of prefrontal cortex, kidney and whole blood. Is 4 vs 6 enough?",
+      "prompt_sha256": "ad02664695c3a2b53a6f7bba282ebf8244ddb993114bf496dc6139ed9f2e5082",
+      "source_line": 325,
+      "source_line_sha256": "a464d0b66008af4825dfaa0c561e0b619ca9692dee1ab21c3565b1be3bae26d4",
+      "selection_rank_sha256": "1f6f92ee094855db208c34fdcc3e03062f5edb2bddfea9a6d6bfbef13c579080"
+    },
+    {
+      "id": "pq_0600",
+      "split": "dev",
+      "paper": "paper_0600",
+      "prompt": "c elegans H3K9 methylation mutants (met-2, set-25, double) vs N2, muscle-specific ChIP and RNA-seq at L3/L4. how many replicate populations per strain?",
+      "prompt_sha256": "98ab05af0885fdc7faf436732a2f68958a6d023658edaa7df08058d2b512af64",
+      "source_line": 133,
+      "source_line_sha256": "8cd354303af9e4ea53e60bc704fe6835ebfbe578a7b84ad3a5ec05be497c1205",
+      "selection_rank_sha256": "1feafeb3bccacf1a6860a4d0f3515923ff402e7c576d708df0ca0bbcf3b1f023"
+    },
+    {
+      "id": "pq_0444",
+      "split": "dev",
+      "paper": "paper_0444",
+      "prompt": "RNA-seq of 20 rice inbred lines (indica and japonica) grown in hydroponics, 15-day seedlings; the middle five plants of each row pooled per biological replicate, 3 replicates per line.",
+      "prompt_sha256": "78ab53cd0f3ab26496b052b809793dd20cd631972a06f1bf549bfe67be613c3c",
+      "source_line": 108,
+      "source_line_sha256": "138d26246f0cfdbf66688b9a81e566eeb6bf24c142da838c2ada80566b09df36",
+      "selection_rank_sha256": "20309bee314aa196be78784258191435a9697f7f5073cb1578bc097b0053f405"
+    },
+    {
+      "id": "pq_0193",
+      "split": "dev",
+      "paper": "paper_0193",
+      "prompt": "For ChIP-seq of 10 histone marks in barley Morex seedlings, I split 18 seedlings into three replicates but then pooled the chromatin and did the IPs in triplicate. Is that real biological replication?",
+      "prompt_sha256": "36d31371df7996f4fdf540fa6f7fd39e57fe89b65c124ee67014801722c5934e",
+      "source_line": 53,
+      "source_line_sha256": "444465f9ac0b36923e6220ca74ab9c56ce7935b8b69b136867616932136d676b",
+      "selection_rank_sha256": "2360e30b3ab00efda56df5e465868e922eb91b36d289564e2fedd8f2c2851b8f"
+    },
+    {
+      "id": "pq_1092",
+      "split": "dev",
+      "paper": "paper_1092",
+      "prompt": "Rice seed vigour RNA-seq: dry seed, then two germination stages at 25 C and at 15 C; 250 seeds imbibed per Petri dish, 3 replicate dishes per treatment, 30 seeds per replicate pooled for sequencing.",
+      "prompt_sha256": "75a29b2e8fc81b28e0260d7f03600eef632ecd9c05194ff4023c94d96b889843",
+      "source_line": 220,
+      "source_line_sha256": "7b9ef24e5184a7cc1f2959e3de807517ccca8648abca73e302122e8cca20986e",
+      "selection_rank_sha256": "254d8721c585a1ef8c85c6b987ecbae4b03ca93a34c00751c136638290dee205"
+    },
+    {
+      "id": "pq_8135",
+      "split": "dev2",
+      "paper": "paper_8135",
+      "prompt": "Spleen RNA-seq of chickens orally immunized with recombinant attenuated Salmonella vaccine strains vs PBS, then challenged with avian pathogenic E. coli. How many birds per group?",
+      "prompt_sha256": "db21b1d7d085419d1b393f8df2ce24d5c1f5b138b538d21a41451af3a4472bf2",
+      "source_line": 107,
+      "source_line_sha256": "00a8a41ae372b6536dbd53dcf2bc3dd0ce75ca0d5fc9b7457018bac10d37f92c",
+      "selection_rank_sha256": "008dfdd9347d629f5a4d5f328358ed36e1d1c572a57683995434db8e0ee2c231"
+    },
+    {
+      "id": "pq_8188",
+      "split": "dev2",
+      "paper": "paper_8188",
+      "prompt": "Frontal cortex RNA-seq of male and female offspring of Wistar dams randomly fed a standard or high-fat diet during pregnancy and lactation. Is the dam my unit?",
+      "prompt_sha256": "845ad81e6335697555dd3108b61bd8da95da4062571cd1cf4c6746e09e3e9781",
+      "source_line": 147,
+      "source_line_sha256": "780410b130e8f5c0251a3e589abd1123f8492014abe5ce357216dcdf565de1bf",
+      "selection_rank_sha256": "01457a2e1ce9d4b030d1e46997848d5dacc1477d2ba425640a9b32ddad21d86a"
+    },
+    {
+      "id": "pq_8109",
+      "split": "dev2",
+      "paper": "paper_8109",
+      "prompt": "Uterine RNA-seq of synchronized heifers inseminated with semen from high-fertility bulls, low-fertility bulls, or not inseminated, 5 bulls per fertility class, 2 heifers per bull. Is the bull my unit?",
+      "prompt_sha256": "2b8a9169463571df55a545989cdfe3f1029b4e5cfce1272c50cef24fd6b8bee4",
+      "source_line": 91,
+      "source_line_sha256": "9927bad1854ef16107fdee165f1409219bca96504a15aa0f01121d8dc2c6f5ce",
+      "selection_rank_sha256": "02b789e69b25fa8ab2bb1e59c19b3b118be2cac238eb0ac63ca471174f275fc3"
+    },
+    {
+      "id": "pq_8183",
+      "split": "dev2",
+      "paper": "paper_8183",
+      "prompt": "Follicle RNA-seq of individually caged laying hens, 10 fed freely vs 10 feed-withdrawn for 5 days to induce follicular atresia, 3 hens sequenced per group.",
+      "prompt_sha256": "dafd7c6207d13d35a539d4d35551e4c9461cfe7d949ef6904a0ee715cf2f8f07",
+      "source_line": 144,
+      "source_line_sha256": "d023f400f1de037e480653f7599aac11c5aba7e11ec4e66e5812631d72847e03",
+      "selection_rank_sha256": "03235c7441b0d69870cb5198456c2cce79544417c12c523fe42cd1d7ee2a44c3"
+    },
+    {
+      "id": "pq_8191",
+      "split": "dev2",
+      "paper": "paper_8191",
+      "prompt": "RNA-seq of four-week-old Micro-Tom tomato, wild type vs TOR-silenced lines in a glasshouse, at 4 C vs 25 C, 4 biological replicates.",
+      "prompt_sha256": "579cee418da662cfde92696e6c7118c51a6e78cead1aa1f978066a4c66fce7bc",
+      "source_line": 149,
+      "source_line_sha256": "d8d144a6f8499fda4396c867c67a00ffaa8a8a13bc436f89eca66e6cfa7b0f63",
+      "selection_rank_sha256": "060b3b612d7368d16e337f3a0a3f9b03d3810bc02df7a808be90b167fa63dc23"
+    },
+    {
+      "id": "pq_8009",
+      "split": "dev2",
+      "paper": "paper_8009",
+      "prompt": "RNA-seq of bovine MAC-T mammary epithelial cells treated with matrine vs matrine-free medium. How many wells per treatment?",
+      "prompt_sha256": "d9780f546f5ac18587d39f39372046a267700897ef2eab21d5d9580b5e746c51",
+      "source_line": 21,
+      "source_line_sha256": "5a8c762f3c820039a7bbe4a185d528a3672f8ecad5804ca232014df540122e06",
+      "selection_rank_sha256": "066c020514783e7ac9a6b73be12654346d327a97ae78a5311292b01379c65074"
+    },
+    {
+      "id": "pq_8123",
+      "split": "dev2",
+      "paper": "paper_8123",
+      "prompt": "RNA-seq of 3-day-old mated male vs female Drosophila kept on a 10% sugar diet, 3 independent biological replicates.",
+      "prompt_sha256": "8b4bfda4941bf1fecfdc83246383de242643607b15136b824d7a430da32ee39a",
+      "source_line": 99,
+      "source_line_sha256": "0de56ccaa14141442635706f09733e1f235c010b6e99548e0be53a93f6cba3ad",
+      "selection_rank_sha256": "067742bbdf616749bdf071e49ad3a097edce29967cdf07a21f218f1ec74c43c8"
+    },
+    {
+      "id": "pq_8034",
+      "split": "dev2",
+      "paper": "paper_8034",
+      "prompt": "Young leaf RNA-seq of single-node cuttings of five grapevine cultivars in a growth chamber, randomized to control, gradual low temperature, freeze shock or acclimation then freeze, 3 biological replicates.",
+      "prompt_sha256": "f9ba298c53c0eeb5fb5c835ace032cfed24c2d88ccfef89b049dc898febf2be6",
+      "source_line": 38,
+      "source_line_sha256": "c044a79873a91fe73a52e703d0c99e2a90a213f837b0b182e25d02ca4508a0a3",
+      "selection_rank_sha256": "06dba14adf5cbf73b986ee4859ff0b150d2d23eaab081a3dff648c5e7032bed1"
+    },
+    {
+      "id": "pq_8045",
+      "split": "dev2",
+      "paper": "paper_8045",
+      "prompt": "Leaf RNA-seq of rice wild type and strigolactone pathway mutants in hydroponics, 3 biological replicates of 3 pooled plants.",
+      "prompt_sha256": "8159c6145c468325c543e8efe2b259f9d127fa2363afb2deb22dedf14cf5943a",
+      "source_line": 47,
+      "source_line_sha256": "9dab78dbb9f1185e5ab76433cb32b3655f64bbe85aed99036fe301d4f9c1c631",
+      "selection_rank_sha256": "0876b2a96f235cb2c302bc20e8864e32ed606b3a813996c41baacbdd9a20d551"
+    },
+    {
+      "id": "pq_8157",
+      "split": "dev2",
+      "paper": "paper_8157",
+      "prompt": "RNA-seq of three-week-old drought-tolerant and susceptible Myanmar rice varieties in greenhouse pots, drought vs well-watered. How many plants per variety and treatment?",
+      "prompt_sha256": "e4e0835f2b6161b6ac5b4140811000ed3d05c2644ee29b6cc998c1dfd80d70dd",
+      "source_line": 124,
+      "source_line_sha256": "f767b89ee39ee809be139d2a732bfbfc9b5e5dc7e058e44e34c3129d78dc2f97",
+      "selection_rank_sha256": "0949d5b4be64706720b526303546b654455f8d825c2ee037896e70c6740d5814"
+    },
+    {
+      "id": "pq_8065",
+      "split": "dev2",
+      "paper": "paper_8065",
+      "prompt": "Milk somatic cell RNA-seq of dairy cows with one quarter infused with one of two Staphylococcus aureus strains, sampled over 7 days, uninfected quarters as controls, 5-6 cows per strain.",
+      "prompt_sha256": "9a0a96d9faae75821b908c581ab9aa4f0b879d6efd570303bbb5c553aed67a84",
+      "source_line": 61,
+      "source_line_sha256": "c1cce23206d7bc9737870027bc0e7c30066f319f79fc11139184c5569f164ddf",
+      "selection_rank_sha256": "0961ba01232663fca7a2e8a8ea2c8e25b59246dd23cd3d099084eb4a515340ce"
+    },
+    {
+      "id": "pq_8170",
+      "split": "dev2",
+      "paper": "paper_8170",
+      "prompt": "Anther RNA-seq of spring wheat Chilham in four polytunnels as blocks, droughted plots sprayed with two antitranspirants or not, vs well-watered plots placed non-randomly at the front of each tunnel. Is the well-watered contrast confounded with position?",
+      "prompt_sha256": "8fd429edb08ab4e0db02ed3f9e6e70f16a0e3e15844d2c4f829ee6335dd2f146",
+      "source_line": 134,
+      "source_line_sha256": "e0a78d1c5aacee43ffe8f4216b226ad749d4525c52d7457a8f3c03bdd4e136b3",
+      "selection_rank_sha256": "0a4fc73e50de03ac9b3e08ec044f3198e98d3bb7c4acf96251e2a2fdfa9f0c7b"
+    },
+    {
+      "id": "pq_8103",
+      "split": "dev2",
+      "paper": "paper_8103",
+      "prompt": "GWAS of Verticillium wilt resistance in upland cotton accessions across several locations and years with two replications each, plus root RNA-seq of inoculated vs mock seedlings.",
+      "prompt_sha256": "59a83ab32bbb7c470ad5328e5ba7eb166fa496026126d70cc81e3c6ccf96beb2",
+      "source_line": 88,
+      "source_line_sha256": "4163b1de5560d58dd0dea6570100eb03c66d697961d0d2e731d86468858a4d00",
+      "selection_rank_sha256": "0a602f7577c7017ffc235a7684a0c14b3c8197ec5d9b0463583a570e13fefbcb"
+    },
+    {
+      "id": "pq_8180",
+      "split": "dev2",
+      "paper": "paper_8180",
+      "prompt": "Root RNA-seq of Arabidopsis wild type vs lines expressing the restored IPD3 gene on half MS plates in a growth chamber, 3 independent repeats of 5 pooled plants.",
+      "prompt_sha256": "5493587f3feed36161892b1f4ad82b99508caedbbc46c8e850b88dc1209ef0d8",
+      "source_line": 141,
+      "source_line_sha256": "ac16f25a11f3187401e051d8bc402d13e8ede27431a4731883daf906e4ab4958",
+      "selection_rank_sha256": "0c875fe89ec605803b2612f2e255039110080c5e7bce1576a0711a06c5722e62"
+    },
+    {
+      "id": "pq_8055",
+      "split": "dev2",
+      "paper": "paper_8055",
+      "prompt": "Blood RNA-seq of Holstein cows from a MAP-free herd and from a positive herd split into ELISA-positive and ELISA-negative exposed cows, 5 cows per group. Is herd confounded with exposure?",
+      "prompt_sha256": "ab294612fcf90e20c49fbf0287757613f766939fa0aae98d5a18907a90b7bcd9",
+      "source_line": 53,
+      "source_line_sha256": "a1573fee4f35b20ee57a2eef972195ebb2fce97ea4fa74f60a201efcb210cecd",
+      "selection_rank_sha256": "10aa8f1fcf5d22dc8ede2128ba6681b06d7ca83cd124bb7c6bc284fbfc06b784"
+    },
+    {
+      "id": "pq_8033",
+      "split": "dev2",
+      "paper": "paper_8033",
+      "prompt": "Leaf RNA-seq of rice IR64, Apo and their F1 hybrid in phytotron pots, water-limited dry-down vs well-watered before heading, alpha-lattice with 4 replications.",
+      "prompt_sha256": "47c90a1d8008071ab365354b60bdacda9d7260cfb7163bb5596850dbdcf664e2",
+      "source_line": 37,
+      "source_line_sha256": "abec3c7028553fc5fd5fe7d50947c480de1770c703516bcb0e5c6137470ec899",
+      "selection_rank_sha256": "15d62ee7b267f595adea201a7c6aac4e80b9b15d5b3414134c41614f28fa0e20"
+    },
+    {
+      "id": "pq_8174",
+      "split": "dev2",
+      "paper": "paper_8174",
+      "prompt": "Shoot apex RNA-seq of Arabidopsis wild type and an H3K36 methylation mutant on rockwool in a growth chamber, moved from 16 to 25 C vs kept at 16 C, about 10 plants per sample, 4 biological replicates.",
+      "prompt_sha256": "cc9d5a278a3192449aaab8e20f64cd29c97d209e33f374f78f69a66dfdda4271",
+      "source_line": 138,
+      "source_line_sha256": "ee833f3322db59d5a8076689446eb01f544c44216ccf467b02652519fac444b4",
+      "selection_rank_sha256": "1822841cf46c7f3cb495f908e5fada46d7e685c02ca0b64cf0aeae5782783c95"
+    },
+    {
+      "id": "pq_8142",
+      "split": "dev2",
+      "paper": "paper_8142",
+      "prompt": "RNA-seq of 7-day-old Arabidopsis seedlings on plates given gradual heat acclimation, direct heat shock, both, or no heat, 4 biological replicates.",
+      "prompt_sha256": "fab8c7746e23f4e254291c986aee2ace214987323cae410536c11584d2b70a99",
+      "source_line": 112,
+      "source_line_sha256": "e0fcda85cca7aa07ba2533209bbd71b1168c0f39585793acc2a0f62fb913ae5b",
+      "selection_rank_sha256": "185b5649d9dead9120109b24e8710f1f5a94acdfe78b581d3befc62ca9459f35"
+    },
+    {
+      "id": "pq_8002",
+      "split": "dev2",
+      "paper": "paper_8002",
+      "prompt": "RNA-seq of C. elegans early embryos: N2, lin-65, met-2 and lin-65 met-2 double mutants at 20 C, 3 biological replicates.",
+      "prompt_sha256": "3df478e35ca90794f110de9e57f710da901da72b034bb3fa393f6ae48a35ad95",
+      "source_line": 15,
+      "source_line_sha256": "618fa956baeead2f0b968a1168bee02bef4db25d801a38c45f31439db6d88010",
+      "selection_rank_sha256": "1c1257a235d1337b1e61379f7a5b34930292e147671648fe3a0c9dc7dbb23500"
+    },
+    {
+      "id": "pq_8117",
+      "split": "dev2",
+      "paper": "paper_8117",
+      "prompt": "GWAS of fruit citric acid in about 400 tomato accessions grown in a greenhouse, with pericarp RNA-seq at the turning stage for eQTL mapping.",
+      "prompt_sha256": "9df160a311a40e6a96eec5467ebee6b95e4c2000eb903e4334b1b20fe6a76a47",
+      "source_line": 95,
+      "source_line_sha256": "269a591b16e3a43de8e94d7682e97c36f6fc887f276a60b2b07ba7437072ab07",
+      "selection_rank_sha256": "1d786816deb0b992bfb78e9d5283bca7d57291616c695ecf1f68cb40b85dabe0"
+    }
+  ]
+}

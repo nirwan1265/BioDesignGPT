@@ -1,8 +1,10 @@
-# Study reading: stage-one 0.5 fresh-run preparation
+# Study reading: 60-question stage-one 0.5 pilot
 
-**Current preparation:** [stage-one 0.5](stage1_v015/README.md) adds fixed validator feedback guidance and exact-evidence numeric ranges, then evaluates 12 pinned unused dev questions. Stage-one 0.4 job `2234088` remained 2/6 hard-error-free after feedback but had 4/6 meanings accepted in a delegated AI review. The [read-only audit](stage1_v015/AUDIT_SAVED_RUNS.stage1.0.5.json) reports affected saved attempts without changing past scores. The 60-question pilot is blocked.
+**Current preparation:** [60-question pilot](pilot_stage1_v015/README.md) uses the frozen stage-one 0.5 contract and one-retry protocol on 40 `dev` and 20 `dev2` questions. Stage-one 0.5 job `2234353` had 8/12 hard-error-free final answers and 6/12 meanings accepted in a delegated AI review. The owner's predeclared rule sends that result to a pilot. A 15-answer sample drawn only from validator-passing candidate labels must have at least 12 meaning-correct answers before larger paper labelling is considered. No pilot GPU job has been submitted here.
 
-**Prior stage-one 0.4:** [stage-one 0.4](stage1_v014/README.md) adds a hard experimental-inside-observation unit check and fixes six new dev questions before generation. The [saved-run audit](stage1_v014/AUDIT_2229171_2229724.json) counts affected prior attempts without changing their scores. Stage-one 0.3 job `2229724` met the after-feedback validation bar (5/6) and missed the meaning bar (3/6 in a delegated AI review). The 60-question pilot remains blocked.
+**Prior stage-one 0.5:** [contract and fresh-run preparation](stage1_v015/README.md) added fixed feedback guidance and numeric ranges. Its schema, prompt and validator are unchanged for the pilot.
+
+**Prior stage-one 0.4:** [stage-one 0.4](stage1_v014/README.md) added a hard experimental-inside-observation unit check. The [saved-run audit](stage1_v014/AUDIT_2229171_2229724.json) counted affected prior attempts without changing their scores.
 
 **Prior stage-one 0.3:** [feedback protocol and saved selection](stage1_v013/README.md).
 The first pass and one feedback attempt were reported separately; the fresh

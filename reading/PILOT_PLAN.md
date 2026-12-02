@@ -1,5 +1,41 @@
 # Teacher-labelling pilot — plan only
 
+## Stage-one 0.5 outcome and predeclared kept-label gate
+
+Job `2234353` completed with 4/12 first-pass and 8/12 after-feedback
+hard-error-free answers. The named delegated AI review in commit `a6ecd84`
+accepted 6/12 meanings, with 4/12 both meaning-accepted and validator-passing.
+It is an AI review, not owner sign-off. The previously recorded owner rule sends
+this outcome to a 60-question pilot because meaning reached 6/12. It does not
+authorize bulk paper labelling or student training. This stage-one 0.5 pilot
+replaces the historical 32B/two-independent-pass proposal later in this file;
+the older text remains as a record, not as instructions for the current job.
+
+**Recorded before the 60-question pilot generates any answers:** sample only
+final answers that pass stage-one 0.5 validation and the 700-token output cap.
+These are *candidate kept labels*; pending review items still require explicit
+sign-off before use in training. Select up to 15 candidates by the deterministic
+rule below. At least **12 of 15** sampled candidates must be meaning-correct
+for large-scale labelling to be considered. If fewer than 15 candidates exist,
+review all of them and do not claim the 12/15 gate passed. Below 12/15, stop
+and reassess instead of labelling the larger paper corpus.
+
+Use two strata among candidate kept labels: no pending items and one or more
+pending items. Allocate 15 places in proportion to the observed stratum sizes
+using the largest-remainder rule, with at least one place in each nonempty
+stratum when 15 candidates exist; cap each allocation at its stratum size and
+redistribute any excess. Break equal remainders by stratum name in ascending
+order. Within each stratum, select the lowest SHA-256 of
+`stage1.0.5/pilot60/review15/` plus the question ID. Freeze this algorithm,
+seed, 60-question selection and reviewer template before generation. Report
+the sample's meaning-correct count and denominator with a 95% Wilson score
+interval. Also report the kept-candidate meaning estimate weighted by the two
+stratum sizes, with a conservative 95% interval formed from Bonferroni-adjusted
+Wilson bounds for each represented stratum. Give the population and sampled
+size of each stratum. These intervals describe the reviewed pilot candidates;
+they are not a guarantee of quality for future paper labels. Report validator
+failures separately.
+
 ## Owner decision before the stage-one 0.5 run
 
 Recorded on 2026-12-02, before the 12-question stage-one 0.5 job. This is the
@@ -24,17 +60,13 @@ technical diagnosis before a pilot job is submitted.
 
 For either branch that proceeds, freeze the 60-question selection and sample
 rule before generation; exclude protected test splits and the owner's hidden
-test. Review a deterministic **15-answer stratified sample** of final pilot
-answers. The strata are (1) hard-error-free with no pending item, (2)
-hard-error-free with pending items, and (3) hard failure. Within each stratum,
-take up to five answers with the lowest SHA-256 of
-`stage1.0.5/pilot60/review15/` plus question ID; fill any vacant slots from
-the remaining answers by the same hash order. If fewer than 15 answers are
-available, review all. Present the original question and the model's reading
-in plain language for each sampled answer, with the reviewer named. Every
-pending flag on any label proposed for training still needs explicit sign-off,
-whether or not that answer is in the sample. The pilot does not itself approve
-bulk labelling of the paper downloads or student training.
+test. The later owner decision above narrows the 15-answer semantic sample to
+validator-passing candidate labels and adds a 12/15 kept-label meaning gate.
+Present the original question and the model's reading in plain language for
+each sampled answer, with the reviewer named. Every pending flag on any label
+proposed for training still needs explicit sign-off, whether or not that
+answer is in the sample. The pilot does not itself approve bulk labelling of
+the paper downloads or student training.
 
 ## Predeclared stage-one 0.5 fresh check
 
