@@ -1,0 +1,18 @@
+[
+  {
+    "code": "experimental_inside_observation",
+    "path": "/units/0/inside/name",
+    "child": "biological replicates",
+    "parent": "plants"
+  },
+  {
+    "code": "unit_cycle",
+    "path": "/units/0/inside/name",
+    "unit": "biological replicates"
+  },
+  {
+    "code": "unit_cycle",
+    "path": "/units/1/inside/name",
+    "unit": "plants"
+  }
+]

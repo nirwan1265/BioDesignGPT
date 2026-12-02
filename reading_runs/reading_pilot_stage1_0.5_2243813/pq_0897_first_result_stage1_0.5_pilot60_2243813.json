@@ -1,0 +1,433 @@
+{
+  "id": "pq_0897",
+  "split": "dev",
+  "source": {
+    "id": "pq_0897",
+    "text": "MNase-seq and RNA-seq of mouse P19 embryonal carcinoma cells, Tdg knockout vs wild type, with or without retinoic acid. Replicates?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 987,
+  "teacher_output_tokens": 186,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    13237,
+    393,
+    16,
+    24,
+    43381,
+    24202,
+    88368,
+    7761,
+    2198,
+    68,
+    3252,
+    13237,
+    393,
+    16,
+    24,
+    43381,
+    24202,
+    88368,
+    7761,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    51,
+    35138,
+    79185,
+    2198,
+    68,
+    3252,
+    51,
+    35138,
+    76073,
+    6165,
+    8380,
+    943,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    51,
+    35138,
+    76073,
+    2198,
+    68,
+    3252,
+    51,
+    35138,
+    76073,
+    36509,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    9207,
+    60,
+    36828,
+    606,
+    3252,
+    2122,
+    3313,
+    292,
+    13621,
+    6380,
+    2198,
+    68,
+    3252,
+    4197,
+    476,
+    2041,
+    2112,
+    3313,
+    292,
+    13621,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4197,
+    2112,
+    3313,
+    292,
+    13621,
+    2198,
+    68,
+    3252,
+    4197,
+    2112,
+    3313,
+    292,
+    13621,
+    36509,
+    606,
+    3252,
+    28996,
+    2112,
+    3313,
+    292,
+    13621,
+    2198,
+    68,
+    3252,
+    28996,
+    2112,
+    3313,
+    292,
+    13621,
+    9207,
+    13989,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    55181,
+    519,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    55181,
+    519,
+    7806,
+    80,
+    36509,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    525,
+    1483,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 185,
+  "human_review": "pending",
+  "minified_tokens": 185,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/1/levels/0/e",
+        "quote": "with retinoic acid"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0897",
+      "text": "MNase-seq and RNA-seq of mouse P19 embryonal carcinoma cells, Tdg knockout vs wild type, with or without retinoic acid. Replicates?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "mouse P19 embryonal carcinoma cells",
+        "name_evidence": {
+          "quote": "mouse P19 embryonal carcinoma cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 25,
+              "end": 60
+            }
+          ],
+          "span": {
+            "start": 25,
+            "end": 60
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "Tdg genotype",
+        "name_evidence": {
+          "quote": "Tdg knockout vs wild type",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 62,
+              "end": 87
+            }
+          ],
+          "span": {
+            "start": 62,
+            "end": 87
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "Tdg knockout",
+            "evidence": {
+              "quote": "Tdg knockout",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 62,
+                  "end": 74
+                }
+              ],
+              "span": {
+                "start": 62,
+                "end": 74
+              }
+            }
+          },
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 78,
+                  "end": 87
+                }
+              ],
+              "span": {
+                "start": 78,
+                "end": 87
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_2",
+        "name": "retinoic acid treatment",
+        "name_evidence": {
+          "quote": "with or without retinoic acid",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 89,
+              "end": 118
+            }
+          ],
+          "span": {
+            "start": 89,
+            "end": 118
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "with retinoic acid",
+            "evidence": {
+              "quote": "with retinoic acid",
+              "requested_occurrence": null,
+              "resolution": "absent",
+              "candidates": [],
+              "span": null
+            }
+          },
+          {
+            "name": "without retinoic acid",
+            "evidence": {
+              "quote": "without retinoic acid",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 97,
+                  "end": 118
+                }
+              ],
+              "span": {
+                "start": 97,
+                "end": 118
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      }
+    ],
+    "units": [],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "MNase-seq",
+        "name_evidence": {
+          "quote": "MNase-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 9
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 9
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 14,
+              "end": 21
+            }
+          ],
+          "span": {
+            "start": 14,
+            "end": 21
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many replicates are used?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

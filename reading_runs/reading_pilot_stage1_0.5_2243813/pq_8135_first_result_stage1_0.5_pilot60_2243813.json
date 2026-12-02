@@ -1,0 +1,484 @@
+{
+  "id": "pq_8135",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8135",
+    "text": "Spleen RNA-seq of chickens orally immunized with recombinant attenuated Salmonella vaccine strains vs PBS, then challenged with avian pathogenic E. coli. How many birds per group?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 991,
+  "teacher_output_tokens": 217,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    4340,
+    1657,
+    19654,
+    817,
+    1874,
+    30,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    19654,
+    817,
+    1874,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    331,
+    865,
+    724,
+    2198,
+    68,
+    3252,
+    331,
+    865,
+    724,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    85,
+    88021,
+    2198,
+    68,
+    3252,
+    265,
+    874,
+    6863,
+    517,
+    56632,
+    657,
+    61726,
+    6842,
+    24467,
+    41300,
+    6165,
+    59045,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    265,
+    874,
+    6863,
+    517,
+    56632,
+    657,
+    61726,
+    6842,
+    24467,
+    41300,
+    2198,
+    68,
+    3252,
+    265,
+    874,
+    6863,
+    517,
+    56632,
+    657,
+    61726,
+    6842,
+    24467,
+    41300,
+    36509,
+    606,
+    3252,
+    82509,
+    2198,
+    68,
+    3252,
+    82509,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    66361,
+    9207,
+    36828,
+    606,
+    3252,
+    57365,
+    2198,
+    68,
+    3252,
+    331,
+    33769,
+    291,
+    448,
+    1822,
+    1103,
+    1815,
+    28469,
+    468,
+    13,
+    73010,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    331,
+    33769,
+    291,
+    448,
+    1822,
+    1103,
+    1815,
+    28469,
+    468,
+    13,
+    73010,
+    2198,
+    68,
+    3252,
+    331,
+    33769,
+    291,
+    448,
+    1822,
+    1103,
+    1815,
+    28469,
+    468,
+    13,
+    73010,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    66361,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    66361,
+    2198,
+    68,
+    3252,
+    66361,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    50,
+    694,
+    268,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    50,
+    694,
+    268,
+    40114,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 216,
+  "human_review": "pending",
+  "minified_tokens": 216,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8135",
+      "text": "Spleen RNA-seq of chickens orally immunized with recombinant attenuated Salmonella vaccine strains vs PBS, then challenged with avian pathogenic E. coli. How many birds per group?"
+    },
+    "request": {
+      "name": "How many birds per group?",
+      "e": "How many birds per group?",
+      "evidence": {
+        "quote": "How many birds per group?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 154,
+            "end": 179
+          }
+        ],
+        "span": {
+          "start": 154,
+          "end": 179
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "chickens",
+        "name_evidence": {
+          "quote": "chickens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 18,
+              "end": 26
+            }
+          ],
+          "span": {
+            "start": 18,
+            "end": 26
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "vaccine",
+        "name_evidence": {
+          "quote": "recombinant attenuated Salmonella vaccine strains vs PBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 49,
+              "end": 105
+            }
+          ],
+          "span": {
+            "start": 49,
+            "end": 105
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "recombinant attenuated Salmonella vaccine strains",
+            "evidence": {
+              "quote": "recombinant attenuated Salmonella vaccine strains",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 49,
+                  "end": 98
+                }
+              ],
+              "span": {
+                "start": 49,
+                "end": 98
+              }
+            }
+          },
+          {
+            "name": "PBS",
+            "evidence": {
+              "quote": "PBS",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 102,
+                  "end": 105
+                }
+              ],
+              "span": {
+                "start": 102,
+                "end": 105
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "birds",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "challenge",
+        "name_evidence": {
+          "quote": "challenged with avian pathogenic E. coli",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 112,
+              "end": 152
+            }
+          ],
+          "span": {
+            "start": 112,
+            "end": 152
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "challenged with avian pathogenic E. coli",
+            "evidence": {
+              "quote": "challenged with avian pathogenic E. coli",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 112,
+                  "end": 152
+                }
+              ],
+              "span": {
+                "start": 112,
+                "end": 152
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "birds",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "birds",
+        "name_evidence": {
+          "quote": "birds",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 163,
+              "end": 168
+            }
+          ],
+          "span": {
+            "start": 163,
+            "end": 168
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Spleen RNA-seq",
+        "name_evidence": {
+          "quote": "Spleen RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 14
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 14
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

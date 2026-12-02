@@ -1,0 +1,847 @@
+{
+  "id": "pq_8065",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8065",
+    "text": "Milk somatic cell RNA-seq of dairy cows with one quarter infused with one of two Staphylococcus aureus strains, sampled over 7 days, uninfected quarters as controls, 5-6 cows per strain."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1503,
+  "teacher_output_tokens": 330,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    67,
+    21939,
+    45166,
+    2198,
+    68,
+    3252,
+    67,
+    21939,
+    45166,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    623,
+    1342,
+    88,
+    1074,
+    91311,
+    85668,
+    355,
+    41300,
+    2198,
+    68,
+    3252,
+    623,
+    1342,
+    88,
+    1074,
+    91311,
+    85668,
+    355,
+    41300,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    603,
+    315,
+    1378,
+    794,
+    1342,
+    88,
+    1074,
+    91311,
+    85668,
+    355,
+    41300,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    32015,
+    2198,
+    68,
+    3252,
+    603,
+    8338,
+    71803,
+    448,
+    825,
+    315,
+    1378,
+    794,
+    1342,
+    88,
+    1074,
+    91311,
+    85668,
+    355,
+    41300,
+    9207,
+    36828,
+    606,
+    3252,
+    258,
+    13120,
+    2639,
+    2198,
+    68,
+    3252,
+    13573,
+    1569,
+    11,
+    650,
+    13573,
+    1569,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    13573,
+    1569,
+    2198,
+    68,
+    3252,
+    13573,
+    2591,
+    448,
+    825,
+    315,
+    1378,
+    794,
+    1342,
+    88,
+    1074,
+    91311,
+    85668,
+    355,
+    41300,
+    36509,
+    606,
+    3252,
+    359,
+    13573,
+    1569,
+    2198,
+    68,
+    3252,
+    359,
+    13573,
+    1569,
+    31473,
+    438,
+    11574,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    32015,
+    2198,
+    68,
+    3252,
+    359,
+    13573,
+    1569,
+    31473,
+    438,
+    11574,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    2198,
+    68,
+    3252,
+    1975,
+    220,
+    22,
+    2849,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    22,
+    1335,
+    68,
+    3252,
+    1975,
+    220,
+    22,
+    2849,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    1292,
+    2198,
+    68,
+    3252,
+    1975,
+    220,
+    22,
+    2849,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    32015,
+    2198,
+    68,
+    3252,
+    32015,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    1292,
+    2198,
+    68,
+    3252,
+    1975,
+    220,
+    22,
+    2849,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    32015,
+    9207,
+    36828,
+    606,
+    3252,
+    18921,
+    2198,
+    68,
+    3252,
+    66,
+    4241,
+    2198,
+    5778,
+    3252,
+    80615,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    32015,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    7260,
+    788,
+    20,
+    1335,
+    6045,
+    6345,
+    788,
+    21,
+    1335,
+    68,
+    3252,
+    20,
+    12,
+    21,
+    45166,
+    817,
+    25716,
+    2198,
+    12555,
+    3252,
+    66,
+    4241,
+    2198,
+    712,
+    3252,
+    77626,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    23085,
+    794,
+    1342,
+    88,
+    1074,
+    91311,
+    85668,
+    355,
+    41300,
+    525,
+    1483,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2,
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 329,
+  "human_review": "pending",
+  "minified_tokens": 329,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/1/e",
+        "quote": "infected, uninfected"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/2/e",
+        "quote": "cows",
+        "candidates": [
+          {
+            "start": 35,
+            "end": 39
+          },
+          {
+            "start": 170,
+            "end": 174
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "cows",
+        "candidates": [
+          {
+            "start": 35,
+            "end": 39
+          },
+          {
+            "start": 170,
+            "end": 174
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "cows",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "cow",
+          "infection status",
+          "Staphylococcus aureus strains"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "strain",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "time",
+          "Staphylococcus aureus strains",
+          "day"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8065",
+      "text": "Milk somatic cell RNA-seq of dairy cows with one quarter infused with one of two Staphylococcus aureus strains, sampled over 7 days, uninfected quarters as controls, 5-6 cows per strain."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "dairy cows",
+        "name_evidence": {
+          "quote": "dairy cows",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 29,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 29,
+            "end": 39
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "Staphylococcus aureus strains",
+        "name_evidence": {
+          "quote": "Staphylococcus aureus strains",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 81,
+              "end": 110
+            }
+          ],
+          "span": {
+            "start": 81,
+            "end": 110
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "one of two Staphylococcus aureus strains",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 70,
+                "end": 110
+              }
+            ],
+            "span": {
+              "start": 70,
+              "end": 110
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "quarter",
+          "evidence": {
+            "quote": "one quarter infused with one of two Staphylococcus aureus strains",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 45,
+                "end": 110
+              }
+            ],
+            "span": {
+              "start": 45,
+              "end": 110
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "infection status",
+        "name_evidence": {
+          "quote": "infected, uninfected",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "infected",
+            "evidence": {
+              "quote": "infused with one of two Staphylococcus aureus strains",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 57,
+                  "end": 110
+                }
+              ],
+              "span": {
+                "start": 57,
+                "end": 110
+              }
+            }
+          },
+          {
+            "name": "uninfected",
+            "evidence": {
+              "quote": "uninfected quarters as controls",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 133,
+                  "end": 164
+                }
+              ],
+              "span": {
+                "start": 133,
+                "end": 164
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "quarter",
+          "evidence": {
+            "quote": "uninfected quarters as controls",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 133,
+                "end": 164
+              }
+            ],
+            "span": {
+              "start": 133,
+              "end": 164
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "time",
+        "name_evidence": {
+          "quote": "over 7 days",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 120,
+              "end": 131
+            }
+          ],
+          "span": {
+            "start": 120,
+            "end": 131
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 7,
+          "evidence": {
+            "quote": "over 7 days",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 120,
+                "end": 131
+              }
+            ],
+            "span": {
+              "start": 120,
+              "end": 131
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "day",
+          "evidence": {
+            "quote": "over 7 days",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 120,
+                "end": 131
+              }
+            ],
+            "span": {
+              "start": 120,
+              "end": 131
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "quarter",
+        "name_evidence": {
+          "quote": "quarter",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 49,
+              "end": 56
+            }
+          ],
+          "span": {
+            "start": 49,
+            "end": 56
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "day",
+        "name_evidence": {
+          "quote": "over 7 days",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 120,
+              "end": 131
+            }
+          ],
+          "span": {
+            "start": 120,
+            "end": 131
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "quarter",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "unit_3",
+        "name": "cow",
+        "name_evidence": {
+          "quote": "cows",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 35,
+              "end": 39
+            },
+            {
+              "start": 170,
+              "end": 174
+            }
+          ],
+          "span": null
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "quarter",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount_min": 5,
+        "amount_max": 6,
+        "evidence": {
+          "quote": "5-6 cows per strain",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 166,
+              "end": 185
+            }
+          ],
+          "span": {
+            "start": 166,
+            "end": 185
+          }
+        },
+        "what": {
+          "name": "cows",
+          "id": null,
+          "evidence": {
+            "quote": "cows",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 35,
+                "end": 39
+              },
+              {
+                "start": 170,
+                "end": 174
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "strain",
+          "id": null,
+          "evidence": {
+            "quote": "strain",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 179,
+                "end": 185
+              }
+            ],
+            "span": {
+              "start": 179,
+              "end": 185
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Which Staphylococcus aureus strains are used?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,1032 @@
+{
+  "id": "pq_1276",
+  "split": "dev",
+  "source": {
+    "id": "pq_1276",
+    "text": "Potato 01-58 wild type vs StAP2-13/18 transgenic lines grown under long days in climate chambers; third fully expanded leaf sampled at ZT 0, 8, 16 and 20 for RNA-seq, 3 biological replicates of 3 seedlings each."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1019,
+  "teacher_output_tokens": 440,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    44616,
+    4330,
+    220,
+    15,
+    16,
+    12,
+    20,
+    23,
+    8380,
+    943,
+    2198,
+    68,
+    3252,
+    44616,
+    4330,
+    220,
+    15,
+    16,
+    12,
+    20,
+    23,
+    8380,
+    943,
+    36509,
+    606,
+    3252,
+    623,
+    2537,
+    17,
+    12,
+    16,
+    18,
+    14,
+    16,
+    23,
+    1356,
+    88205,
+    5128,
+    2198,
+    68,
+    3252,
+    623,
+    2537,
+    17,
+    12,
+    16,
+    18,
+    14,
+    16,
+    23,
+    1356,
+    88205,
+    5128,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    6165,
+    794,
+    2537,
+    17,
+    12,
+    16,
+    18,
+    14,
+    16,
+    23,
+    1356,
+    88205,
+    5128,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    44616,
+    4330,
+    220,
+    15,
+    16,
+    12,
+    20,
+    23,
+    8380,
+    943,
+    2198,
+    68,
+    3252,
+    44616,
+    4330,
+    220,
+    15,
+    16,
+    12,
+    20,
+    23,
+    8380,
+    943,
+    36509,
+    606,
+    3252,
+    623,
+    2537,
+    17,
+    12,
+    16,
+    18,
+    14,
+    16,
+    23,
+    1356,
+    88205,
+    5128,
+    2198,
+    68,
+    3252,
+    623,
+    2537,
+    17,
+    12,
+    16,
+    18,
+    14,
+    16,
+    23,
+    1356,
+    88205,
+    5128,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    93774,
+    52179,
+    9207,
+    36828,
+    606,
+    3252,
+    1292,
+    3084,
+    2198,
+    68,
+    3252,
+    4825,
+    2849,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4825,
+    2849,
+    2198,
+    68,
+    3252,
+    4825,
+    2849,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    93774,
+    52179,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    315,
+    1899,
+    2198,
+    68,
+    3252,
+    57,
+    51,
+    220,
+    15,
+    11,
+    220,
+    23,
+    11,
+    220,
+    16,
+    21,
+    323,
+    220,
+    17,
+    15,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    57,
+    51,
+    220,
+    15,
+    2198,
+    68,
+    3252,
+    57,
+    51,
+    220,
+    15,
+    36509,
+    606,
+    3252,
+    57,
+    51,
+    220,
+    23,
+    2198,
+    68,
+    3252,
+    57,
+    51,
+    220,
+    23,
+    36509,
+    606,
+    3252,
+    57,
+    51,
+    220,
+    16,
+    21,
+    2198,
+    68,
+    3252,
+    57,
+    51,
+    220,
+    16,
+    21,
+    36509,
+    606,
+    3252,
+    57,
+    51,
+    220,
+    17,
+    15,
+    2198,
+    68,
+    3252,
+    57,
+    51,
+    220,
+    17,
+    15,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    31727,
+    7225,
+    17183,
+    15933,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    93774,
+    52179,
+    2198,
+    68,
+    3252,
+    93774,
+    52179,
+    2198,
+    5778,
+    3252,
+    80615,
+    36509,
+    606,
+    3252,
+    31727,
+    7225,
+    17183,
+    15933,
+    2198,
+    68,
+    3252,
+    31727,
+    7225,
+    17183,
+    15933,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    93774,
+    52179,
+    9207,
+    36828,
+    606,
+    3252,
+    22602,
+    18812,
+    2198,
+    68,
+    3252,
+    18,
+    10320,
+    18812,
+    1817,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    31727,
+    7225,
+    17183,
+    15933,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    31727,
+    7225,
+    17183,
+    15933,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    10320,
+    18812,
+    1817,
+    2198,
+    12555,
+    3252,
+    22602,
+    18812,
+    2198,
+    712,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    23085,
+    9977,
+    52179,
+    525,
+    1483,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 439,
+  "human_review": "pending",
+  "minified_tokens": 439,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/2/levels/1/e",
+        "quote": "ZT 8"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/2/levels/2/e",
+        "quote": "ZT 16"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/2/levels/3/e",
+        "quote": "ZT 20"
+      },
+      {
+        "code": "allocation_unit_role",
+        "path": "/factors/0/assigned_to/name",
+        "unit": "climate chambers",
+        "unit_role": "housing"
+      },
+      {
+        "code": "allocation_unit_role",
+        "path": "/factors/1/assigned_to/name",
+        "unit": "climate chambers",
+        "unit_role": "housing"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "climate chambers",
+          "genotype",
+          "seedlings"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "climate chambers",
+          "genotype",
+          "seedlings"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1276",
+      "text": "Potato 01-58 wild type vs StAP2-13/18 transgenic lines grown under long days in climate chambers; third fully expanded leaf sampled at ZT 0, 8, 16 and 20 for RNA-seq, 3 biological replicates of 3 seedlings each."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Potato 01-58 wild type",
+        "name_evidence": {
+          "quote": "Potato 01-58 wild type",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 22
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 22
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "StAP2-13/18 transgenic lines",
+        "name_evidence": {
+          "quote": "StAP2-13/18 transgenic lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 54
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 54
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "wild type vs StAP2-13/18 transgenic lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 13,
+              "end": 54
+            }
+          ],
+          "span": {
+            "start": 13,
+            "end": 54
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "Potato 01-58 wild type",
+            "evidence": {
+              "quote": "Potato 01-58 wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 0,
+                  "end": 22
+                }
+              ],
+              "span": {
+                "start": 0,
+                "end": 22
+              }
+            }
+          },
+          {
+            "name": "StAP2-13/18 transgenic lines",
+            "evidence": {
+              "quote": "StAP2-13/18 transgenic lines",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 26,
+                  "end": 54
+                }
+              ],
+              "span": {
+                "start": 26,
+                "end": 54
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "climate chambers",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "day length",
+        "name_evidence": {
+          "quote": "long days",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 67,
+              "end": 76
+            }
+          ],
+          "span": {
+            "start": 67,
+            "end": 76
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "long days",
+            "evidence": {
+              "quote": "long days",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 67,
+                  "end": 76
+                }
+              ],
+              "span": {
+                "start": 67,
+                "end": 76
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "climate chambers",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "time of day",
+        "name_evidence": {
+          "quote": "ZT 0, 8, 16 and 20",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 135,
+              "end": 153
+            }
+          ],
+          "span": {
+            "start": 135,
+            "end": 153
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "ZT 0",
+            "evidence": {
+              "quote": "ZT 0",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 135,
+                  "end": 139
+                }
+              ],
+              "span": {
+                "start": 135,
+                "end": 139
+              }
+            }
+          },
+          {
+            "name": "ZT 8",
+            "evidence": {
+              "quote": "ZT 8",
+              "requested_occurrence": null,
+              "resolution": "absent",
+              "candidates": [],
+              "span": null
+            }
+          },
+          {
+            "name": "ZT 16",
+            "evidence": {
+              "quote": "ZT 16",
+              "requested_occurrence": null,
+              "resolution": "absent",
+              "candidates": [],
+              "span": null
+            }
+          },
+          {
+            "name": "ZT 20",
+            "evidence": {
+              "quote": "ZT 20",
+              "requested_occurrence": null,
+              "resolution": "absent",
+              "candidates": [],
+              "span": null
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "third fully expanded leaf",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "climate chambers",
+        "name_evidence": {
+          "quote": "climate chambers",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 80,
+              "end": 96
+            }
+          ],
+          "span": {
+            "start": 80,
+            "end": 96
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "third fully expanded leaf",
+        "name_evidence": {
+          "quote": "third fully expanded leaf",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 98,
+              "end": 123
+            }
+          ],
+          "span": {
+            "start": 98,
+            "end": 123
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "climate chambers",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "unit_3",
+        "name": "seedlings",
+        "name_evidence": {
+          "quote": "3 seedlings each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 194,
+              "end": 210
+            }
+          ],
+          "span": {
+            "start": 194,
+            "end": 210
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "third fully expanded leaf",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 167,
+              "end": 190
+            }
+          ],
+          "span": {
+            "start": 167,
+            "end": 190
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 169,
+                "end": 190
+              }
+            ],
+            "span": {
+              "start": 169,
+              "end": 190
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "third fully expanded leaf",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "third fully expanded leaf",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 98,
+                "end": 123
+              }
+            ],
+            "span": {
+              "start": 98,
+              "end": 123
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 seedlings each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 194,
+              "end": 210
+            }
+          ],
+          "span": {
+            "start": 194,
+            "end": 210
+          }
+        },
+        "what": {
+          "name": "seedlings",
+          "id": "unit_3",
+          "evidence": {
+            "quote": "seedlings",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 196,
+                "end": 205
+              }
+            ],
+            "span": {
+              "start": 196,
+              "end": 205
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 169,
+                "end": 190
+              }
+            ],
+            "span": {
+              "start": 169,
+              "end": 190
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Which climate chambers are used?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

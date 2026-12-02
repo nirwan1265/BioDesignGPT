@@ -1,0 +1,603 @@
+{
+  "id": "pq_0130",
+  "split": "dev",
+  "source": {
+    "id": "pq_0130",
+    "text": "scATAC-seq of moss (Physcomitrium) wild type vs stemin mutant during reprogramming: intact gametophores, then nuclei at 3-6 h, 10-14 h and 24-36 h after tissue disruption. Replicates?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1377,
+  "teacher_output_tokens": 272,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    76,
+    3662,
+    320,
+    66071,
+    874,
+    275,
+    40452,
+    79787,
+    68,
+    3252,
+    76,
+    3662,
+    320,
+    66071,
+    874,
+    275,
+    40452,
+    8,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    6165,
+    19101,
+    258,
+    60518,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    36509,
+    606,
+    3252,
+    267,
+    25684,
+    60518,
+    2198,
+    68,
+    3252,
+    267,
+    25684,
+    60518,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    39329,
+    295,
+    5127,
+    4589,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    2198,
+    68,
+    3252,
+    18,
+    12,
+    21,
+    305,
+    11,
+    220,
+    16,
+    15,
+    12,
+    16,
+    19,
+    305,
+    323,
+    220,
+    17,
+    19,
+    12,
+    18,
+    21,
+    305,
+    1283,
+    19847,
+    43119,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    18,
+    12,
+    21,
+    305,
+    2198,
+    68,
+    3252,
+    18,
+    12,
+    21,
+    305,
+    36509,
+    606,
+    3252,
+    16,
+    15,
+    12,
+    16,
+    19,
+    305,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    12,
+    16,
+    19,
+    305,
+    36509,
+    606,
+    3252,
+    17,
+    19,
+    12,
+    18,
+    21,
+    305,
+    2198,
+    68,
+    3252,
+    17,
+    19,
+    12,
+    18,
+    21,
+    305,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    39329,
+    295,
+    5127,
+    4589,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    39329,
+    295,
+    5127,
+    4589,
+    2198,
+    68,
+    3252,
+    396,
+    531,
+    9015,
+    295,
+    5127,
+    4589,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    77,
+    22147,
+    72,
+    2198,
+    68,
+    3252,
+    77,
+    22147,
+    72,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    39329,
+    295,
+    5127,
+    4589,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    2388,
+    828,
+    1706,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    2388,
+    828,
+    1706,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    525,
+    1483,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 271,
+  "human_review": "pending",
+  "minified_tokens": 271,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0130",
+      "text": "scATAC-seq of moss (Physcomitrium) wild type vs stemin mutant during reprogramming: intact gametophores, then nuclei at 3-6 h, 10-14 h and 24-36 h after tissue disruption. Replicates?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "moss (Physcomitrium)",
+        "name_evidence": {
+          "quote": "moss (Physcomitrium)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 14,
+              "end": 34
+            }
+          ],
+          "span": {
+            "start": 14,
+            "end": 34
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "wild type vs stemin mutant",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 35,
+              "end": 61
+            }
+          ],
+          "span": {
+            "start": 35,
+            "end": 61
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 35,
+                  "end": 44
+                }
+              ],
+              "span": {
+                "start": 35,
+                "end": 44
+              }
+            }
+          },
+          {
+            "name": "stemin mutant",
+            "evidence": {
+              "quote": "stemin mutant",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 48,
+                  "end": 61
+                }
+              ],
+              "span": {
+                "start": 48,
+                "end": 61
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "gametophores",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "time",
+        "name_evidence": {
+          "quote": "3-6 h, 10-14 h and 24-36 h after tissue disruption",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 120,
+              "end": 170
+            }
+          ],
+          "span": {
+            "start": 120,
+            "end": 170
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "3-6 h",
+            "evidence": {
+              "quote": "3-6 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 120,
+                  "end": 125
+                }
+              ],
+              "span": {
+                "start": 120,
+                "end": 125
+              }
+            }
+          },
+          {
+            "name": "10-14 h",
+            "evidence": {
+              "quote": "10-14 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 127,
+                  "end": 134
+                }
+              ],
+              "span": {
+                "start": 127,
+                "end": 134
+              }
+            }
+          },
+          {
+            "name": "24-36 h",
+            "evidence": {
+              "quote": "24-36 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 139,
+                  "end": 146
+                }
+              ],
+              "span": {
+                "start": 139,
+                "end": 146
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "gametophores",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "gametophores",
+        "name_evidence": {
+          "quote": "intact gametophores",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 84,
+              "end": 103
+            }
+          ],
+          "span": {
+            "start": 84,
+            "end": 103
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "nuclei",
+        "name_evidence": {
+          "quote": "nuclei",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 110,
+              "end": 116
+            }
+          ],
+          "span": {
+            "start": 110,
+            "end": 116
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "gametophores",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "scATAC-seq",
+        "name_evidence": {
+          "quote": "scATAC-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 10
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 10
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many replicates are used?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

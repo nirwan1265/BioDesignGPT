@@ -1,0 +1,433 @@
+{
+  "version": "stage1_0.5",
+  "set": "pilot60",
+  "prompt_tokens": 417,
+  "fixtures": [
+    {
+      "name": "mouse_knockout_mating",
+      "compact_tokens": 173,
+      "training_tokens": 633
+    },
+    {
+      "name": "nitrogen_efficiency",
+      "compact_tokens": 88,
+      "training_tokens": 532
+    },
+    {
+      "name": "numeric_boundary",
+      "compact_tokens": 56,
+      "training_tokens": 504
+    },
+    {
+      "name": "numeric_range",
+      "compact_tokens": 126,
+      "training_tokens": 580
+    },
+    {
+      "name": "sorghum_inbreeding",
+      "compact_tokens": 77,
+      "training_tokens": 530
+    },
+    {
+      "name": "typed_relationships",
+      "compact_tokens": 140,
+      "training_tokens": 591
+    },
+    {
+      "name": "unnamed_level_count",
+      "compact_tokens": 88,
+      "training_tokens": 533
+    }
+  ],
+  "questions": [
+    {
+      "id": "pq_0638",
+      "split": "dev",
+      "question_tokens": 46,
+      "teacher_input_tokens": 996
+    },
+    {
+      "id": "pq_0097",
+      "split": "dev",
+      "question_tokens": 76,
+      "teacher_input_tokens": 1026
+    },
+    {
+      "id": "pq_1182",
+      "split": "dev",
+      "question_tokens": 40,
+      "teacher_input_tokens": 990
+    },
+    {
+      "id": "pq_0160",
+      "split": "dev",
+      "question_tokens": 38,
+      "teacher_input_tokens": 988
+    },
+    {
+      "id": "pq_1080",
+      "split": "dev",
+      "question_tokens": 77,
+      "teacher_input_tokens": 1027
+    },
+    {
+      "id": "pq_1011",
+      "split": "dev",
+      "question_tokens": 22,
+      "teacher_input_tokens": 972
+    },
+    {
+      "id": "pq_0130",
+      "split": "dev",
+      "question_tokens": 61,
+      "teacher_input_tokens": 1011
+    },
+    {
+      "id": "pq_1133",
+      "split": "dev",
+      "question_tokens": 48,
+      "teacher_input_tokens": 998
+    },
+    {
+      "id": "pq_0410",
+      "split": "dev",
+      "question_tokens": 50,
+      "teacher_input_tokens": 1000
+    },
+    {
+      "id": "pq_0057",
+      "split": "dev",
+      "question_tokens": 47,
+      "teacher_input_tokens": 997
+    },
+    {
+      "id": "pq_1183",
+      "split": "dev",
+      "question_tokens": 22,
+      "teacher_input_tokens": 972
+    },
+    {
+      "id": "pq_0101",
+      "split": "dev",
+      "question_tokens": 37,
+      "teacher_input_tokens": 987
+    },
+    {
+      "id": "pq_1276",
+      "split": "dev",
+      "question_tokens": 69,
+      "teacher_input_tokens": 1019
+    },
+    {
+      "id": "pq_0065",
+      "split": "dev",
+      "question_tokens": 37,
+      "teacher_input_tokens": 987
+    },
+    {
+      "id": "pq_1414",
+      "split": "dev",
+      "question_tokens": 65,
+      "teacher_input_tokens": 1015
+    },
+    {
+      "id": "pq_0209",
+      "split": "dev",
+      "question_tokens": 43,
+      "teacher_input_tokens": 993
+    },
+    {
+      "id": "pq_1362",
+      "split": "dev",
+      "question_tokens": 58,
+      "teacher_input_tokens": 1008
+    },
+    {
+      "id": "pq_0427",
+      "split": "dev",
+      "question_tokens": 51,
+      "teacher_input_tokens": 1001
+    },
+    {
+      "id": "pq_0051",
+      "split": "dev",
+      "question_tokens": 46,
+      "teacher_input_tokens": 996
+    },
+    {
+      "id": "pq_0897",
+      "split": "dev",
+      "question_tokens": 37,
+      "teacher_input_tokens": 987
+    },
+    {
+      "id": "pq_1330",
+      "split": "dev",
+      "question_tokens": 37,
+      "teacher_input_tokens": 987
+    },
+    {
+      "id": "pq_0489",
+      "split": "dev",
+      "question_tokens": 56,
+      "teacher_input_tokens": 1006
+    },
+    {
+      "id": "pq_0692",
+      "split": "dev",
+      "question_tokens": 47,
+      "teacher_input_tokens": 997
+    },
+    {
+      "id": "pq_0832",
+      "split": "dev",
+      "question_tokens": 51,
+      "teacher_input_tokens": 1001
+    },
+    {
+      "id": "pq_0040",
+      "split": "dev",
+      "question_tokens": 51,
+      "teacher_input_tokens": 1001
+    },
+    {
+      "id": "pq_0265",
+      "split": "dev",
+      "question_tokens": 36,
+      "teacher_input_tokens": 986
+    },
+    {
+      "id": "pq_0622",
+      "split": "dev",
+      "question_tokens": 45,
+      "teacher_input_tokens": 995
+    },
+    {
+      "id": "pq_1258",
+      "split": "dev",
+      "question_tokens": 63,
+      "teacher_input_tokens": 1013
+    },
+    {
+      "id": "pq_0447",
+      "split": "dev",
+      "question_tokens": 42,
+      "teacher_input_tokens": 992
+    },
+    {
+      "id": "pq_1453",
+      "split": "dev",
+      "question_tokens": 66,
+      "teacher_input_tokens": 1016
+    },
+    {
+      "id": "pq_1215",
+      "split": "dev",
+      "question_tokens": 51,
+      "teacher_input_tokens": 1001
+    },
+    {
+      "id": "pq_0458",
+      "split": "dev",
+      "question_tokens": 59,
+      "teacher_input_tokens": 1009
+    },
+    {
+      "id": "pq_1158",
+      "split": "dev",
+      "question_tokens": 35,
+      "teacher_input_tokens": 985
+    },
+    {
+      "id": "pq_0698",
+      "split": "dev",
+      "question_tokens": 39,
+      "teacher_input_tokens": 989
+    },
+    {
+      "id": "pq_0035",
+      "split": "dev",
+      "question_tokens": 50,
+      "teacher_input_tokens": 1000
+    },
+    {
+      "id": "pq_1688",
+      "split": "dev",
+      "question_tokens": 48,
+      "teacher_input_tokens": 998
+    },
+    {
+      "id": "pq_0600",
+      "split": "dev",
+      "question_tokens": 47,
+      "teacher_input_tokens": 997
+    },
+    {
+      "id": "pq_0444",
+      "split": "dev",
+      "question_tokens": 50,
+      "teacher_input_tokens": 1000
+    },
+    {
+      "id": "pq_0193",
+      "split": "dev",
+      "question_tokens": 50,
+      "teacher_input_tokens": 1000
+    },
+    {
+      "id": "pq_1092",
+      "split": "dev",
+      "question_tokens": 59,
+      "teacher_input_tokens": 1009
+    },
+    {
+      "id": "pq_8135",
+      "split": "dev2",
+      "question_tokens": 41,
+      "teacher_input_tokens": 991
+    },
+    {
+      "id": "pq_8188",
+      "split": "dev2",
+      "question_tokens": 35,
+      "teacher_input_tokens": 985
+    },
+    {
+      "id": "pq_8109",
+      "split": "dev2",
+      "question_tokens": 50,
+      "teacher_input_tokens": 1000
+    },
+    {
+      "id": "pq_8183",
+      "split": "dev2",
+      "question_tokens": 49,
+      "teacher_input_tokens": 999
+    },
+    {
+      "id": "pq_8191",
+      "split": "dev2",
+      "question_tokens": 41,
+      "teacher_input_tokens": 991
+    },
+    {
+      "id": "pq_8009",
+      "split": "dev2",
+      "question_tokens": 29,
+      "teacher_input_tokens": 979
+    },
+    {
+      "id": "pq_8123",
+      "split": "dev2",
+      "question_tokens": 34,
+      "teacher_input_tokens": 984
+    },
+    {
+      "id": "pq_8034",
+      "split": "dev2",
+      "question_tokens": 44,
+      "teacher_input_tokens": 994
+    },
+    {
+      "id": "pq_8045",
+      "split": "dev2",
+      "question_tokens": 32,
+      "teacher_input_tokens": 982
+    },
+    {
+      "id": "pq_8157",
+      "split": "dev2",
+      "question_tokens": 34,
+      "teacher_input_tokens": 984
+    },
+    {
+      "id": "pq_8065",
+      "split": "dev2",
+      "question_tokens": 49,
+      "teacher_input_tokens": 999
+    },
+    {
+      "id": "pq_8170",
+      "split": "dev2",
+      "question_tokens": 61,
+      "teacher_input_tokens": 1011
+    },
+    {
+      "id": "pq_8103",
+      "split": "dev2",
+      "question_tokens": 39,
+      "teacher_input_tokens": 989
+    },
+    {
+      "id": "pq_8180",
+      "split": "dev2",
+      "question_tokens": 38,
+      "teacher_input_tokens": 988
+    },
+    {
+      "id": "pq_8055",
+      "split": "dev2",
+      "question_tokens": 43,
+      "teacher_input_tokens": 993
+    },
+    {
+      "id": "pq_8033",
+      "split": "dev2",
+      "question_tokens": 44,
+      "teacher_input_tokens": 994
+    },
+    {
+      "id": "pq_8174",
+      "split": "dev2",
+      "question_tokens": 62,
+      "teacher_input_tokens": 1012
+    },
+    {
+      "id": "pq_8142",
+      "split": "dev2",
+      "question_tokens": 38,
+      "teacher_input_tokens": 988
+    },
+    {
+      "id": "pq_8002",
+      "split": "dev2",
+      "question_tokens": 44,
+      "teacher_input_tokens": 994
+    },
+    {
+      "id": "pq_8117",
+      "split": "dev2",
+      "question_tokens": 38,
+      "teacher_input_tokens": 988
+    }
+  ],
+  "fixture_output_max": 173,
+  "fixture_output_p95": 173,
+  "passed": true,
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+    "tokenizer_config.json": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+    "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  "job_id": "2243813",
+  "tokenizer_path": "/gpfs_common/share01/maize/ntanduk/intent_pack/biodes-intent-1.5b-r3_2168779/hf",
+  "input_hashes": {
+    "reading/pilot_stage1_v015/pilot_questions.stage1.0.5.json": "2a9c9ec7a30698309abaf8c5d940dd2bab0560eeb36511abd554861c142bb59a",
+    "reading/pilot_stage1_v015/pilot_support.py": "61e46196ad7c4cc010a1009069ee8e834a61837324977f1138265b1f17f8ee1d",
+    "reading/pilot_stage1_v015/pilot_tokens.py": "1cb5b251fac65d07f49168148285682492666e06de18fc6726a06035b735b614",
+    "reading/pilot_stage1_v015/pilot_run.py": "3e8207a69d118661ccbd878ffe68a1814fc3b684fddd4e1df942a493a2793241",
+    "reading/pilot_stage1_v015/sample_review.py": "04372cc1694880d91c1796df8e1aff39c18ed79a02c33c28273b9d6111baa36d",
+    "reading/pilot_stage1_v015/score_review.py": "b2d863c4b124735bf66a8afb6092028d7b5df25137190c318316a25cb09ce30c",
+    "reading/pilot_stage1_v015/prepare.slurm": "fb010ee0205ea2c27951e058d21b95df0099e32a39430b2ee0bcd81d8b8b661a",
+    "reading/pilot_stage1_v015/tests/test_pilot_stage1_v015.py": "39042560fa94d72d9322fa82197cad907a52d757fa6889df5b8a29208ed2607a",
+    "reading/stage1_v015/INPUTS.stage1.0.5.json": "a6c939a3406c87e4a10e71baabbba9f4ed028fc35c485103cf943983deec8036"
+  },
+  "source_verification": {
+    "verified": true,
+    "question_count": 60,
+    "source_sha256": {
+      "dev": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+      "dev2": "13cb54a8a02a3955982b522f633c8215cbadfc8841c5bcd2fdff3f200edb8584"
+    }
+  }
+}

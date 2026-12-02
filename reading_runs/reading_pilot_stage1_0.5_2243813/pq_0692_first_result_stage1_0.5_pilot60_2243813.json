@@ -1,0 +1,543 @@
+{
+  "id": "pq_0692",
+  "split": "dev",
+  "source": {
+    "id": "pq_0692",
+    "text": "dendritic cell specific Ythdf2 knockout vs control mice with MC38 tumours, radiotherapy or not, sort tumour DCs for MeRIP-seq. how many mice per group, can i pool?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 997,
+  "teacher_output_tokens": 224,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    5158,
+    1657,
+    23627,
+    817,
+    1874,
+    11,
+    646,
+    600,
+    7314,
+    30,
+    2198,
+    68,
+    3252,
+    5158,
+    1657,
+    23627,
+    817,
+    1874,
+    11,
+    646,
+    600,
+    7314,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    76,
+    558,
+    2198,
+    68,
+    3252,
+    76,
+    558,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    56,
+    339,
+    2940,
+    17,
+    76073,
+    2198,
+    68,
+    3252,
+    56,
+    339,
+    2940,
+    17,
+    76073,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67,
+    408,
+    49208,
+    2779,
+    3151,
+    809,
+    339,
+    2940,
+    17,
+    76073,
+    2198,
+    68,
+    3252,
+    67,
+    408,
+    49208,
+    2779,
+    3151,
+    809,
+    339,
+    2940,
+    17,
+    76073,
+    36509,
+    606,
+    3252,
+    2865,
+    2198,
+    68,
+    3252,
+    2865,
+    9207,
+    60,
+    36828,
+    606,
+    3252,
+    12636,
+    45655,
+    2198,
+    68,
+    3252,
+    12636,
+    45655,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4197,
+    20869,
+    18,
+    23,
+    15394,
+    2471,
+    11,
+    8887,
+    45655,
+    476,
+    537,
+    2198,
+    68,
+    3252,
+    4197,
+    20869,
+    18,
+    23,
+    15394,
+    2471,
+    11,
+    8887,
+    45655,
+    476,
+    537,
+    9207,
+    13989,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    76,
+    558,
+    2198,
+    68,
+    3252,
+    76,
+    558,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    83,
+    372,
+    413,
+    10922,
+    82,
+    2198,
+    68,
+    3252,
+    83,
+    372,
+    413,
+    10922,
+    82,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    76,
+    558,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    7823,
+    49,
+    3298,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    7823,
+    49,
+    3298,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 223,
+  "human_review": "pending",
+  "minified_tokens": 223,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/organisms/0/e",
+        "quote": "mice",
+        "candidates": [
+          {
+            "start": 51,
+            "end": 55
+          },
+          {
+            "start": 136,
+            "end": 140
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "mice",
+        "candidates": [
+          {
+            "start": 51,
+            "end": 55
+          },
+          {
+            "start": 136,
+            "end": 140
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0692",
+      "text": "dendritic cell specific Ythdf2 knockout vs control mice with MC38 tumours, radiotherapy or not, sort tumour DCs for MeRIP-seq. how many mice per group, can i pool?"
+    },
+    "request": {
+      "name": "how many mice per group, can i pool?",
+      "e": "how many mice per group, can i pool?",
+      "evidence": {
+        "quote": "how many mice per group, can i pool?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 127,
+            "end": 163
+          }
+        ],
+        "span": {
+          "start": 127,
+          "end": 163
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "mice",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 51,
+              "end": 55
+            },
+            {
+              "start": 136,
+              "end": 140
+            }
+          ],
+          "span": null
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "Ythdf2 knockout",
+        "name_evidence": {
+          "quote": "Ythdf2 knockout",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 39
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "dendritic cell specific Ythdf2 knockout",
+            "evidence": {
+              "quote": "dendritic cell specific Ythdf2 knockout",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 0,
+                  "end": 39
+                }
+              ],
+              "span": {
+                "start": 0,
+                "end": 39
+              }
+            }
+          },
+          {
+            "name": "control",
+            "evidence": {
+              "quote": "control",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 43,
+                  "end": 50
+                }
+              ],
+              "span": {
+                "start": 43,
+                "end": 50
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_2",
+        "name": "radiotherapy",
+        "name_evidence": {
+          "quote": "radiotherapy",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 75,
+              "end": 87
+            }
+          ],
+          "span": {
+            "start": 75,
+            "end": 87
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "with MC38 tumours, radiotherapy or not",
+            "evidence": {
+              "quote": "with MC38 tumours, radiotherapy or not",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 56,
+                  "end": 94
+                }
+              ],
+              "span": {
+                "start": 56,
+                "end": 94
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "mice",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 51,
+              "end": 55
+            },
+            {
+              "start": 136,
+              "end": 140
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "tumour DCs",
+        "name_evidence": {
+          "quote": "tumour DCs",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 101,
+              "end": 111
+            }
+          ],
+          "span": {
+            "start": 101,
+            "end": 111
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "mice",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "MeRIP-seq",
+        "name_evidence": {
+          "quote": "MeRIP-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 116,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 116,
+            "end": 125
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

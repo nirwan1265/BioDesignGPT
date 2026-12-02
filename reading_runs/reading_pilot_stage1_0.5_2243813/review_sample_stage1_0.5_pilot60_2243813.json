@@ -1,0 +1,94 @@
+{
+  "job_id": "2243813",
+  "version": "stage1_0.5",
+  "set": "pilot60",
+  "candidate_count": 50,
+  "sample_count": 15,
+  "stratum_sizes": {
+    "no_pending": 22,
+    "pending": 28
+  },
+  "stratum_sample_counts": {
+    "no_pending": 7,
+    "pending": 8
+  },
+  "sample": [
+    {
+      "id": "pq_1688",
+      "stratum": "no_pending",
+      "selection_sha256": "0af49b2d0522a41b5d9c5aad8a1b37d87f470ed8ede4d355e5793447304f0620"
+    },
+    {
+      "id": "pq_1414",
+      "stratum": "pending",
+      "selection_sha256": "0b3f174de28f908553ef6c427da3add1f86606c2fe77796c3075754d5ea4c765"
+    },
+    {
+      "id": "pq_8109",
+      "stratum": "pending",
+      "selection_sha256": "0be1220fcbcc4361d3bf30ff0bfbd9b8183169dc9582df54591b82157a859d78"
+    },
+    {
+      "id": "pq_1362",
+      "stratum": "no_pending",
+      "selection_sha256": "11a8324a8a285967b3debbf001b594078ae5c9036a0de75ee50d379f60b7e0b0"
+    },
+    {
+      "id": "pq_8123",
+      "stratum": "pending",
+      "selection_sha256": "14c4166bdf47b66b1e8e340c61512c446f3949bf157155790733ba09243cd6bb"
+    },
+    {
+      "id": "pq_1330",
+      "stratum": "pending",
+      "selection_sha256": "1b0d3b2358ce20fcbda8353f75856d3688e8ef8258f726ed86f6d00f8865d6ff"
+    },
+    {
+      "id": "pq_8034",
+      "stratum": "no_pending",
+      "selection_sha256": "1b999a7133894024ad145a2223ad2b2703c00abd8a3fe002c639d2601f3ab6a7"
+    },
+    {
+      "id": "pq_8142",
+      "stratum": "pending",
+      "selection_sha256": "1e6ba9d7a8cd3e385f4bc5ef2873b0866dabdffcc4ba9c98ee39feaf0e730f44"
+    },
+    {
+      "id": "pq_8174",
+      "stratum": "pending",
+      "selection_sha256": "20c888914b9cf9ff4a6463de3c6c0f0b9274713d8bb9ae1fc09137a1ea3f9a00"
+    },
+    {
+      "id": "pq_8188",
+      "stratum": "no_pending",
+      "selection_sha256": "325ecfafa6e03a1d4e6694867c3182c3da876d45b352ddcac77b107734f5b40e"
+    },
+    {
+      "id": "pq_0638",
+      "stratum": "pending",
+      "selection_sha256": "3842d5fc7a355b03dc3e1bb07d062f2cee4fec9498be7880f0f982aba1cfe635"
+    },
+    {
+      "id": "pq_8170",
+      "stratum": "pending",
+      "selection_sha256": "3ae80af06a91a9b31f82adf1414c75dfdf0db138bfa839268df70af335606a05"
+    },
+    {
+      "id": "pq_0265",
+      "stratum": "no_pending",
+      "selection_sha256": "4228f207e2be89385ac4ecd77c7b040cc328be13b72b7bb802f1e3efd5ed7136"
+    },
+    {
+      "id": "pq_8117",
+      "stratum": "no_pending",
+      "selection_sha256": "49bd44dd91dbb7fe9a1d74cc33d665bd8dadf35e0fae5eea249f6c4c49485bb1"
+    },
+    {
+      "id": "pq_0065",
+      "stratum": "no_pending",
+      "selection_sha256": "4c5c704381d9f40b5ecac4d8193f8e59e6cd487d31a867e5f9f6d257fb60951a"
+    }
+  ],
+  "sample_complete": true,
+  "large_scale_labelling_authorized": false
+}

@@ -1,0 +1,424 @@
+{
+  "id": "pq_1158",
+  "split": "dev",
+  "source": {
+    "id": "pq_1158",
+    "text": "gottingen minipigs on high fat diet vs standard chow for 70 weeks, liver rna-seq and atac. how many pigs per diet?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1241,
+  "teacher_output_tokens": 149,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    22390,
+    1280,
+    268,
+    1308,
+    573,
+    14462,
+    2198,
+    68,
+    3252,
+    22390,
+    1280,
+    268,
+    1308,
+    573,
+    14462,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    93842,
+    2198,
+    68,
+    3252,
+    93842,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    11892,
+    8664,
+    9968,
+    2198,
+    68,
+    3252,
+    11892,
+    8664,
+    9968,
+    36509,
+    606,
+    3252,
+    20270,
+    521,
+    363,
+    2198,
+    68,
+    3252,
+    20270,
+    521,
+    363,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    22390,
+    1280,
+    268,
+    1308,
+    573,
+    14462,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    75,
+    1524,
+    435,
+    3376,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    75,
+    1524,
+    435,
+    3376,
+    7806,
+    80,
+    36509,
+    606,
+    3252,
+    459,
+    66,
+    2198,
+    68,
+    3252,
+    459,
+    66,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    22,
+    15,
+    1335,
+    68,
+    3252,
+    22,
+    15,
+    5555,
+    2198,
+    12555,
+    3252,
+    80989,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    5158,
+    1657,
+    48810,
+    817,
+    9968,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 148,
+  "human_review": "pending",
+  "minified_tokens": 148,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/factors/0/assigned_to/name",
+        "target": "gottingen minipigs",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": []
+      }
+    ],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/e",
+        "quote": "diet",
+        "candidates": [
+          {
+            "start": 31,
+            "end": 35
+          },
+          {
+            "start": 109,
+            "end": 113
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "weeks",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "diet"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1158",
+      "text": "gottingen minipigs on high fat diet vs standard chow for 70 weeks, liver rna-seq and atac. how many pigs per diet?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "gottingen minipigs",
+        "name_evidence": {
+          "quote": "gottingen minipigs",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 18
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "diet",
+        "name_evidence": {
+          "quote": "diet",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 31,
+              "end": 35
+            },
+            {
+              "start": 109,
+              "end": 113
+            }
+          ],
+          "span": null
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "high fat diet",
+            "evidence": {
+              "quote": "high fat diet",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 22,
+                  "end": 35
+                }
+              ],
+              "span": {
+                "start": 22,
+                "end": 35
+              }
+            }
+          },
+          {
+            "name": "standard chow",
+            "evidence": {
+              "quote": "standard chow",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 39,
+                  "end": 52
+                }
+              ],
+              "span": {
+                "start": 39,
+                "end": 52
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "gottingen minipigs",
+          "evidence": null,
+          "status": "interpreted",
+          "id": null
+        }
+      }
+    ],
+    "units": [],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "liver rna-seq",
+        "name_evidence": {
+          "quote": "liver rna-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 67,
+              "end": 80
+            }
+          ],
+          "span": {
+            "start": 67,
+            "end": 80
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "atac",
+        "name_evidence": {
+          "quote": "atac",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 85,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 85,
+            "end": 89
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 70,
+        "evidence": {
+          "quote": "70 weeks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 57,
+              "end": 65
+            }
+          ],
+          "span": {
+            "start": 57,
+            "end": 65
+          }
+        },
+        "what": {
+          "name": "weeks",
+          "id": null,
+          "evidence": {
+            "quote": "weeks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 60,
+                "end": 65
+              }
+            ],
+            "span": {
+              "start": 60,
+              "end": 65
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "how many pigs per diet?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

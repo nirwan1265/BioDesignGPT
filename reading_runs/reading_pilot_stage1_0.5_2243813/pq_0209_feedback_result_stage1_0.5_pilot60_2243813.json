@@ -1,0 +1,565 @@
+{
+  "id": "pq_0209",
+  "split": "dev",
+  "source": {
+    "id": "pq_0209",
+    "text": "small rna seq of maize seedlings in hydroponics inoculated with Herbaspirillum seropedicae or mock for 7 days, 2 biological replicas each, growth chamber. is 2 enough"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1448,
+  "teacher_output_tokens": 234,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    285,
+    220,
+    17,
+    3322,
+    2198,
+    68,
+    3252,
+    285,
+    220,
+    17,
+    3322,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    1728,
+    551,
+    10320,
+    18812,
+    2198,
+    68,
+    3252,
+    1728,
+    551,
+    10320,
+    18812,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    258,
+    509,
+    2914,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    6252,
+    17797,
+    5565,
+    76565,
+    1420,
+    16367,
+    3001,
+    68,
+    476,
+    7860,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    20705,
+    17797,
+    5565,
+    76565,
+    1420,
+    16367,
+    3001,
+    68,
+    2198,
+    68,
+    3252,
+    20705,
+    17797,
+    5565,
+    76565,
+    1420,
+    16367,
+    3001,
+    68,
+    36509,
+    606,
+    3252,
+    16712,
+    2198,
+    68,
+    3252,
+    16712,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    41118,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    6252,
+    17797,
+    5565,
+    76565,
+    1420,
+    16367,
+    3001,
+    68,
+    476,
+    7860,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    41118,
+    2198,
+    68,
+    3252,
+    41118,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    8221,
+    5729,
+    80801,
+    2198,
+    68,
+    3252,
+    17,
+    23275,
+    80801,
+    1817,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    41118,
+    2198,
+    68,
+    3252,
+    17,
+    23275,
+    80801,
+    1817,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    9004,
+    435,
+    3376,
+    12981,
+    2198,
+    68,
+    3252,
+    9004,
+    435,
+    3376,
+    12981,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    23275,
+    80801,
+    1817,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    80801,
+    2198,
+    712,
+    3252,
+    41118,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    4734,
+    8090,
+    315,
+    279,
+    9342,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 233,
+  "human_review": "pending",
+  "minified_tokens": 233,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/units/0/e",
+        "quote": "samples"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "samples"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0209",
+      "text": "small rna seq of maize seedlings in hydroponics inoculated with Herbaspirillum seropedicae or mock for 7 days, 2 biological replicas each, growth chamber. is 2 enough"
+    },
+    "request": {
+      "name": "is 2 enough",
+      "e": "is 2 enough",
+      "evidence": {
+        "quote": "is 2 enough",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 155,
+            "end": 166
+          }
+        ],
+        "span": {
+          "start": 155,
+          "end": 166
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "maize seedlings",
+        "name_evidence": {
+          "quote": "maize seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 17,
+              "end": 32
+            }
+          ],
+          "span": {
+            "start": 17,
+            "end": 32
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "inoculation",
+        "name_evidence": {
+          "quote": "inoculated with Herbaspirillum seropedicae or mock",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 48,
+              "end": 98
+            }
+          ],
+          "span": {
+            "start": 48,
+            "end": 98
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "Herbaspirillum seropedicae",
+            "evidence": {
+              "quote": "Herbaspirillum seropedicae",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 64,
+                  "end": 90
+                }
+              ],
+              "span": {
+                "start": 64,
+                "end": 90
+              }
+            }
+          },
+          {
+            "name": "mock",
+            "evidence": {
+              "quote": "mock",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 94,
+                  "end": 98
+                }
+              ],
+              "span": {
+                "start": 94,
+                "end": 98
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "samples",
+          "evidence": {
+            "quote": "inoculated with Herbaspirillum seropedicae or mock",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 48,
+                "end": 98
+              }
+            ],
+            "span": {
+              "start": 48,
+              "end": 98
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "samples",
+        "name_evidence": {
+          "quote": "samples",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "biological replicas",
+        "name_evidence": {
+          "quote": "2 biological replicas each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 111,
+              "end": 137
+            }
+          ],
+          "span": {
+            "start": 111,
+            "end": 137
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "samples",
+          "evidence": {
+            "quote": "2 biological replicas each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 111,
+                "end": 137
+              }
+            ],
+            "span": {
+              "start": 111,
+              "end": 137
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "small rna seq",
+        "name_evidence": {
+          "quote": "small rna seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 13
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 13
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 biological replicas each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 111,
+              "end": 137
+            }
+          ],
+          "span": {
+            "start": 111,
+            "end": 137
+          }
+        },
+        "what": {
+          "name": "biological replicas",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "biological replicas",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 113,
+                "end": 132
+              }
+            ],
+            "span": {
+              "start": 113,
+              "end": 132
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "samples",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "samples",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the exact duration of the experiment?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

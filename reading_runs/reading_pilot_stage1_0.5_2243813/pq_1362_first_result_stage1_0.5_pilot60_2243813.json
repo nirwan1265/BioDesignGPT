@@ -1,0 +1,500 @@
+{
+  "id": "pq_1362",
+  "split": "dev",
+  "source": {
+    "id": "pq_1362",
+    "text": "Milk miRNA as an early pregnancy marker: the same Holstein cows sampled on days 0, 4, 12 and 18 of an oestrous cycle and again after insemination, small RNA-seq of skim milk and milk cells. How many cows?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1008,
+  "teacher_output_tokens": 216,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    78662,
+    12429,
+    45166,
+    2198,
+    68,
+    3252,
+    78662,
+    12429,
+    45166,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    13778,
+    2198,
+    68,
+    3252,
+    13778,
+    220,
+    15,
+    11,
+    220,
+    19,
+    11,
+    220,
+    16,
+    17,
+    323,
+    220,
+    16,
+    23,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    13778,
+    220,
+    15,
+    11,
+    220,
+    19,
+    11,
+    220,
+    16,
+    17,
+    323,
+    220,
+    16,
+    23,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    78662,
+    12429,
+    45166,
+    9207,
+    36828,
+    606,
+    3252,
+    258,
+    325,
+    32096,
+    2198,
+    68,
+    3252,
+    10694,
+    53582,
+    32096,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    16,
+    1335,
+    68,
+    3252,
+    10694,
+    53582,
+    32096,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    78662,
+    12429,
+    45166,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    78662,
+    12429,
+    45166,
+    2198,
+    68,
+    3252,
+    78662,
+    12429,
+    45166,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    76,
+    33163,
+    9497,
+    30720,
+    2198,
+    68,
+    3252,
+    44,
+    33163,
+    9497,
+    30720,
+    438,
+    458,
+    4124,
+    19636,
+    11134,
+    36509,
+    606,
+    3252,
+    9004,
+    40114,
+    7806,
+    80,
+    315,
+    78569,
+    14074,
+    2198,
+    68,
+    3252,
+    9004,
+    40114,
+    7806,
+    80,
+    315,
+    78569,
+    14074,
+    36509,
+    606,
+    3252,
+    9004,
+    40114,
+    7806,
+    80,
+    315,
+    14074,
+    7761,
+    2198,
+    68,
+    3252,
+    76,
+    33163,
+    7761,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    45166,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 215,
+  "human_review": "pending",
+  "minified_tokens": 215,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "number_not_supported",
+        "path": "/factors/1/n_levels/amount",
+        "value": 1,
+        "quote": "after insemination"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1362",
+      "text": "Milk miRNA as an early pregnancy marker: the same Holstein cows sampled on days 0, 4, 12 and 18 of an oestrous cycle and again after insemination, small RNA-seq of skim milk and milk cells. How many cows?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Holstein cows",
+        "name_evidence": {
+          "quote": "Holstein cows",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 50,
+              "end": 63
+            }
+          ],
+          "span": {
+            "start": 50,
+            "end": 63
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "days",
+        "name_evidence": {
+          "quote": "days 0, 4, 12 and 18",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 75,
+              "end": 95
+            }
+          ],
+          "span": {
+            "start": 75,
+            "end": 95
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 4,
+          "evidence": {
+            "quote": "days 0, 4, 12 and 18",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 75,
+                "end": 95
+              }
+            ],
+            "span": {
+              "start": 75,
+              "end": 95
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "Holstein cows",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "insemination",
+        "name_evidence": {
+          "quote": "after insemination",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 127,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 127,
+            "end": 145
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 1,
+          "evidence": {
+            "quote": "after insemination",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 127,
+                "end": 145
+              }
+            ],
+            "span": {
+              "start": 127,
+              "end": 145
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "Holstein cows",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "Holstein cows",
+        "name_evidence": {
+          "quote": "Holstein cows",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 50,
+              "end": 63
+            }
+          ],
+          "span": {
+            "start": 50,
+            "end": 63
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "milk miRNA",
+        "name_evidence": {
+          "quote": "Milk miRNA as an early pregnancy marker",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 39
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "small RNA-seq of skim milk",
+        "name_evidence": {
+          "quote": "small RNA-seq of skim milk",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 147,
+              "end": 173
+            }
+          ],
+          "span": {
+            "start": 147,
+            "end": 173
+          }
+        }
+      },
+      {
+        "id": "response_3",
+        "name": "small RNA-seq of milk cells",
+        "name_evidence": {
+          "quote": "milk cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 178,
+              "end": 188
+            }
+          ],
+          "span": {
+            "start": 178,
+            "end": 188
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many cows?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

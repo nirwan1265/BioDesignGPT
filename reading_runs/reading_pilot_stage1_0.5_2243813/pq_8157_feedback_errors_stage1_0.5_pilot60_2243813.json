@@ -1,0 +1,25 @@
+[
+  {
+    "code": "number_not_supported",
+    "path": "/factors/0/n_levels/amount",
+    "value": 2,
+    "quote": "drought vs well-watered"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/factors/1/n_levels/amount",
+    "value": 2,
+    "quote": "drought-tolerant and susceptible"
+  },
+  {
+    "code": "unlinked_name",
+    "path": "/factors/1/observed_on/name",
+    "target": "Myanmar rice varieties",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "plants",
+      "greenhouse pots"
+    ]
+  }
+]

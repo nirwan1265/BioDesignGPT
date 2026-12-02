@@ -1,0 +1,14 @@
+[
+  {
+    "code": "number_not_supported",
+    "path": "/factors/0/n_levels/amount",
+    "value": 2,
+    "quote": "pachytene piRNA mutants vs wild type"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/factors/1/n_levels/amount",
+    "value": 1,
+    "quote": "25C"
+  }
+]

@@ -1,0 +1,452 @@
+{
+  "id": "pq_0057",
+  "split": "dev",
+  "source": {
+    "id": "pq_0057",
+    "text": "male C57BL/6J mice on chow or a western diet with fructose/glucose water for 16 weeks to model MASH, then spatial transcriptomics of liver. how many mice per diet for visium"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 997,
+  "teacher_output_tokens": 177,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    34,
+    20,
+    22,
+    9389,
+    14,
+    21,
+    41,
+    23627,
+    2198,
+    68,
+    3252,
+    34,
+    20,
+    22,
+    9389,
+    14,
+    21,
+    41,
+    23627,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    93842,
+    2198,
+    68,
+    3252,
+    331,
+    363,
+    476,
+    264,
+    18494,
+    9968,
+    448,
+    1422,
+    86773,
+    60662,
+    93597,
+    3015,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    331,
+    363,
+    2198,
+    68,
+    3252,
+    331,
+    363,
+    36509,
+    606,
+    3252,
+    30282,
+    9968,
+    448,
+    1422,
+    86773,
+    60662,
+    93597,
+    3015,
+    2198,
+    68,
+    3252,
+    30282,
+    9968,
+    448,
+    1422,
+    86773,
+    60662,
+    93597,
+    3015,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    76,
+    558,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    76,
+    558,
+    2198,
+    68,
+    3252,
+    76,
+    558,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    2154,
+    22433,
+    35715,
+    23320,
+    315,
+    25506,
+    2198,
+    68,
+    3252,
+    2154,
+    22433,
+    35715,
+    23320,
+    315,
+    25506,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    21,
+    1335,
+    68,
+    3252,
+    16,
+    21,
+    5555,
+    2198,
+    12555,
+    3252,
+    80989,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    5158,
+    1657,
+    23627,
+    817,
+    9968,
+    369,
+    2098,
+    2356,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 176,
+  "human_review": "pending",
+  "minified_tokens": 176,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "mice",
+        "candidates": [
+          {
+            "start": 14,
+            "end": 18
+          },
+          {
+            "start": 149,
+            "end": 153
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "weeks",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "mice",
+          "diet"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0057",
+      "text": "male C57BL/6J mice on chow or a western diet with fructose/glucose water for 16 weeks to model MASH, then spatial transcriptomics of liver. how many mice per diet for visium"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "C57BL/6J mice",
+        "name_evidence": {
+          "quote": "C57BL/6J mice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 5,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 5,
+            "end": 18
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "diet",
+        "name_evidence": {
+          "quote": "chow or a western diet with fructose/glucose water",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 72
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 72
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "chow",
+            "evidence": {
+              "quote": "chow",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 22,
+                  "end": 26
+                }
+              ],
+              "span": {
+                "start": 22,
+                "end": 26
+              }
+            }
+          },
+          {
+            "name": "western diet with fructose/glucose water",
+            "evidence": {
+              "quote": "western diet with fructose/glucose water",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 32,
+                  "end": 72
+                }
+              ],
+              "span": {
+                "start": 32,
+                "end": 72
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "mice",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "mice",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 14,
+              "end": 18
+            },
+            {
+              "start": 149,
+              "end": 153
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "spatial transcriptomics of liver",
+        "name_evidence": {
+          "quote": "spatial transcriptomics of liver",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 106,
+              "end": 138
+            }
+          ],
+          "span": {
+            "start": 106,
+            "end": 138
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 16,
+        "evidence": {
+          "quote": "16 weeks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 77,
+              "end": 85
+            }
+          ],
+          "span": {
+            "start": 77,
+            "end": 85
+          }
+        },
+        "what": {
+          "name": "weeks",
+          "id": null,
+          "evidence": {
+            "quote": "weeks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 80,
+                "end": 85
+              }
+            ],
+            "span": {
+              "start": 80,
+              "end": 85
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "how many mice per diet for visium",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

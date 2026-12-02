@@ -1,0 +1,23 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/1/e",
+    "quote": "time after washout"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/2/e",
+    "quote": "treatment"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/counts/0/amount",
+    "value": 3,
+    "quote": "30 min, then collected right away, 30 min or 3.5h after washout"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/what",
+    "quote": "time after washout"
+  }
+]

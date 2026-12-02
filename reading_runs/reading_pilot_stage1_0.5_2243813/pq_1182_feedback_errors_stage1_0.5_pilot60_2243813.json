@@ -1,0 +1,15 @@
+[
+  {
+    "code": "range_order",
+    "path": "/factors/2/n_levels",
+    "amount_min": 2,
+    "amount_max": 2
+  },
+  {
+    "code": "range_not_supported",
+    "path": "/factors/2/n_levels",
+    "amount_min": 2,
+    "amount_max": 2,
+    "quote": "several circadian times"
+  }
+]

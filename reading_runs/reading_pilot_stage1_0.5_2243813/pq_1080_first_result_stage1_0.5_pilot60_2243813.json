@@ -1,0 +1,573 @@
+{
+  "id": "pq_1080",
+  "split": "dev",
+  "source": {
+    "id": "pq_1080",
+    "text": "Neonatal rat hypoxic-ischemic brain injury at P7-P10: sham, HIBD, HIBD + sodium butyrate gavage for 2 weeks, or HIBD + saline; histone crotonylation ChIP-seq of brain. How many pups per group for the ChIP, and should litters be split across groups?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1027,
+  "teacher_output_tokens": 274,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    4340,
+    1657,
+    89721,
+    817,
+    1874,
+    369,
+    279,
+    910,
+    3298,
+    11,
+    323,
+    1265,
+    326,
+    28063,
+    387,
+    6718,
+    3941,
+    5203,
+    30,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    89721,
+    817,
+    1874,
+    369,
+    279,
+    910,
+    3298,
+    11,
+    323,
+    1265,
+    326,
+    28063,
+    387,
+    6718,
+    3941,
+    5203,
+    7521,
+    51193,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    83,
+    34220,
+    2198,
+    68,
+    3252,
+    927,
+    309,
+    11,
+    472,
+    3256,
+    35,
+    11,
+    472,
+    3256,
+    35,
+    488,
+    38595,
+    714,
+    88,
+    7698,
+    342,
+    67156,
+    369,
+    220,
+    17,
+    5555,
+    11,
+    476,
+    472,
+    3256,
+    35,
+    488,
+    98007,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    927,
+    309,
+    2198,
+    68,
+    3252,
+    927,
+    309,
+    36509,
+    606,
+    3252,
+    39,
+    3256,
+    35,
+    2198,
+    68,
+    3252,
+    39,
+    3256,
+    35,
+    36509,
+    606,
+    3252,
+    39,
+    3256,
+    35,
+    488,
+    38595,
+    714,
+    88,
+    7698,
+    342,
+    67156,
+    369,
+    220,
+    17,
+    5555,
+    2198,
+    68,
+    3252,
+    39,
+    3256,
+    35,
+    488,
+    38595,
+    714,
+    88,
+    7698,
+    342,
+    67156,
+    369,
+    220,
+    17,
+    5555,
+    36509,
+    606,
+    3252,
+    39,
+    3256,
+    35,
+    488,
+    98007,
+    2198,
+    68,
+    3252,
+    39,
+    3256,
+    35,
+    488,
+    98007,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    79,
+    8602,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    79,
+    8602,
+    2198,
+    68,
+    3252,
+    79,
+    8602,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    75,
+    28063,
+    2198,
+    68,
+    3252,
+    75,
+    28063,
+    2198,
+    5778,
+    3252,
+    80615,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    21158,
+    603,
+    14093,
+    777,
+    78833,
+    910,
+    3298,
+    7806,
+    80,
+    315,
+    8109,
+    2198,
+    68,
+    3252,
+    21158,
+    603,
+    14093,
+    777,
+    78833,
+    910,
+    3298,
+    7806,
+    80,
+    315,
+    8109,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    89721,
+    817,
+    1874,
+    369,
+    279,
+    910,
+    3298,
+    7521,
+    36828,
+    7841,
+    3252,
+    14996,
+    326,
+    28063,
+    387,
+    6718,
+    3941,
+    5203,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 273,
+  "human_review": "pending",
+  "minified_tokens": 273,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/1/e",
+        "quote": "HIBD",
+        "candidates": [
+          {
+            "start": 60,
+            "end": 64
+          },
+          {
+            "start": 66,
+            "end": 70
+          },
+          {
+            "start": 112,
+            "end": 116
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/1/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1080",
+      "text": "Neonatal rat hypoxic-ischemic brain injury at P7-P10: sham, HIBD, HIBD + sodium butyrate gavage for 2 weeks, or HIBD + saline; histone crotonylation ChIP-seq of brain. How many pups per group for the ChIP, and should litters be split across groups?"
+    },
+    "request": {
+      "name": "How many pups per group for the ChIP, and should litters be split across groups?",
+      "e": "How many pups per group for the ChIP, and should litters be split across groups?",
+      "evidence": {
+        "quote": "How many pups per group for the ChIP, and should litters be split across groups?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 168,
+            "end": 248
+          }
+        ],
+        "span": {
+          "start": 168,
+          "end": 248
+        }
+      }
+    },
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "sham, HIBD, HIBD + sodium butyrate gavage for 2 weeks, or HIBD + saline",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 54,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 54,
+            "end": 125
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "sham",
+            "evidence": {
+              "quote": "sham",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 54,
+                  "end": 58
+                }
+              ],
+              "span": {
+                "start": 54,
+                "end": 58
+              }
+            }
+          },
+          {
+            "name": "HIBD",
+            "evidence": {
+              "quote": "HIBD",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 60,
+                  "end": 64
+                },
+                {
+                  "start": 66,
+                  "end": 70
+                },
+                {
+                  "start": 112,
+                  "end": 116
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "HIBD + sodium butyrate gavage for 2 weeks",
+            "evidence": {
+              "quote": "HIBD + sodium butyrate gavage for 2 weeks",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 66,
+                  "end": 107
+                }
+              ],
+              "span": {
+                "start": 66,
+                "end": 107
+              }
+            }
+          },
+          {
+            "name": "HIBD + saline",
+            "evidence": {
+              "quote": "HIBD + saline",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 112,
+                  "end": 125
+                }
+              ],
+              "span": {
+                "start": 112,
+                "end": 125
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "pups",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "pups",
+        "name_evidence": {
+          "quote": "pups",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 177,
+              "end": 181
+            }
+          ],
+          "span": {
+            "start": 177,
+            "end": 181
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "litters",
+        "name_evidence": {
+          "quote": "litters",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 217,
+              "end": 224
+            }
+          ],
+          "span": {
+            "start": 217,
+            "end": 224
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "histone crotonylation ChIP-seq of brain",
+        "name_evidence": {
+          "quote": "histone crotonylation ChIP-seq of brain",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 127,
+              "end": 166
+            }
+          ],
+          "span": {
+            "start": 127,
+            "end": 166
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many pups per group for the ChIP?",
+        "status": "interpreted",
+        "evidence": null
+      },
+      {
+        "question": "Should litters be split across groups?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

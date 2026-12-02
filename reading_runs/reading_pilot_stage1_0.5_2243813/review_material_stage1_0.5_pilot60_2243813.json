@@ -1,0 +1,737 @@
+{
+  "job_id": "2243813",
+  "version": "stage1_0.5",
+  "set": "pilot60",
+  "answers": [
+    {
+      "id": "pq_1688",
+      "stratum": "no_pending",
+      "selection_sha256": "0af49b2d0522a41b5d9c5aad8a1b37d87f470ed8ede4d355e5793447304f0620",
+      "split": "dev",
+      "question": "Female Yorkshire pigs given intravenous LPS (n = 4) or saline (n = 6), group-housed; RNA-seq of prefrontal cortex, kidney and whole blood. Is 4 vs 6 enough?",
+      "reading_plain": "Organisms: Female Yorkshire pigs\nFactor treatment (applied); levels: intravenous LPS, saline; assigned_to: pigs\nUnit pigs (experimental)\nResponses: RNA-seq of prefrontal cortex, kidney and whole blood\nCount: 4 pigs\nCount: 6 pigs\nMissing: Is 4 vs 6 enough?",
+      "raw_file": "pq_1688_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/0/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_1414",
+      "stratum": "pending",
+      "selection_sha256": "0b3f174de28f908553ef6c427da3add1f86606c2fe77796c3075754d5ea4c765",
+      "split": "dev",
+      "question": "Comparing four rhizosphere sampling approaches for barley (rinse dip, shake dip, shake vortex, shake cut) in pots of field soil in a glasshouse, randomised, 6 replicate pots per approach plus unplanted bulk-soil pots; 16S and root exudates at stem elongation.",
+      "reading_plain": "Organisms: barley\nFactor rhizosphere sampling approaches (applied); levels count: 4; assigned_to: pots\nUnit pots (experimental)\nUnit unplanted bulk-soil pots (experimental)\nResponses: 16S, root exudates\nCount: 6 pots per approach",
+      "raw_file": "pq_1414_first_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 3
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/factors/0/assigned_to/e",
+          "quote": "pots",
+          "candidates": [
+            {
+              "start": 109,
+              "end": 113
+            },
+            {
+              "start": 169,
+              "end": 173
+            },
+            {
+              "start": 212,
+              "end": 216
+            }
+          ]
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/units/0/e",
+          "quote": "pots",
+          "candidates": [
+            {
+              "start": 109,
+              "end": 113
+            },
+            {
+              "start": 169,
+              "end": 173
+            },
+            {
+              "start": 212,
+              "end": 216
+            }
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/counts/0/what",
+          "quote": "pots",
+          "candidates": [
+            {
+              "start": 109,
+              "end": 113
+            },
+            {
+              "start": 169,
+              "end": 173
+            },
+            {
+              "start": 212,
+              "end": 216
+            }
+          ]
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/0/per",
+          "target": "approach",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "rhizosphere sampling approaches",
+            "pots",
+            "unplanted bulk-soil pots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pq_8109",
+      "stratum": "pending",
+      "selection_sha256": "0be1220fcbcc4361d3bf30ff0bfbd9b8183169dc9582df54591b82157a859d78",
+      "split": "dev2",
+      "question": "Uterine RNA-seq of synchronized heifers inseminated with semen from high-fertility bulls, low-fertility bulls, or not inseminated, 5 bulls per fertility class, 2 heifers per bull. Is the bull my unit?",
+      "reading_plain": "Request: Is the bull my unit?\nOrganisms: heifers\nFactor insemination (applied); levels: high-fertility bulls, low-fertility bulls, not inseminated; assigned_to: heifers\nUnit bulls (housing)\nUnit heifers (experimental); inside bulls\nCount: 5 bulls per fertility class\nCount: 2 heifers per bull",
+      "raw_file": "pq_8109_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 2,
+        "evidence_ambiguous": 6
+      },
+      "review_flags": [
+        {
+          "code": "evidence_ambiguous",
+          "path": "/organisms/0/e",
+          "quote": "heifers",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 39
+            },
+            {
+              "start": 162,
+              "end": 169
+            }
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/0/assigned_to/e"
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/units/0/e",
+          "quote": "bulls",
+          "candidates": [
+            {
+              "start": 83,
+              "end": 88
+            },
+            {
+              "start": 104,
+              "end": 109
+            },
+            {
+              "start": 133,
+              "end": 138
+            }
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/units/1/e",
+          "quote": "heifers",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 39
+            },
+            {
+              "start": 162,
+              "end": 169
+            }
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/inside/e"
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/counts/0/what",
+          "quote": "bulls",
+          "candidates": [
+            {
+              "start": 83,
+              "end": 88
+            },
+            {
+              "start": 104,
+              "end": 109
+            },
+            {
+              "start": 133,
+              "end": 138
+            }
+          ]
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/0/per",
+          "target": "fertility class",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "heifers",
+            "bulls",
+            "insemination"
+          ]
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/counts/1/what",
+          "quote": "heifers",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 39
+            },
+            {
+              "start": 162,
+              "end": 169
+            }
+          ]
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/counts/1/per",
+          "quote": "bull",
+          "candidates": [
+            {
+              "start": 174,
+              "end": 178
+            },
+            {
+              "start": 187,
+              "end": 191
+            }
+          ]
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/1/per",
+          "target": "bull",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "bulls",
+            "insemination",
+            "heifers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pq_1362",
+      "stratum": "no_pending",
+      "selection_sha256": "11a8324a8a285967b3debbf001b594078ae5c9036a0de75ee50d379f60b7e0b0",
+      "split": "dev",
+      "question": "Milk miRNA as an early pregnancy marker: the same Holstein cows sampled on days 0, 4, 12 and 18 of an oestrous cycle and again after insemination, small RNA-seq of skim milk and milk cells. How many cows?",
+      "reading_plain": "Organisms: Holstein cows\nFactor days (applied); levels count: 4; assigned_to: Holstein cows\nFactor insemination (applied); levels: after insemination; assigned_to: Holstein cows\nUnit Holstein cows (experimental)\nResponses: milk miRNA, small RNA-seq of skim milk, small RNA-seq of milk cells\nMissing: How many cows?",
+      "raw_file": "pq_1362_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/0/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/0/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_8123",
+      "stratum": "pending",
+      "selection_sha256": "14c4166bdf47b66b1e8e340c61512c446f3949bf157155790733ba09243cd6bb",
+      "split": "dev2",
+      "question": "RNA-seq of 3-day-old mated male vs female Drosophila kept on a 10% sugar diet, 3 independent biological replicates.",
+      "reading_plain": "Organisms: Drosophila\nFactor sex (applied); levels: male, female; assigned_to: Drosophila\nFactor diet (applied); levels: 10% sugar diet; assigned_to: Drosophila\nUnit Drosophila (experimental)\nResponses: RNA-seq\nCount: 3 independent biological replicates",
+      "raw_file": "pq_8123_first_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/0/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/0/what",
+          "target": "independent biological replicates",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "diet",
+            "Drosophila",
+            "sex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pq_1330",
+      "stratum": "pending",
+      "selection_sha256": "1b0d3b2358ce20fcbda8353f75856d3688e8ef8258f726ed86f6d00f8865d6ff",
+      "split": "dev",
+      "question": "Heart H3K4me3 ChIP-seq of SHR.BN-chr3 congenic vs SHR control rats, 6-week-old males, 3 biological replicates.",
+      "reading_plain": "Organisms: SHR.BN-chr3 congenic rats, SHR control rats\nFactor genotype (applied); levels: SHR.BN-chr3 congenic, SHR control; assigned_to: rats\nUnit rats (experimental)\nCount: 3 biological replicates per rats\nMissing: What is the age and sex of the rats?",
+      "raw_file": "pq_1330_first_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/0/what",
+          "target": "biological replicates",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "rats",
+            "genotype"
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/0/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_8034",
+      "stratum": "no_pending",
+      "selection_sha256": "1b999a7133894024ad145a2223ad2b2703c00abd8a3fe002c639d2601f3ab6a7",
+      "split": "dev2",
+      "question": "Young leaf RNA-seq of single-node cuttings of five grapevine cultivars in a growth chamber, randomized to control, gradual low temperature, freeze shock or acclimation then freeze, 3 biological replicates.",
+      "reading_plain": "Organisms: grapevine\nFactor treatment (applied); levels: control, gradual low temperature, freeze shock, acclimation then freeze; assigned_to: cuttings\nUnit cuttings (experimental)\nUnit biological replicates (observation); inside cuttings\nResponses: Young leaf RNA-seq",
+      "raw_file": "pq_8034_first_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/inside/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_8142",
+      "stratum": "pending",
+      "selection_sha256": "1e6ba9d7a8cd3e385f4bc5ef2873b0866dabdffcc4ba9c98ee39feaf0e730f44",
+      "split": "dev2",
+      "question": "RNA-seq of 7-day-old Arabidopsis seedlings on plates given gradual heat acclimation, direct heat shock, both, or no heat, 4 biological replicates.",
+      "reading_plain": "Organisms: Arabidopsis\nFactor heat treatment (applied); levels: gradual heat acclimation, direct heat shock, both, no heat; assigned_to: plates\nUnit plates (experimental)\nUnit seedlings (observation); inside plates\nCount: 4 biological replicates\nMissing: What is the exact wording for the levels of the heat treatment factor?",
+      "raw_file": "pq_8142_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/inside/e"
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/0/what",
+          "target": "biological replicates",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "plates",
+            "seedlings",
+            "heat treatment"
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/0/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_8174",
+      "stratum": "pending",
+      "selection_sha256": "20c888914b9cf9ff4a6463de3c6c0f0b9274713d8bb9ae1fc09137a1ea3f9a00",
+      "split": "dev2",
+      "question": "Shoot apex RNA-seq of Arabidopsis wild type and an H3K36 methylation mutant on rockwool in a growth chamber, moved from 16 to 25 C vs kept at 16 C, about 10 plants per sample, 4 biological replicates.",
+      "reading_plain": "Organisms: Arabidopsis\nFactor genotype (applied); levels: wild type, H3K36 methylation mutant; assigned_to: plants\nFactor temperature (applied); levels: 16 C, 25 C; assigned_to: plants\nUnit plants (experimental); inside sample\nUnit sample (housing)\nResponses: shoot apex RNA-seq\nCount: 10 plants per sample\nCount: 4 biological replicates",
+      "raw_file": "pq_8174_first_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/0/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/inside/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/1/what",
+          "target": "biological replicates",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "plants",
+            "sample",
+            "genotype"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pq_8188",
+      "stratum": "no_pending",
+      "selection_sha256": "325ecfafa6e03a1d4e6694867c3182c3da876d45b352ddcac77b107734f5b40e",
+      "split": "dev2",
+      "question": "Frontal cortex RNA-seq of male and female offspring of Wistar dams randomly fed a standard or high-fat diet during pregnancy and lactation. Is the dam my unit?",
+      "reading_plain": "Factor diet (applied); levels: standard, high-fat; assigned_to: dams\nFactor sex (grouping); levels: male, female; observed_on: offspring\nUnit dams (experimental)\nUnit offspring (observation); inside dams\nResponses: Frontal cortex RNA-seq\nMissing: Is the dam my unit?",
+      "raw_file": "pq_8188_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/0/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_0638",
+      "stratum": "pending",
+      "selection_sha256": "3842d5fc7a355b03dc3e1bb07d062f2cee4fec9498be7880f0f982aba1cfe635",
+      "split": "dev",
+      "question": "Cotton Ji172 cotyledons at 4 C for 0, 3, 6, 12 and 24 h, Iso-Seq plus RNA-seq, 3 biological replicates.",
+      "reading_plain": "Organisms: Cotton Ji172\nFactor time (applied); levels: 0 h, 3 h, 6 h, 12 h, 24 h; assigned_to: cotyledons\nUnit cotyledons (experimental)\nCount: 3 biological replicates\nMissing: What is the exact temperature setting?\nMissing: What is the exact assay method for Iso-Seq plus RNA-seq?",
+      "raw_file": "pq_0638_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "count_name_unresolved",
+          "path": "/counts/0/what",
+          "target": "biological replicates",
+          "target_kind": "unit_or_factor",
+          "candidates": [],
+          "closest_declared_names": [
+            "cotyledons",
+            "time"
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/0/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/missing/1/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_8170",
+      "stratum": "pending",
+      "selection_sha256": "3ae80af06a91a9b31f82adf1414c75dfdf0db138bfa839268df70af335606a05",
+      "split": "dev2",
+      "question": "Anther RNA-seq of spring wheat Chilham in four polytunnels as blocks, droughted plots sprayed with two antitranspirants or not, vs well-watered plots placed non-randomly at the front of each tunnel. Is the well-watered contrast confounded with position?",
+      "reading_plain": "Request: Is the well-watered contrast confounded with position?\nOrganisms: spring wheat Chilham\nFactor polytunnels (blocking); observed_on: plots\nFactor drought (applied); assigned_to: plots\nFactor antitranspirants (applied); levels count: 2; assigned_to: plots\nFactor well-watered (applied); assigned_to: plots\nFactor position (grouping); observed_on: plots\nUnit plots (experimental)\nResponses: Anther RNA-seq",
+      "raw_file": "pq_8170_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/2/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/3/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/4/role_e"
+        },
+        {
+          "code": "evidence_ambiguous",
+          "path": "/units/0/e",
+          "quote": "plots",
+          "candidates": [
+            {
+              "start": 80,
+              "end": 85
+            },
+            {
+              "start": 144,
+              "end": 149
+            }
+          ]
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        }
+      ]
+    },
+    {
+      "id": "pq_0265",
+      "stratum": "no_pending",
+      "selection_sha256": "4228f207e2be89385ac4ecd77c7b040cc328be13b72b7bb802f1e3efd5ed7136",
+      "split": "dev",
+      "question": "small rna seq of c elegans males, pachytene piRNA mutants vs wild type at 25C, whole animals. how many replicate populations do i need",
+      "reading_plain": "Request: how many replicate populations do i need\nOrganisms: c elegans, males\nFactor genotype (applied); levels: pachytene piRNA mutants, wild type; assigned_to: populations\nFactor temperature (applied); levels: 25C; assigned_to: populations\nUnit populations (experimental)\nUnit whole animals (observation); inside populations",
+      "raw_file": "pq_0265_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/0/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/factors/1/assigned_to/e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/1/inside/e"
+        }
+      ]
+    },
+    {
+      "id": "pq_8117",
+      "stratum": "no_pending",
+      "selection_sha256": "49bd44dd91dbb7fe9a1d74cc33d665bd8dadf35e0fae5eea249f6c4c49485bb1",
+      "split": "dev2",
+      "question": "GWAS of fruit citric acid in about 400 tomato accessions grown in a greenhouse, with pericarp RNA-seq at the turning stage for eQTL mapping.",
+      "reading_plain": "Request: GWAS of fruit citric acid\nOrganisms: tomato\nFactor accessions (grouping); levels count: 400; observed_on: tomato\nUnit tomato (experimental)\nResponses: fruit citric acid, pericarp RNA-seq",
+      "raw_file": "pq_8117_first_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        }
+      ]
+    },
+    {
+      "id": "pq_0065",
+      "stratum": "no_pending",
+      "selection_sha256": "4c5c704381d9f40b5ecac4d8193f8e59e6cd487d31a867e5f9f6d257fb60951a",
+      "split": "dev",
+      "question": "scRNA-seq of arabidopsis callus on shoot induction medium, wox13 mutant vs col-0, 2 biological reps each from pooled explants. ok?",
+      "reading_plain": "Request: ok?\nOrganisms: arabidopsis, wox13 mutant, col-0\nFactor genotype (applied); levels: wox13 mutant, col-0; assigned_to: biological reps\nUnit biological reps (experimental)\nResponses: scRNA-seq\nCount: 2 biological reps",
+      "raw_file": "pq_0065_feedback_raw_stage1_0.5_pilot60_2243813.txt",
+      "pending_items_by_type": {},
+      "review_flags": [
+        {
+          "code": "interpreted",
+          "path": "/factors/0/role_e"
+        },
+        {
+          "code": "interpreted",
+          "path": "/units/0/role_e"
+        }
+      ]
+    }
+  ]
+}

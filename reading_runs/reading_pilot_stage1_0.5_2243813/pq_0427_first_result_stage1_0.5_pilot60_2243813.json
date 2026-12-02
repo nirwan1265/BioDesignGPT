@@ -1,0 +1,576 @@
+{
+  "id": "pq_0427",
+  "split": "dev",
+  "source": {
+    "id": "pq_0427",
+    "text": "MeRIP-seq of day 7 chicken embryonic gonads, male vs female; one gonad has too little RNA, so about 200 left gonads are pooled per sample (sexed embryos), 3 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1001,
+  "teacher_output_tokens": 211,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    331,
+    9692,
+    2198,
+    68,
+    3252,
+    331,
+    9692,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    11553,
+    2198,
+    68,
+    3252,
+    36476,
+    6165,
+    8778,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    36476,
+    2198,
+    68,
+    3252,
+    36476,
+    36509,
+    606,
+    3252,
+    42634,
+    2198,
+    68,
+    3252,
+    42634,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8858,
+    884,
+    14011,
+    63492,
+    7664,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8858,
+    884,
+    14011,
+    63492,
+    7664,
+    2198,
+    68,
+    3252,
+    8858,
+    884,
+    14011,
+    63492,
+    7664,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    2359,
+    63492,
+    7664,
+    2198,
+    68,
+    3252,
+    2359,
+    63492,
+    7664,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    8858,
+    884,
+    14011,
+    63492,
+    7664,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    7823,
+    49,
+    3298,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    7823,
+    49,
+    3298,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    36509,
+    6045,
+    788,
+    17,
+    15,
+    15,
+    1335,
+    68,
+    3252,
+    9096,
+    220,
+    17,
+    15,
+    15,
+    2115,
+    63492,
+    7664,
+    525,
+    75376,
+    817,
+    6077,
+    2198,
+    12555,
+    3252,
+    2359,
+    63492,
+    7664,
+    2198,
+    712,
+    3252,
+    13611,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    23085,
+    4734,
+    1372,
+    315,
+    2115,
+    63492,
+    7664,
+    525,
+    75376,
+    817,
+    6077,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 210,
+  "human_review": "pending",
+  "minified_tokens": 210,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "embryonic gonads",
+          "left gonads",
+          "sex"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "sample",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "sex",
+          "left gonads",
+          "embryonic gonads"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0427",
+      "text": "MeRIP-seq of day 7 chicken embryonic gonads, male vs female; one gonad has too little RNA, so about 200 left gonads are pooled per sample (sexed embryos), 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "chicken",
+        "name_evidence": {
+          "quote": "chicken",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "span": {
+            "start": 19,
+            "end": 26
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "sex",
+        "name_evidence": {
+          "quote": "male vs female",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 45,
+              "end": 59
+            }
+          ],
+          "span": {
+            "start": 45,
+            "end": 59
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "male",
+            "evidence": {
+              "quote": "male",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 45,
+                  "end": 49
+                }
+              ],
+              "span": {
+                "start": 45,
+                "end": 49
+              }
+            }
+          },
+          {
+            "name": "female",
+            "evidence": {
+              "quote": "female",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 53,
+                  "end": 59
+                }
+              ],
+              "span": {
+                "start": 53,
+                "end": 59
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "embryonic gonads",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "embryonic gonads",
+        "name_evidence": {
+          "quote": "embryonic gonads",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 27,
+              "end": 43
+            }
+          ],
+          "span": {
+            "start": 27,
+            "end": 43
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "left gonads",
+        "name_evidence": {
+          "quote": "left gonads",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 104,
+              "end": 115
+            }
+          ],
+          "span": {
+            "start": 104,
+            "end": 115
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "embryonic gonads",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "MeRIP-seq",
+        "name_evidence": {
+          "quote": "MeRIP-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 9
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 9
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 155,
+              "end": 178
+            }
+          ],
+          "span": {
+            "start": 155,
+            "end": 178
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 157,
+                "end": 178
+              }
+            ],
+            "span": {
+              "start": 157,
+              "end": 178
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 200,
+        "evidence": {
+          "quote": "about 200 left gonads are pooled per sample",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 94,
+              "end": 137
+            }
+          ],
+          "span": {
+            "start": 94,
+            "end": 137
+          }
+        },
+        "what": {
+          "name": "left gonads",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "left gonads",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 104,
+                "end": 115
+              }
+            ],
+            "span": {
+              "start": 104,
+              "end": 115
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "sample",
+          "id": null,
+          "evidence": {
+            "quote": "sample",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 131,
+                "end": 137
+              }
+            ],
+            "span": {
+              "start": 131,
+              "end": 137
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Which exact number of left gonads are pooled per sample?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

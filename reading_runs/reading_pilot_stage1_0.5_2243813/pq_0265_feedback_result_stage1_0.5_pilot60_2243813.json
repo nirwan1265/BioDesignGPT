@@ -1,0 +1,505 @@
+{
+  "id": "pq_0265",
+  "split": "dev",
+  "source": {
+    "id": "pq_0265",
+    "text": "small rna seq of c elegans males, pachytene piRNA mutants vs wild type at 25C, whole animals. how many replicate populations do i need"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1381,
+  "teacher_output_tokens": 203,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    5158,
+    1657,
+    45013,
+    21910,
+    653,
+    600,
+    1184,
+    2198,
+    68,
+    3252,
+    5158,
+    1657,
+    45013,
+    21910,
+    653,
+    600,
+    1184,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    66,
+    17720,
+    596,
+    2198,
+    68,
+    3252,
+    66,
+    17720,
+    596,
+    36509,
+    606,
+    3252,
+    1728,
+    642,
+    2198,
+    68,
+    3252,
+    1728,
+    642,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    79,
+    610,
+    16415,
+    1952,
+    8938,
+    30720,
+    87654,
+    6165,
+    8380,
+    943,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    79,
+    610,
+    16415,
+    1952,
+    8938,
+    30720,
+    87654,
+    2198,
+    68,
+    3252,
+    79,
+    610,
+    16415,
+    1952,
+    8938,
+    30720,
+    87654,
+    36509,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8374,
+    7455,
+    9207,
+    36828,
+    606,
+    3252,
+    34558,
+    2198,
+    68,
+    3252,
+    17,
+    20,
+    34,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    17,
+    20,
+    34,
+    2198,
+    68,
+    3252,
+    17,
+    20,
+    34,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8374,
+    7455,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8374,
+    7455,
+    2198,
+    68,
+    3252,
+    8374,
+    7455,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    66633,
+    9898,
+    2198,
+    68,
+    3252,
+    66633,
+    9898,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    8374,
+    7455,
+    30975,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 202,
+  "human_review": "pending",
+  "minified_tokens": 202,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0265",
+      "text": "small rna seq of c elegans males, pachytene piRNA mutants vs wild type at 25C, whole animals. how many replicate populations do i need"
+    },
+    "request": {
+      "name": "how many replicate populations do i need",
+      "e": "how many replicate populations do i need",
+      "evidence": {
+        "quote": "how many replicate populations do i need",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 94,
+            "end": 134
+          }
+        ],
+        "span": {
+          "start": 94,
+          "end": 134
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "c elegans",
+        "name_evidence": {
+          "quote": "c elegans",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 17,
+              "end": 26
+            }
+          ],
+          "span": {
+            "start": 17,
+            "end": 26
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "males",
+        "name_evidence": {
+          "quote": "males",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 27,
+              "end": 32
+            }
+          ],
+          "span": {
+            "start": 27,
+            "end": 32
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "pachytene piRNA mutants vs wild type",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 34,
+              "end": 70
+            }
+          ],
+          "span": {
+            "start": 34,
+            "end": 70
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "pachytene piRNA mutants",
+            "evidence": {
+              "quote": "pachytene piRNA mutants",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 34,
+                  "end": 57
+                }
+              ],
+              "span": {
+                "start": 34,
+                "end": 57
+              }
+            }
+          },
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 61,
+                  "end": 70
+                }
+              ],
+              "span": {
+                "start": 61,
+                "end": 70
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "populations",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "temperature",
+        "name_evidence": {
+          "quote": "25C",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 74,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 74,
+            "end": 77
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "25C",
+            "evidence": {
+              "quote": "25C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 74,
+                  "end": 77
+                }
+              ],
+              "span": {
+                "start": 74,
+                "end": 77
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "populations",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "populations",
+        "name_evidence": {
+          "quote": "populations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 113,
+              "end": 124
+            }
+          ],
+          "span": {
+            "start": 113,
+            "end": 124
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "whole animals",
+        "name_evidence": {
+          "quote": "whole animals",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 92
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 92
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "populations",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [],
+    "missing": []
+  }
+}

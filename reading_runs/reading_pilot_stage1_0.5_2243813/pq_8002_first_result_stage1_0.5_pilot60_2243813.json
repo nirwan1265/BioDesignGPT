@@ -1,0 +1,619 @@
+{
+  "id": "pq_8002",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8002",
+    "text": "RNA-seq of C. elegans early embryos: N2, lin-65, met-2 and lin-65 met-2 double mutants at 20 C, 3 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 994,
+  "teacher_output_tokens": 236,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    34,
+    13,
+    17720,
+    596,
+    2198,
+    68,
+    3252,
+    34,
+    13,
+    17720,
+    596,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    45,
+    17,
+    11,
+    9805,
+    12,
+    21,
+    20,
+    11,
+    2270,
+    12,
+    17,
+    323,
+    9805,
+    12,
+    21,
+    20,
+    2270,
+    12,
+    17,
+    1990,
+    87654,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    45,
+    17,
+    2198,
+    68,
+    3252,
+    45,
+    17,
+    36509,
+    606,
+    3252,
+    3732,
+    12,
+    21,
+    20,
+    2198,
+    68,
+    3252,
+    3732,
+    12,
+    21,
+    20,
+    36509,
+    606,
+    3252,
+    4059,
+    12,
+    17,
+    2198,
+    68,
+    3252,
+    4059,
+    12,
+    17,
+    36509,
+    606,
+    3252,
+    3732,
+    12,
+    21,
+    20,
+    2270,
+    12,
+    17,
+    1990,
+    87654,
+    2198,
+    68,
+    3252,
+    3732,
+    12,
+    21,
+    20,
+    2270,
+    12,
+    17,
+    1990,
+    87654,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    22140,
+    88773,
+    9207,
+    36828,
+    606,
+    3252,
+    34558,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    356,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    17,
+    15,
+    356,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    356,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    22140,
+    88773,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    22140,
+    88773,
+    2198,
+    68,
+    3252,
+    22140,
+    88773,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    4370,
+    4156,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    4734,
+    2033,
+    16878,
+    304,
+    40114,
+    7806,
+    80,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 235,
+  "human_review": "pending",
+  "minified_tokens": 235,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "genotype"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/1/e",
+        "quote": "lin-65",
+        "candidates": [
+          {
+            "start": 41,
+            "end": 47
+          },
+          {
+            "start": 59,
+            "end": 65
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/2/e",
+        "quote": "met-2",
+        "candidates": [
+          {
+            "start": 49,
+            "end": 54
+          },
+          {
+            "start": 66,
+            "end": 71
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "genotype",
+          "early embryos",
+          "temperature"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8002",
+      "text": "RNA-seq of C. elegans early embryos: N2, lin-65, met-2 and lin-65 met-2 double mutants at 20 C, 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "C. elegans",
+        "name_evidence": {
+          "quote": "C. elegans",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 21
+            }
+          ],
+          "span": {
+            "start": 11,
+            "end": 21
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "N2, lin-65, met-2 and lin-65 met-2 double mutants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 37,
+              "end": 86
+            }
+          ],
+          "span": {
+            "start": 37,
+            "end": 86
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "N2",
+            "evidence": {
+              "quote": "N2",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 37,
+                  "end": 39
+                }
+              ],
+              "span": {
+                "start": 37,
+                "end": 39
+              }
+            }
+          },
+          {
+            "name": "lin-65",
+            "evidence": {
+              "quote": "lin-65",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 41,
+                  "end": 47
+                },
+                {
+                  "start": 59,
+                  "end": 65
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "met-2",
+            "evidence": {
+              "quote": "met-2",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 49,
+                  "end": 54
+                },
+                {
+                  "start": 66,
+                  "end": 71
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "lin-65 met-2 double mutants",
+            "evidence": {
+              "quote": "lin-65 met-2 double mutants",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 59,
+                  "end": 86
+                }
+              ],
+              "span": {
+                "start": 59,
+                "end": 86
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "early embryos",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "temperature",
+        "name_evidence": {
+          "quote": "20 C",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 90,
+              "end": 94
+            }
+          ],
+          "span": {
+            "start": 90,
+            "end": 94
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "20 C",
+            "evidence": {
+              "quote": "20 C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 90,
+                  "end": 94
+                }
+              ],
+              "span": {
+                "start": 90,
+                "end": 94
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "early embryos",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "early embryos",
+        "name_evidence": {
+          "quote": "early embryos",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 35
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 35
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 96,
+              "end": 119
+            }
+          ],
+          "span": {
+            "start": 96,
+            "end": 119
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 98,
+                "end": 119
+              }
+            ],
+            "span": {
+              "start": 98,
+              "end": 119
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "genotype",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the exact response measured in RNA-seq?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

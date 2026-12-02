@@ -1,0 +1,25 @@
+[
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "barley Morex seedlings",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "seedlings",
+      "chromatin pools",
+      "IPs"
+    ]
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/counts/2/amount",
+    "value": 3,
+    "quote": "triplicate"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/2/per",
+    "quote": "chromatin pools"
+  }
+]

@@ -1,0 +1,460 @@
+{
+  "id": "pq_8034",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8034",
+    "text": "Young leaf RNA-seq of single-node cuttings of five grapevine cultivars in a growth chamber, randomized to control, gradual low temperature, freeze shock or acclimation then freeze, 3 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 994,
+  "teacher_output_tokens": 186,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    901,
+    2027,
+    61201,
+    2198,
+    68,
+    3252,
+    901,
+    2027,
+    61201,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    83,
+    34220,
+    2198,
+    68,
+    3252,
+    2865,
+    11,
+    52622,
+    3347,
+    9315,
+    11,
+    29930,
+    10755,
+    476,
+    1613,
+    564,
+    5465,
+    1221,
+    29930,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    2865,
+    2198,
+    68,
+    3252,
+    2865,
+    36509,
+    606,
+    3252,
+    6759,
+    928,
+    3347,
+    9315,
+    2198,
+    68,
+    3252,
+    6759,
+    928,
+    3347,
+    9315,
+    36509,
+    606,
+    3252,
+    51638,
+    10755,
+    2198,
+    68,
+    3252,
+    51638,
+    10755,
+    36509,
+    606,
+    3252,
+    580,
+    564,
+    5465,
+    1221,
+    29930,
+    2198,
+    68,
+    3252,
+    580,
+    564,
+    5465,
+    1221,
+    29930,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    10242,
+    2065,
+    2198,
+    68,
+    3252,
+    15338,
+    39054,
+    3931,
+    2065,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    10242,
+    2065,
+    2198,
+    68,
+    3252,
+    15338,
+    39054,
+    3931,
+    2065,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    10242,
+    2065,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    40572,
+    15933,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    40572,
+    15933,
+    40114,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 185,
+  "human_review": "pending",
+  "minified_tokens": 185,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8034",
+      "text": "Young leaf RNA-seq of single-node cuttings of five grapevine cultivars in a growth chamber, randomized to control, gradual low temperature, freeze shock or acclimation then freeze, 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "grapevine",
+        "name_evidence": {
+          "quote": "grapevine",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 51,
+              "end": 60
+            }
+          ],
+          "span": {
+            "start": 51,
+            "end": 60
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "control, gradual low temperature, freeze shock or acclimation then freeze",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 106,
+              "end": 179
+            }
+          ],
+          "span": {
+            "start": 106,
+            "end": 179
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "control",
+            "evidence": {
+              "quote": "control",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 106,
+                  "end": 113
+                }
+              ],
+              "span": {
+                "start": 106,
+                "end": 113
+              }
+            }
+          },
+          {
+            "name": "gradual low temperature",
+            "evidence": {
+              "quote": "gradual low temperature",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 115,
+                  "end": 138
+                }
+              ],
+              "span": {
+                "start": 115,
+                "end": 138
+              }
+            }
+          },
+          {
+            "name": "freeze shock",
+            "evidence": {
+              "quote": "freeze shock",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 140,
+                  "end": 152
+                }
+              ],
+              "span": {
+                "start": 140,
+                "end": 152
+              }
+            }
+          },
+          {
+            "name": "acclimation then freeze",
+            "evidence": {
+              "quote": "acclimation then freeze",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 156,
+                  "end": 179
+                }
+              ],
+              "span": {
+                "start": 156,
+                "end": 179
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "cuttings",
+          "evidence": {
+            "quote": "single-node cuttings",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 22,
+                "end": 42
+              }
+            ],
+            "span": {
+              "start": 22,
+              "end": 42
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "cuttings",
+        "name_evidence": {
+          "quote": "single-node cuttings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 42
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 42
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 181,
+              "end": 204
+            }
+          ],
+          "span": {
+            "start": 181,
+            "end": 204
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "cuttings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Young leaf RNA-seq",
+        "name_evidence": {
+          "quote": "Young leaf RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 18
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

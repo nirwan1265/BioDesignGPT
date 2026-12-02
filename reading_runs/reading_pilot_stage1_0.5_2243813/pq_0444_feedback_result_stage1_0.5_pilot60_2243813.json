@@ -1,0 +1,589 @@
+{
+  "id": "pq_0444",
+  "split": "dev",
+  "source": {
+    "id": "pq_0444",
+    "text": "RNA-seq of 20 rice inbred lines (indica and japonica) grown in hydroponics, 15-day seedlings; the middle five plants of each row pooled per biological replicate, 3 replicates per line."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1326,
+  "teacher_output_tokens": 207,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    23120,
+    2198,
+    68,
+    3252,
+    23120,
+    36509,
+    606,
+    3252,
+    484,
+    3001,
+    2198,
+    68,
+    3252,
+    484,
+    3001,
+    36509,
+    606,
+    3252,
+    73,
+    10736,
+    3001,
+    2198,
+    68,
+    3252,
+    73,
+    10736,
+    3001,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    1056,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    19653,
+    304,
+    90742,
+    5128,
+    320,
+    484,
+    3001,
+    323,
+    79397,
+    3001,
+    79787,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    15,
+    1335,
+    68,
+    3252,
+    17,
+    15,
+    19653,
+    304,
+    90742,
+    5128,
+    320,
+    484,
+    3001,
+    323,
+    79397,
+    3001,
+    9940,
+    3417,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    651,
+    2198,
+    68,
+    3252,
+    651,
+    2198,
+    5778,
+    3252,
+    80615,
+    36509,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    651,
+    9207,
+    36828,
+    606,
+    3252,
+    8221,
+    5729,
+    45013,
+    2198,
+    68,
+    3252,
+    8221,
+    5729,
+    45013,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    20,
+    1335,
+    68,
+    3252,
+    19656,
+    4236,
+    10779,
+    315,
+    1817,
+    2802,
+    2198,
+    12555,
+    3252,
+    63705,
+    2198,
+    712,
+    3252,
+    651,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    28541,
+    973,
+    817,
+    1555,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    45013,
+    2198,
+    712,
+    3252,
+    1056,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 206,
+  "human_review": "pending",
+  "minified_tokens": 206,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0444",
+      "text": "RNA-seq of 20 rice inbred lines (indica and japonica) grown in hydroponics, 15-day seedlings; the middle five plants of each row pooled per biological replicate, 3 replicates per line."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "rice",
+        "name_evidence": {
+          "quote": "rice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 14,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 14,
+            "end": 18
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "indica",
+        "name_evidence": {
+          "quote": "indica",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 39
+          }
+        }
+      },
+      {
+        "id": "organism_3",
+        "name": "japonica",
+        "name_evidence": {
+          "quote": "japonica",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 44,
+              "end": 52
+            }
+          ],
+          "span": {
+            "start": 44,
+            "end": 52
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "line",
+        "name_evidence": {
+          "quote": "20 rice inbred lines (indica and japonica)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 53
+            }
+          ],
+          "span": {
+            "start": 11,
+            "end": 53
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 20,
+          "evidence": {
+            "quote": "20 rice inbred lines (indica and japonica)",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 11,
+                "end": 53
+              }
+            ],
+            "span": {
+              "start": 11,
+              "end": 53
+            }
+          }
+        },
+        "level_names_complete": false
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "row",
+        "name_evidence": {
+          "quote": "row",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 125,
+              "end": 128
+            }
+          ],
+          "span": {
+            "start": 125,
+            "end": 128
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 110,
+              "end": 116
+            }
+          ],
+          "span": {
+            "start": 110,
+            "end": 116
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "row",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "unit_3",
+        "name": "biological replicate",
+        "name_evidence": {
+          "quote": "biological replicate",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 140,
+              "end": 160
+            }
+          ],
+          "span": {
+            "start": 140,
+            "end": 160
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 5,
+        "evidence": {
+          "quote": "middle five plants of each row",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 98,
+              "end": 128
+            }
+          ],
+          "span": {
+            "start": 98,
+            "end": 128
+          }
+        },
+        "what": {
+          "name": "plants",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 110,
+                "end": 116
+              }
+            ],
+            "span": {
+              "start": 110,
+              "end": 116
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "row",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "row",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 125,
+                "end": 128
+              }
+            ],
+            "span": {
+              "start": 125,
+              "end": 128
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 replicates per line",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 162,
+              "end": 183
+            }
+          ],
+          "span": {
+            "start": 162,
+            "end": 183
+          }
+        },
+        "what": {
+          "name": "biological replicate",
+          "id": "unit_3",
+          "evidence": {
+            "quote": "biological replicate",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 140,
+                "end": 160
+              }
+            ],
+            "span": {
+              "start": 140,
+              "end": 160
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "line",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "line",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 179,
+                "end": 183
+              }
+            ],
+            "span": {
+              "start": 179,
+              "end": 183
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "code": "number_not_supported",
+    "path": "/factors/0/n_levels/amount",
+    "value": 4,
+    "quote": "0 to 3 mutant copies"
+  },
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "greenhouse",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "segregating F3 plants",
+      "biological replicates"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "code": "unlinked_name",
+    "path": "/factors/0/assigned_to/name",
+    "target": "rat",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": []
+  }
+]

@@ -1,0 +1,582 @@
+{
+  "id": "pq_1133",
+  "split": "dev",
+  "source": {
+    "id": "pq_1133",
+    "text": "How many replicates for nascent RNA-seq of yeast Mediator tail-core separation strains after auxin-induced depletion of SAGA or TFIID subunits (3-IAA vs DMSO, 30 min)?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 998,
+  "teacher_output_tokens": 285,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    369,
+    17141,
+    1168,
+    40114,
+    7806,
+    80,
+    315,
+    40480,
+    3264,
+    36122,
+    9787,
+    23460,
+    24737,
+    41300,
+    1283,
+    10047,
+    258,
+    37873,
+    91848,
+    315,
+    328,
+    1890,
+    32,
+    476,
+    350,
+    19426,
+    915,
+    1186,
+    25643,
+    320,
+    18,
+    12,
+    5863,
+    32,
+    6165,
+    422,
+    4826,
+    46,
+    11,
+    220,
+    18,
+    15,
+    1308,
+    11843,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    369,
+    17141,
+    1168,
+    40114,
+    7806,
+    80,
+    315,
+    40480,
+    3264,
+    36122,
+    9787,
+    23460,
+    24737,
+    41300,
+    1283,
+    10047,
+    258,
+    37873,
+    91848,
+    315,
+    328,
+    1890,
+    32,
+    476,
+    350,
+    19426,
+    915,
+    1186,
+    25643,
+    320,
+    18,
+    12,
+    5863,
+    32,
+    6165,
+    422,
+    4826,
+    46,
+    11,
+    220,
+    18,
+    15,
+    1308,
+    8,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    9011,
+    559,
+    2198,
+    68,
+    3252,
+    9011,
+    559,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    11981,
+    258,
+    37873,
+    91848,
+    2198,
+    68,
+    3252,
+    11981,
+    258,
+    37873,
+    91848,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    18,
+    12,
+    5863,
+    32,
+    2198,
+    68,
+    3252,
+    18,
+    12,
+    5863,
+    32,
+    36509,
+    606,
+    3252,
+    35,
+    4826,
+    46,
+    2198,
+    68,
+    3252,
+    35,
+    4826,
+    46,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    495,
+    1735,
+    2198,
+    68,
+    3252,
+    495,
+    1735,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    1308,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    18,
+    15,
+    1308,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    1308,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    495,
+    1735,
+    2198,
+    68,
+    3252,
+    495,
+    1735,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    495,
+    1735,
+    2198,
+    68,
+    3252,
+    495,
+    1735,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    45423,
+    1168,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    45423,
+    1168,
+    40114,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 284,
+  "human_review": "pending",
+  "minified_tokens": 284,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1133",
+      "text": "How many replicates for nascent RNA-seq of yeast Mediator tail-core separation strains after auxin-induced depletion of SAGA or TFIID subunits (3-IAA vs DMSO, 30 min)?"
+    },
+    "request": {
+      "name": "How many replicates for nascent RNA-seq of yeast Mediator tail-core separation strains after auxin-induced depletion of SAGA or TFIID subunits (3-IAA vs DMSO, 30 min)?",
+      "e": "How many replicates for nascent RNA-seq of yeast Mediator tail-core separation strains after auxin-induced depletion of SAGA or TFIID subunits (3-IAA vs DMSO, 30 min)?",
+      "evidence": {
+        "quote": "How many replicates for nascent RNA-seq of yeast Mediator tail-core separation strains after auxin-induced depletion of SAGA or TFIID subunits (3-IAA vs DMSO, 30 min)?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 167
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 167
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "yeast",
+        "name_evidence": {
+          "quote": "yeast",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 43,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 43,
+            "end": 48
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "auxin-induced depletion",
+        "name_evidence": {
+          "quote": "auxin-induced depletion",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 93,
+              "end": 116
+            }
+          ],
+          "span": {
+            "start": 93,
+            "end": 116
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "3-IAA",
+            "evidence": {
+              "quote": "3-IAA",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 144,
+                  "end": 149
+                }
+              ],
+              "span": {
+                "start": 144,
+                "end": 149
+              }
+            }
+          },
+          {
+            "name": "DMSO",
+            "evidence": {
+              "quote": "DMSO",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 153,
+                  "end": 157
+                }
+              ],
+              "span": {
+                "start": 153,
+                "end": 157
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "strains",
+          "evidence": {
+            "quote": "strains",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 79,
+                "end": 86
+              }
+            ],
+            "span": {
+              "start": 79,
+              "end": 86
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "time",
+        "name_evidence": {
+          "quote": "30 min",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 159,
+              "end": 165
+            }
+          ],
+          "span": {
+            "start": 159,
+            "end": 165
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "30 min",
+            "evidence": {
+              "quote": "30 min",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 159,
+                  "end": 165
+                }
+              ],
+              "span": {
+                "start": 159,
+                "end": 165
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "strains",
+          "evidence": {
+            "quote": "strains",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 79,
+                "end": 86
+              }
+            ],
+            "span": {
+              "start": 79,
+              "end": 86
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "strains",
+        "name_evidence": {
+          "quote": "strains",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 86
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 86
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "nascent RNA-seq",
+        "name_evidence": {
+          "quote": "nascent RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 39
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many replicates?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

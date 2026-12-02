@@ -1,0 +1,515 @@
+{
+  "id": "pq_8033",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8033",
+    "text": "Leaf RNA-seq of rice IR64, Apo and their F1 hybrid in phytotron pots, water-limited dry-down vs well-watered before heading, alpha-lattice with 4 replications."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1361,
+  "teacher_output_tokens": 209,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    23120,
+    16248,
+    21,
+    19,
+    2198,
+    68,
+    3252,
+    23120,
+    16248,
+    21,
+    19,
+    36509,
+    606,
+    3252,
+    32,
+    5368,
+    2198,
+    68,
+    3252,
+    32,
+    5368,
+    36509,
+    606,
+    3252,
+    37,
+    16,
+    24989,
+    2198,
+    68,
+    3252,
+    37,
+    16,
+    24989,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    12987,
+    6380,
+    2198,
+    68,
+    3252,
+    12987,
+    2852,
+    31511,
+    9058,
+    14875,
+    6165,
+    1632,
+    53951,
+    291,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    12987,
+    2852,
+    31511,
+    9058,
+    14875,
+    2198,
+    68,
+    3252,
+    12987,
+    2852,
+    31511,
+    9058,
+    14875,
+    36509,
+    606,
+    3252,
+    9157,
+    53951,
+    291,
+    2198,
+    68,
+    3252,
+    9157,
+    53951,
+    291,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    12700,
+    27779,
+    2248,
+    50031,
+    2198,
+    68,
+    3252,
+    12700,
+    27779,
+    2248,
+    50031,
+    9207,
+    36828,
+    606,
+    3252,
+    9995,
+    1693,
+    2198,
+    68,
+    3252,
+    19,
+    2064,
+    10709,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    2064,
+    10709,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    12700,
+    27779,
+    2248,
+    50031,
+    2198,
+    68,
+    3252,
+    12700,
+    27779,
+    2248,
+    50031,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    12700,
+    27779,
+    2248,
+    50031,
+    2198,
+    68,
+    3252,
+    12700,
+    27779,
+    2248,
+    50031,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    31461,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    31461,
+    40114,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 208,
+  "human_review": "pending",
+  "minified_tokens": 208,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8033",
+      "text": "Leaf RNA-seq of rice IR64, Apo and their F1 hybrid in phytotron pots, water-limited dry-down vs well-watered before heading, alpha-lattice with 4 replications."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "rice IR64",
+        "name_evidence": {
+          "quote": "rice IR64",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 16,
+              "end": 25
+            }
+          ],
+          "span": {
+            "start": 16,
+            "end": 25
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "Apo",
+        "name_evidence": {
+          "quote": "Apo",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 27,
+              "end": 30
+            }
+          ],
+          "span": {
+            "start": 27,
+            "end": 30
+          }
+        }
+      },
+      {
+        "id": "organism_3",
+        "name": "F1 hybrid",
+        "name_evidence": {
+          "quote": "F1 hybrid",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 41,
+              "end": 50
+            }
+          ],
+          "span": {
+            "start": 41,
+            "end": 50
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "water treatment",
+        "name_evidence": {
+          "quote": "water-limited dry-down vs well-watered",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 70,
+              "end": 108
+            }
+          ],
+          "span": {
+            "start": 70,
+            "end": 108
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "water-limited dry-down",
+            "evidence": {
+              "quote": "water-limited dry-down",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 70,
+                  "end": 92
+                }
+              ],
+              "span": {
+                "start": 70,
+                "end": 92
+              }
+            }
+          },
+          {
+            "name": "well-watered",
+            "evidence": {
+              "quote": "well-watered",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 96,
+                  "end": 108
+                }
+              ],
+              "span": {
+                "start": 96,
+                "end": 108
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "phytotron pots",
+          "evidence": {
+            "quote": "phytotron pots",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 54,
+                "end": 68
+              }
+            ],
+            "span": {
+              "start": 54,
+              "end": 68
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "replication",
+        "name_evidence": {
+          "quote": "4 replications",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 144,
+              "end": 158
+            }
+          ],
+          "span": {
+            "start": 144,
+            "end": 158
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 4,
+          "evidence": {
+            "quote": "4 replications",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 144,
+                "end": 158
+              }
+            ],
+            "span": {
+              "start": 144,
+              "end": 158
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "phytotron pots",
+          "evidence": {
+            "quote": "phytotron pots",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 54,
+                "end": 68
+              }
+            ],
+            "span": {
+              "start": 54,
+              "end": 68
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "phytotron pots",
+        "name_evidence": {
+          "quote": "phytotron pots",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 54,
+              "end": 68
+            }
+          ],
+          "span": {
+            "start": 54,
+            "end": 68
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Leaf RNA-seq",
+        "name_evidence": {
+          "quote": "Leaf RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 12
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 12
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

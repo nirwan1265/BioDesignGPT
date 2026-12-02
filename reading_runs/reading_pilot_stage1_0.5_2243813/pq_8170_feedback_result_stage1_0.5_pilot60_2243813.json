@@ -1,0 +1,734 @@
+{
+  "id": "pq_8170",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8170",
+    "text": "Anther RNA-seq of spring wheat Chilham in four polytunnels as blocks, droughted plots sprayed with two antitranspirants or not, vs well-watered plots placed non-randomly at the front of each tunnel. Is the well-watered contrast confounded with position?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1461,
+  "teacher_output_tokens": 321,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    3872,
+    279,
+    1632,
+    53951,
+    291,
+    12872,
+    2335,
+    13082,
+    448,
+    2309,
+    30,
+    2198,
+    68,
+    3252,
+    3872,
+    279,
+    1632,
+    53951,
+    291,
+    12872,
+    2335,
+    13082,
+    448,
+    2309,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    29223,
+    33053,
+    910,
+    321,
+    5604,
+    2198,
+    68,
+    3252,
+    29223,
+    33053,
+    910,
+    321,
+    5604,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    33435,
+    83,
+    14931,
+    2010,
+    2198,
+    68,
+    3252,
+    33435,
+    83,
+    14931,
+    2010,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    32797,
+    2198,
+    68,
+    3252,
+    34024,
+    9861,
+    83,
+    14931,
+    2010,
+    438,
+    10010,
+    9207,
+    36828,
+    606,
+    3252,
+    67,
+    6344,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    291,
+    30694,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    32797,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    291,
+    30694,
+    77621,
+    448,
+    1378,
+    3196,
+    21561,
+    596,
+    5565,
+    1783,
+    476,
+    537,
+    9207,
+    36828,
+    606,
+    3252,
+    517,
+    21561,
+    596,
+    5565,
+    1783,
+    2198,
+    68,
+    3252,
+    19789,
+    3196,
+    21561,
+    596,
+    5565,
+    1783,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    19789,
+    3196,
+    21561,
+    596,
+    5565,
+    1783,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    32797,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    291,
+    30694,
+    77621,
+    448,
+    1378,
+    3196,
+    21561,
+    596,
+    5565,
+    1783,
+    476,
+    537,
+    9207,
+    36828,
+    606,
+    3252,
+    9157,
+    53951,
+    291,
+    2198,
+    68,
+    3252,
+    9157,
+    53951,
+    291,
+    30694,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    32797,
+    2198,
+    68,
+    3252,
+    9157,
+    53951,
+    291,
+    30694,
+    9099,
+    2477,
+    91675,
+    398,
+    518,
+    279,
+    4065,
+    315,
+    1817,
+    25629,
+    9207,
+    36828,
+    606,
+    3252,
+    3487,
+    2198,
+    68,
+    3252,
+    3487,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    32797,
+    2198,
+    68,
+    3252,
+    9157,
+    53951,
+    291,
+    30694,
+    9099,
+    2477,
+    91675,
+    398,
+    518,
+    279,
+    4065,
+    315,
+    1817,
+    25629,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    32797,
+    2198,
+    68,
+    3252,
+    32797,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    2082,
+    696,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    2082,
+    696,
+    40114,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 320,
+  "human_review": "pending",
+  "minified_tokens": 320,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/3/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/4/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "plots",
+        "candidates": [
+          {
+            "start": 80,
+            "end": 85
+          },
+          {
+            "start": 144,
+            "end": 149
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8170",
+      "text": "Anther RNA-seq of spring wheat Chilham in four polytunnels as blocks, droughted plots sprayed with two antitranspirants or not, vs well-watered plots placed non-randomly at the front of each tunnel. Is the well-watered contrast confounded with position?"
+    },
+    "request": {
+      "name": "Is the well-watered contrast confounded with position?",
+      "e": "Is the well-watered contrast confounded with position?",
+      "evidence": {
+        "quote": "Is the well-watered contrast confounded with position?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 199,
+            "end": 253
+          }
+        ],
+        "span": {
+          "start": 199,
+          "end": 253
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "spring wheat Chilham",
+        "name_evidence": {
+          "quote": "spring wheat Chilham",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 18,
+              "end": 38
+            }
+          ],
+          "span": {
+            "start": 18,
+            "end": 38
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "polytunnels",
+        "name_evidence": {
+          "quote": "polytunnels",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 47,
+              "end": 58
+            }
+          ],
+          "span": {
+            "start": 47,
+            "end": 58
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "plots",
+          "evidence": {
+            "quote": "four polytunnels as blocks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 42,
+                "end": 68
+              }
+            ],
+            "span": {
+              "start": 42,
+              "end": 68
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "drought",
+        "name_evidence": {
+          "quote": "droughted plots",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 70,
+              "end": 85
+            }
+          ],
+          "span": {
+            "start": 70,
+            "end": 85
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plots",
+          "evidence": {
+            "quote": "droughted plots sprayed with two antitranspirants or not",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 70,
+                "end": 126
+              }
+            ],
+            "span": {
+              "start": 70,
+              "end": 126
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "antitranspirants",
+        "name_evidence": {
+          "quote": "two antitranspirants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 99,
+              "end": 119
+            }
+          ],
+          "span": {
+            "start": 99,
+            "end": 119
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "two antitranspirants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 99,
+                "end": 119
+              }
+            ],
+            "span": {
+              "start": 99,
+              "end": 119
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plots",
+          "evidence": {
+            "quote": "droughted plots sprayed with two antitranspirants or not",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 70,
+                "end": 126
+              }
+            ],
+            "span": {
+              "start": 70,
+              "end": 126
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_4",
+        "name": "well-watered",
+        "name_evidence": {
+          "quote": "well-watered plots",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 131,
+              "end": 149
+            }
+          ],
+          "span": {
+            "start": 131,
+            "end": 149
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plots",
+          "evidence": {
+            "quote": "well-watered plots placed non-randomly at the front of each tunnel",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 131,
+                "end": 197
+              }
+            ],
+            "span": {
+              "start": 131,
+              "end": 197
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_5",
+        "name": "position",
+        "name_evidence": {
+          "quote": "position",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 244,
+              "end": 252
+            }
+          ],
+          "span": {
+            "start": 244,
+            "end": 252
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "plots",
+          "evidence": {
+            "quote": "well-watered plots placed non-randomly at the front of each tunnel",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 131,
+                "end": 197
+              }
+            ],
+            "span": {
+              "start": 131,
+              "end": 197
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plots",
+        "name_evidence": {
+          "quote": "plots",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 80,
+              "end": 85
+            },
+            {
+              "start": 144,
+              "end": 149
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Anther RNA-seq",
+        "name_evidence": {
+          "quote": "Anther RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 14
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 14
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/1/e",
+    "quote": "infection status"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/1/levels/0/e",
+    "quote": "infected"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/2/e",
+    "quote": "time"
+  }
+]

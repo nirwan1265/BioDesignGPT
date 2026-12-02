@@ -1,0 +1,514 @@
+{
+  "id": "pq_1688",
+  "split": "dev",
+  "source": {
+    "id": "pq_1688",
+    "text": "Female Yorkshire pigs given intravenous LPS (n = 4) or saline (n = 6), group-housed; RNA-seq of prefrontal cortex, kidney and whole blood. Is 4 vs 6 enough?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1345,
+  "teacher_output_tokens": 223,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    40718,
+    50227,
+    48810,
+    2198,
+    68,
+    3252,
+    40718,
+    50227,
+    48810,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    83,
+    34220,
+    2198,
+    68,
+    3252,
+    58788,
+    80343,
+    444,
+    5012,
+    320,
+    77,
+    284,
+    220,
+    19,
+    8,
+    476,
+    98007,
+    320,
+    77,
+    284,
+    220,
+    21,
+    79787,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    58788,
+    80343,
+    444,
+    5012,
+    2198,
+    68,
+    3252,
+    58788,
+    80343,
+    444,
+    5012,
+    320,
+    77,
+    284,
+    220,
+    19,
+    9940,
+    36828,
+    606,
+    3252,
+    19222,
+    482,
+    2198,
+    68,
+    3252,
+    19222,
+    482,
+    320,
+    77,
+    284,
+    220,
+    21,
+    8,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    79,
+    14462,
+    2198,
+    68,
+    3252,
+    40718,
+    50227,
+    48810,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    79,
+    14462,
+    2198,
+    68,
+    3252,
+    40718,
+    50227,
+    48810,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    315,
+    855,
+    6951,
+    278,
+    48270,
+    11,
+    37942,
+    323,
+    4361,
+    6543,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    315,
+    855,
+    6951,
+    278,
+    48270,
+    11,
+    37942,
+    323,
+    4361,
+    6543,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    58788,
+    80343,
+    444,
+    5012,
+    320,
+    77,
+    284,
+    220,
+    19,
+    79787,
+    12555,
+    3252,
+    79,
+    14462,
+    36509,
+    6045,
+    788,
+    21,
+    1335,
+    68,
+    3252,
+    19222,
+    482,
+    320,
+    77,
+    284,
+    220,
+    21,
+    79787,
+    12555,
+    3252,
+    79,
+    14462,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3872,
+    220,
+    19,
+    6165,
+    220,
+    21,
+    3322,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 222,
+  "human_review": "pending",
+  "minified_tokens": 222,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1688",
+      "text": "Female Yorkshire pigs given intravenous LPS (n = 4) or saline (n = 6), group-housed; RNA-seq of prefrontal cortex, kidney and whole blood. Is 4 vs 6 enough?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Female Yorkshire pigs",
+        "name_evidence": {
+          "quote": "Female Yorkshire pigs",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 21
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 21
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "intravenous LPS (n = 4) or saline (n = 6)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 69
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 69
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "intravenous LPS",
+            "evidence": {
+              "quote": "intravenous LPS (n = 4)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 28,
+                  "end": 51
+                }
+              ],
+              "span": {
+                "start": 28,
+                "end": 51
+              }
+            }
+          },
+          {
+            "name": "saline",
+            "evidence": {
+              "quote": "saline (n = 6)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 55,
+                  "end": 69
+                }
+              ],
+              "span": {
+                "start": 55,
+                "end": 69
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "pigs",
+          "evidence": {
+            "quote": "Female Yorkshire pigs",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 21
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 21
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "pigs",
+        "name_evidence": {
+          "quote": "Female Yorkshire pigs",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 21
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 21
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq of prefrontal cortex, kidney and whole blood",
+        "name_evidence": {
+          "quote": "RNA-seq of prefrontal cortex, kidney and whole blood",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 85,
+              "end": 137
+            }
+          ],
+          "span": {
+            "start": 85,
+            "end": 137
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 4,
+        "evidence": {
+          "quote": "intravenous LPS (n = 4)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 51
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 51
+          }
+        },
+        "what": {
+          "name": "pigs",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "pigs",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 21
+              }
+            ],
+            "span": {
+              "start": 17,
+              "end": 21
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 6,
+        "evidence": {
+          "quote": "saline (n = 6)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 55,
+              "end": 69
+            }
+          ],
+          "span": {
+            "start": 55,
+            "end": 69
+          }
+        },
+        "what": {
+          "name": "pigs",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "pigs",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 21
+              }
+            ],
+            "span": {
+              "start": 17,
+              "end": 21
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Is 4 vs 6 enough?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "code": "number_not_supported",
+    "path": "/factors/0/n_levels/amount",
+    "value": 3,
+    "quote": "high-fertility bulls, low-fertility bulls, or not inseminated"
+  },
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "fertility class",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "heifers",
+      "bulls"
+    ]
+  }
+]

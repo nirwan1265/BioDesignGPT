@@ -1,0 +1,405 @@
+{
+  "id": "pq_8045",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8045",
+    "text": "Leaf RNA-seq of rice wild type and strigolactone pathway mutants in hydroponics, 3 biological replicates of 3 pooled plants."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1284,
+  "teacher_output_tokens": 167,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    23120,
+    2198,
+    68,
+    3252,
+    23120,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    323,
+    607,
+    343,
+    337,
+    531,
+    603,
+    37870,
+    87654,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    36509,
+    606,
+    3252,
+    495,
+    343,
+    337,
+    531,
+    603,
+    37870,
+    87654,
+    2198,
+    68,
+    3252,
+    495,
+    343,
+    337,
+    531,
+    603,
+    37870,
+    87654,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    79,
+    45073,
+    10779,
+    2198,
+    68,
+    3252,
+    18,
+    75376,
+    10779,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    315,
+    220,
+    18,
+    75376,
+    10779,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    31461,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    31461,
+    40114,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 166,
+  "human_review": "pending",
+  "minified_tokens": 166,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8045",
+      "text": "Leaf RNA-seq of rice wild type and strigolactone pathway mutants in hydroponics, 3 biological replicates of 3 pooled plants."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "rice",
+        "name_evidence": {
+          "quote": "rice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 16,
+              "end": 20
+            }
+          ],
+          "span": {
+            "start": 16,
+            "end": 20
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "wild type and strigolactone pathway mutants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 21,
+              "end": 64
+            }
+          ],
+          "span": {
+            "start": 21,
+            "end": 64
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 21,
+                  "end": 30
+                }
+              ],
+              "span": {
+                "start": 21,
+                "end": 30
+              }
+            }
+          },
+          {
+            "name": "strigolactone pathway mutants",
+            "evidence": {
+              "quote": "strigolactone pathway mutants",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 35,
+                  "end": 64
+                }
+              ],
+              "span": {
+                "start": 35,
+                "end": 64
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological replicates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 81,
+              "end": 104
+            }
+          ],
+          "span": {
+            "start": 81,
+            "end": 104
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "pooled plants",
+        "name_evidence": {
+          "quote": "3 pooled plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 108,
+              "end": 123
+            }
+          ],
+          "span": {
+            "start": 108,
+            "end": 123
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "biological replicates",
+          "evidence": {
+            "quote": "3 biological replicates of 3 pooled plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 81,
+                "end": 123
+              }
+            ],
+            "span": {
+              "start": 81,
+              "end": 123
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Leaf RNA-seq",
+        "name_evidence": {
+          "quote": "Leaf RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 12
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 12
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

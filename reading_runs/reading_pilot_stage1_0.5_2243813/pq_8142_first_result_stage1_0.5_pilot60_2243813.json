@@ -1,0 +1,561 @@
+{
+  "id": "pq_8142",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8142",
+    "text": "RNA-seq of 7-day-old Arabidopsis seedlings on plates given gradual heat acclimation, direct heat shock, both, or no heat, 4 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 988,
+  "teacher_output_tokens": 211,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    2198,
+    68,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    10320,
+    18812,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    19963,
+    6380,
+    2198,
+    68,
+    3252,
+    19963,
+    1613,
+    564,
+    5465,
+    11,
+    2118,
+    8628,
+    10755,
+    11,
+    2176,
+    11,
+    476,
+    902,
+    8628,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    6759,
+    928,
+    8628,
+    1613,
+    564,
+    5465,
+    2198,
+    68,
+    3252,
+    6759,
+    928,
+    8628,
+    1613,
+    564,
+    5465,
+    36509,
+    606,
+    3252,
+    19798,
+    8628,
+    10755,
+    2198,
+    68,
+    3252,
+    19798,
+    8628,
+    10755,
+    36509,
+    606,
+    3252,
+    21028,
+    2198,
+    68,
+    3252,
+    21028,
+    36509,
+    606,
+    3252,
+    2152,
+    8628,
+    2198,
+    68,
+    3252,
+    2152,
+    8628,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    7278,
+    2198,
+    68,
+    3252,
+    7278,
+    2661,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    7278,
+    2198,
+    68,
+    3252,
+    7278,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    22602,
+    18812,
+    2198,
+    68,
+    3252,
+    22,
+    11228,
+    6284,
+    10756,
+    307,
+    32806,
+    10320,
+    18812,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    7278,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    83,
+    34220,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    4734,
+    60227,
+    369,
+    279,
+    5866,
+    315,
+    279,
+    8628,
+    6380,
+    8168,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 210,
+  "human_review": "pending",
+  "minified_tokens": 210,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "treatment"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plates",
+          "seedlings",
+          "heat treatment"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "treatment",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "heat treatment",
+          "plates",
+          "seedlings"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8142",
+      "text": "RNA-seq of 7-day-old Arabidopsis seedlings on plates given gradual heat acclimation, direct heat shock, both, or no heat, 4 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Arabidopsis",
+        "name_evidence": {
+          "quote": "Arabidopsis seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 21,
+              "end": 42
+            }
+          ],
+          "span": {
+            "start": 21,
+            "end": 42
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "heat treatment",
+        "name_evidence": {
+          "quote": "heat acclimation, direct heat shock, both, or no heat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 67,
+              "end": 120
+            }
+          ],
+          "span": {
+            "start": 67,
+            "end": 120
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "gradual heat acclimation",
+            "evidence": {
+              "quote": "gradual heat acclimation",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 59,
+                  "end": 83
+                }
+              ],
+              "span": {
+                "start": 59,
+                "end": 83
+              }
+            }
+          },
+          {
+            "name": "direct heat shock",
+            "evidence": {
+              "quote": "direct heat shock",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 85,
+                  "end": 102
+                }
+              ],
+              "span": {
+                "start": 85,
+                "end": 102
+              }
+            }
+          },
+          {
+            "name": "both",
+            "evidence": {
+              "quote": "both",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 104,
+                  "end": 108
+                }
+              ],
+              "span": {
+                "start": 104,
+                "end": 108
+              }
+            }
+          },
+          {
+            "name": "no heat",
+            "evidence": {
+              "quote": "no heat",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 113,
+                  "end": 120
+                }
+              ],
+              "span": {
+                "start": 113,
+                "end": 120
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plates",
+          "evidence": {
+            "quote": "plates given",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 46,
+                "end": 58
+              }
+            ],
+            "span": {
+              "start": 46,
+              "end": 58
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plates",
+        "name_evidence": {
+          "quote": "plates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 46,
+              "end": 52
+            }
+          ],
+          "span": {
+            "start": 46,
+            "end": 52
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "seedlings",
+        "name_evidence": {
+          "quote": "7-day-old Arabidopsis seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 42
+            }
+          ],
+          "span": {
+            "start": 11,
+            "end": 42
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "plates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 4,
+        "evidence": {
+          "quote": "4 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 122,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 122,
+            "end": 145
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 124,
+                "end": 145
+              }
+            ],
+            "span": {
+              "start": 124,
+              "end": 145
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "treatment",
+          "id": null,
+          "evidence": {
+            "quote": "treatment",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the exact wording for the levels of the heat treatment factor?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

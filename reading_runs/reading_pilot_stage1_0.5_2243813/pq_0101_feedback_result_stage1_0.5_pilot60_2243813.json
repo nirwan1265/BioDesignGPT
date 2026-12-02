@@ -1,0 +1,564 @@
+{
+  "id": "pq_0101",
+  "split": "dev",
+  "source": {
+    "id": "pq_0101",
+    "text": "ATAC-seq and RNA-seq of apple GL3 leaves, 12 days of drought vs well-watered, three biological replicates each made by pooling 3 plants."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1365,
+  "teacher_output_tokens": 192,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    22377,
+    2198,
+    68,
+    3252,
+    22377,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    67,
+    6344,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    16,
+    17,
+    2849,
+    315,
+    36746,
+    2198,
+    68,
+    3252,
+    16,
+    17,
+    2849,
+    315,
+    36746,
+    36509,
+    606,
+    3252,
+    9157,
+    53951,
+    291,
+    2198,
+    68,
+    3252,
+    9157,
+    53951,
+    291,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    77960,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    828,
+    1706,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    828,
+    1706,
+    7806,
+    80,
+    36509,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    27856,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    9547,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    10285,
+    287,
+    220,
+    18,
+    10779,
+    2198,
+    12555,
+    3252,
+    63705,
+    2198,
+    712,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 191,
+  "human_review": "pending",
+  "minified_tokens": 191,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "each",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "drought",
+          "biological replicates"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0101",
+      "text": "ATAC-seq and RNA-seq of apple GL3 leaves, 12 days of drought vs well-watered, three biological replicates each made by pooling 3 plants."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "apple",
+        "name_evidence": {
+          "quote": "apple",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 29
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 29
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "drought",
+        "name_evidence": {
+          "quote": "drought",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 53,
+              "end": 60
+            }
+          ],
+          "span": {
+            "start": 53,
+            "end": 60
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "12 days of drought",
+            "evidence": {
+              "quote": "12 days of drought",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 42,
+                  "end": 60
+                }
+              ],
+              "span": {
+                "start": 42,
+                "end": 60
+              }
+            }
+          },
+          {
+            "name": "well-watered",
+            "evidence": {
+              "quote": "well-watered",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 64,
+                  "end": 76
+                }
+              ],
+              "span": {
+                "start": 64,
+                "end": 76
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological replicates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 84,
+              "end": 105
+            }
+          ],
+          "span": {
+            "start": 84,
+            "end": 105
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 129,
+              "end": 135
+            }
+          ],
+          "span": {
+            "start": 129,
+            "end": 135
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "ATAC-seq",
+        "name_evidence": {
+          "quote": "ATAC-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 8
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 8
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "span": {
+            "start": 13,
+            "end": 20
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "three biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 78,
+              "end": 105
+            }
+          ],
+          "span": {
+            "start": 78,
+            "end": 105
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 84,
+                "end": 105
+              }
+            ],
+            "span": {
+              "start": 84,
+              "end": 105
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "each",
+          "id": null,
+          "evidence": {
+            "quote": "each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 106,
+                "end": 110
+              }
+            ],
+            "span": {
+              "start": 106,
+              "end": 110
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "pooling 3 plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 119,
+              "end": 135
+            }
+          ],
+          "span": {
+            "start": 119,
+            "end": 135
+          }
+        },
+        "what": {
+          "name": "plants",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 129,
+                "end": 135
+              }
+            ],
+            "span": {
+              "start": 129,
+              "end": 135
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "biological replicates",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 84,
+                "end": 105
+              }
+            ],
+            "span": {
+              "start": 84,
+              "end": 105
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

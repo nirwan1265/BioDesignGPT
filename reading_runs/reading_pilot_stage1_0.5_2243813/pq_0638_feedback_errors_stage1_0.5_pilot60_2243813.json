@@ -1,0 +1,27 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/0/e",
+    "quote": "0 h"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/1/e",
+    "quote": "3 h"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/2/e",
+    "quote": "6 h"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/3/e",
+    "quote": "12 h"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/per",
+    "quote": "time point"
+  }
+]

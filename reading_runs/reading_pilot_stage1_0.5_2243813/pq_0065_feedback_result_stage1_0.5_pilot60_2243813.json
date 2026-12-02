@@ -1,0 +1,508 @@
+{
+  "id": "pq_0065",
+  "split": "dev",
+  "source": {
+    "id": "pq_0065",
+    "text": "scRNA-seq of arabidopsis callus on shoot induction medium, wox13 mutant vs col-0, 2 biological reps each from pooled explants. ok?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1289,
+  "teacher_output_tokens": 210,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    562,
+    30,
+    2198,
+    68,
+    3252,
+    562,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    277,
+    370,
+    307,
+    32806,
+    2198,
+    68,
+    3252,
+    277,
+    370,
+    307,
+    32806,
+    36509,
+    606,
+    3252,
+    1126,
+    87,
+    16,
+    18,
+    60518,
+    2198,
+    68,
+    3252,
+    1126,
+    87,
+    16,
+    18,
+    60518,
+    36509,
+    606,
+    3252,
+    2074,
+    12,
+    15,
+    2198,
+    68,
+    3252,
+    2074,
+    12,
+    15,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    1126,
+    87,
+    16,
+    18,
+    60518,
+    6165,
+    1375,
+    12,
+    15,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    1126,
+    87,
+    16,
+    18,
+    60518,
+    2198,
+    68,
+    3252,
+    1126,
+    87,
+    16,
+    18,
+    60518,
+    36509,
+    606,
+    3252,
+    2074,
+    12,
+    15,
+    2198,
+    68,
+    3252,
+    2074,
+    12,
+    15,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    40411,
+    2198,
+    68,
+    3252,
+    17,
+    23275,
+    40411,
+    1817,
+    504,
+    75376,
+    3247,
+    1783,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    40411,
+    2198,
+    68,
+    3252,
+    17,
+    23275,
+    40411,
+    1817,
+    504,
+    75376,
+    3247,
+    1783,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    2388,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    2388,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    23275,
+    40411,
+    1817,
+    504,
+    75376,
+    3247,
+    1783,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    40411,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 209,
+  "human_review": "pending",
+  "minified_tokens": 209,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0065",
+      "text": "scRNA-seq of arabidopsis callus on shoot induction medium, wox13 mutant vs col-0, 2 biological reps each from pooled explants. ok?"
+    },
+    "request": {
+      "name": "ok?",
+      "e": "ok?",
+      "evidence": {
+        "quote": "ok?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 127,
+            "end": 130
+          }
+        ],
+        "span": {
+          "start": 127,
+          "end": 130
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "arabidopsis",
+        "name_evidence": {
+          "quote": "arabidopsis",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 13,
+              "end": 24
+            }
+          ],
+          "span": {
+            "start": 13,
+            "end": 24
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "wox13 mutant",
+        "name_evidence": {
+          "quote": "wox13 mutant",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 71
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 71
+          }
+        }
+      },
+      {
+        "id": "organism_3",
+        "name": "col-0",
+        "name_evidence": {
+          "quote": "col-0",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 75,
+              "end": 80
+            }
+          ],
+          "span": {
+            "start": 75,
+            "end": 80
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "wox13 mutant vs col-0",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 80
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 80
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "wox13 mutant",
+            "evidence": {
+              "quote": "wox13 mutant",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 59,
+                  "end": 71
+                }
+              ],
+              "span": {
+                "start": 59,
+                "end": 71
+              }
+            }
+          },
+          {
+            "name": "col-0",
+            "evidence": {
+              "quote": "col-0",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 75,
+                  "end": 80
+                }
+              ],
+              "span": {
+                "start": 75,
+                "end": 80
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological reps",
+          "evidence": {
+            "quote": "2 biological reps each from pooled explants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 82,
+                "end": 125
+              }
+            ],
+            "span": {
+              "start": 82,
+              "end": 125
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological reps",
+        "name_evidence": {
+          "quote": "2 biological reps each from pooled explants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 82,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 82,
+            "end": 125
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "scRNA-seq",
+        "name_evidence": {
+          "quote": "scRNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 9
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 9
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 biological reps each from pooled explants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 82,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 82,
+            "end": 125
+          }
+        },
+        "what": {
+          "name": "biological reps",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "biological reps",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 84,
+                "end": 99
+              }
+            ],
+            "span": {
+              "start": 84,
+              "end": 99
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

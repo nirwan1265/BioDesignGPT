@@ -1,0 +1,461 @@
+{
+  "id": "pq_0698",
+  "split": "dev",
+  "source": {
+    "id": "pq_0698",
+    "text": "For small RNA-seq of systemic GFP silencing in transgenic Nicotiana benthamiana lines, sampling the treated leaf, a systemic leaf and untreated plants, how many plants per line?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 989,
+  "teacher_output_tokens": 171,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    5158,
+    1657,
+    10779,
+    817,
+    1555,
+    30,
+    2198,
+    68,
+    3252,
+    5158,
+    1657,
+    10779,
+    817,
+    1555,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    57816,
+    354,
+    12417,
+    29180,
+    5604,
+    12417,
+    2198,
+    68,
+    3252,
+    57816,
+    354,
+    12417,
+    29180,
+    5604,
+    12417,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    83,
+    34220,
+    2198,
+    68,
+    3252,
+    83,
+    2850,
+    15933,
+    11,
+    264,
+    45317,
+    15933,
+    323,
+    82820,
+    10779,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    83,
+    2850,
+    15933,
+    2198,
+    68,
+    3252,
+    83,
+    2850,
+    15933,
+    36509,
+    606,
+    3252,
+    8948,
+    292,
+    15933,
+    2198,
+    68,
+    3252,
+    8948,
+    292,
+    15933,
+    36509,
+    606,
+    3252,
+    3850,
+    2850,
+    10779,
+    2198,
+    68,
+    3252,
+    3850,
+    2850,
+    10779,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    7969,
+    2198,
+    68,
+    3252,
+    7969,
+    2198,
+    5778,
+    3252,
+    80615,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    1372,
+    315,
+    10779,
+    817,
+    1555,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 170,
+  "human_review": "pending",
+  "minified_tokens": 170,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/assigned_to/e",
+        "quote": "plants",
+        "candidates": [
+          {
+            "start": 144,
+            "end": 150
+          },
+          {
+            "start": 161,
+            "end": 167
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "plants",
+        "candidates": [
+          {
+            "start": 144,
+            "end": 150
+          },
+          {
+            "start": 161,
+            "end": 167
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0698",
+      "text": "For small RNA-seq of systemic GFP silencing in transgenic Nicotiana benthamiana lines, sampling the treated leaf, a systemic leaf and untreated plants, how many plants per line?"
+    },
+    "request": {
+      "name": "how many plants per line?",
+      "e": "how many plants per line?",
+      "evidence": {
+        "quote": "how many plants per line?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 152,
+            "end": 177
+          }
+        ],
+        "span": {
+          "start": 152,
+          "end": 177
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Nicotiana benthamiana",
+        "name_evidence": {
+          "quote": "Nicotiana benthamiana",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 58,
+              "end": 79
+            }
+          ],
+          "span": {
+            "start": 58,
+            "end": 79
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "treated leaf, a systemic leaf and untreated plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 100,
+              "end": 150
+            }
+          ],
+          "span": {
+            "start": 100,
+            "end": 150
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "treated leaf",
+            "evidence": {
+              "quote": "treated leaf",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 100,
+                  "end": 112
+                }
+              ],
+              "span": {
+                "start": 100,
+                "end": 112
+              }
+            }
+          },
+          {
+            "name": "systemic leaf",
+            "evidence": {
+              "quote": "systemic leaf",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 116,
+                  "end": 129
+                }
+              ],
+              "span": {
+                "start": 116,
+                "end": 129
+              }
+            }
+          },
+          {
+            "name": "untreated plants",
+            "evidence": {
+              "quote": "untreated plants",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 134,
+                  "end": 150
+                }
+              ],
+              "span": {
+                "start": 134,
+                "end": 150
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 144,
+                "end": 150
+              },
+              {
+                "start": 161,
+                "end": 167
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 144,
+              "end": 150
+            },
+            {
+              "start": 161,
+              "end": 167
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "lines",
+        "name_evidence": {
+          "quote": "lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 80,
+              "end": 85
+            }
+          ],
+          "span": {
+            "start": 80,
+            "end": 85
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [],
+    "missing": [
+      {
+        "question": "What is the number of plants per line?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "id": "pq_1258",
+  "split": "dev",
+  "source": {
+    "id": "pq_1258",
+    "text": "Wheat Cadenza TILLING lines with met1-1 mutations in different homoeologs, segregating F3 plants with 0 to 3 mutant copies, greenhouse, randomised; fourth-leaf RNA-seq on 3 biological replicates per genotype and WGBS on a subset."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1472,
+  "teacher_output_tokens": 254,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    54,
+    19963,
+    356,
+    21140,
+    4360,
+    350,
+    9228,
+    1718,
+    5128,
+    2198,
+    68,
+    3252,
+    54,
+    19963,
+    356,
+    21140,
+    4360,
+    350,
+    9228,
+    1718,
+    5128,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4059,
+    16,
+    12,
+    16,
+    33584,
+    2198,
+    68,
+    3252,
+    4059,
+    16,
+    12,
+    16,
+    33584,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    7260,
+    788,
+    16,
+    1335,
+    6045,
+    6345,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    15,
+    311,
+    220,
+    18,
+    60518,
+    10993,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    325,
+    7998,
+    1095,
+    434,
+    18,
+    10779,
+    9207,
+    36828,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    4370,
+    4156,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    325,
+    7998,
+    1095,
+    434,
+    18,
+    10779,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    325,
+    7998,
+    1095,
+    434,
+    18,
+    10779,
+    2198,
+    68,
+    3252,
+    325,
+    7998,
+    1095,
+    434,
+    18,
+    10779,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    817,
+    79185,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    325,
+    7998,
+    1095,
+    434,
+    18,
+    10779,
+    2198,
+    68,
+    3252,
+    325,
+    7998,
+    1095,
+    434,
+    18,
+    10779,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    34024,
+    339,
+    12,
+    24153,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    34024,
+    339,
+    12,
+    24153,
+    40114,
+    7806,
+    80,
+    36509,
+    606,
+    3252,
+    54,
+    5381,
+    50,
+    2198,
+    68,
+    3252,
+    54,
+    5381,
+    50,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    817,
+    79185,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    4370,
+    4156,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 253,
+  "human_review": "pending",
+  "minified_tokens": 253,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "range_not_supported",
+        "path": "/factors/0/n_levels",
+        "amount_min": 1,
+        "amount_max": 3,
+        "quote": "0 to 3 mutant copies"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1258",
+      "text": "Wheat Cadenza TILLING lines with met1-1 mutations in different homoeologs, segregating F3 plants with 0 to 3 mutant copies, greenhouse, randomised; fourth-leaf RNA-seq on 3 biological replicates per genotype and WGBS on a subset."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Wheat Cadenza TILLING lines",
+        "name_evidence": {
+          "quote": "Wheat Cadenza TILLING lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 27
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 27
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "met1-1 mutations",
+        "name_evidence": {
+          "quote": "met1-1 mutations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 49
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount_min": 1,
+          "amount_max": 3,
+          "evidence": {
+            "quote": "0 to 3 mutant copies",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 102,
+                "end": 122
+              }
+            ],
+            "span": {
+              "start": 102,
+              "end": 122
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "segregating F3 plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 199,
+              "end": 207
+            }
+          ],
+          "span": {
+            "start": 199,
+            "end": 207
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "segregating F3 plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "segregating F3 plants",
+        "name_evidence": {
+          "quote": "segregating F3 plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 75,
+              "end": 96
+            }
+          ],
+          "span": {
+            "start": 75,
+            "end": 96
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates per genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 171,
+              "end": 207
+            }
+          ],
+          "span": {
+            "start": 171,
+            "end": 207
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "segregating F3 plants",
+          "evidence": {
+            "quote": "segregating F3 plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 75,
+                "end": 96
+              }
+            ],
+            "span": {
+              "start": 75,
+              "end": 96
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "fourth-leaf RNA-seq",
+        "name_evidence": {
+          "quote": "fourth-leaf RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 148,
+              "end": 167
+            }
+          ],
+          "span": {
+            "start": 148,
+            "end": 167
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "WGBS",
+        "name_evidence": {
+          "quote": "WGBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 212,
+              "end": 216
+            }
+          ],
+          "span": {
+            "start": 212,
+            "end": 216
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates per genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 171,
+              "end": 207
+            }
+          ],
+          "span": {
+            "start": 171,
+            "end": 207
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 173,
+                "end": 194
+              }
+            ],
+            "span": {
+              "start": 173,
+              "end": 194
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "genotype",
+          "id": "factor_2",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 199,
+                "end": 207
+              }
+            ],
+            "span": {
+              "start": 199,
+              "end": 207
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

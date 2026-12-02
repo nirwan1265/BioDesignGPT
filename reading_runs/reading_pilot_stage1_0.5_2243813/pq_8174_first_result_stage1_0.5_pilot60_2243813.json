@@ -1,0 +1,678 @@
+{
+  "id": "pq_8174",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8174",
+    "text": "Shoot apex RNA-seq of Arabidopsis wild type and an H3K36 methylation mutant on rockwool in a growth chamber, moved from 16 to 25 C vs kept at 16 C, about 10 plants per sample, 4 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1012,
+  "teacher_output_tokens": 260,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    2198,
+    68,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    323,
+    458,
+    472,
+    18,
+    42,
+    18,
+    21,
+    21068,
+    78833,
+    60518,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    36509,
+    606,
+    3252,
+    39,
+    18,
+    42,
+    18,
+    21,
+    21068,
+    78833,
+    60518,
+    2198,
+    68,
+    3252,
+    39,
+    18,
+    42,
+    18,
+    21,
+    21068,
+    78833,
+    60518,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    34558,
+    2198,
+    68,
+    3252,
+    94818,
+    504,
+    220,
+    16,
+    21,
+    311,
+    220,
+    17,
+    20,
+    356,
+    6165,
+    8604,
+    518,
+    220,
+    16,
+    21,
+    356,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    16,
+    21,
+    356,
+    2198,
+    68,
+    3252,
+    16,
+    21,
+    356,
+    36509,
+    606,
+    3252,
+    17,
+    20,
+    356,
+    2198,
+    68,
+    3252,
+    17,
+    20,
+    356,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    13611,
+    9207,
+    36828,
+    606,
+    3252,
+    13611,
+    2198,
+    68,
+    3252,
+    13611,
+    2198,
+    5778,
+    3252,
+    80615,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    67292,
+    71527,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    85195,
+    71527,
+    40114,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    15,
+    1335,
+    68,
+    3252,
+    9096,
+    220,
+    16,
+    15,
+    10779,
+    817,
+    6077,
+    2198,
+    12555,
+    3252,
+    63705,
+    2198,
+    712,
+    3252,
+    13611,
+    36509,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 259,
+  "human_review": "pending",
+  "minified_tokens": 259,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "sample",
+          "genotype"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8174",
+      "text": "Shoot apex RNA-seq of Arabidopsis wild type and an H3K36 methylation mutant on rockwool in a growth chamber, moved from 16 to 25 C vs kept at 16 C, about 10 plants per sample, 4 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Arabidopsis",
+        "name_evidence": {
+          "quote": "Arabidopsis",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 33
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 33
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "wild type and an H3K36 methylation mutant",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 34,
+              "end": 75
+            }
+          ],
+          "span": {
+            "start": 34,
+            "end": 75
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 34,
+                  "end": 43
+                }
+              ],
+              "span": {
+                "start": 34,
+                "end": 43
+              }
+            }
+          },
+          {
+            "name": "H3K36 methylation mutant",
+            "evidence": {
+              "quote": "H3K36 methylation mutant",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 51,
+                  "end": 75
+                }
+              ],
+              "span": {
+                "start": 51,
+                "end": 75
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "temperature",
+        "name_evidence": {
+          "quote": "moved from 16 to 25 C vs kept at 16 C",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 109,
+              "end": 146
+            }
+          ],
+          "span": {
+            "start": 109,
+            "end": 146
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "16 C",
+            "evidence": {
+              "quote": "16 C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 142,
+                  "end": 146
+                }
+              ],
+              "span": {
+                "start": 142,
+                "end": 146
+              }
+            }
+          },
+          {
+            "name": "25 C",
+            "evidence": {
+              "quote": "25 C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 126,
+                  "end": 130
+                }
+              ],
+              "span": {
+                "start": 126,
+                "end": 130
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 157,
+              "end": 163
+            }
+          ],
+          "span": {
+            "start": 157,
+            "end": 163
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "sample",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "unit_2",
+        "name": "sample",
+        "name_evidence": {
+          "quote": "sample",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 168,
+              "end": 174
+            }
+          ],
+          "span": {
+            "start": 168,
+            "end": 174
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "shoot apex RNA-seq",
+        "name_evidence": {
+          "quote": "Shoot apex RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 18
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 10,
+        "evidence": {
+          "quote": "about 10 plants per sample",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 148,
+              "end": 174
+            }
+          ],
+          "span": {
+            "start": 148,
+            "end": 174
+          }
+        },
+        "what": {
+          "name": "plants",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 157,
+                "end": 163
+              }
+            ],
+            "span": {
+              "start": 157,
+              "end": 163
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "sample",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "sample",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 168,
+                "end": 174
+              }
+            ],
+            "span": {
+              "start": 168,
+              "end": 174
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 4,
+        "evidence": {
+          "quote": "4 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 176,
+              "end": 199
+            }
+          ],
+          "span": {
+            "start": 176,
+            "end": 199
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 178,
+                "end": 199
+              }
+            ],
+            "span": {
+              "start": 178,
+              "end": 199
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

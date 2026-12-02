@@ -1,0 +1,606 @@
+{
+  "id": "pq_0447",
+  "split": "dev",
+  "source": {
+    "id": "pq_0447",
+    "text": "money maker tomato inoculated with TYLCSV vs mock, collect leaves once yellowing shows up, small rna + degradome, 3 bio reps. should mock leaves be collected the same day?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 992,
+  "teacher_output_tokens": 231,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    5445,
+    7860,
+    10901,
+    387,
+    14548,
+    279,
+    1852,
+    1899,
+    30,
+    2198,
+    68,
+    3252,
+    5445,
+    7860,
+    10901,
+    387,
+    14548,
+    279,
+    1852,
+    1899,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    28259,
+    24232,
+    41020,
+    2198,
+    68,
+    3252,
+    28259,
+    24232,
+    41020,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    258,
+    509,
+    2914,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    48862,
+    43,
+    44209,
+    6165,
+    7860,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    22098,
+    43,
+    44209,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    48862,
+    43,
+    44209,
+    36509,
+    606,
+    3252,
+    16712,
+    2198,
+    68,
+    3252,
+    16712,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    48862,
+    43,
+    44209,
+    6165,
+    7860,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    48862,
+    43,
+    44209,
+    6165,
+    7860,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    273,
+    4693,
+    2198,
+    68,
+    3252,
+    273,
+    4693,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    17384,
+    10901,
+    3055,
+    13753,
+    287,
+    4933,
+    705,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    9004,
+    435,
+    3376,
+    2198,
+    68,
+    3252,
+    9004,
+    435,
+    3376,
+    488,
+    409,
+    6759,
+    635,
+    36509,
+    606,
+    3252,
+    450,
+    6759,
+    635,
+    2198,
+    68,
+    3252,
+    9004,
+    435,
+    3376,
+    488,
+    409,
+    6759,
+    635,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    16905,
+    40411,
+    2198,
+    12555,
+    3252,
+    37323,
+    40411,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 230,
+  "human_review": "pending",
+  "minified_tokens": 230,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/1/e",
+        "quote": "mock",
+        "candidates": [
+          {
+            "start": 45,
+            "end": 49
+          },
+          {
+            "start": 133,
+            "end": 137
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/1/e",
+        "quote": "leaves",
+        "candidates": [
+          {
+            "start": 59,
+            "end": 65
+          },
+          {
+            "start": 138,
+            "end": 144
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "bio reps",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "leaves",
+          "inoculation"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0447",
+      "text": "money maker tomato inoculated with TYLCSV vs mock, collect leaves once yellowing shows up, small rna + degradome, 3 bio reps. should mock leaves be collected the same day?"
+    },
+    "request": {
+      "name": "should mock leaves be collected the same day?",
+      "e": "should mock leaves be collected the same day?",
+      "evidence": {
+        "quote": "should mock leaves be collected the same day?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 126,
+            "end": 171
+          }
+        ],
+        "span": {
+          "start": 126,
+          "end": 171
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "money maker tomato",
+        "name_evidence": {
+          "quote": "money maker tomato",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 18
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "inoculation",
+        "name_evidence": {
+          "quote": "inoculated with TYLCSV vs mock",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 19,
+              "end": 49
+            }
+          ],
+          "span": {
+            "start": 19,
+            "end": 49
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "TYLCSV",
+            "evidence": {
+              "quote": "inoculated with TYLCSV",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 19,
+                  "end": 41
+                }
+              ],
+              "span": {
+                "start": 19,
+                "end": 41
+              }
+            }
+          },
+          {
+            "name": "mock",
+            "evidence": {
+              "quote": "mock",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 45,
+                  "end": 49
+                },
+                {
+                  "start": 133,
+                  "end": 137
+                }
+              ],
+              "span": null
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": {
+            "quote": "inoculated with TYLCSV vs mock",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 19,
+                "end": 49
+              }
+            ],
+            "span": {
+              "start": 19,
+              "end": 49
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "inoculated with TYLCSV vs mock",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 19,
+              "end": 49
+            }
+          ],
+          "span": {
+            "start": 19,
+            "end": 49
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "leaves",
+        "name_evidence": {
+          "quote": "leaves",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 65
+            },
+            {
+              "start": 138,
+              "end": 144
+            }
+          ],
+          "span": null
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "plants",
+          "evidence": {
+            "quote": "collect leaves once yellowing shows up",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 51,
+                "end": 89
+              }
+            ],
+            "span": {
+              "start": 51,
+              "end": 89
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "small rna",
+        "name_evidence": {
+          "quote": "small rna + degradome",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 91,
+              "end": 112
+            }
+          ],
+          "span": {
+            "start": 91,
+            "end": 112
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "degradome",
+        "name_evidence": {
+          "quote": "small rna + degradome",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 91,
+              "end": 112
+            }
+          ],
+          "span": {
+            "start": 91,
+            "end": 112
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 bio reps",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 114,
+              "end": 124
+            }
+          ],
+          "span": {
+            "start": 114,
+            "end": 124
+          }
+        },
+        "what": {
+          "name": "bio reps",
+          "id": null,
+          "evidence": {
+            "quote": "bio reps",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 116,
+                "end": 124
+              }
+            ],
+            "span": {
+              "start": 116,
+              "end": 124
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

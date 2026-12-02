@@ -1,0 +1,591 @@
+{
+  "id": "pq_1414",
+  "split": "dev",
+  "source": {
+    "id": "pq_1414",
+    "text": "Comparing four rhizosphere sampling approaches for barley (rinse dip, shake dip, shake vortex, shake cut) in pots of field soil in a glasshouse, randomised, 6 replicate pots per approach plus unplanted bulk-soil pots; 16S and root exudates at stem elongation."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1015,
+  "teacher_output_tokens": 196,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    2257,
+    3179,
+    2198,
+    68,
+    3252,
+    2257,
+    3179,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    40096,
+    449,
+    65122,
+    24892,
+    19827,
+    2198,
+    68,
+    3252,
+    40096,
+    449,
+    65122,
+    24892,
+    19827,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    34024,
+    21669,
+    449,
+    65122,
+    24892,
+    19827,
+    58640,
+    42564,
+    27675,
+    788,
+    1866,
+    1335,
+    42564,
+    62,
+    14737,
+    2204,
+    3252,
+    25288,
+    325,
+    23604,
+    11,
+    26025,
+    23604,
+    11,
+    26025,
+    86527,
+    11,
+    26025,
+    3931,
+    2198,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    79,
+    2412,
+    2198,
+    68,
+    3252,
+    79,
+    2412,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    79,
+    2412,
+    2198,
+    68,
+    3252,
+    79,
+    2412,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    359,
+    500,
+    7566,
+    19583,
+    33019,
+    321,
+    50031,
+    2198,
+    68,
+    3252,
+    359,
+    500,
+    7566,
+    19583,
+    33019,
+    321,
+    50031,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    16,
+    21,
+    50,
+    2198,
+    68,
+    3252,
+    16,
+    21,
+    50,
+    36509,
+    606,
+    3252,
+    2888,
+    505,
+    661,
+    973,
+    2198,
+    68,
+    3252,
+    2888,
+    505,
+    661,
+    973,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    21,
+    1335,
+    68,
+    3252,
+    21,
+    45013,
+    50031,
+    817,
+    5486,
+    2198,
+    12555,
+    3252,
+    79,
+    2412,
+    2198,
+    712,
+    3252,
+    15707,
+    610,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 3
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 194,
+  "human_review": "pending",
+  "minified_tokens": 194,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/assigned_to/e",
+        "quote": "pots",
+        "candidates": [
+          {
+            "start": 109,
+            "end": 113
+          },
+          {
+            "start": 169,
+            "end": 173
+          },
+          {
+            "start": 212,
+            "end": 216
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "pots",
+        "candidates": [
+          {
+            "start": 109,
+            "end": 113
+          },
+          {
+            "start": 169,
+            "end": 173
+          },
+          {
+            "start": 212,
+            "end": 216
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "pots",
+        "candidates": [
+          {
+            "start": 109,
+            "end": 113
+          },
+          {
+            "start": 169,
+            "end": 173
+          },
+          {
+            "start": 212,
+            "end": 216
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "approach",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "rhizosphere sampling approaches",
+          "pots",
+          "unplanted bulk-soil pots"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 3
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1414",
+      "text": "Comparing four rhizosphere sampling approaches for barley (rinse dip, shake dip, shake vortex, shake cut) in pots of field soil in a glasshouse, randomised, 6 replicate pots per approach plus unplanted bulk-soil pots; 16S and root exudates at stem elongation."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "barley",
+        "name_evidence": {
+          "quote": "barley",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 51,
+              "end": 57
+            }
+          ],
+          "span": {
+            "start": 51,
+            "end": 57
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "rhizosphere sampling approaches",
+        "name_evidence": {
+          "quote": "rhizosphere sampling approaches",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 15,
+              "end": 46
+            }
+          ],
+          "span": {
+            "start": 15,
+            "end": 46
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 4,
+          "evidence": {
+            "quote": "four rhizosphere sampling approaches",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 10,
+                "end": 46
+              }
+            ],
+            "span": {
+              "start": 10,
+              "end": 46
+            }
+          }
+        },
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "rinse dip, shake dip, shake vortex, shake cut",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 104
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 104
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "pots",
+          "evidence": {
+            "quote": "pots",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 109,
+                "end": 113
+              },
+              {
+                "start": 169,
+                "end": 173
+              },
+              {
+                "start": 212,
+                "end": 216
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "pots",
+        "name_evidence": {
+          "quote": "pots",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 109,
+              "end": 113
+            },
+            {
+              "start": 169,
+              "end": 173
+            },
+            {
+              "start": 212,
+              "end": 216
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "unplanted bulk-soil pots",
+        "name_evidence": {
+          "quote": "unplanted bulk-soil pots",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 192,
+              "end": 216
+            }
+          ],
+          "span": {
+            "start": 192,
+            "end": 216
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "16S",
+        "name_evidence": {
+          "quote": "16S",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 218,
+              "end": 221
+            }
+          ],
+          "span": {
+            "start": 218,
+            "end": 221
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "root exudates",
+        "name_evidence": {
+          "quote": "root exudates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 226,
+              "end": 239
+            }
+          ],
+          "span": {
+            "start": 226,
+            "end": 239
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 6,
+        "evidence": {
+          "quote": "6 replicate pots per approach",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 157,
+              "end": 186
+            }
+          ],
+          "span": {
+            "start": 157,
+            "end": 186
+          }
+        },
+        "what": {
+          "name": "pots",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "pots",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 109,
+                "end": 113
+              },
+              {
+                "start": 169,
+                "end": 173
+              },
+              {
+                "start": 212,
+                "end": 216
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "approach",
+          "id": null,
+          "evidence": {
+            "quote": "approach",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 178,
+                "end": 186
+              }
+            ],
+            "span": {
+              "start": 178,
+              "end": 186
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

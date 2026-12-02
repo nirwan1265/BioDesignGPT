@@ -1,0 +1,723 @@
+{
+  "id": "pq_8109",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8109",
+    "text": "Uterine RNA-seq of synchronized heifers inseminated with semen from high-fertility bulls, low-fertility bulls, or not inseminated, 5 bulls per fertility class, 2 heifers per bull. Is the bull my unit?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1409,
+  "teacher_output_tokens": 218,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    3872,
+    279,
+    16811,
+    847,
+    4982,
+    30,
+    2198,
+    68,
+    3252,
+    3872,
+    279,
+    16811,
+    847,
+    4982,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    383,
+    98813,
+    2198,
+    68,
+    3252,
+    383,
+    98813,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    258,
+    325,
+    32096,
+    2198,
+    68,
+    3252,
+    258,
+    325,
+    51199,
+    448,
+    74657,
+    504,
+    1550,
+    2220,
+    61487,
+    79681,
+    11,
+    3347,
+    2220,
+    61487,
+    79681,
+    11,
+    476,
+    537,
+    53582,
+    51199,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    11892,
+    2220,
+    61487,
+    79681,
+    2198,
+    68,
+    3252,
+    11892,
+    2220,
+    61487,
+    79681,
+    36509,
+    606,
+    3252,
+    10303,
+    2220,
+    61487,
+    79681,
+    2198,
+    68,
+    3252,
+    10303,
+    2220,
+    61487,
+    79681,
+    36509,
+    606,
+    3252,
+    1921,
+    53582,
+    51199,
+    2198,
+    68,
+    3252,
+    1921,
+    53582,
+    51199,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    383,
+    98813,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    42004,
+    82,
+    2198,
+    68,
+    3252,
+    42004,
+    82,
+    2198,
+    5778,
+    3252,
+    80615,
+    36509,
+    606,
+    3252,
+    383,
+    98813,
+    2198,
+    68,
+    3252,
+    383,
+    98813,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    42004,
+    82,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    20,
+    1335,
+    68,
+    3252,
+    20,
+    79681,
+    817,
+    47011,
+    536,
+    2198,
+    12555,
+    3252,
+    42004,
+    82,
+    2198,
+    712,
+    3252,
+    69,
+    61487,
+    536,
+    36509,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    566,
+    98813,
+    817,
+    16811,
+    2198,
+    12555,
+    3252,
+    383,
+    98813,
+    2198,
+    712,
+    3252,
+    42004,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2,
+    "evidence_ambiguous": 6
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 217,
+  "human_review": "pending",
+  "minified_tokens": 217,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/organisms/0/e",
+        "quote": "heifers",
+        "candidates": [
+          {
+            "start": 32,
+            "end": 39
+          },
+          {
+            "start": 162,
+            "end": 169
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "bulls",
+        "candidates": [
+          {
+            "start": 83,
+            "end": 88
+          },
+          {
+            "start": 104,
+            "end": 109
+          },
+          {
+            "start": 133,
+            "end": 138
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/1/e",
+        "quote": "heifers",
+        "candidates": [
+          {
+            "start": 32,
+            "end": 39
+          },
+          {
+            "start": 162,
+            "end": 169
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "bulls",
+        "candidates": [
+          {
+            "start": 83,
+            "end": 88
+          },
+          {
+            "start": 104,
+            "end": 109
+          },
+          {
+            "start": 133,
+            "end": 138
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "fertility class",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "heifers",
+          "bulls",
+          "insemination"
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/1/what",
+        "quote": "heifers",
+        "candidates": [
+          {
+            "start": 32,
+            "end": 39
+          },
+          {
+            "start": 162,
+            "end": 169
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/1/per",
+        "quote": "bull",
+        "candidates": [
+          {
+            "start": 174,
+            "end": 178
+          },
+          {
+            "start": 187,
+            "end": 191
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "bull",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "bulls",
+          "insemination",
+          "heifers"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 6
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8109",
+      "text": "Uterine RNA-seq of synchronized heifers inseminated with semen from high-fertility bulls, low-fertility bulls, or not inseminated, 5 bulls per fertility class, 2 heifers per bull. Is the bull my unit?"
+    },
+    "request": {
+      "name": "Is the bull my unit?",
+      "e": "Is the bull my unit?",
+      "evidence": {
+        "quote": "Is the bull my unit?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 180,
+            "end": 200
+          }
+        ],
+        "span": {
+          "start": 180,
+          "end": 200
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "heifers",
+        "name_evidence": {
+          "quote": "heifers",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 39
+            },
+            {
+              "start": 162,
+              "end": 169
+            }
+          ],
+          "span": null
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "insemination",
+        "name_evidence": {
+          "quote": "inseminated with semen from high-fertility bulls, low-fertility bulls, or not inseminated",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 129
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 129
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "high-fertility bulls",
+            "evidence": {
+              "quote": "high-fertility bulls",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 68,
+                  "end": 88
+                }
+              ],
+              "span": {
+                "start": 68,
+                "end": 88
+              }
+            }
+          },
+          {
+            "name": "low-fertility bulls",
+            "evidence": {
+              "quote": "low-fertility bulls",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 90,
+                  "end": 109
+                }
+              ],
+              "span": {
+                "start": 90,
+                "end": 109
+              }
+            }
+          },
+          {
+            "name": "not inseminated",
+            "evidence": {
+              "quote": "not inseminated",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 114,
+                  "end": 129
+                }
+              ],
+              "span": {
+                "start": 114,
+                "end": 129
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "heifers",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "bulls",
+        "name_evidence": {
+          "quote": "bulls",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 83,
+              "end": 88
+            },
+            {
+              "start": 104,
+              "end": 109
+            },
+            {
+              "start": 133,
+              "end": 138
+            }
+          ],
+          "span": null
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "heifers",
+        "name_evidence": {
+          "quote": "heifers",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 39
+            },
+            {
+              "start": 162,
+              "end": 169
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "bulls",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 5,
+        "evidence": {
+          "quote": "5 bulls per fertility class",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 131,
+              "end": 158
+            }
+          ],
+          "span": {
+            "start": 131,
+            "end": 158
+          }
+        },
+        "what": {
+          "name": "bulls",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "bulls",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 83,
+                "end": 88
+              },
+              {
+                "start": 104,
+                "end": 109
+              },
+              {
+                "start": 133,
+                "end": 138
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "fertility class",
+          "id": null,
+          "evidence": {
+            "quote": "fertility class",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 143,
+                "end": 158
+              }
+            ],
+            "span": {
+              "start": 143,
+              "end": 158
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 heifers per bull",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 160,
+              "end": 178
+            }
+          ],
+          "span": {
+            "start": 160,
+            "end": 178
+          }
+        },
+        "what": {
+          "name": "heifers",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "heifers",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 32,
+                "end": 39
+              },
+              {
+                "start": 162,
+                "end": 169
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "bull",
+          "id": null,
+          "evidence": {
+            "quote": "bull",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 174,
+                "end": 178
+              },
+              {
+                "start": 187,
+                "end": 191
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

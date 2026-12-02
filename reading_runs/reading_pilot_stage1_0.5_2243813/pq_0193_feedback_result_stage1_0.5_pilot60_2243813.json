@@ -1,0 +1,722 @@
+{
+  "id": "pq_0193",
+  "split": "dev",
+  "source": {
+    "id": "pq_0193",
+    "text": "For ChIP-seq of 10 histone marks in barley Morex seedlings, I split 18 seedlings into three replicates but then pooled the chromatin and did the IPs in triplicate. Is that real biological replication?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1500,
+  "teacher_output_tokens": 243,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    3872,
+    429,
+    1931,
+    23275,
+    47791,
+    30,
+    2198,
+    68,
+    3252,
+    3872,
+    429,
+    1931,
+    23275,
+    47791,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    2257,
+    3179,
+    4398,
+    87,
+    10320,
+    18812,
+    2198,
+    68,
+    3252,
+    2257,
+    3179,
+    4398,
+    87,
+    10320,
+    18812,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    21158,
+    603,
+    15423,
+    2198,
+    68,
+    3252,
+    21158,
+    603,
+    15423,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    16,
+    15,
+    1335,
+    68,
+    3252,
+    16,
+    15,
+    12744,
+    603,
+    15423,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    22602,
+    18812,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    22602,
+    18812,
+    2198,
+    68,
+    3252,
+    22602,
+    18812,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    40384,
+    14768,
+    33139,
+    2198,
+    68,
+    3252,
+    79,
+    45073,
+    279,
+    21372,
+    14768,
+    2198,
+    5778,
+    3252,
+    77960,
+    36509,
+    606,
+    3252,
+    3298,
+    82,
+    2198,
+    68,
+    3252,
+    3298,
+    82,
+    304,
+    8411,
+    48795,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    40384,
+    14768,
+    33139,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    23,
+    1335,
+    68,
+    3252,
+    16,
+    23,
+    10320,
+    18812,
+    2198,
+    12555,
+    3252,
+    22602,
+    18812,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    27856,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    712,
+    3252,
+    22602,
+    18812,
+    36509,
+    6045,
+    7260,
+    788,
+    18,
+    1335,
+    6045,
+    6345,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    32981,
+    48795,
+    2198,
+    12555,
+    3252,
+    3298,
+    82,
+    2198,
+    712,
+    3252,
+    40384,
+    14768,
+    33139,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    5025,
+    1948,
+    21372,
+    14768,
+    33139,
+    323,
+    23275,
+    28541,
+    973,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 3
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 242,
+  "human_review": "pending",
+  "minified_tokens": 242,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "range_order",
+        "path": "/counts/2",
+        "amount_min": 3,
+        "amount_max": 3
+      },
+      {
+        "code": "range_not_supported",
+        "path": "/counts/2",
+        "amount_min": 3,
+        "amount_max": 3,
+        "quote": "triplicate"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/2/per",
+        "quote": "chromatin pools"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "seedlings",
+        "candidates": [
+          {
+            "start": 49,
+            "end": 58
+          },
+          {
+            "start": 71,
+            "end": 80
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "seedlings",
+        "candidates": [
+          {
+            "start": 49,
+            "end": 58
+          },
+          {
+            "start": 71,
+            "end": 80
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/1/per",
+        "quote": "seedlings",
+        "candidates": [
+          {
+            "start": 49,
+            "end": 58
+          },
+          {
+            "start": 71,
+            "end": 80
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/what",
+        "target": "replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "seedlings",
+          "chromatin pools",
+          "histone marks"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 3
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0193",
+      "text": "For ChIP-seq of 10 histone marks in barley Morex seedlings, I split 18 seedlings into three replicates but then pooled the chromatin and did the IPs in triplicate. Is that real biological replication?"
+    },
+    "request": {
+      "name": "Is that real biological replication?",
+      "e": "Is that real biological replication?",
+      "evidence": {
+        "quote": "Is that real biological replication?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 164,
+            "end": 200
+          }
+        ],
+        "span": {
+          "start": 164,
+          "end": 200
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "barley Morex seedlings",
+        "name_evidence": {
+          "quote": "barley Morex seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 36,
+              "end": 58
+            }
+          ],
+          "span": {
+            "start": 36,
+            "end": 58
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "histone marks",
+        "name_evidence": {
+          "quote": "histone marks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 19,
+              "end": 32
+            }
+          ],
+          "span": {
+            "start": 19,
+            "end": 32
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 10,
+          "evidence": {
+            "quote": "10 histone marks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 16,
+                "end": 32
+              }
+            ],
+            "span": {
+              "start": 16,
+              "end": 32
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "seedlings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "seedlings",
+        "name_evidence": {
+          "quote": "seedlings",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 49,
+              "end": 58
+            },
+            {
+              "start": 71,
+              "end": 80
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "chromatin pools",
+        "name_evidence": {
+          "quote": "pooled the chromatin",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 112,
+              "end": 132
+            }
+          ],
+          "span": {
+            "start": 112,
+            "end": 132
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_3",
+        "name": "IPs",
+        "name_evidence": {
+          "quote": "IPs in triplicate",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 145,
+              "end": 162
+            }
+          ],
+          "span": {
+            "start": 145,
+            "end": 162
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "chromatin pools",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 18,
+        "evidence": {
+          "quote": "18 seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 68,
+              "end": 80
+            }
+          ],
+          "span": {
+            "start": 68,
+            "end": 80
+          }
+        },
+        "what": {
+          "name": "seedlings",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "seedlings",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 49,
+                "end": 58
+              },
+              {
+                "start": 71,
+                "end": 80
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "three replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 86,
+              "end": 102
+            }
+          ],
+          "span": {
+            "start": 86,
+            "end": 102
+          }
+        },
+        "what": {
+          "name": "replicates",
+          "id": null,
+          "evidence": {
+            "quote": "replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 92,
+                "end": 102
+              }
+            ],
+            "span": {
+              "start": 92,
+              "end": 102
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "seedlings",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "seedlings",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 49,
+                "end": 58
+              },
+              {
+                "start": 71,
+                "end": 80
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_3",
+        "amount_min": 3,
+        "amount_max": 3,
+        "evidence": {
+          "quote": "triplicate",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 152,
+              "end": 162
+            }
+          ],
+          "span": {
+            "start": 152,
+            "end": 162
+          }
+        },
+        "what": {
+          "name": "IPs",
+          "id": "unit_3",
+          "evidence": {
+            "quote": "IPs",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 145,
+                "end": 148
+              }
+            ],
+            "span": {
+              "start": 145,
+              "end": 148
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "chromatin pools",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "chromatin pools",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the relationship between chromatin pools and biological replicates?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "id": "pq_1182",
+  "split": "dev",
+  "source": {
+    "id": "pq_1182",
+    "text": "How many replicates for 3' Tag-seq of Drosophila heads from pan-neuronal RNAi knockdown of spliceosome factors vs control, collected at several circadian times?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1350,
+  "teacher_output_tokens": 204,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    30720,
+    72,
+    14127,
+    2923,
+    315,
+    88290,
+    31454,
+    9363,
+    2198,
+    68,
+    3252,
+    30720,
+    72,
+    14127,
+    2923,
+    315,
+    88290,
+    31454,
+    9363,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    36509,
+    606,
+    3252,
+    2865,
+    2198,
+    68,
+    3252,
+    2865,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    36509,
+    606,
+    3252,
+    43298,
+    10066,
+    3039,
+    2198,
+    68,
+    3252,
+    43298,
+    10066,
+    3039,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    7260,
+    788,
+    17,
+    1335,
+    6045,
+    6345,
+    788,
+    16,
+    15,
+    1335,
+    68,
+    3252,
+    325,
+    17539,
+    4225,
+    10066,
+    3039,
+    58640,
+    42564,
+    27675,
+    788,
+    3849,
+    92,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    35810,
+    2198,
+    68,
+    3252,
+    35810,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    18,
+    6,
+    12353,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    18,
+    6,
+    12353,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    525,
+    279,
+    3151,
+    4225,
+    10066,
+    3039,
+    7521,
+    36828,
+    7841,
+    3252,
+    4340,
+    1657,
+    4225,
+    10066,
+    3039,
+    525,
+    1483,
+    7521,
+    36828,
+    7841,
+    3252,
+    4340,
+    1657,
+    28541,
+    973,
+    525,
+    1483,
+    369,
+    1817,
+    2971,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 203,
+  "human_review": "pending",
+  "minified_tokens": 203,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "range_not_supported",
+        "path": "/factors/2/n_levels",
+        "amount_min": 2,
+        "amount_max": 10,
+        "quote": "several circadian times"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/1/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/2/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1182",
+      "text": "How many replicates for 3' Tag-seq of Drosophila heads from pan-neuronal RNAi knockdown of spliceosome factors vs control, collected at several circadian times?"
+    },
+    "request": {
+      "name": "How many replicates",
+      "e": "How many replicates",
+      "evidence": {
+        "quote": "How many replicates",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 19
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 19
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Drosophila",
+        "name_evidence": {
+          "quote": "Drosophila",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 38,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 38,
+            "end": 48
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "RNAi knockdown of spliceosome factors",
+        "name_evidence": {
+          "quote": "RNAi knockdown of spliceosome factors",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 73,
+              "end": 110
+            }
+          ],
+          "span": {
+            "start": 73,
+            "end": 110
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_2",
+        "name": "control",
+        "name_evidence": {
+          "quote": "control",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 114,
+              "end": 121
+            }
+          ],
+          "span": {
+            "start": 114,
+            "end": 121
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_3",
+        "name": "circadian times",
+        "name_evidence": {
+          "quote": "circadian times",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 144,
+              "end": 159
+            }
+          ],
+          "span": {
+            "start": 144,
+            "end": 159
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount_min": 2,
+          "amount_max": 10,
+          "evidence": {
+            "quote": "several circadian times",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 136,
+                "end": 159
+              }
+            ],
+            "span": {
+              "start": 136,
+              "end": 159
+            }
+          }
+        },
+        "levels_complete": false,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "heads",
+        "name_evidence": {
+          "quote": "heads",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 49,
+              "end": 54
+            }
+          ],
+          "span": {
+            "start": 49,
+            "end": 54
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "3' Tag-seq",
+        "name_evidence": {
+          "quote": "3' Tag-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 34
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 34
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "What are the specific circadian times?",
+        "status": "interpreted",
+        "evidence": null
+      },
+      {
+        "question": "How many circadian times are used?",
+        "status": "interpreted",
+        "evidence": null
+      },
+      {
+        "question": "How many replicates are used for each condition?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "id": "pq_1215",
+  "split": "dev",
+  "source": {
+    "id": "pq_1215",
+    "text": "Leaf microbiome GWAS: 196 Arabidopsis accessions, 4 replicates each in two randomised blocks (2 per accession per block), started in a greenhouse then moved to the field; leaf 16S and ITS."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1001,
+  "teacher_output_tokens": 285,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    2198,
+    68,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    2615,
+    908,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    21928,
+    2198,
+    68,
+    3252,
+    21928,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    19789,
+    4194,
+    4056,
+    10010,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    16,
+    24,
+    21,
+    10756,
+    307,
+    32806,
+    2615,
+    908,
+    9207,
+    36828,
+    606,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    68,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    28541,
+    973,
+    1817,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    16,
+    24,
+    21,
+    10756,
+    307,
+    32806,
+    2615,
+    908,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    16,
+    24,
+    21,
+    10756,
+    307,
+    32806,
+    2615,
+    908,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    21928,
+    2198,
+    68,
+    3252,
+    21928,
+    2198,
+    5778,
+    3252,
+    80615,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    9207,
+    36828,
+    606,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    68,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    21928,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    24153,
+    220,
+    16,
+    21,
+    50,
+    2198,
+    68,
+    3252,
+    24153,
+    220,
+    16,
+    21,
+    50,
+    36509,
+    606,
+    3252,
+    14474,
+    2198,
+    68,
+    3252,
+    14474,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    24,
+    21,
+    1335,
+    68,
+    3252,
+    16,
+    24,
+    21,
+    10756,
+    307,
+    32806,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    6953,
+    370,
+    307,
+    32806,
+    2615,
+    908,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    4734,
+    23757,
+    315,
+    28541,
+    973,
+    2878,
+    10010,
+    7521,
+    36828,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    4734,
+    18405,
+    315,
+    279,
+    3271,
+    504,
+    36547,
+    311,
+    2070,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 284,
+  "human_review": "pending",
+  "minified_tokens": 284,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "Arabidopsis accessions",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "accessions",
+          "replicates",
+          "replicates"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/1/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1215",
+      "text": "Leaf microbiome GWAS: 196 Arabidopsis accessions, 4 replicates each in two randomised blocks (2 per accession per block), started in a greenhouse then moved to the field; leaf 16S and ITS."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Arabidopsis",
+        "name_evidence": {
+          "quote": "Arabidopsis accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 48
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "blocks",
+        "name_evidence": {
+          "quote": "blocks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 86,
+              "end": 92
+            }
+          ],
+          "span": {
+            "start": 86,
+            "end": 92
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "two randomised blocks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 71,
+                "end": 92
+              }
+            ],
+            "span": {
+              "start": 71,
+              "end": 92
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "accessions",
+          "evidence": {
+            "quote": "196 Arabidopsis accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 22,
+                "end": 48
+              }
+            ],
+            "span": {
+              "start": 22,
+              "end": 48
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "replicates",
+        "name_evidence": {
+          "quote": "replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 52,
+              "end": 62
+            }
+          ],
+          "span": {
+            "start": 52,
+            "end": 62
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 4,
+          "evidence": {
+            "quote": "4 replicates each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 50,
+                "end": 67
+              }
+            ],
+            "span": {
+              "start": 50,
+              "end": 67
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "accessions",
+          "evidence": {
+            "quote": "196 Arabidopsis accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 22,
+                "end": 48
+              }
+            ],
+            "span": {
+              "start": 22,
+              "end": 48
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "196 Arabidopsis accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 48
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "blocks",
+        "name_evidence": {
+          "quote": "blocks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 86,
+              "end": 92
+            }
+          ],
+          "span": {
+            "start": 86,
+            "end": 92
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "accessions",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "unit_3",
+        "name": "replicates",
+        "name_evidence": {
+          "quote": "replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 52,
+              "end": 62
+            }
+          ],
+          "span": {
+            "start": 52,
+            "end": 62
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "blocks",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "leaf 16S",
+        "name_evidence": {
+          "quote": "leaf 16S",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 171,
+              "end": 179
+            }
+          ],
+          "span": {
+            "start": 171,
+            "end": 179
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "ITS",
+        "name_evidence": {
+          "quote": "ITS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 184,
+              "end": 187
+            }
+          ],
+          "span": {
+            "start": 184,
+            "end": 187
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 196,
+        "evidence": {
+          "quote": "196 Arabidopsis accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 48
+          }
+        },
+        "what": {
+          "name": "Arabidopsis accessions",
+          "id": null,
+          "evidence": {
+            "quote": "Arabidopsis accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 26,
+                "end": 48
+              }
+            ],
+            "span": {
+              "start": 26,
+              "end": 48
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the exact allocation of replicates within blocks?",
+        "status": "interpreted",
+        "evidence": null
+      },
+      {
+        "question": "What is the exact timing of the move from greenhouse to field?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

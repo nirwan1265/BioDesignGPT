@@ -1,0 +1,866 @@
+{
+  "id": "pq_1092",
+  "split": "dev",
+  "source": {
+    "id": "pq_1092",
+    "text": "Rice seed vigour RNA-seq: dry seed, then two germination stages at 25 C and at 15 C; 250 seeds imbibed per Petri dish, 3 replicate dishes per treatment, 30 seeds per replicate pooled for sequencing."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1568,
+  "teacher_output_tokens": 287,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    49,
+    558,
+    2198,
+    68,
+    3252,
+    49,
+    558,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    34558,
+    2198,
+    68,
+    3252,
+    17,
+    20,
+    356,
+    323,
+    518,
+    220,
+    16,
+    20,
+    356,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    7260,
+    788,
+    17,
+    1335,
+    6045,
+    6345,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    20,
+    356,
+    323,
+    518,
+    220,
+    16,
+    20,
+    356,
+    58640,
+    42564,
+    27675,
+    788,
+    1866,
+    1335,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    34819,
+    461,
+    12000,
+    9207,
+    36828,
+    606,
+    3252,
+    1389,
+    32096,
+    17628,
+    2198,
+    68,
+    3252,
+    19789,
+    17239,
+    32096,
+    17628,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    7260,
+    788,
+    17,
+    1335,
+    6045,
+    6345,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    19789,
+    17239,
+    32096,
+    17628,
+    58640,
+    42564,
+    27675,
+    788,
+    1866,
+    1335,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    34819,
+    461,
+    12000,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    34819,
+    461,
+    12000,
+    2198,
+    68,
+    3252,
+    34819,
+    461,
+    12000,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    325,
+    6767,
+    2198,
+    68,
+    3252,
+    325,
+    6767,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    34819,
+    461,
+    12000,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    20,
+    15,
+    1335,
+    68,
+    3252,
+    17,
+    20,
+    15,
+    19056,
+    732,
+    57280,
+    291,
+    817,
+    11333,
+    461,
+    12000,
+    2198,
+    12555,
+    3252,
+    325,
+    6767,
+    2198,
+    712,
+    3252,
+    34819,
+    461,
+    12000,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    45013,
+    25779,
+    817,
+    6380,
+    2198,
+    12555,
+    3252,
+    34819,
+    461,
+    12000,
+    2198,
+    712,
+    3252,
+    83,
+    34220,
+    36509,
+    6045,
+    788,
+    18,
+    15,
+    1335,
+    68,
+    3252,
+    18,
+    15,
+    19056,
+    817,
+    45013,
+    75376,
+    369,
+    61019,
+    2198,
+    12555,
+    3252,
+    325,
+    6767,
+    2198,
+    712,
+    3252,
+    9995,
+    48795,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    525,
+    279,
+    3151,
+    17239,
+    32096,
+    17628,
+    7521,
+    36828,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    6380,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2,
+    "evidence_ambiguous": 4
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 286,
+  "human_review": "pending",
+  "minified_tokens": 286,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "range_order",
+        "path": "/factors/0/n_levels",
+        "amount_min": 2,
+        "amount_max": 2
+      },
+      {
+        "code": "range_not_supported",
+        "path": "/factors/0/n_levels",
+        "amount_min": 2,
+        "amount_max": 2,
+        "quote": "25 C and at 15 C"
+      },
+      {
+        "code": "range_order",
+        "path": "/factors/1/n_levels",
+        "amount_min": 2,
+        "amount_max": 2
+      },
+      {
+        "code": "range_not_supported",
+        "path": "/factors/1/n_levels",
+        "amount_min": 2,
+        "amount_max": 2,
+        "quote": "two germination stages"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/1/e",
+        "quote": "seeds",
+        "candidates": [
+          {
+            "start": 89,
+            "end": 94
+          },
+          {
+            "start": 156,
+            "end": 161
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "seeds",
+        "candidates": [
+          {
+            "start": 89,
+            "end": 94
+          },
+          {
+            "start": 156,
+            "end": 161
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "treatment",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "temperature",
+          "germination stages",
+          "seeds"
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/2/what",
+        "quote": "seeds",
+        "candidates": [
+          {
+            "start": 89,
+            "end": 94
+          },
+          {
+            "start": 156,
+            "end": 161
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/2/per",
+        "quote": "replicate",
+        "candidates": [
+          {
+            "start": 121,
+            "end": 130
+          },
+          {
+            "start": 166,
+            "end": 175
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/2/per",
+        "target": "replicate",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "germination stages",
+          "seeds",
+          "Petri dish"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/1/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 4
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1092",
+      "text": "Rice seed vigour RNA-seq: dry seed, then two germination stages at 25 C and at 15 C; 250 seeds imbibed per Petri dish, 3 replicate dishes per treatment, 30 seeds per replicate pooled for sequencing."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Rice",
+        "name_evidence": {
+          "quote": "Rice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 4
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 4
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "temperature",
+        "name_evidence": {
+          "quote": "25 C and at 15 C",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 67,
+              "end": 83
+            }
+          ],
+          "span": {
+            "start": 67,
+            "end": 83
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount_min": 2,
+          "amount_max": 2,
+          "evidence": {
+            "quote": "25 C and at 15 C",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 67,
+                "end": 83
+              }
+            ],
+            "span": {
+              "start": 67,
+              "end": 83
+            }
+          }
+        },
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "Petri dish",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "germination stages",
+        "name_evidence": {
+          "quote": "two germination stages",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 41,
+              "end": 63
+            }
+          ],
+          "span": {
+            "start": 41,
+            "end": 63
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount_min": 2,
+          "amount_max": 2,
+          "evidence": {
+            "quote": "two germination stages",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 41,
+                "end": 63
+              }
+            ],
+            "span": {
+              "start": 41,
+              "end": 63
+            }
+          }
+        },
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "Petri dish",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "Petri dish",
+        "name_evidence": {
+          "quote": "Petri dish",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 107,
+              "end": 117
+            }
+          ],
+          "span": {
+            "start": 107,
+            "end": 117
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "seeds",
+        "name_evidence": {
+          "quote": "seeds",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 89,
+              "end": 94
+            },
+            {
+              "start": 156,
+              "end": 161
+            }
+          ],
+          "span": null
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "Petri dish",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 250,
+        "evidence": {
+          "quote": "250 seeds imbibed per Petri dish",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 85,
+              "end": 117
+            }
+          ],
+          "span": {
+            "start": 85,
+            "end": 117
+          }
+        },
+        "what": {
+          "name": "seeds",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "seeds",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 89,
+                "end": 94
+              },
+              {
+                "start": 156,
+                "end": 161
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "Petri dish",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "Petri dish",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 107,
+                "end": 117
+              }
+            ],
+            "span": {
+              "start": 107,
+              "end": 117
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 replicate dishes per treatment",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 119,
+              "end": 151
+            }
+          ],
+          "span": {
+            "start": 119,
+            "end": 151
+          }
+        },
+        "what": {
+          "name": "Petri dish",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "Petri dish",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 107,
+                "end": 117
+              }
+            ],
+            "span": {
+              "start": 107,
+              "end": 117
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "treatment",
+          "id": null,
+          "evidence": {
+            "quote": "treatment",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 142,
+                "end": 151
+              }
+            ],
+            "span": {
+              "start": 142,
+              "end": 151
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_3",
+        "amount": 30,
+        "evidence": {
+          "quote": "30 seeds per replicate pooled for sequencing",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 153,
+              "end": 197
+            }
+          ],
+          "span": {
+            "start": 153,
+            "end": 197
+          }
+        },
+        "what": {
+          "name": "seeds",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "seeds",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 89,
+                "end": 94
+              },
+              {
+                "start": 156,
+                "end": 161
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "replicate",
+          "id": null,
+          "evidence": {
+            "quote": "replicate",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 121,
+                "end": 130
+              },
+              {
+                "start": 166,
+                "end": 175
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What are the specific germination stages?",
+        "status": "interpreted",
+        "evidence": null
+      },
+      {
+        "question": "What is the treatment?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

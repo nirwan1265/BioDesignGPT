@@ -1,0 +1,29 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/2/levels/1/e",
+    "quote": "ZT 8"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/2/levels/2/e",
+    "quote": "ZT 16"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/2/levels/3/e",
+    "quote": "ZT 20"
+  },
+  {
+    "code": "allocation_unit_role",
+    "path": "/factors/0/assigned_to/name",
+    "unit": "climate chambers",
+    "unit_role": "housing"
+  },
+  {
+    "code": "allocation_unit_role",
+    "path": "/factors/1/assigned_to/name",
+    "unit": "climate chambers",
+    "unit_role": "housing"
+  }
+]

@@ -1,0 +1,755 @@
+{
+  "id": "pq_1453",
+  "split": "dev",
+  "source": {
+    "id": "pq_1453",
+    "text": "Tomato Rutgers progeny from scions grafted onto MSH1-suppressed rootstock vs control grafts, entries from generations 1 to 3 in a randomised complete block design with 3 replications; young-leaf WGBS and RNA-seq of graft progeny vs controls with 3 replicates."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1416,
+  "teacher_output_tokens": 281,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    24732,
+    4330,
+    70991,
+    2198,
+    68,
+    3252,
+    24732,
+    4330,
+    70991,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    31950,
+    723,
+    943,
+    2198,
+    68,
+    3252,
+    2388,
+    908,
+    342,
+    60769,
+    8630,
+    386,
+    8590,
+    16,
+    58515,
+    14318,
+    3704,
+    13479,
+    6165,
+    2524,
+    68313,
+    82,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4826,
+    39,
+    16,
+    58515,
+    14318,
+    3704,
+    13479,
+    2198,
+    68,
+    3252,
+    2388,
+    908,
+    342,
+    60769,
+    8630,
+    386,
+    8590,
+    16,
+    58515,
+    14318,
+    3704,
+    13479,
+    36509,
+    606,
+    3252,
+    2865,
+    68313,
+    82,
+    2198,
+    68,
+    3252,
+    2865,
+    68313,
+    82,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    31950,
+    723,
+    83260,
+    88,
+    9207,
+    36828,
+    606,
+    3252,
+    80057,
+    2198,
+    68,
+    3252,
+    7490,
+    804,
+    220,
+    16,
+    311,
+    220,
+    18,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    7490,
+    804,
+    220,
+    16,
+    311,
+    220,
+    18,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    31950,
+    723,
+    83260,
+    88,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    31950,
+    723,
+    83260,
+    88,
+    2198,
+    68,
+    3252,
+    31950,
+    723,
+    83260,
+    88,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    81179,
+    12,
+    24153,
+    2198,
+    68,
+    3252,
+    81179,
+    12,
+    24153,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    31950,
+    723,
+    83260,
+    88,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    54,
+    5381,
+    50,
+    2198,
+    68,
+    3252,
+    54,
+    5381,
+    50,
+    36509,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    2064,
+    10709,
+    2198,
+    12555,
+    3252,
+    9995,
+    10709,
+    2198,
+    712,
+    3252,
+    11463,
+    4056,
+    4583,
+    2504,
+    2884,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    712,
+    3252,
+    31950,
+    723,
+    83260,
+    88,
+    6165,
+    11574,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 4
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 280,
+  "human_review": "pending",
+  "minified_tokens": 280,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "replications",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "generation",
+          "graft progeny",
+          "graft type"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "randomised complete block design",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "graft progeny",
+          "graft type",
+          "generation"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/what",
+        "target": "replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "graft type",
+          "graft progeny",
+          "generation"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "graft progeny vs controls",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "graft progeny",
+          "graft type",
+          "generation"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 4
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1453",
+      "text": "Tomato Rutgers progeny from scions grafted onto MSH1-suppressed rootstock vs control grafts, entries from generations 1 to 3 in a randomised complete block design with 3 replications; young-leaf WGBS and RNA-seq of graft progeny vs controls with 3 replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Tomato Rutgers",
+        "name_evidence": {
+          "quote": "Tomato Rutgers",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 14
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 14
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "graft type",
+        "name_evidence": {
+          "quote": "scions grafted onto MSH1-suppressed rootstock vs control grafts",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 91
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 91
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "MSH1-suppressed rootstock",
+            "evidence": {
+              "quote": "scions grafted onto MSH1-suppressed rootstock",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 28,
+                  "end": 73
+                }
+              ],
+              "span": {
+                "start": 28,
+                "end": 73
+              }
+            }
+          },
+          {
+            "name": "control grafts",
+            "evidence": {
+              "quote": "control grafts",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 77,
+                  "end": 91
+                }
+              ],
+              "span": {
+                "start": 77,
+                "end": 91
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "graft progeny",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "generation",
+        "name_evidence": {
+          "quote": "generations 1 to 3",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 106,
+              "end": 124
+            }
+          ],
+          "span": {
+            "start": 106,
+            "end": 124
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 3,
+          "evidence": {
+            "quote": "generations 1 to 3",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 106,
+                "end": 124
+              }
+            ],
+            "span": {
+              "start": 106,
+              "end": 124
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "graft progeny",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "graft progeny",
+        "name_evidence": {
+          "quote": "graft progeny",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 215,
+              "end": 228
+            }
+          ],
+          "span": {
+            "start": 215,
+            "end": 228
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "young-leaf",
+        "name_evidence": {
+          "quote": "young-leaf",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 184,
+              "end": 194
+            }
+          ],
+          "span": {
+            "start": 184,
+            "end": 194
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "graft progeny",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "WGBS",
+        "name_evidence": {
+          "quote": "WGBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 195,
+              "end": 199
+            }
+          ],
+          "span": {
+            "start": 195,
+            "end": 199
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 204,
+              "end": 211
+            }
+          ],
+          "span": {
+            "start": 204,
+            "end": 211
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 replications",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 168,
+              "end": 182
+            }
+          ],
+          "span": {
+            "start": 168,
+            "end": 182
+          }
+        },
+        "what": {
+          "name": "replications",
+          "id": null,
+          "evidence": {
+            "quote": "replications",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 170,
+                "end": 182
+              }
+            ],
+            "span": {
+              "start": 170,
+              "end": 182
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "randomised complete block design",
+          "id": null,
+          "evidence": {
+            "quote": "randomised complete block design",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 130,
+                "end": 162
+              }
+            ],
+            "span": {
+              "start": 130,
+              "end": 162
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 246,
+              "end": 258
+            }
+          ],
+          "span": {
+            "start": 246,
+            "end": 258
+          }
+        },
+        "what": {
+          "name": "replicates",
+          "id": null,
+          "evidence": {
+            "quote": "replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 248,
+                "end": 258
+              }
+            ],
+            "span": {
+              "start": 248,
+              "end": 258
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "graft progeny vs controls",
+          "id": null,
+          "evidence": {
+            "quote": "graft progeny vs controls",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 215,
+                "end": 240
+              }
+            ],
+            "span": {
+              "start": 215,
+              "end": 240
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

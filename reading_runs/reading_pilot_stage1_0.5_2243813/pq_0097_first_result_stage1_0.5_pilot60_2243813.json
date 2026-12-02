@@ -1,0 +1,968 @@
+{
+  "id": "pq_0097",
+  "split": "dev",
+  "source": {
+    "id": "pq_0097",
+    "text": "Small RNA-seq of rice leaves from a resistant (Rb49) and a susceptible (MDJ8) line, inoculated with Xoo or mock at the 4-5 leaf stage and sampled at 0, 2, 4 and 24 h, 2 replicates each pooling 15-20 plants, field-grown."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1026,
+  "teacher_output_tokens": 424,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    23120,
+    2198,
+    68,
+    3252,
+    23120,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    1056,
+    2198,
+    68,
+    3252,
+    416,
+    11202,
+    320,
+    49,
+    65,
+    19,
+    24,
+    8,
+    323,
+    264,
+    46181,
+    320,
+    6076,
+    41,
+    23,
+    8,
+    1555,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    49,
+    65,
+    19,
+    24,
+    2198,
+    68,
+    3252,
+    416,
+    11202,
+    320,
+    49,
+    65,
+    19,
+    24,
+    9940,
+    36828,
+    606,
+    3252,
+    6076,
+    41,
+    23,
+    2198,
+    68,
+    3252,
+    85421,
+    1484,
+    1238,
+    320,
+    6076,
+    41,
+    23,
+    8,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    258,
+    509,
+    2914,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    1599,
+    2624,
+    476,
+    7860,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    55,
+    2624,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    448,
+    1599,
+    2624,
+    36509,
+    606,
+    3252,
+    16712,
+    2198,
+    68,
+    3252,
+    16712,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    2198,
+    68,
+    3252,
+    15,
+    11,
+    220,
+    17,
+    11,
+    220,
+    19,
+    323,
+    220,
+    17,
+    19,
+    305,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    15,
+    305,
+    2198,
+    68,
+    3252,
+    15,
+    11,
+    220,
+    17,
+    11,
+    220,
+    19,
+    323,
+    220,
+    17,
+    19,
+    305,
+    36509,
+    606,
+    3252,
+    17,
+    305,
+    2198,
+    68,
+    3252,
+    15,
+    11,
+    220,
+    17,
+    11,
+    220,
+    19,
+    323,
+    220,
+    17,
+    19,
+    305,
+    36509,
+    606,
+    3252,
+    19,
+    305,
+    2198,
+    68,
+    3252,
+    15,
+    11,
+    220,
+    17,
+    11,
+    220,
+    19,
+    323,
+    220,
+    17,
+    19,
+    305,
+    36509,
+    606,
+    3252,
+    17,
+    19,
+    305,
+    2198,
+    68,
+    3252,
+    15,
+    11,
+    220,
+    17,
+    11,
+    220,
+    19,
+    323,
+    220,
+    17,
+    19,
+    305,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    68,
+    3252,
+    17,
+    28541,
+    973,
+    1817,
+    74410,
+    220,
+    16,
+    20,
+    12,
+    17,
+    15,
+    10779,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    25307,
+    40114,
+    7806,
+    80,
+    315,
+    19653,
+    10901,
+    2198,
+    68,
+    3252,
+    25307,
+    40114,
+    7806,
+    80,
+    315,
+    19653,
+    10901,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    28541,
+    973,
+    1817,
+    74410,
+    220,
+    16,
+    20,
+    12,
+    17,
+    15,
+    10779,
+    2198,
+    12555,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    712,
+    3252,
+    63705,
+    36509,
+    6045,
+    7260,
+    788,
+    16,
+    20,
+    1335,
+    6045,
+    6345,
+    788,
+    17,
+    15,
+    1335,
+    68,
+    3252,
+    17,
+    28541,
+    973,
+    1817,
+    74410,
+    220,
+    16,
+    20,
+    12,
+    17,
+    15,
+    10779,
+    2198,
+    12555,
+    3252,
+    63705,
+    2198,
+    712,
+    3252,
+    9995,
+    415,
+    973,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    4734,
+    2070,
+    2371,
+    4830,
+    2971,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 423,
+  "human_review": "pending",
+  "minified_tokens": 423,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0097",
+      "text": "Small RNA-seq of rice leaves from a resistant (Rb49) and a susceptible (MDJ8) line, inoculated with Xoo or mock at the 4-5 leaf stage and sampled at 0, 2, 4 and 24 h, 2 replicates each pooling 15-20 plants, field-grown."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "rice",
+        "name_evidence": {
+          "quote": "rice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 17,
+              "end": 21
+            }
+          ],
+          "span": {
+            "start": 17,
+            "end": 21
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "line",
+        "name_evidence": {
+          "quote": "resistant (Rb49) and a susceptible (MDJ8) line",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 36,
+              "end": 82
+            }
+          ],
+          "span": {
+            "start": 36,
+            "end": 82
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "Rb49",
+            "evidence": {
+              "quote": "resistant (Rb49)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 36,
+                  "end": 52
+                }
+              ],
+              "span": {
+                "start": 36,
+                "end": 52
+              }
+            }
+          },
+          {
+            "name": "MDJ8",
+            "evidence": {
+              "quote": "susceptible (MDJ8)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 59,
+                  "end": 77
+                }
+              ],
+              "span": {
+                "start": 59,
+                "end": 77
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "inoculation",
+        "name_evidence": {
+          "quote": "inoculated with Xoo or mock",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 84,
+              "end": 111
+            }
+          ],
+          "span": {
+            "start": 84,
+            "end": 111
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "Xoo",
+            "evidence": {
+              "quote": "inoculated with Xoo",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 84,
+                  "end": 103
+                }
+              ],
+              "span": {
+                "start": 84,
+                "end": 103
+              }
+            }
+          },
+          {
+            "name": "mock",
+            "evidence": {
+              "quote": "mock",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 107,
+                  "end": 111
+                }
+              ],
+              "span": {
+                "start": 107,
+                "end": 111
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "time",
+        "name_evidence": {
+          "quote": "0, 2, 4 and 24 h",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 149,
+              "end": 165
+            }
+          ],
+          "span": {
+            "start": 149,
+            "end": 165
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "0 h",
+            "evidence": {
+              "quote": "0, 2, 4 and 24 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 149,
+                  "end": 165
+                }
+              ],
+              "span": {
+                "start": 149,
+                "end": 165
+              }
+            }
+          },
+          {
+            "name": "2 h",
+            "evidence": {
+              "quote": "0, 2, 4 and 24 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 149,
+                  "end": 165
+                }
+              ],
+              "span": {
+                "start": 149,
+                "end": 165
+              }
+            }
+          },
+          {
+            "name": "4 h",
+            "evidence": {
+              "quote": "0, 2, 4 and 24 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 149,
+                  "end": 165
+                }
+              ],
+              "span": {
+                "start": 149,
+                "end": 165
+              }
+            }
+          },
+          {
+            "name": "24 h",
+            "evidence": {
+              "quote": "0, 2, 4 and 24 h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 149,
+                  "end": 165
+                }
+              ],
+              "span": {
+                "start": 149,
+                "end": 165
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 199,
+              "end": 205
+            }
+          ],
+          "span": {
+            "start": 199,
+            "end": 205
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "replicates",
+        "name_evidence": {
+          "quote": "2 replicates each pooling 15-20 plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 167,
+              "end": 205
+            }
+          ],
+          "span": {
+            "start": 167,
+            "end": 205
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Small RNA-seq of rice leaves",
+        "name_evidence": {
+          "quote": "Small RNA-seq of rice leaves",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 28
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 28
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 replicates each pooling 15-20 plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 167,
+              "end": 205
+            }
+          ],
+          "span": {
+            "start": 167,
+            "end": 205
+          }
+        },
+        "what": {
+          "name": "replicates",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 169,
+                "end": 179
+              }
+            ],
+            "span": {
+              "start": 169,
+              "end": 179
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "plants",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 199,
+                "end": 205
+              }
+            ],
+            "span": {
+              "start": 199,
+              "end": 205
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount_min": 15,
+        "amount_max": 20,
+        "evidence": {
+          "quote": "2 replicates each pooling 15-20 plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 167,
+              "end": 205
+            }
+          ],
+          "span": {
+            "start": 167,
+            "end": 205
+          }
+        },
+        "what": {
+          "name": "plants",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 199,
+                "end": 205
+              }
+            ],
+            "span": {
+              "start": 199,
+              "end": 205
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "replicates",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 169,
+                "end": 179
+              }
+            ],
+            "span": {
+              "start": 169,
+              "end": 179
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the exact field-grown condition?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

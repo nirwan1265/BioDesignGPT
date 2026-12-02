@@ -1,0 +1,753 @@
+{
+  "id": "pq_8183",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8183",
+    "text": "Follicle RNA-seq of individually caged laying hens, 10 fed freely vs 10 feed-withdrawn for 5 days to induce follicular atresia, 3 hens sequenced per group."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 999,
+  "teacher_output_tokens": 267,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    6651,
+    287,
+    305,
+    724,
+    2198,
+    68,
+    3252,
+    6651,
+    287,
+    305,
+    724,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    45419,
+    17484,
+    2198,
+    68,
+    3252,
+    51123,
+    25580,
+    6165,
+    220,
+    16,
+    15,
+    5395,
+    26189,
+    7633,
+    77,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    51123,
+    25580,
+    2198,
+    68,
+    3252,
+    51123,
+    25580,
+    36509,
+    606,
+    3252,
+    11184,
+    26189,
+    7633,
+    77,
+    2198,
+    68,
+    3252,
+    11184,
+    26189,
+    7633,
+    77,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    71,
+    724,
+    2198,
+    68,
+    3252,
+    6651,
+    287,
+    305,
+    724,
+    9207,
+    36828,
+    606,
+    3252,
+    11184,
+    29736,
+    8090,
+    2198,
+    68,
+    3252,
+    20,
+    2849,
+    311,
+    48753,
+    81614,
+    1276,
+    518,
+    416,
+    685,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    20,
+    2849,
+    2198,
+    68,
+    3252,
+    20,
+    2849,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    71,
+    724,
+    2198,
+    68,
+    3252,
+    6651,
+    287,
+    305,
+    724,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    71,
+    724,
+    2198,
+    68,
+    3252,
+    6651,
+    287,
+    305,
+    724,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    8400,
+    415,
+    642,
+    2198,
+    68,
+    3252,
+    37,
+    337,
+    415,
+    273,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    71,
+    724,
+    2198,
+    68,
+    3252,
+    6651,
+    287,
+    305,
+    724,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    15,
+    1335,
+    68,
+    3252,
+    16,
+    15,
+    22313,
+    25580,
+    6165,
+    220,
+    16,
+    15,
+    5395,
+    26189,
+    7633,
+    77,
+    2198,
+    12555,
+    3252,
+    71,
+    724,
+    2198,
+    712,
+    3252,
+    4074,
+    36509,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    305,
+    724,
+    11256,
+    5767,
+    817,
+    1874,
+    2198,
+    12555,
+    3252,
+    71,
+    724,
+    2198,
+    712,
+    3252,
+    4074,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    23085,
+    81614,
+    642,
+    525,
+    11256,
+    5767,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2,
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 266,
+  "human_review": "pending",
+  "minified_tokens": 266,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "hens",
+        "candidates": [
+          {
+            "start": 46,
+            "end": 50
+          },
+          {
+            "start": 130,
+            "end": 134
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "group",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "feeding regime",
+          "follicles",
+          "feed withdrawal duration"
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/1/what",
+        "quote": "hens",
+        "candidates": [
+          {
+            "start": 46,
+            "end": 50
+          },
+          {
+            "start": 130,
+            "end": 134
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "group",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "feeding regime",
+          "follicles",
+          "feed withdrawal duration"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8183",
+      "text": "Follicle RNA-seq of individually caged laying hens, 10 fed freely vs 10 feed-withdrawn for 5 days to induce follicular atresia, 3 hens sequenced per group."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "laying hens",
+        "name_evidence": {
+          "quote": "laying hens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 39,
+              "end": 50
+            }
+          ],
+          "span": {
+            "start": 39,
+            "end": 50
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "feeding regime",
+        "name_evidence": {
+          "quote": "fed freely vs 10 feed-withdrawn",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 55,
+              "end": 86
+            }
+          ],
+          "span": {
+            "start": 55,
+            "end": 86
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "fed freely",
+            "evidence": {
+              "quote": "fed freely",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 55,
+                  "end": 65
+                }
+              ],
+              "span": {
+                "start": 55,
+                "end": 65
+              }
+            }
+          },
+          {
+            "name": "feed-withdrawn",
+            "evidence": {
+              "quote": "feed-withdrawn",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 72,
+                  "end": 86
+                }
+              ],
+              "span": {
+                "start": 72,
+                "end": 86
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "hens",
+          "evidence": {
+            "quote": "laying hens",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 39,
+                "end": 50
+              }
+            ],
+            "span": {
+              "start": 39,
+              "end": 50
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "feed withdrawal duration",
+        "name_evidence": {
+          "quote": "5 days to induce follicular atresia",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 91,
+              "end": 126
+            }
+          ],
+          "span": {
+            "start": 91,
+            "end": 126
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "5 days",
+            "evidence": {
+              "quote": "5 days",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 91,
+                  "end": 97
+                }
+              ],
+              "span": {
+                "start": 91,
+                "end": 97
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "hens",
+          "evidence": {
+            "quote": "laying hens",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 39,
+                "end": 50
+              }
+            ],
+            "span": {
+              "start": 39,
+              "end": 50
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "hens",
+        "name_evidence": {
+          "quote": "laying hens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 39,
+              "end": 50
+            }
+          ],
+          "span": {
+            "start": 39,
+            "end": 50
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "follicles",
+        "name_evidence": {
+          "quote": "Follicle",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 8
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 8
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "hens",
+          "evidence": {
+            "quote": "laying hens",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 39,
+                "end": 50
+              }
+            ],
+            "span": {
+              "start": 39,
+              "end": 50
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 10,
+        "evidence": {
+          "quote": "10 fed freely vs 10 feed-withdrawn",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 52,
+              "end": 86
+            }
+          ],
+          "span": {
+            "start": 52,
+            "end": 86
+          }
+        },
+        "what": {
+          "name": "hens",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "hens",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 46,
+                "end": 50
+              },
+              {
+                "start": 130,
+                "end": 134
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "group",
+          "id": null,
+          "evidence": {
+            "quote": "group",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 149,
+                "end": 154
+              }
+            ],
+            "span": {
+              "start": 149,
+              "end": 154
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 hens sequenced per group",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 128,
+              "end": 154
+            }
+          ],
+          "span": {
+            "start": 128,
+            "end": 154
+          }
+        },
+        "what": {
+          "name": "hens",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "hens",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 46,
+                "end": 50
+              },
+              {
+                "start": 130,
+                "end": 134
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "group",
+          "id": null,
+          "evidence": {
+            "quote": "group",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 149,
+                "end": 154
+              }
+            ],
+            "span": {
+              "start": 149,
+              "end": 154
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Which follicles are sequenced?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

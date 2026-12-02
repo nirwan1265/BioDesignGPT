@@ -1,0 +1,13 @@
+[
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "treatment and time",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "replicates",
+      "fruit"
+    ]
+  }
+]

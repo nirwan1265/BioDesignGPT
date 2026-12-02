@@ -1,0 +1,625 @@
+{
+  "id": "pq_0489",
+  "split": "dev",
+  "source": {
+    "id": "pq_0489",
+    "text": "primary rat schwann cells pulsed with cAMP analog for 30 min, then collected right away, 30 min or 3.5h after washout, plus untreated cells. PRO-seq + H3K4me3. how many replicate cultures?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1562,
+  "teacher_output_tokens": 252,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    17606,
+    2198,
+    68,
+    3252,
+    17606,
+    36509,
+    606,
+    3252,
+    21062,
+    86,
+    1020,
+    7761,
+    2198,
+    68,
+    3252,
+    21062,
+    86,
+    1020,
+    7761,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    66,
+    16024,
+    23400,
+    2198,
+    68,
+    3252,
+    66,
+    16024,
+    23400,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    92013,
+    1413,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    1283,
+    11369,
+    411,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    1308,
+    11,
+    1221,
+    14548,
+    1290,
+    3123,
+    11,
+    220,
+    18,
+    15,
+    1308,
+    476,
+    220,
+    18,
+    13,
+    20,
+    71,
+    1283,
+    11369,
+    411,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    1291,
+    3123,
+    2198,
+    68,
+    3252,
+    1291,
+    3123,
+    36509,
+    606,
+    3252,
+    18,
+    15,
+    1308,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    1308,
+    36509,
+    606,
+    3252,
+    18,
+    13,
+    20,
+    71,
+    2198,
+    68,
+    3252,
+    18,
+    13,
+    20,
+    71,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    92013,
+    1413,
+    9207,
+    36828,
+    606,
+    3252,
+    3850,
+    2850,
+    7761,
+    2198,
+    68,
+    3252,
+    3850,
+    2850,
+    7761,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    3850,
+    2850,
+    7761,
+    2198,
+    68,
+    3252,
+    3850,
+    2850,
+    7761,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    92013,
+    1413,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    92013,
+    1413,
+    2198,
+    68,
+    3252,
+    92013,
+    1413,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    9117,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    9117,
+    7806,
+    80,
+    36509,
+    606,
+    3252,
+    39,
+    18,
+    42,
+    19,
+    2660,
+    18,
+    2198,
+    68,
+    3252,
+    39,
+    18,
+    42,
+    19,
+    2660,
+    18,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    5158,
+    1657,
+    45013,
+    26735,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 251,
+  "human_review": "pending",
+  "minified_tokens": 251,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/1/levels/1/e",
+        "quote": "30 min",
+        "candidates": [
+          {
+            "start": 54,
+            "end": 60
+          },
+          {
+            "start": 89,
+            "end": 95
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0489",
+      "text": "primary rat schwann cells pulsed with cAMP analog for 30 min, then collected right away, 30 min or 3.5h after washout, plus untreated cells. PRO-seq + H3K4me3. how many replicate cultures?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "rat",
+        "name_evidence": {
+          "quote": "rat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 11
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 11
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "schwann cells",
+        "name_evidence": {
+          "quote": "schwann cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 12,
+              "end": 25
+            }
+          ],
+          "span": {
+            "start": 12,
+            "end": 25
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "cAMP analog",
+        "name_evidence": {
+          "quote": "cAMP analog",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 38,
+              "end": 49
+            }
+          ],
+          "span": {
+            "start": 38,
+            "end": 49
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "cultures",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "time after washout",
+        "name_evidence": {
+          "quote": "30 min, then collected right away, 30 min or 3.5h after washout",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 54,
+              "end": 117
+            }
+          ],
+          "span": {
+            "start": 54,
+            "end": 117
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "right away",
+            "evidence": {
+              "quote": "right away",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 77,
+                  "end": 87
+                }
+              ],
+              "span": {
+                "start": 77,
+                "end": 87
+              }
+            }
+          },
+          {
+            "name": "30 min",
+            "evidence": {
+              "quote": "30 min",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 54,
+                  "end": 60
+                },
+                {
+                  "start": 89,
+                  "end": 95
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "3.5h",
+            "evidence": {
+              "quote": "3.5h",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 99,
+                  "end": 103
+                }
+              ],
+              "span": {
+                "start": 99,
+                "end": 103
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "cultures",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "untreated cells",
+        "name_evidence": {
+          "quote": "untreated cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 124,
+              "end": 139
+            }
+          ],
+          "span": {
+            "start": 124,
+            "end": 139
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "untreated cells",
+            "evidence": {
+              "quote": "untreated cells",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 124,
+                  "end": 139
+                }
+              ],
+              "span": {
+                "start": 124,
+                "end": 139
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "cultures",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "cultures",
+        "name_evidence": {
+          "quote": "cultures",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 179,
+              "end": 187
+            }
+          ],
+          "span": {
+            "start": 179,
+            "end": 187
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "PRO-seq",
+        "name_evidence": {
+          "quote": "PRO-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 141,
+              "end": 148
+            }
+          ],
+          "span": {
+            "start": 141,
+            "end": 148
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "H3K4me3",
+        "name_evidence": {
+          "quote": "H3K4me3",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 151,
+              "end": 158
+            }
+          ],
+          "span": {
+            "start": 151,
+            "end": 158
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "how many replicate cultures?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

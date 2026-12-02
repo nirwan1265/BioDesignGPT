@@ -1,0 +1,625 @@
+{
+  "id": "pq_8191",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8191",
+    "text": "RNA-seq of four-week-old Micro-Tom tomato, wild type vs TOR-silenced lines in a glasshouse, at 4 C vs 25 C, 4 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 991,
+  "teacher_output_tokens": 219,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    34609,
+    9285,
+    316,
+    41020,
+    2198,
+    68,
+    3252,
+    34609,
+    9285,
+    316,
+    41020,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    6165,
+    69961,
+    1331,
+    321,
+    5767,
+    5128,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    36509,
+    606,
+    3252,
+    49658,
+    1331,
+    321,
+    5767,
+    5128,
+    2198,
+    68,
+    3252,
+    49658,
+    1331,
+    321,
+    5767,
+    5128,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    34558,
+    2198,
+    68,
+    3252,
+    19,
+    356,
+    6165,
+    220,
+    17,
+    20,
+    356,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    19,
+    356,
+    2198,
+    68,
+    3252,
+    19,
+    356,
+    36509,
+    606,
+    3252,
+    17,
+    20,
+    356,
+    2198,
+    68,
+    3252,
+    17,
+    20,
+    356,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    4370,
+    4156,
+    36509,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    712,
+    3252,
+    34558,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 218,
+  "human_review": "pending",
+  "minified_tokens": 218,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/units/0/e",
+        "quote": "plants"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "genotype"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/1/per",
+        "quote": "temperature"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "genotype",
+          "temperature"
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "genotype",
+          "temperature"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8191",
+      "text": "RNA-seq of four-week-old Micro-Tom tomato, wild type vs TOR-silenced lines in a glasshouse, at 4 C vs 25 C, 4 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Micro-Tom tomato",
+        "name_evidence": {
+          "quote": "Micro-Tom tomato",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 25,
+              "end": 41
+            }
+          ],
+          "span": {
+            "start": 25,
+            "end": 41
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "wild type vs TOR-silenced lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 43,
+              "end": 74
+            }
+          ],
+          "span": {
+            "start": 43,
+            "end": 74
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 43,
+                  "end": 52
+                }
+              ],
+              "span": {
+                "start": 43,
+                "end": 52
+              }
+            }
+          },
+          {
+            "name": "TOR-silenced lines",
+            "evidence": {
+              "quote": "TOR-silenced lines",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 56,
+                  "end": 74
+                }
+              ],
+              "span": {
+                "start": 56,
+                "end": 74
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "temperature",
+        "name_evidence": {
+          "quote": "4 C vs 25 C",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 95,
+              "end": 106
+            }
+          ],
+          "span": {
+            "start": 95,
+            "end": 106
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "4 C",
+            "evidence": {
+              "quote": "4 C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 95,
+                  "end": 98
+                }
+              ],
+              "span": {
+                "start": 95,
+                "end": 98
+              }
+            }
+          },
+          {
+            "name": "25 C",
+            "evidence": {
+              "quote": "25 C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 102,
+                  "end": 106
+                }
+              ],
+              "span": {
+                "start": 102,
+                "end": 106
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 4,
+        "evidence": {
+          "quote": "4 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 108,
+              "end": 131
+            }
+          ],
+          "span": {
+            "start": 108,
+            "end": 131
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 110,
+                "end": 131
+              }
+            ],
+            "span": {
+              "start": 110,
+              "end": 131
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "genotype",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 4,
+        "evidence": {
+          "quote": "4 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 108,
+              "end": 131
+            }
+          ],
+          "span": {
+            "start": 108,
+            "end": 131
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 110,
+                "end": 131
+              }
+            ],
+            "span": {
+              "start": 110,
+              "end": 131
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "temperature",
+          "id": "factor_2",
+          "evidence": {
+            "quote": "temperature",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

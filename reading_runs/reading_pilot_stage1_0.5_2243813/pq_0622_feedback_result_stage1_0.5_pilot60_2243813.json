@@ -1,0 +1,555 @@
+{
+  "id": "pq_0622",
+  "split": "dev",
+  "source": {
+    "id": "pq_0622",
+    "text": "Phosphorus efficiency GWAS in 183 potato accessions: two plants per pot (summed as one observation), high P vs low P, randomised block design with two biological replicates in the greenhouse."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1309,
+  "teacher_output_tokens": 205,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    19099,
+    4330,
+    2198,
+    68,
+    3252,
+    19099,
+    4330,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    47,
+    2188,
+    2198,
+    68,
+    3252,
+    11892,
+    393,
+    6165,
+    3347,
+    393,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    11892,
+    393,
+    2198,
+    68,
+    3252,
+    11892,
+    393,
+    36509,
+    606,
+    3252,
+    10303,
+    393,
+    2198,
+    68,
+    3252,
+    10303,
+    393,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    19099,
+    9207,
+    36828,
+    606,
+    3252,
+    8221,
+    5729,
+    45013,
+    2198,
+    68,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    19789,
+    23275,
+    28541,
+    973,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    19099,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    19099,
+    2198,
+    68,
+    3252,
+    19099,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    19099,
+    2198,
+    68,
+    3252,
+    19789,
+    10779,
+    817,
+    3338,
+    320,
+    1242,
+    2061,
+    438,
+    825,
+    21930,
+    9940,
+    3417,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    759,
+    23609,
+    29869,
+    15024,
+    2198,
+    68,
+    3252,
+    3357,
+    23609,
+    29869,
+    15024,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    23,
+    18,
+    1335,
+    68,
+    3252,
+    16,
+    23,
+    18,
+    38734,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    19099,
+    4330,
+    2615,
+    908,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 204,
+  "human_review": "pending",
+  "minified_tokens": 204,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "potato accessions",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "pot",
+          "P level"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0622",
+      "text": "Phosphorus efficiency GWAS in 183 potato accessions: two plants per pot (summed as one observation), high P vs low P, randomised block design with two biological replicates in the greenhouse."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "potato",
+        "name_evidence": {
+          "quote": "potato",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "span": {
+            "start": 34,
+            "end": 40
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "P level",
+        "name_evidence": {
+          "quote": "high P vs low P",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 101,
+              "end": 116
+            }
+          ],
+          "span": {
+            "start": 101,
+            "end": 116
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "high P",
+            "evidence": {
+              "quote": "high P",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 101,
+                  "end": 107
+                }
+              ],
+              "span": {
+                "start": 101,
+                "end": 107
+              }
+            }
+          },
+          {
+            "name": "low P",
+            "evidence": {
+              "quote": "low P",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 111,
+                  "end": 116
+                }
+              ],
+              "span": {
+                "start": 111,
+                "end": 116
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "pot",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "biological replicate",
+        "name_evidence": {
+          "quote": "biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 151,
+              "end": 172
+            }
+          ],
+          "span": {
+            "start": 151,
+            "end": 172
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "two biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 147,
+                "end": 172
+              }
+            ],
+            "span": {
+              "start": 147,
+              "end": 172
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "pot",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "pot",
+        "name_evidence": {
+          "quote": "pot",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 68,
+              "end": 71
+            }
+          ],
+          "span": {
+            "start": 68,
+            "end": 71
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 57,
+              "end": 63
+            }
+          ],
+          "span": {
+            "start": 57,
+            "end": 63
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "pot",
+          "evidence": {
+            "quote": "two plants per pot (summed as one observation)",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 53,
+                "end": 99
+              }
+            ],
+            "span": {
+              "start": 53,
+              "end": 99
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "phosphorus efficiency",
+        "name_evidence": {
+          "quote": "Phosphorus efficiency",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 21
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 21
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 183,
+        "evidence": {
+          "quote": "183 potato accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 30,
+              "end": 51
+            }
+          ],
+          "span": {
+            "start": 30,
+            "end": 51
+          }
+        },
+        "what": {
+          "name": "potato accessions",
+          "id": null,
+          "evidence": {
+            "quote": "potato accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 34,
+                "end": 51
+              }
+            ],
+            "span": {
+              "start": 34,
+              "end": 51
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

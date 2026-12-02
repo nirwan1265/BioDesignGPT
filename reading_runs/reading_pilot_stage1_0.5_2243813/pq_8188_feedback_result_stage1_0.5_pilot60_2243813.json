@@ -1,0 +1,533 @@
+{
+  "id": "pq_8188",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8188",
+    "text": "Frontal cortex RNA-seq of male and female offspring of Wistar dams randomly fed a standard or high-fat diet during pregnancy and lactation. Is the dam my unit?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1377,
+  "teacher_output_tokens": 210,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    93842,
+    2198,
+    68,
+    3252,
+    20270,
+    476,
+    1550,
+    63254,
+    9968,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    20270,
+    2198,
+    68,
+    3252,
+    20270,
+    36509,
+    606,
+    3252,
+    11892,
+    63254,
+    2198,
+    68,
+    3252,
+    11892,
+    63254,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    67,
+    4122,
+    2198,
+    68,
+    3252,
+    67,
+    4122,
+    26618,
+    22313,
+    264,
+    5297,
+    476,
+    1550,
+    63254,
+    9968,
+    2337,
+    19636,
+    323,
+    50544,
+    367,
+    9207,
+    36828,
+    606,
+    3252,
+    11553,
+    2198,
+    68,
+    3252,
+    36476,
+    323,
+    8778,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    36476,
+    2198,
+    68,
+    3252,
+    36476,
+    36509,
+    606,
+    3252,
+    42634,
+    2198,
+    68,
+    3252,
+    42634,
+    9207,
+    28503,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    1847,
+    29223,
+    2198,
+    68,
+    3252,
+    36476,
+    323,
+    8778,
+    45371,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    67,
+    4122,
+    2198,
+    68,
+    3252,
+    67,
+    4122,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    1847,
+    29223,
+    2198,
+    68,
+    3252,
+    1847,
+    29223,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    67,
+    4122,
+    2198,
+    68,
+    3252,
+    1847,
+    29223,
+    315,
+    467,
+    83474,
+    82525,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    23395,
+    278,
+    48270,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    23395,
+    278,
+    48270,
+    40114,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3872,
+    279,
+    3739,
+    847,
+    4982,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 209,
+  "human_review": "pending",
+  "minified_tokens": 209,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8188",
+      "text": "Frontal cortex RNA-seq of male and female offspring of Wistar dams randomly fed a standard or high-fat diet during pregnancy and lactation. Is the dam my unit?"
+    },
+    "request": null,
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "diet",
+        "name_evidence": {
+          "quote": "standard or high-fat diet",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 82,
+              "end": 107
+            }
+          ],
+          "span": {
+            "start": 82,
+            "end": 107
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "standard",
+            "evidence": {
+              "quote": "standard",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 82,
+                  "end": 90
+                }
+              ],
+              "span": {
+                "start": 82,
+                "end": 90
+              }
+            }
+          },
+          {
+            "name": "high-fat",
+            "evidence": {
+              "quote": "high-fat",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 94,
+                  "end": 102
+                }
+              ],
+              "span": {
+                "start": 94,
+                "end": 102
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "dams",
+          "evidence": {
+            "quote": "dams randomly fed a standard or high-fat diet during pregnancy and lactation",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 62,
+                "end": 138
+              }
+            ],
+            "span": {
+              "start": 62,
+              "end": 138
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "sex",
+        "name_evidence": {
+          "quote": "male and female",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 41
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 41
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "male",
+            "evidence": {
+              "quote": "male",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 26,
+                  "end": 30
+                }
+              ],
+              "span": {
+                "start": 26,
+                "end": 30
+              }
+            }
+          },
+          {
+            "name": "female",
+            "evidence": {
+              "quote": "female",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 35,
+                  "end": 41
+                }
+              ],
+              "span": {
+                "start": 35,
+                "end": 41
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "offspring",
+          "evidence": {
+            "quote": "male and female offspring",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 26,
+                "end": 51
+              }
+            ],
+            "span": {
+              "start": 26,
+              "end": 51
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "dams",
+        "name_evidence": {
+          "quote": "dams",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 62,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 62,
+            "end": 66
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "offspring",
+        "name_evidence": {
+          "quote": "offspring",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 42,
+              "end": 51
+            }
+          ],
+          "span": {
+            "start": 42,
+            "end": 51
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "dams",
+          "evidence": {
+            "quote": "offspring of Wistar dams",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 42,
+                "end": 66
+              }
+            ],
+            "span": {
+              "start": 42,
+              "end": 66
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Frontal cortex RNA-seq",
+        "name_evidence": {
+          "quote": "Frontal cortex RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 22
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 22
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "Is the dam my unit?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

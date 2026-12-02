@@ -1,0 +1,487 @@
+{
+  "id": "pq_8123",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8123",
+    "text": "RNA-seq of 3-day-old mated male vs female Drosophila kept on a 10% sugar diet, 3 independent biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 984,
+  "teacher_output_tokens": 182,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    11553,
+    2198,
+    68,
+    3252,
+    36476,
+    6165,
+    8778,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    36476,
+    2198,
+    68,
+    3252,
+    36476,
+    36509,
+    606,
+    3252,
+    42634,
+    2198,
+    68,
+    3252,
+    42634,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    9207,
+    36828,
+    606,
+    3252,
+    93842,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    4,
+    13163,
+    9968,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    16,
+    15,
+    4,
+    13163,
+    9968,
+    2198,
+    68,
+    3252,
+    16,
+    15,
+    4,
+    13163,
+    9968,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    9489,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    258,
+    37555,
+    23275,
+    28541,
+    973,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 181,
+  "human_review": "pending",
+  "minified_tokens": 181,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "independent biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "diet",
+          "Drosophila",
+          "sex"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8123",
+      "text": "RNA-seq of 3-day-old mated male vs female Drosophila kept on a 10% sugar diet, 3 independent biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Drosophila",
+        "name_evidence": {
+          "quote": "Drosophila",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 42,
+              "end": 52
+            }
+          ],
+          "span": {
+            "start": 42,
+            "end": 52
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "sex",
+        "name_evidence": {
+          "quote": "male vs female",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 27,
+              "end": 41
+            }
+          ],
+          "span": {
+            "start": 27,
+            "end": 41
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "male",
+            "evidence": {
+              "quote": "male",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 27,
+                  "end": 31
+                }
+              ],
+              "span": {
+                "start": 27,
+                "end": 31
+              }
+            }
+          },
+          {
+            "name": "female",
+            "evidence": {
+              "quote": "female",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 35,
+                  "end": 41
+                }
+              ],
+              "span": {
+                "start": 35,
+                "end": 41
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "Drosophila",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "diet",
+        "name_evidence": {
+          "quote": "10% sugar diet",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 63,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 63,
+            "end": 77
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "10% sugar diet",
+            "evidence": {
+              "quote": "10% sugar diet",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 63,
+                  "end": 77
+                }
+              ],
+              "span": {
+                "start": 63,
+                "end": 77
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "Drosophila",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "Drosophila",
+        "name_evidence": {
+          "quote": "Drosophila",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 42,
+              "end": 52
+            }
+          ],
+          "span": {
+            "start": 42,
+            "end": 52
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 independent biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 114
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 114
+          }
+        },
+        "what": {
+          "name": "independent biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "independent biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 81,
+                "end": 114
+              }
+            ],
+            "span": {
+              "start": 81,
+              "end": 114
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

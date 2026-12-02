@@ -1,0 +1,14 @@
+[
+  {
+    "code": "unlinked_name",
+    "path": "/units/2/inside/name",
+    "target": "line",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "plants",
+      "biological replicate",
+      "row"
+    ]
+  }
+]

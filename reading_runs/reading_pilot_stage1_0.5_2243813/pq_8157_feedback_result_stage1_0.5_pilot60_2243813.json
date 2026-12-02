@@ -1,0 +1,627 @@
+{
+  "id": "pq_8157",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8157",
+    "text": "RNA-seq of three-week-old drought-tolerant and susceptible Myanmar rice varieties in greenhouse pots, drought vs well-watered. How many plants per variety and treatment?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1482,
+  "teacher_output_tokens": 240,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    5050,
+    45716,
+    19653,
+    35580,
+    2198,
+    68,
+    3252,
+    5050,
+    45716,
+    19653,
+    35580,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    67,
+    6344,
+    6165,
+    1632,
+    53951,
+    291,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    6165,
+    1632,
+    53951,
+    291,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67,
+    6344,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    36509,
+    606,
+    3252,
+    9157,
+    53951,
+    291,
+    2198,
+    68,
+    3252,
+    9157,
+    53951,
+    291,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    13250,
+    7675,
+    50031,
+    9207,
+    36828,
+    606,
+    3252,
+    67,
+    6344,
+    2385,
+    22072,
+    517,
+    323,
+    46181,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    2385,
+    22072,
+    517,
+    323,
+    46181,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    67,
+    6344,
+    2385,
+    22072,
+    517,
+    2198,
+    68,
+    3252,
+    67,
+    6344,
+    2385,
+    22072,
+    517,
+    36509,
+    606,
+    3252,
+    85421,
+    1484,
+    1238,
+    2198,
+    68,
+    3252,
+    85421,
+    1484,
+    1238,
+    9207,
+    28503,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    13250,
+    7675,
+    50031,
+    2198,
+    68,
+    3252,
+    13250,
+    7675,
+    50031,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    13250,
+    7675,
+    50031,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    27856,
+    29509,
+    6284,
+    2198,
+    12555,
+    3252,
+    10264,
+    6284,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    10779,
+    817,
+    8045,
+    323,
+    6380,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 239,
+  "human_review": "pending",
+  "minified_tokens": 239,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/0/e",
+        "quote": "drought",
+        "candidates": [
+          {
+            "start": 26,
+            "end": 33
+          },
+          {
+            "start": 102,
+            "end": 109
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "week-old",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "greenhouse pots",
+          "drought vs well-watered",
+          "drought-tolerant and susceptible"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8157",
+      "text": "RNA-seq of three-week-old drought-tolerant and susceptible Myanmar rice varieties in greenhouse pots, drought vs well-watered. How many plants per variety and treatment?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Myanmar rice varieties",
+        "name_evidence": {
+          "quote": "Myanmar rice varieties",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 81
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 81
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "drought vs well-watered",
+        "name_evidence": {
+          "quote": "drought vs well-watered",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 102,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 102,
+            "end": 125
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "drought",
+            "evidence": {
+              "quote": "drought",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 26,
+                  "end": 33
+                },
+                {
+                  "start": 102,
+                  "end": 109
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "well-watered",
+            "evidence": {
+              "quote": "well-watered",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 113,
+                  "end": 125
+                }
+              ],
+              "span": {
+                "start": 113,
+                "end": 125
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "greenhouse pots",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "drought-tolerant and susceptible",
+        "name_evidence": {
+          "quote": "drought-tolerant and susceptible",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 58
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 58
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "drought-tolerant",
+            "evidence": {
+              "quote": "drought-tolerant",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 26,
+                  "end": 42
+                }
+              ],
+              "span": {
+                "start": 26,
+                "end": 42
+              }
+            }
+          },
+          {
+            "name": "susceptible",
+            "evidence": {
+              "quote": "susceptible",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 47,
+                  "end": 58
+                }
+              ],
+              "span": {
+                "start": 47,
+                "end": 58
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "greenhouse pots",
+        "name_evidence": {
+          "quote": "greenhouse pots",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 85,
+              "end": 100
+            }
+          ],
+          "span": {
+            "start": 85,
+            "end": 100
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 136,
+              "end": 142
+            }
+          ],
+          "span": {
+            "start": 136,
+            "end": 142
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "greenhouse pots",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "three-week-old",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 25
+            }
+          ],
+          "span": {
+            "start": 11,
+            "end": 25
+          }
+        },
+        "what": {
+          "name": "week-old",
+          "id": null,
+          "evidence": {
+            "quote": "week-old",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 25
+              }
+            ],
+            "span": {
+              "start": 17,
+              "end": 25
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "How many plants per variety and treatment?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

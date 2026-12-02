@@ -1,0 +1,930 @@
+{
+  "job_id": "2243813",
+  "version": "stage1_0.5",
+  "set": "pilot60",
+  "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "teacher_revision": "698703eae6604af048a3d2f509995dc302088217",
+  "answers": [
+    {
+      "id": "pq_0638",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 274,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0097",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 423,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1182",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {},
+      "minified_tokens": 203,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0160",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 145,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1080",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 273,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1011",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 137,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0130",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 271,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1133",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 284,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0410",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 220,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0057",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 176,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1183",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 133,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0101",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 191,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1276",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2
+      },
+      "minified_tokens": 468,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0065",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 209,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1414",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 3
+      },
+      "minified_tokens": 194,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0209",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {},
+      "minified_tokens": 233,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1362",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 217,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0427",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2
+      },
+      "minified_tokens": 210,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0051",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 129,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0897",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 189,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1330",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 189,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0489",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 251,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0692",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 223,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0832",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 279,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0040",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 252,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0265",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 202,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0622",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 204,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1258",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {},
+      "minified_tokens": 253,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0447",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 230,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1453",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 4
+      },
+      "minified_tokens": 280,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1215",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 284,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0458",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 201,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1158",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 148,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0698",
+      "split": "dev",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 170,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0035",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 282,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1688",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 222,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0600",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2
+      },
+      "minified_tokens": 210,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0444",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 206,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0193",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 3
+      },
+      "minified_tokens": 242,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1092",
+      "split": "dev",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2,
+        "evidence_ambiguous": 4
+      },
+      "minified_tokens": 286,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8135",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 216,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8188",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 209,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8109",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2,
+        "evidence_ambiguous": 6
+      },
+      "minified_tokens": 217,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8183",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2,
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 266,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8191",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2
+      },
+      "minified_tokens": 225,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8009",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 139,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8123",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 181,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8034",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 185,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8045",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 166,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8157",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 239,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8065",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2,
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 329,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8170",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 320,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8103",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 246,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8180",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 234,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8055",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 5
+      },
+      "minified_tokens": 176,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8033",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 208,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8174",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 259,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8142",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 205,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8002",
+      "split": "dev2",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 230,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_8117",
+      "split": "dev2",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 165,
+      "human_review": "pending"
+    }
+  ],
+  "first_pass_summary": {
+    "expected": 60,
+    "attempted": 60,
+    "hard_error_free_count": 24,
+    "candidate_kept_count": 24,
+    "fully_resolved_count": 9,
+    "pending_items_by_type": {
+      "count_name_unresolved": 42,
+      "evidence_ambiguous": 42
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 42,
+      "evidence_ambiguous": 42,
+      "interpreted": 326
+    },
+    "hard_errors_by_type": {
+      "allocation_unit_role": 3,
+      "evidence_not_found": 29,
+      "experimental_inside_observation": 1,
+      "number_not_supported": 16,
+      "range_not_supported": 1,
+      "range_order": 1,
+      "unit_cycle": 2,
+      "unlinked_name": 17
+    },
+    "p95_minified_tokens": 311,
+    "max_minified_tokens": 439,
+    "size_gate_passed": true,
+    "complete": true,
+    "meaning_review": "pending",
+    "bulk_labelling_authorized": false
+  },
+  "after_feedback_summary": {
+    "expected": 60,
+    "attempted": 60,
+    "hard_error_free_count": 50,
+    "candidate_kept_count": 50,
+    "fully_resolved_count": 22,
+    "pending_items_by_type": {
+      "count_name_unresolved": 40,
+      "evidence_ambiguous": 42
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 40,
+      "evidence_ambiguous": 42,
+      "interpreted": 311
+    },
+    "hard_errors_by_type": {
+      "allocation_unit_role": 2,
+      "evidence_not_found": 12,
+      "range_not_supported": 6,
+      "range_order": 4,
+      "unlinked_name": 2
+    },
+    "p95_minified_tokens": 320,
+    "max_minified_tokens": 468,
+    "size_gate_passed": true,
+    "complete": true,
+    "meaning_review": "pending",
+    "bulk_labelling_authorized": false
+  },
+  "feedback_attempted_count": 36,
+  "feedback_hard_error_free_count": 26,
+  "candidate_kept_ids": [
+    "pq_0638",
+    "pq_0097",
+    "pq_0160",
+    "pq_1080",
+    "pq_1011",
+    "pq_0130",
+    "pq_1133",
+    "pq_0410",
+    "pq_0057",
+    "pq_1183",
+    "pq_0101",
+    "pq_0065",
+    "pq_1414",
+    "pq_1362",
+    "pq_0427",
+    "pq_0051",
+    "pq_0897",
+    "pq_1330",
+    "pq_0489",
+    "pq_0692",
+    "pq_0832",
+    "pq_0040",
+    "pq_0265",
+    "pq_0622",
+    "pq_0447",
+    "pq_1453",
+    "pq_1215",
+    "pq_0458",
+    "pq_0698",
+    "pq_0035",
+    "pq_1688",
+    "pq_0444",
+    "pq_8135",
+    "pq_8188",
+    "pq_8109",
+    "pq_8183",
+    "pq_8009",
+    "pq_8123",
+    "pq_8034",
+    "pq_8045",
+    "pq_8157",
+    "pq_8170",
+    "pq_8103",
+    "pq_8180",
+    "pq_8055",
+    "pq_8033",
+    "pq_8174",
+    "pq_8142",
+    "pq_8002",
+    "pq_8117"
+  ],
+  "run_complete": true,
+  "meaning_review": "pending",
+  "bulk_labelling_authorized": false
+}

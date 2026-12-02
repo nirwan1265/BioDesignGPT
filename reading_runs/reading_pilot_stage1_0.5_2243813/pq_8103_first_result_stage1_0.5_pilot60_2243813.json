@@ -1,0 +1,626 @@
+{
+  "id": "pq_8103",
+  "split": "dev2",
+  "source": {
+    "id": "pq_8103",
+    "text": "GWAS of Verticillium wilt resistance in upland cotton accessions across several locations and years with two replications each, plus root RNA-seq of inoculated vs mock seedlings."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 989,
+  "teacher_output_tokens": 247,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    454,
+    1933,
+    23522,
+    2615,
+    908,
+    2198,
+    68,
+    3252,
+    454,
+    1933,
+    23522,
+    2615,
+    908,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    31309,
+    2198,
+    68,
+    3252,
+    31309,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    36509,
+    606,
+    3252,
+    41720,
+    2198,
+    68,
+    3252,
+    41720,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    36509,
+    606,
+    3252,
+    9995,
+    10709,
+    2198,
+    68,
+    3252,
+    9995,
+    10709,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    19789,
+    2064,
+    10709,
+    1817,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    454,
+    1933,
+    23522,
+    2615,
+    908,
+    9207,
+    36828,
+    606,
+    3252,
+    258,
+    509,
+    2914,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    6165,
+    7860,
+    10320,
+    18812,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    258,
+    509,
+    7757,
+    2198,
+    68,
+    3252,
+    258,
+    509,
+    7757,
+    36509,
+    606,
+    3252,
+    16712,
+    2198,
+    68,
+    3252,
+    16712,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    22602,
+    18812,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    454,
+    1933,
+    23522,
+    2615,
+    908,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    22602,
+    18812,
+    2198,
+    68,
+    3252,
+    22602,
+    18812,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    6103,
+    292,
+    483,
+    2356,
+    74496,
+    13643,
+    2198,
+    68,
+    3252,
+    6103,
+    292,
+    483,
+    2356,
+    74496,
+    13643,
+    36509,
+    606,
+    3252,
+    2888,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    2888,
+    40114,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    23085,
+    10468,
+    323,
+    1635,
+    525,
+    1483,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 246,
+  "human_review": "pending",
+  "minified_tokens": 246,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/3/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/3/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_8103",
+      "text": "GWAS of Verticillium wilt resistance in upland cotton accessions across several locations and years with two replications each, plus root RNA-seq of inoculated vs mock seedlings."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "upland cotton accessions",
+        "name_evidence": {
+          "quote": "upland cotton accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 64
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 64
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "locations",
+        "name_evidence": {
+          "quote": "locations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 80,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 80,
+            "end": 89
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_2",
+        "name": "years",
+        "name_evidence": {
+          "quote": "years",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 94,
+              "end": 99
+            }
+          ],
+          "span": {
+            "start": 94,
+            "end": 99
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_3",
+        "name": "replications",
+        "name_evidence": {
+          "quote": "replications",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 109,
+              "end": 121
+            }
+          ],
+          "span": {
+            "start": 109,
+            "end": 121
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "two replications each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 105,
+                "end": 126
+              }
+            ],
+            "span": {
+              "start": 105,
+              "end": 126
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "accessions",
+          "evidence": {
+            "quote": "upland cotton accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 40,
+                "end": 64
+              }
+            ],
+            "span": {
+              "start": 40,
+              "end": 64
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_4",
+        "name": "inoculation",
+        "name_evidence": {
+          "quote": "inoculated vs mock seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 149,
+              "end": 177
+            }
+          ],
+          "span": {
+            "start": 149,
+            "end": 177
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "inoculated",
+            "evidence": {
+              "quote": "inoculated",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 149,
+                  "end": 159
+                }
+              ],
+              "span": {
+                "start": 149,
+                "end": 159
+              }
+            }
+          },
+          {
+            "name": "mock",
+            "evidence": {
+              "quote": "mock",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 163,
+                  "end": 167
+                }
+              ],
+              "span": {
+                "start": 163,
+                "end": 167
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "seedlings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "upland cotton accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 64
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 64
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "seedlings",
+        "name_evidence": {
+          "quote": "seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 168,
+              "end": 177
+            }
+          ],
+          "span": {
+            "start": 168,
+            "end": 177
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "accessions",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Verticillium wilt resistance",
+        "name_evidence": {
+          "quote": "Verticillium wilt resistance",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 36
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 36
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "root RNA-seq",
+        "name_evidence": {
+          "quote": "root RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 133,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 133,
+            "end": 145
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "Which locations and years are used?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "id": "pq_0051",
+  "split": "dev",
+  "source": {
+    "id": "pq_0051",
+    "text": "RNA-seq of 12 new Drosophila cell lines (Ras-transformed lines derived from muscle, glial, epithelial, neuronal and hemocyte lineages), with 3 biological replicates per line."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 996,
+  "teacher_output_tokens": 137,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    5873,
+    5128,
+    2198,
+    68,
+    3252,
+    5873,
+    5128,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    16,
+    17,
+    1335,
+    68,
+    3252,
+    16,
+    17,
+    501,
+    422,
+    3630,
+    5127,
+    10524,
+    2779,
+    5128,
+    58640,
+    42564,
+    27675,
+    788,
+    3849,
+    1335,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    817,
+    1555,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    817,
+    1555,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    5873,
+    5128,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 136,
+  "human_review": "pending",
+  "minified_tokens": 136,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/units/0/inside/name",
+        "target": "cell lines",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": [
+          "biological replicates"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/inside/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0051",
+      "text": "RNA-seq of 12 new Drosophila cell lines (Ras-transformed lines derived from muscle, glial, epithelial, neuronal and hemocyte lineages), with 3 biological replicates per line."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Drosophila",
+        "name_evidence": {
+          "quote": "Drosophila",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 18,
+              "end": 28
+            }
+          ],
+          "span": {
+            "start": 18,
+            "end": 28
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "cell lines",
+        "name_evidence": {
+          "quote": "cell lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 29,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 29,
+            "end": 39
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 12,
+          "evidence": {
+            "quote": "12 new Drosophila cell lines",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 11,
+                "end": 39
+              }
+            ],
+            "span": {
+              "start": 11,
+              "end": 39
+            }
+          }
+        },
+        "levels_complete": false,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "biological replicates",
+          "evidence": {
+            "quote": "3 biological replicates per line",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 141,
+                "end": 173
+              }
+            ],
+            "span": {
+              "start": 141,
+              "end": 173
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates per line",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 141,
+              "end": 173
+            }
+          ],
+          "span": {
+            "start": 141,
+            "end": 173
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "cell lines",
+          "evidence": null,
+          "status": "interpreted",
+          "id": null
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "id": "pq_0410",
+  "split": "dev",
+  "source": {
+    "id": "pq_0410",
+    "text": "tomato moneymaker seeds treated with a biocontrol bacterium or plain broth, then each pot gets 2000 root knot nematode J2s, roots for lncRNA seq. 3 pots per group enough?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1000,
+  "teacher_output_tokens": 221,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    18,
+    50031,
+    817,
+    1874,
+    3322,
+    30,
+    2198,
+    68,
+    3252,
+    18,
+    50031,
+    817,
+    1874,
+    3322,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    37401,
+    4330,
+    296,
+    603,
+    1600,
+    4407,
+    2198,
+    68,
+    3252,
+    37401,
+    4330,
+    296,
+    603,
+    1600,
+    4407,
+    19056,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    83,
+    34220,
+    2198,
+    68,
+    3252,
+    83,
+    2850,
+    448,
+    264,
+    16905,
+    2865,
+    17398,
+    2356,
+    476,
+    14396,
+    44893,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    37323,
+    2865,
+    17398,
+    2356,
+    2198,
+    68,
+    3252,
+    83,
+    2850,
+    448,
+    264,
+    16905,
+    2865,
+    17398,
+    2356,
+    36509,
+    606,
+    3252,
+    20772,
+    44893,
+    2198,
+    68,
+    3252,
+    20772,
+    44893,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    79,
+    2412,
+    9207,
+    36828,
+    606,
+    3252,
+    2888,
+    50800,
+    23645,
+    266,
+    534,
+    619,
+    17,
+    82,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    15,
+    15,
+    3704,
+    50800,
+    23645,
+    266,
+    534,
+    619,
+    17,
+    82,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    79,
+    2412,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    79,
+    2412,
+    2198,
+    68,
+    3252,
+    79,
+    2412,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    37165,
+    369,
+    326,
+    1016,
+    30720,
+    12981,
+    2198,
+    68,
+    3252,
+    37165,
+    369,
+    326,
+    1016,
+    30720,
+    12981,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    50031,
+    817,
+    1874,
+    2198,
+    12555,
+    3252,
+    79,
+    2412,
+    2198,
+    712,
+    3252,
+    4074,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 220,
+  "human_review": "pending",
+  "minified_tokens": 220,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "group",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "pots",
+          "root knot nematode J2s",
+          "treatment"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0410",
+      "text": "tomato moneymaker seeds treated with a biocontrol bacterium or plain broth, then each pot gets 2000 root knot nematode J2s, roots for lncRNA seq. 3 pots per group enough?"
+    },
+    "request": {
+      "name": "3 pots per group enough?",
+      "e": "3 pots per group enough?",
+      "evidence": {
+        "quote": "3 pots per group enough?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 146,
+            "end": 170
+          }
+        ],
+        "span": {
+          "start": 146,
+          "end": 170
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "tomato moneymaker",
+        "name_evidence": {
+          "quote": "tomato moneymaker seeds",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 23
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 23
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "treated with a biocontrol bacterium or plain broth",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 74
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 74
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "biocontrol bacterium",
+            "evidence": {
+              "quote": "treated with a biocontrol bacterium",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 24,
+                  "end": 59
+                }
+              ],
+              "span": {
+                "start": 24,
+                "end": 59
+              }
+            }
+          },
+          {
+            "name": "plain broth",
+            "evidence": {
+              "quote": "plain broth",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 63,
+                  "end": 74
+                }
+              ],
+              "span": {
+                "start": 63,
+                "end": 74
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "pots",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "root knot nematode J2s",
+        "name_evidence": {
+          "quote": "2000 root knot nematode J2s",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 95,
+              "end": 122
+            }
+          ],
+          "span": {
+            "start": 95,
+            "end": 122
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "pots",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "pots",
+        "name_evidence": {
+          "quote": "pots",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 148,
+              "end": 152
+            }
+          ],
+          "span": {
+            "start": 148,
+            "end": 152
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "roots for lncRNA seq",
+        "name_evidence": {
+          "quote": "roots for lncRNA seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 124,
+              "end": 144
+            }
+          ],
+          "span": {
+            "start": 124,
+            "end": 144
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 pots per group",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 146,
+              "end": 162
+            }
+          ],
+          "span": {
+            "start": 146,
+            "end": 162
+          }
+        },
+        "what": {
+          "name": "pots",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "pots",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 148,
+                "end": 152
+              }
+            ],
+            "span": {
+              "start": 148,
+              "end": 152
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "group",
+          "id": null,
+          "evidence": {
+            "quote": "group",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 157,
+                "end": 162
+              }
+            ],
+            "span": {
+              "start": 157,
+              "end": 162
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

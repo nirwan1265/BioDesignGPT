@@ -1,0 +1,604 @@
+{
+  "id": "pq_0035",
+  "split": "dev",
+  "source": {
+    "id": "pq_0035",
+    "text": "isoseq of arabidopsis col-0 and atg5 mutant seedlings, grown in liquid MS then moved to normal or nitrogen-free medium for 2 days, 3 bio reps so 12 samples total. does that design work"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1392,
+  "teacher_output_tokens": 283,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    285,
+    960,
+    80,
+    315,
+    51312,
+    307,
+    32806,
+    1375,
+    12,
+    15,
+    323,
+    518,
+    70,
+    20,
+    60518,
+    10320,
+    18812,
+    11,
+    14700,
+    304,
+    14473,
+    10292,
+    1221,
+    7726,
+    311,
+    4622,
+    476,
+    46403,
+    12577,
+    11051,
+    369,
+    220,
+    17,
+    2849,
+    11,
+    220,
+    18,
+    16905,
+    40411,
+    773,
+    220,
+    16,
+    17,
+    10469,
+    2790,
+    13,
+    1558,
+    429,
+    2884,
+    975,
+    2198,
+    68,
+    3252,
+    285,
+    960,
+    80,
+    315,
+    51312,
+    307,
+    32806,
+    1375,
+    12,
+    15,
+    323,
+    518,
+    70,
+    20,
+    60518,
+    10320,
+    18812,
+    11,
+    14700,
+    304,
+    14473,
+    10292,
+    1221,
+    7726,
+    311,
+    4622,
+    476,
+    46403,
+    12577,
+    11051,
+    369,
+    220,
+    17,
+    2849,
+    11,
+    220,
+    18,
+    16905,
+    40411,
+    773,
+    220,
+    16,
+    17,
+    10469,
+    2790,
+    13,
+    1558,
+    429,
+    2884,
+    975,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    277,
+    370,
+    307,
+    32806,
+    1375,
+    12,
+    15,
+    2198,
+    68,
+    3252,
+    277,
+    370,
+    307,
+    32806,
+    1375,
+    12,
+    15,
+    36509,
+    606,
+    3252,
+    266,
+    70,
+    20,
+    60518,
+    2198,
+    68,
+    3252,
+    266,
+    70,
+    20,
+    60518,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    26086,
+    2198,
+    68,
+    3252,
+    8252,
+    476,
+    46403,
+    12577,
+    11051,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    8252,
+    2198,
+    68,
+    3252,
+    8252,
+    36509,
+    606,
+    3252,
+    44068,
+    25188,
+    12577,
+    2198,
+    68,
+    3252,
+    44068,
+    25188,
+    12577,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    22602,
+    18812,
+    9207,
+    36828,
+    606,
+    3252,
+    8221,
+    5729,
+    45013,
+    2198,
+    68,
+    3252,
+    18,
+    16905,
+    40411,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    16905,
+    40411,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    22602,
+    18812,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    22602,
+    18812,
+    2198,
+    68,
+    3252,
+    22602,
+    18812,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    16,
+    17,
+    1335,
+    68,
+    3252,
+    16,
+    17,
+    10469,
+    2790,
+    2198,
+    12555,
+    3252,
+    41118,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 282,
+  "human_review": "pending",
+  "minified_tokens": 282,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "samples",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "seedlings",
+          "medium",
+          "biological replicate"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0035",
+      "text": "isoseq of arabidopsis col-0 and atg5 mutant seedlings, grown in liquid MS then moved to normal or nitrogen-free medium for 2 days, 3 bio reps so 12 samples total. does that design work"
+    },
+    "request": {
+      "name": "isoseq of arabidopsis col-0 and atg5 mutant seedlings, grown in liquid MS then moved to normal or nitrogen-free medium for 2 days, 3 bio reps so 12 samples total. does that design work",
+      "e": "isoseq of arabidopsis col-0 and atg5 mutant seedlings, grown in liquid MS then moved to normal or nitrogen-free medium for 2 days, 3 bio reps so 12 samples total. does that design work",
+      "evidence": {
+        "quote": "isoseq of arabidopsis col-0 and atg5 mutant seedlings, grown in liquid MS then moved to normal or nitrogen-free medium for 2 days, 3 bio reps so 12 samples total. does that design work",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 184
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 184
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "arabidopsis col-0",
+        "name_evidence": {
+          "quote": "arabidopsis col-0",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 10,
+              "end": 27
+            }
+          ],
+          "span": {
+            "start": 10,
+            "end": 27
+          }
+        }
+      },
+      {
+        "id": "organism_2",
+        "name": "atg5 mutant",
+        "name_evidence": {
+          "quote": "atg5 mutant",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 43
+            }
+          ],
+          "span": {
+            "start": 32,
+            "end": 43
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "medium",
+        "name_evidence": {
+          "quote": "normal or nitrogen-free medium",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 88,
+              "end": 118
+            }
+          ],
+          "span": {
+            "start": 88,
+            "end": 118
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "normal",
+            "evidence": {
+              "quote": "normal",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 88,
+                  "end": 94
+                }
+              ],
+              "span": {
+                "start": 88,
+                "end": 94
+              }
+            }
+          },
+          {
+            "name": "nitrogen-free",
+            "evidence": {
+              "quote": "nitrogen-free",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 98,
+                  "end": 111
+                }
+              ],
+              "span": {
+                "start": 98,
+                "end": 111
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "seedlings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "biological replicate",
+        "name_evidence": {
+          "quote": "3 bio reps",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 131,
+              "end": 141
+            }
+          ],
+          "span": {
+            "start": 131,
+            "end": 141
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 3,
+          "evidence": {
+            "quote": "3 bio reps",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 131,
+                "end": 141
+              }
+            ],
+            "span": {
+              "start": 131,
+              "end": 141
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "seedlings",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "seedlings",
+        "name_evidence": {
+          "quote": "seedlings",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 44,
+              "end": 53
+            }
+          ],
+          "span": {
+            "start": 44,
+            "end": 53
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 12,
+        "evidence": {
+          "quote": "12 samples total",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 145,
+              "end": 161
+            }
+          ],
+          "span": {
+            "start": 145,
+            "end": 161
+          }
+        },
+        "what": {
+          "name": "samples",
+          "id": null,
+          "evidence": {
+            "quote": "samples",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 148,
+                "end": 155
+              }
+            ],
+            "span": {
+              "start": 148,
+              "end": 155
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

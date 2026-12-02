@@ -1,0 +1,23 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/units/0/e",
+    "quote": "samples"
+  },
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "growth chamber",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "samples",
+      "biological replicas"
+    ]
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/counts/0/per",
+    "quote": "samples"
+  }
+]
