@@ -1,0 +1,7 @@
+# Unlinked count denominators after stage-one job 2200530
+
+The model's literal `per: "group"` is retained in the expanded record, but the current validator reports `unlinked_name` as a hard error because no declared unit/factor has that exact name. That matches the frozen stage-one contract and prevents an unsupported `design.reps` mapping. It is stricter than the proposal's wording about retaining a literal denominator and asking when uncertain.
+
+For a **later version**, I recommend that any unlinked `counts[].per` become a separate `denominator_unresolved` **review item**, with the literal phrase and nearby declared names preserved. It should still block `canonical_pass`, StudySpec construction and training eligibility until a human or later deterministic step resolves the denominator. This rule is general: it does not special-case “group,” pluralize words or silently link a treatment. Unlinked `counts[].what` should remain a hard error because the counted entity itself has not been declared; those errors may reveal a missing factor or unit. Report every unresolved denominator independently.
+
+Do **not** apply this change to either job 2200530 or the 72B comparison. A new contract version, examples and tests would be needed afterward. It would not retroactively turn 32B answers into passes: canonical eligibility still requires the denominator to be resolved. The difference is whether the unresolved phrase is reported as a pending review record or a hard structural error.
