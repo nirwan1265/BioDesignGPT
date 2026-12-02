@@ -1,0 +1,762 @@
+{
+  "id": "pq_1082",
+  "prompt": "weaning study in piglets: 3 litters, within each litter half weaned at day 21 into the nursery and half left with the sow, then ileum scRNA-seq. how many piglets per group do I sequence?",
+  "source": {
+    "id": "pq_1082",
+    "text": "weaning study in piglets: 3 litters, within each litter half weaned at day 21 into the nursery and half left with the sow, then ileum scRNA-seq. how many piglets per group do I sequence?"
+  },
+  "teacher_input_tokens": 846,
+  "teacher_output_tokens": 391,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    16,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    896,
+    43059,
+    3920,
+    756,
+    262,
+    330,
+    68,
+    788,
+    330,
+    896,
+    43059,
+    3920,
+    304,
+    23694,
+    9942,
+    698,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    89500,
+    9942,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    89500,
+    9942,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    896,
+    43059,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    896,
+    51430,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    77,
+    1723,
+    722,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    77,
+    1723,
+    722,
+    698,
+    286,
+    1153,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    82,
+    363,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    82,
+    363,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    42564,
+    27675,
+    2204,
+    788,
+    330,
+    37006,
+    582,
+    51430,
+    518,
+    1899,
+    220,
+    17,
+    16,
+    1119,
+    279,
+    55126,
+    323,
+    4279,
+    2115,
+    448,
+    279,
+    57465,
+    756,
+    414,
+    330,
+    39021,
+    2346,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    89500,
+    9942,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    89500,
+    9942,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    75,
+    28063,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    75,
+    28063,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    89500,
+    9942,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    89500,
+    9942,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    77960,
+    756,
+    414,
+    330,
+    41350,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    75,
+    28063,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    75,
+    28063,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    71000,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    457,
+    372,
+    1136,
+    30720,
+    7806,
+    80,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    457,
+    372,
+    1136,
+    30720,
+    7806,
+    80,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    18,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    18,
+    326,
+    28063,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    75,
+    28063,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    30616,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    7841,
+    788,
+    330,
+    4340,
+    1657,
+    23694,
+    9942,
+    817,
+    1874,
+    653,
+    358,
+    8500,
+    47369,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "raw_tokens": 390,
+  "human_review": "pending",
+  "minified_tokens": 222,
+  "validation": {
+    "schema_version": "stage1.0.1",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "allocation_unit_role",
+        "path": "/factors/0/assigned_to/name",
+        "unit_role": "observation"
+      }
+    ],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/organisms/0/e",
+        "quote": "piglets",
+        "candidates": [
+          {
+            "start": 17,
+            "end": 24
+          },
+          {
+            "start": 154,
+            "end": 161
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/assigned_to/e",
+        "quote": "piglets",
+        "candidates": [
+          {
+            "start": 17,
+            "end": 24
+          },
+          {
+            "start": 154,
+            "end": 161
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/1/e",
+        "quote": "piglets",
+        "candidates": [
+          {
+            "start": 17,
+            "end": 24
+          },
+          {
+            "start": 154,
+            "end": 161
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/0/what_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ]
+  },
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "pq_1082",
+      "text": "weaning study in piglets: 3 litters, within each litter half weaned at day 21 into the nursery and half left with the sow, then ileum scRNA-seq. how many piglets per group do I sequence?"
+    },
+    "request": {
+      "name": "weaning study",
+      "e": "weaning study in piglets",
+      "evidence": {
+        "quote": "weaning study in piglets",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 24
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 24
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "piglets",
+        "name_evidence": {
+          "quote": "piglets",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 17,
+              "end": 24
+            },
+            {
+              "start": 154,
+              "end": 161
+            }
+          ],
+          "span": null
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "weaning",
+        "name_evidence": {
+          "quote": "weaned",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 61,
+              "end": 67
+            }
+          ],
+          "span": {
+            "start": 61,
+            "end": 67
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "nursery",
+            "evidence": {
+              "quote": "nursery",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 87,
+                  "end": 94
+                }
+              ],
+              "span": {
+                "start": 87,
+                "end": 94
+              }
+            }
+          },
+          {
+            "name": "sow",
+            "evidence": {
+              "quote": "sow",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 118,
+                  "end": 121
+                }
+              ],
+              "span": {
+                "start": 118,
+                "end": 121
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "half weaned at day 21 into the nursery and half left with the sow",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 56,
+              "end": 121
+            }
+          ],
+          "span": {
+            "start": 56,
+            "end": 121
+          }
+        },
+        "assigned_to": {
+          "name": "piglets",
+          "evidence": {
+            "quote": "piglets",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 24
+              },
+              {
+                "start": 154,
+                "end": 161
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "litters",
+        "name_evidence": {
+          "quote": "litters",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 35
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 35
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "piglets",
+        "name_evidence": {
+          "quote": "piglets",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 17,
+              "end": 24
+            },
+            {
+              "start": 154,
+              "end": 161
+            }
+          ],
+          "span": null
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "litters",
+          "evidence": {
+            "quote": "litters",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 28,
+                "end": 35
+              }
+            ],
+            "span": {
+              "start": 28,
+              "end": 35
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "ileum scRNA-seq",
+        "name_evidence": {
+          "quote": "ileum scRNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 128,
+              "end": 143
+            }
+          ],
+          "span": {
+            "start": 128,
+            "end": 143
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 litters",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 35
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 35
+          }
+        },
+        "what": {
+          "name": "litters",
+          "id": "unit_1",
+          "evidence": null,
+          "status": "interpreted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "How many piglets per group do I sequence?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

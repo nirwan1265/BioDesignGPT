@@ -1,0 +1,79 @@
+{
+  "v": "stage1.0.1",
+  "request": {
+    "name": "vaccination comparison",
+    "e": "chickens vaccinated with ILTV vaccine vs diluent"
+  },
+  "organisms": [
+    {
+      "name": "chickens",
+      "e": "chickens"
+    }
+  ],
+  "factors": [
+    {
+      "name": "treatment",
+      "e": "vaccinated with ILTV vaccine vs diluent",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "ILTV vaccine",
+          "e": "ILTV vaccine"
+        },
+        {
+          "name": "diluent",
+          "e": "diluent"
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "vaccinated with ILTV vaccine vs diluent",
+      "assigned_to": {
+        "name": "chickens",
+        "e": "chickens"
+      }
+    },
+    {
+      "name": "room",
+      "e": "controls kept in a separate room",
+      "role": "blocking",
+      "levels": [
+        {
+          "name": "separate room",
+          "e": "separate room"
+        }
+      ],
+      "levels_complete": false,
+      "observed_on": {
+        "name": "chickens",
+        "e": "chickens"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "chickens",
+      "e": "chickens",
+      "role": "experimental"
+    }
+  ],
+  "responses": [
+    {
+      "name": "MeDIP",
+      "e": "MeDIP"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 2,
+      "e": "2 birds per group",
+      "what": "birds",
+      "per": "group",
+      "per_e": "per group"
+    }
+  ],
+  "missing": [
+    {
+      "question": "is 2 birds and separate rooms a problem?"
+    }
+  ]
+}

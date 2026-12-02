@@ -1,0 +1,880 @@
+{
+  "id": "pq_0910",
+  "prompt": "Salinity adaptation in Tunisian Medicago truncatula: 39 resequenced genotypes, 15 seeds each planted fully randomised in four field gardens (two saline, two non-saline), aboveground biomass at flowering as fitness.",
+  "source": {
+    "id": "pq_0910",
+    "text": "Salinity adaptation in Tunisian Medicago truncatula: 39 resequenced genotypes, 15 seeds each planted fully randomised in four field gardens (two saline, two non-saline), aboveground biomass at flowering as fitness."
+  },
+  "teacher_input_tokens": 847,
+  "teacher_output_tokens": 457,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    16,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    17245,
+    13489,
+    33085,
+    756,
+    262,
+    330,
+    68,
+    788,
+    330,
+    17245,
+    13489,
+    33085,
+    304,
+    94677,
+    1103,
+    3264,
+    9440,
+    62850,
+    266,
+    5607,
+    698,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    13310,
+    9440,
+    62850,
+    266,
+    5607,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    51,
+    359,
+    285,
+    1103,
+    3264,
+    9440,
+    62850,
+    266,
+    5607,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    19222,
+    13489,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    19222,
+    482,
+    11,
+    2477,
+    1331,
+    278,
+    482,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    19222,
+    482,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    19222,
+    482,
+    698,
+    286,
+    1153,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    6280,
+    1331,
+    278,
+    482,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    6280,
+    1331,
+    278,
+    482,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    42564,
+    27675,
+    2204,
+    788,
+    330,
+    19789,
+    98007,
+    11,
+    1378,
+    2477,
+    1331,
+    278,
+    482,
+    756,
+    414,
+    330,
+    39021,
+    2346,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    2566,
+    35436,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    2566,
+    35436,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    325,
+    6767,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    325,
+    6767,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    2566,
+    35436,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    2566,
+    35436,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    71000,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    48432,
+    1951,
+    57658,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    48432,
+    1951,
+    57658,
+    518,
+    81239,
+    438,
+    17042,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    18,
+    24,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    18,
+    24,
+    312,
+    6603,
+    5767,
+    4081,
+    21830,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    4370,
+    21830,
+    756,
+    414,
+    330,
+    712,
+    788,
+    330,
+    325,
+    6767,
+    756,
+    414,
+    330,
+    712,
+    2204,
+    788,
+    330,
+    16,
+    20,
+    19056,
+    1817,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    16,
+    20,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    16,
+    20,
+    19056,
+    1817,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    325,
+    6767,
+    756,
+    414,
+    330,
+    712,
+    788,
+    330,
+    4370,
+    21830,
+    756,
+    414,
+    330,
+    712,
+    2204,
+    788,
+    330,
+    18,
+    24,
+    312,
+    6603,
+    5767,
+    4081,
+    21830,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    19,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    34024,
+    2070,
+    35436,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    2566,
+    35436,
+    698,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "raw_tokens": 456,
+  "human_review": "pending",
+  "minified_tokens": 271,
+  "validation": {
+    "schema_version": "stage1.0.1",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/0/e",
+        "quote": "saline, non-saline"
+      },
+      {
+        "code": "unlinked_name",
+        "path": "/counts/0/what",
+        "target": "genotypes",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "field gardens",
+          "salinity",
+          "seeds"
+        ]
+      },
+      {
+        "code": "unlinked_name",
+        "path": "/counts/1/per",
+        "target": "genotypes",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "field gardens",
+          "salinity",
+          "seeds"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/0/e",
+        "quote": "saline",
+        "candidates": [
+          {
+            "start": 145,
+            "end": 151
+          },
+          {
+            "start": 161,
+            "end": 167
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/0/what_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/1/what_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/2/what_e"
+      }
+    ]
+  },
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "pq_0910",
+      "text": "Salinity adaptation in Tunisian Medicago truncatula: 39 resequenced genotypes, 15 seeds each planted fully randomised in four field gardens (two saline, two non-saline), aboveground biomass at flowering as fitness."
+    },
+    "request": {
+      "name": "Salinity adaptation",
+      "e": "Salinity adaptation in Tunisian Medicago truncatula",
+      "evidence": {
+        "quote": "Salinity adaptation in Tunisian Medicago truncatula",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 51
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 51
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Medicago truncatula",
+        "name_evidence": {
+          "quote": "Tunisian Medicago truncatula",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 23,
+              "end": 51
+            }
+          ],
+          "span": {
+            "start": 23,
+            "end": 51
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "salinity",
+        "name_evidence": {
+          "quote": "saline, non-saline",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "saline",
+            "evidence": {
+              "quote": "saline",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 145,
+                  "end": 151
+                },
+                {
+                  "start": 161,
+                  "end": 167
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "non-saline",
+            "evidence": {
+              "quote": "non-saline",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 157,
+                  "end": 167
+                }
+              ],
+              "span": {
+                "start": 157,
+                "end": 167
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "two saline, two non-saline",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 141,
+              "end": 167
+            }
+          ],
+          "span": {
+            "start": 141,
+            "end": 167
+          }
+        },
+        "assigned_to": {
+          "name": "field gardens",
+          "evidence": {
+            "quote": "field gardens",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 126,
+                "end": 139
+              }
+            ],
+            "span": {
+              "start": 126,
+              "end": 139
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "seeds",
+        "name_evidence": {
+          "quote": "seeds",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 82,
+              "end": 87
+            }
+          ],
+          "span": {
+            "start": 82,
+            "end": 87
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "field gardens",
+        "name_evidence": {
+          "quote": "field gardens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 126,
+              "end": 139
+            }
+          ],
+          "span": {
+            "start": 126,
+            "end": 139
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "aboveground biomass",
+        "name_evidence": {
+          "quote": "aboveground biomass at flowering as fitness",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 170,
+              "end": 213
+            }
+          ],
+          "span": {
+            "start": 170,
+            "end": 213
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 39,
+        "evidence": {
+          "quote": "39 resequenced genotypes",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 53,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 53,
+            "end": 77
+          }
+        },
+        "what": {
+          "name": "genotypes",
+          "id": null,
+          "evidence": null,
+          "status": "interpreted"
+        },
+        "per": {
+          "name": "seeds",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "15 seeds each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 79,
+                "end": 92
+              }
+            ],
+            "span": {
+              "start": 79,
+              "end": 92
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 15,
+        "evidence": {
+          "quote": "15 seeds each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 92
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 92
+          }
+        },
+        "what": {
+          "name": "seeds",
+          "id": "unit_1",
+          "evidence": null,
+          "status": "interpreted"
+        },
+        "per": {
+          "name": "genotypes",
+          "id": null,
+          "evidence": {
+            "quote": "39 resequenced genotypes",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 53,
+                "end": 77
+              }
+            ],
+            "span": {
+              "start": 53,
+              "end": 77
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_3",
+        "amount": 4,
+        "evidence": {
+          "quote": "four field gardens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 121,
+              "end": 139
+            }
+          ],
+          "span": {
+            "start": 121,
+            "end": 139
+          }
+        },
+        "what": {
+          "name": "field gardens",
+          "id": "unit_2",
+          "evidence": null,
+          "status": "interpreted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

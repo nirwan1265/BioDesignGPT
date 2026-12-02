@@ -1,0 +1,117 @@
+{
+  "v": "stage1.0.1",
+  "request": {
+    "name": "Grapevine rootstocks study",
+    "e": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates."
+  },
+  "organisms": [
+    {
+      "name": "Grapevine",
+      "e": "Grapevine"
+    }
+  ],
+  "factors": [
+    {
+      "name": "rootstock",
+      "e": "rootstocks",
+      "role": "grouping",
+      "levels": [
+        {
+          "name": "Fercal",
+          "e": "Fercal"
+        },
+        {
+          "name": "Couderc 3309",
+          "e": "Couderc 3309"
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "Fercal and Couderc 3309",
+      "observed_on": {
+        "name": "plants",
+        "e": "plants"
+      }
+    },
+    {
+      "name": "iron",
+      "e": "iron",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "with",
+          "e": "with"
+        },
+        {
+          "name": "without",
+          "e": "without"
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "with or without iron",
+      "assigned_to": {
+        "name": "pots",
+        "e": "pots"
+      }
+    },
+    {
+      "name": "nitrate:ammonium ratio",
+      "e": "nitrate:ammonium ratios",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "two levels",
+          "e": "two nitrate:ammonium ratios"
+        }
+      ],
+      "levels_complete": false,
+      "levels_complete_e": "two nitrate:ammonium ratios",
+      "assigned_to": {
+        "name": "pots",
+        "e": "pots"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "plants",
+      "e": "plants",
+      "role": "observation",
+      "inside": {
+        "name": "pots",
+        "e": "pots"
+      }
+    },
+    {
+      "name": "pots",
+      "e": "pots",
+      "role": "experimental"
+    }
+  ],
+  "responses": [
+    {
+      "name": "root RNA-seq",
+      "e": "root RNA-seq"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 5,
+      "e": "5 plants per pot",
+      "what": "plants",
+      "per": "pots",
+      "per_e": "per pot"
+    },
+    {
+      "amount": 3,
+      "e": "three biological replicates",
+      "what": "pots",
+      "per": "biological replicates",
+      "per_e": "three biological replicates"
+    }
+  ],
+  "missing": [
+    {
+      "question": "What are the specific levels of nitrate:ammonium ratios?"
+    }
+  ]
+}

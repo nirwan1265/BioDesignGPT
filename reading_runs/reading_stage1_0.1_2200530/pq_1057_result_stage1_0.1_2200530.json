@@ -1,0 +1,484 @@
+{
+  "id": "pq_1057",
+  "prompt": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h, 3 biological replicates.",
+  "source": {
+    "id": "pq_1057",
+    "text": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h, 3 biological replicates."
+  },
+  "teacher_input_tokens": 827,
+  "teacher_output_tokens": 265,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    16,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    76275,
+    12,
+    20183,
+    756,
+    262,
+    330,
+    68,
+    788,
+    330,
+    76275,
+    12,
+    20183,
+    315,
+    16158,
+    855,
+    71,
+    98950,
+    81614,
+    273,
+    15732,
+    360,
+    11983,
+    7761,
+    11758,
+    448,
+    434,
+    8590,
+    476,
+    59045,
+    369,
+    220,
+    17,
+    19,
+    305,
+    698,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    331,
+    9692,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    331,
+    9692,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    83,
+    34220,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    83,
+    34220,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    8485,
+    39,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    8485,
+    39,
+    698,
+    286,
+    1153,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    82509,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    82509,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    42564,
+    27675,
+    2204,
+    788,
+    330,
+    8485,
+    39,
+    476,
+    59045,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    8221,
+    5729,
+    28541,
+    973,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    18,
+    23275,
+    28541,
+    973,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    18,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    18,
+    23275,
+    28541,
+    973,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    8221,
+    5729,
+    28541,
+    973,
+    698,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "raw_tokens": 264,
+  "human_review": "pending",
+  "minified_tokens": 155,
+  "validation": {
+    "schema_version": "stage1.0.1",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/0/e",
+        "quote": "treatment"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/0/what_e"
+      }
+    ]
+  },
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "pq_1057",
+      "text": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h, 3 biological replicates."
+    },
+    "request": {
+      "name": "Iso-Seq",
+      "e": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h",
+      "evidence": {
+        "quote": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 92
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 92
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "chicken",
+        "name_evidence": {
+          "quote": "chicken",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 18
+            }
+          ],
+          "span": {
+            "start": 11,
+            "end": 18
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "treatment",
+        "name_evidence": {
+          "quote": "treatment",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "FSH",
+            "evidence": {
+              "quote": "FSH",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 73,
+                  "end": 76
+                }
+              ],
+              "span": {
+                "start": 73,
+                "end": 76
+              }
+            }
+          },
+          {
+            "name": "PBS",
+            "evidence": {
+              "quote": "PBS",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 80,
+                  "end": 83
+                }
+              ],
+              "span": {
+                "start": 80,
+                "end": 83
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "FSH or PBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 73,
+              "end": 83
+            }
+          ],
+          "span": {
+            "start": 73,
+            "end": 83
+          }
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 94,
+              "end": 117
+            }
+          ],
+          "span": {
+            "start": 94,
+            "end": 117
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 94,
+              "end": 117
+            }
+          ],
+          "span": {
+            "start": 94,
+            "end": 117
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "unit_1",
+          "evidence": null,
+          "status": "interpreted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

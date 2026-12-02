@@ -1,0 +1,69 @@
+{
+  "v": "stage1.0.1",
+  "request": {
+    "name": "Anthracnose resistance and agronomic traits",
+    "e": "Anthracnose resistance and agronomic traits"
+  },
+  "organisms": [
+    {
+      "name": "Sudan sorghum",
+      "e": "Sudan sorghum"
+    }
+  ],
+  "factors": [
+    {
+      "name": "accessions",
+      "e": "accessions",
+      "role": "grouping",
+      "levels": [
+        {
+          "name": "318 accessions",
+          "e": "318 accessions"
+        }
+      ],
+      "levels_complete": false,
+      "observed_on": {
+        "name": "plots",
+        "e": "plots"
+      }
+    },
+    {
+      "name": "locations",
+      "e": "locations",
+      "role": "blocking",
+      "levels": [
+        {
+          "name": "2 locations",
+          "e": "2 locations"
+        }
+      ],
+      "levels_complete": true,
+      "observed_on": {
+        "name": "plots",
+        "e": "plots"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "plots",
+      "e": "plots",
+      "role": "experimental"
+    }
+  ],
+  "responses": [
+    {
+      "name": "Anthracnose resistance",
+      "e": "Anthracnose resistance"
+    },
+    {
+      "name": "agronomic traits",
+      "e": "agronomic traits"
+    }
+  ],
+  "missing": [
+    {
+      "question": "How many replicate plots?"
+    }
+  ]
+}

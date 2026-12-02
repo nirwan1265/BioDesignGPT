@@ -1,0 +1,46 @@
+{
+  "v": "stage1.0.1",
+  "request": {
+    "name": "Iso-Seq",
+    "e": "Iso-Seq of chicken prehierarchical follicle granulosa cells treated with FSH or PBS for 24 h"
+  },
+  "organisms": [
+    {
+      "name": "chicken",
+      "e": "chicken"
+    }
+  ],
+  "factors": [
+    {
+      "name": "treatment",
+      "e": "treatment",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "FSH",
+          "e": "FSH"
+        },
+        {
+          "name": "PBS",
+          "e": "PBS"
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "FSH or PBS"
+    }
+  ],
+  "units": [
+    {
+      "name": "biological replicates",
+      "e": "3 biological replicates",
+      "role": "experimental"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 3,
+      "e": "3 biological replicates",
+      "what": "biological replicates"
+    }
+  ]
+}

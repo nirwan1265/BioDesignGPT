@@ -1,0 +1,75 @@
+{
+  "v": "stage1.0.1",
+  "request": {
+    "name": "Salinity adaptation",
+    "e": "Salinity adaptation in Tunisian Medicago truncatula"
+  },
+  "organisms": [
+    {
+      "name": "Medicago truncatula",
+      "e": "Tunisian Medicago truncatula"
+    }
+  ],
+  "factors": [
+    {
+      "name": "salinity",
+      "e": "saline, non-saline",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "saline",
+          "e": "saline"
+        },
+        {
+          "name": "non-saline",
+          "e": "non-saline"
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "two saline, two non-saline",
+      "assigned_to": {
+        "name": "field gardens",
+        "e": "field gardens"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "seeds",
+      "e": "seeds",
+      "role": "experimental"
+    },
+    {
+      "name": "field gardens",
+      "e": "field gardens",
+      "role": "experimental"
+    }
+  ],
+  "responses": [
+    {
+      "name": "aboveground biomass",
+      "e": "aboveground biomass at flowering as fitness"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 39,
+      "e": "39 resequenced genotypes",
+      "what": "genotypes",
+      "per": "seeds",
+      "per_e": "15 seeds each"
+    },
+    {
+      "amount": 15,
+      "e": "15 seeds each",
+      "what": "seeds",
+      "per": "genotypes",
+      "per_e": "39 resequenced genotypes"
+    },
+    {
+      "amount": 4,
+      "e": "four field gardens",
+      "what": "field gardens"
+    }
+  ]
+}

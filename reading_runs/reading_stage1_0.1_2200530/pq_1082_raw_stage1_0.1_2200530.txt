@@ -1,0 +1,70 @@
+{
+  "v": "stage1.0.1",
+  "request": {
+    "name": "weaning study",
+    "e": "weaning study in piglets"
+  },
+  "organisms": [
+    {
+      "name": "piglets",
+      "e": "piglets"
+    }
+  ],
+  "factors": [
+    {
+      "name": "weaning",
+      "e": "weaned",
+      "role": "applied",
+      "levels": [
+        {
+          "name": "nursery",
+          "e": "nursery"
+        },
+        {
+          "name": "sow",
+          "e": "sow"
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "half weaned at day 21 into the nursery and half left with the sow",
+      "assigned_to": {
+        "name": "piglets",
+        "e": "piglets"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "litters",
+      "e": "litters",
+      "role": "experimental"
+    },
+    {
+      "name": "piglets",
+      "e": "piglets",
+      "role": "observation",
+      "inside": {
+        "name": "litters",
+        "e": "litters"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "name": "ileum scRNA-seq",
+      "e": "ileum scRNA-seq"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 3,
+      "e": "3 litters",
+      "what": "litters"
+    }
+  ],
+  "missing": [
+    {
+      "question": "How many piglets per group do I sequence?"
+    }
+  ]
+}

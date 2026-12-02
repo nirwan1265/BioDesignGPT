@@ -1,0 +1,1338 @@
+{
+  "id": "pq_0842",
+  "prompt": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates.",
+  "source": {
+    "id": "pq_0842",
+    "text": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates."
+  },
+  "teacher_input_tokens": 856,
+  "teacher_output_tokens": 751,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    16,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    38,
+    19842,
+    61201,
+    3704,
+    68027,
+    3920,
+    756,
+    262,
+    330,
+    68,
+    788,
+    330,
+    38,
+    19842,
+    61201,
+    3704,
+    68027,
+    434,
+    2962,
+    278,
+    323,
+    18232,
+    1107,
+    66,
+    220,
+    18,
+    18,
+    15,
+    24,
+    304,
+    264,
+    16643,
+    618,
+    292,
+    3338,
+    1849,
+    320,
+    20,
+    10779,
+    817,
+    3338,
+    8,
+    304,
+    264,
+    8991,
+    7675,
+    24220,
+    11,
+    448,
+    476,
+    2041,
+    11001,
+    11,
+    518,
+    1378,
+    24691,
+    7698,
+    25,
+    309,
+    1645,
+    2356,
+    41238,
+    11,
+    3704,
+    40114,
+    7806,
+    80,
+    448,
+    2326,
+    23275,
+    28541,
+    973,
+    10040,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    38,
+    19842,
+    61201,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    38,
+    19842,
+    61201,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    2888,
+    13479,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    2888,
+    68027,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    4074,
+    287,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    37,
+    2962,
+    278,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    37,
+    2962,
+    278,
+    698,
+    286,
+    1153,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    68210,
+    1107,
+    66,
+    220,
+    18,
+    18,
+    15,
+    24,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    68210,
+    1107,
+    66,
+    220,
+    18,
+    18,
+    15,
+    24,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    42564,
+    27675,
+    2204,
+    788,
+    330,
+    37,
+    2962,
+    278,
+    323,
+    18232,
+    1107,
+    66,
+    220,
+    18,
+    18,
+    15,
+    24,
+    756,
+    414,
+    330,
+    5481,
+    2771,
+    4470,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    63705,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    63705,
+    698,
+    414,
+    456,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    2475,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    2475,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    4197,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    4197,
+    698,
+    286,
+    1153,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    28996,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    28996,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    42564,
+    27675,
+    2204,
+    788,
+    330,
+    4197,
+    476,
+    2041,
+    11001,
+    756,
+    414,
+    330,
+    39021,
+    2346,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    79,
+    2412,
+    698,
+    414,
+    456,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    44068,
+    7698,
+    25,
+    309,
+    1645,
+    2356,
+    11341,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    44068,
+    7698,
+    25,
+    309,
+    1645,
+    2356,
+    41238,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    391,
+    3440,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    19789,
+    5866,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    19789,
+    24691,
+    7698,
+    25,
+    309,
+    1645,
+    2356,
+    41238,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    895,
+    345,
+    414,
+    330,
+    42564,
+    27675,
+    2204,
+    788,
+    330,
+    19789,
+    24691,
+    7698,
+    25,
+    309,
+    1645,
+    2356,
+    41238,
+    756,
+    414,
+    330,
+    39021,
+    2346,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    79,
+    2412,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    63705,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    63705,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    77960,
+    756,
+    414,
+    330,
+    41350,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    79,
+    2412,
+    698,
+    414,
+    456,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    71000,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    2888,
+    40114,
+    7806,
+    80,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    2888,
+    40114,
+    7806,
+    80,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    44859,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    20,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    20,
+    10779,
+    817,
+    3338,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    63705,
+    756,
+    414,
+    330,
+    712,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    414,
+    330,
+    712,
+    2204,
+    788,
+    330,
+    712,
+    3338,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    6045,
+    788,
+    220,
+    18,
+    345,
+    414,
+    330,
+    68,
+    788,
+    330,
+    27856,
+    23275,
+    28541,
+    973,
+    756,
+    414,
+    330,
+    12555,
+    788,
+    330,
+    79,
+    2412,
+    756,
+    414,
+    330,
+    712,
+    788,
+    330,
+    8221,
+    5729,
+    28541,
+    973,
+    756,
+    414,
+    330,
+    712,
+    2204,
+    788,
+    330,
+    27856,
+    23275,
+    28541,
+    973,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    30616,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    7841,
+    788,
+    330,
+    3838,
+    525,
+    279,
+    3151,
+    5866,
+    315,
+    24691,
+    7698,
+    25,
+    309,
+    1645,
+    2356,
+    41238,
+    47369,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "raw_tokens": 750,
+  "human_review": "pending",
+  "minified_tokens": 465,
+  "validation": {
+    "schema_version": "stage1.0.1",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/1/assigned_to/e",
+        "quote": "pots"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/2/assigned_to/e",
+        "quote": "pots"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/units/0/inside/e",
+        "quote": "pots"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/units/1/e",
+        "quote": "pots"
+      },
+      {
+        "code": "unlinked_name",
+        "path": "/counts/1/per",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "plants",
+          "pots",
+          "nitrate:ammonium ratio"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/1/levels/0/e",
+        "quote": "with",
+        "candidates": [
+          {
+            "start": 116,
+            "end": 120
+          },
+          {
+            "start": 183,
+            "end": 187
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/0/what_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/1/what_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ]
+  },
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "pq_0842",
+      "text": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates."
+    },
+    "request": {
+      "name": "Grapevine rootstocks study",
+      "e": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates.",
+      "evidence": {
+        "quote": "Grapevine rootstocks Fercal and Couderc 3309 in a hydroponic pot system (5 plants per pot) in a glasshouse chamber, with or without iron, at two nitrate:ammonium ratios, root RNA-seq with three biological replicates.",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 216
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 216
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Grapevine",
+        "name_evidence": {
+          "quote": "Grapevine",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 9
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 9
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "rootstock",
+        "name_evidence": {
+          "quote": "rootstocks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 10,
+              "end": 20
+            }
+          ],
+          "span": {
+            "start": 10,
+            "end": 20
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "Fercal",
+            "evidence": {
+              "quote": "Fercal",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 21,
+                  "end": 27
+                }
+              ],
+              "span": {
+                "start": 21,
+                "end": 27
+              }
+            }
+          },
+          {
+            "name": "Couderc 3309",
+            "evidence": {
+              "quote": "Couderc 3309",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 32,
+                  "end": 44
+                }
+              ],
+              "span": {
+                "start": 32,
+                "end": 44
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "Fercal and Couderc 3309",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 21,
+              "end": 44
+            }
+          ],
+          "span": {
+            "start": 21,
+            "end": 44
+          }
+        },
+        "observed_on": {
+          "name": "plants",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 75,
+                "end": 81
+              }
+            ],
+            "span": {
+              "start": 75,
+              "end": 81
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "iron",
+        "name_evidence": {
+          "quote": "iron",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 132,
+              "end": 136
+            }
+          ],
+          "span": {
+            "start": 132,
+            "end": 136
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "with",
+            "evidence": {
+              "quote": "with",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 116,
+                  "end": 120
+                },
+                {
+                  "start": 183,
+                  "end": 187
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "without",
+            "evidence": {
+              "quote": "without",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 124,
+                  "end": 131
+                }
+              ],
+              "span": {
+                "start": 124,
+                "end": 131
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "with or without iron",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 116,
+              "end": 136
+            }
+          ],
+          "span": {
+            "start": 116,
+            "end": 136
+          }
+        },
+        "assigned_to": {
+          "name": "pots",
+          "evidence": {
+            "quote": "pots",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "nitrate:ammonium ratio",
+        "name_evidence": {
+          "quote": "nitrate:ammonium ratios",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 145,
+              "end": 168
+            }
+          ],
+          "span": {
+            "start": 145,
+            "end": 168
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "two levels",
+            "evidence": {
+              "quote": "two nitrate:ammonium ratios",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 141,
+                  "end": 168
+                }
+              ],
+              "span": {
+                "start": 141,
+                "end": 168
+              }
+            }
+          }
+        ],
+        "levels_complete": false,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "two nitrate:ammonium ratios",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 141,
+              "end": 168
+            }
+          ],
+          "span": {
+            "start": 141,
+            "end": 168
+          }
+        },
+        "assigned_to": {
+          "name": "pots",
+          "evidence": {
+            "quote": "pots",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 75,
+              "end": 81
+            }
+          ],
+          "span": {
+            "start": 75,
+            "end": 81
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "pots",
+          "evidence": {
+            "quote": "pots",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "unit_2",
+        "name": "pots",
+        "name_evidence": {
+          "quote": "pots",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "root RNA-seq",
+        "name_evidence": {
+          "quote": "root RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 170,
+              "end": 182
+            }
+          ],
+          "span": {
+            "start": 170,
+            "end": 182
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 5,
+        "evidence": {
+          "quote": "5 plants per pot",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 73,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 73,
+            "end": 89
+          }
+        },
+        "what": {
+          "name": "plants",
+          "id": "unit_1",
+          "evidence": null,
+          "status": "interpreted"
+        },
+        "per": {
+          "name": "pots",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "per pot",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 82,
+                "end": 89
+              }
+            ],
+            "span": {
+              "start": 82,
+              "end": 89
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 3,
+        "evidence": {
+          "quote": "three biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 188,
+              "end": 215
+            }
+          ],
+          "span": {
+            "start": 188,
+            "end": 215
+          }
+        },
+        "what": {
+          "name": "pots",
+          "id": "unit_2",
+          "evidence": null,
+          "status": "interpreted"
+        },
+        "per": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "three biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 188,
+                "end": 215
+              }
+            ],
+            "span": {
+              "start": 188,
+              "end": 215
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What are the specific levels of nitrate:ammonium ratios?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

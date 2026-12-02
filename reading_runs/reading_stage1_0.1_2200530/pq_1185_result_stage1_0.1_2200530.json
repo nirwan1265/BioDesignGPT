@@ -1,0 +1,731 @@
+{
+  "id": "pq_1185",
+  "prompt": "Anthracnose resistance and agronomic traits in 318 accessions of the Sudan sorghum core collection, completely randomised plots at 2 locations, GWAS. How many replicate plots?",
+  "source": {
+    "id": "pq_1185",
+    "text": "Anthracnose resistance and agronomic traits in 318 accessions of the Sudan sorghum core collection, completely randomised plots at 2 locations, GWAS. How many replicate plots?"
+  },
+  "teacher_input_tokens": 837,
+  "teacher_output_tokens": 378,
+  "teacher_output_token_ids": [
+    515,
+    220,
+    330,
+    85,
+    788,
+    330,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    16,
+    756,
+    220,
+    330,
+    2035,
+    788,
+    341,
+    262,
+    330,
+    606,
+    788,
+    330,
+    61704,
+    19959,
+    77,
+    960,
+    13643,
+    323,
+    39474,
+    47128,
+    24055,
+    756,
+    262,
+    330,
+    68,
+    788,
+    330,
+    61704,
+    19959,
+    77,
+    960,
+    13643,
+    323,
+    39474,
+    47128,
+    24055,
+    698,
+    220,
+    1153,
+    220,
+    330,
+    75891,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    50,
+    661,
+    276,
+    24534,
+    866,
+    372,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    50,
+    661,
+    276,
+    24534,
+    866,
+    372,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    69,
+    21161,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    5211,
+    908,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    5211,
+    908,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    4074,
+    287,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    18,
+    16,
+    23,
+    2615,
+    908,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    18,
+    16,
+    23,
+    2615,
+    908,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    895,
+    345,
+    414,
+    330,
+    5481,
+    2771,
+    4470,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    32797,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    32797,
+    698,
+    414,
+    456,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    31309,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    31309,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    70356,
+    756,
+    414,
+    330,
+    42564,
+    788,
+    2278,
+    286,
+    341,
+    688,
+    330,
+    606,
+    788,
+    330,
+    17,
+    10468,
+    756,
+    688,
+    330,
+    68,
+    788,
+    330,
+    17,
+    10468,
+    698,
+    286,
+    456,
+    414,
+    3211,
+    414,
+    330,
+    42564,
+    27675,
+    788,
+    830,
+    345,
+    414,
+    330,
+    5481,
+    2771,
+    4470,
+    788,
+    341,
+    286,
+    330,
+    606,
+    788,
+    330,
+    32797,
+    756,
+    286,
+    330,
+    68,
+    788,
+    330,
+    32797,
+    698,
+    414,
+    456,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    25643,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    32797,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    32797,
+    756,
+    414,
+    330,
+    5778,
+    788,
+    330,
+    86703,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    71000,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    61704,
+    19959,
+    77,
+    960,
+    13643,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    61704,
+    19959,
+    77,
+    960,
+    13643,
+    698,
+    262,
+    1153,
+    262,
+    341,
+    414,
+    330,
+    606,
+    788,
+    330,
+    351,
+    2248,
+    3075,
+    24055,
+    756,
+    414,
+    330,
+    68,
+    788,
+    330,
+    351,
+    2248,
+    3075,
+    24055,
+    698,
+    262,
+    456,
+    220,
+    3211,
+    220,
+    330,
+    30616,
+    788,
+    2278,
+    262,
+    341,
+    414,
+    330,
+    7841,
+    788,
+    330,
+    4340,
+    1657,
+    45013,
+    30694,
+    47369,
+    262,
+    456,
+    220,
+    5133,
+    92,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "raw_tokens": 377,
+  "human_review": "pending",
+  "minified_tokens": 214,
+  "validation": {
+    "schema_version": "stage1.0.1",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/levels_complete_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/observed_on/e",
+        "quote": "plots",
+        "candidates": [
+          {
+            "start": 122,
+            "end": 127
+          },
+          {
+            "start": 169,
+            "end": 174
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/levels_complete_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/1/observed_on/e",
+        "quote": "plots",
+        "candidates": [
+          {
+            "start": 122,
+            "end": 127
+          },
+          {
+            "start": 169,
+            "end": 174
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "plots",
+        "candidates": [
+          {
+            "start": 122,
+            "end": 127
+          },
+          {
+            "start": 169,
+            "end": 174
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ]
+  },
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "pq_1185",
+      "text": "Anthracnose resistance and agronomic traits in 318 accessions of the Sudan sorghum core collection, completely randomised plots at 2 locations, GWAS. How many replicate plots?"
+    },
+    "request": {
+      "name": "Anthracnose resistance and agronomic traits",
+      "e": "Anthracnose resistance and agronomic traits",
+      "evidence": {
+        "quote": "Anthracnose resistance and agronomic traits",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 43
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 43
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Sudan sorghum",
+        "name_evidence": {
+          "quote": "Sudan sorghum",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 69,
+              "end": 82
+            }
+          ],
+          "span": {
+            "start": 69,
+            "end": 82
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 51,
+              "end": 61
+            }
+          ],
+          "span": {
+            "start": 51,
+            "end": 61
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "318 accessions",
+            "evidence": {
+              "quote": "318 accessions",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 47,
+                  "end": 61
+                }
+              ],
+              "span": {
+                "start": 47,
+                "end": 61
+              }
+            }
+          }
+        ],
+        "levels_complete": false,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "observed_on": {
+          "name": "plots",
+          "evidence": {
+            "quote": "plots",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 122,
+                "end": 127
+              },
+              {
+                "start": 169,
+                "end": 174
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "locations",
+        "name_evidence": {
+          "quote": "locations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 133,
+              "end": 142
+            }
+          ],
+          "span": {
+            "start": 133,
+            "end": 142
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "2 locations",
+            "evidence": {
+              "quote": "2 locations",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 131,
+                  "end": 142
+                }
+              ],
+              "span": {
+                "start": 131,
+                "end": 142
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "observed_on": {
+          "name": "plots",
+          "evidence": {
+            "quote": "plots",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 122,
+                "end": 127
+              },
+              {
+                "start": 169,
+                "end": 174
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plots",
+        "name_evidence": {
+          "quote": "plots",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 122,
+              "end": 127
+            },
+            {
+              "start": 169,
+              "end": 174
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Anthracnose resistance",
+        "name_evidence": {
+          "quote": "Anthracnose resistance",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 22
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 22
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "agronomic traits",
+        "name_evidence": {
+          "quote": "agronomic traits",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 27,
+              "end": 43
+            }
+          ],
+          "span": {
+            "start": 27,
+            "end": 43
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "How many replicate plots?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}
