@@ -1,0 +1,71 @@
+{
+  "schema_version": "stage1.0.3",
+  "set": "fresh",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection_rule": "Before any stage-one 0.3 generation, exclude IDs used in committed reading/**/dev_questions*.json through stage-one 0.2; rank remaining dev rows by SHA256 of the fixed salt plus ID; take first six from distinct source papers. No protected test or owner human-test split read. One first pass and at most one feedback attempt. No replacement or prompt tuning.",
+  "selection_salt": "stage1.0.3/fresh-feedback/2026-12-01/",
+  "excluded_prior_count": 24,
+  "questions": [
+    {
+      "id": "pq_0020",
+      "paper": "paper_0020",
+      "split": "dev",
+      "prompt": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?",
+      "prompt_sha256": "581a85086f01e52325dd6ae7d933a8ad78dd7587e7f60f75fb03fcb66b4e3a45",
+      "source_line": 7,
+      "source_line_sha256": "d7d948f70d8b75fd010a2af1741a7e29deec37e8e13b8edf7806c8e5f8b0103f",
+      "selection_rank_sha256": "00812dc33af0a1428f6e91d004b9439f82f7a56cf7999045043250f7f29fb581"
+    },
+    {
+      "id": "pq_0757",
+      "paper": "paper_0757",
+      "split": "dev",
+      "prompt": "landrace (lean) vs rongchang (fat) gilts, 9 of each slaughtered, MeDIP of backfat on 3 per breed. why not sequence all 9?",
+      "prompt_sha256": "6a26e3bd73a7d1487256d94335b53b62d0cc18d4e3f7e3154549de743786fdd5",
+      "source_line": 161,
+      "source_line_sha256": "e1f8767823913d29048896b54fe2ff58501f72ccf9c8929f673acf5597836bf3",
+      "selection_rank_sha256": "01b91353226a3338ca5c84258c7c7ef79e149196314a50a4971aac395b1d3df8"
+    },
+    {
+      "id": "pq_1590",
+      "paper": "paper_1590",
+      "split": "dev",
+      "prompt": "Heart DNA methylation profiling of male Sprague-Dawley rats given normal water, 12% NaCl, or high salt followed by normal water, 3 rats per group.",
+      "prompt_sha256": "b574baee40711feb90efbe6e5b76b65dbc1786b062a072b3ce3f2be298e7747a",
+      "source_line": 312,
+      "source_line_sha256": "58a4ee75660f735e2127d2c34b907a3a6caf7a554f0698be10932fbac58850fe",
+      "selection_rank_sha256": "01ba917ed3188590be0d05e321702d6eb1cb08f60c287370e5b88bb1d466ab90"
+    },
+    {
+      "id": "pq_1112",
+      "paper": "paper_1112",
+      "split": "dev",
+      "prompt": "hMeDIP-seq of activated splenic B cells from Tet2 knockout vs wild-type mice, 2 mice each.",
+      "prompt_sha256": "112dbb1b0767cbddcf0390bf7c74212d8bc0a603d1dd8ee551364fc6d6f77706",
+      "source_line": 224,
+      "source_line_sha256": "b74b6d9f8fbef36190ce2b5e5873a8a16c422e83183fb9fcb4ff659135f5742c",
+      "selection_rank_sha256": "02ba55bbc0e16eb4cf624f82b2ecff3646918d6b08fcef91a844f1b7e2b0b848"
+    },
+    {
+      "id": "pq_0814",
+      "paper": "paper_0814",
+      "split": "dev",
+      "prompt": "H3K9ac CUT&Tag of rice ada2 mutant vs wild type, root tips and young panicles, 3 biological replicates.",
+      "prompt_sha256": "fdef296d8de33aa147241ffd290d488ec895159a432d755827ae51ba4e1a1018",
+      "source_line": 171,
+      "source_line_sha256": "ec7cf3a1e63167f65846402d7c0c77da74a38e6f581ddf5386835d2968c930ce",
+      "selection_rank_sha256": "03617f75e80ceed6662844795339f7ce233ccabb71342862997615a01606f110"
+    },
+    {
+      "id": "pq_1617",
+      "paper": "paper_1617",
+      "split": "dev",
+      "prompt": "Drosophila males switched for 2 days to food with 3, 30 or 300 g/L sugar; sperm small RNA-seq from seminal vesicles of 20 males pooled per sample, 2 biological replicates.",
+      "prompt_sha256": "39225c2c0e27ac37875a41bc1cbd7f2456b11ffc6d93043691fcee17f689c131",
+      "source_line": 316,
+      "source_line_sha256": "f2c347dabd7d2c0956119d4c180bc99d94e1351b6b66737f9dcc33f80321c7d5",
+      "selection_rank_sha256": "03f220ffb7d90f466bb0659edb5564aa8d5ecf0c2cf1108f5a1cca9102a8f19a"
+    }
+  ]
+}

@@ -1,8 +1,12 @@
-# Study reading: stage-one 0.2 preparation
+# Study reading: stage-one 0.3 feedback preparation
 
-**Current run preparation:** [stage-one 0.2 commands and files](stage1_v012/README.md).
-Six fresh dev questions are pinned for a one-pass Qwen 72B candidate check; only the owner submits.
-The prior 32B and matched 72B results remain unchanged and the 60-question pilot is blocked.
+**Current run preparation:** [stage-one 0.3 feedback protocol](stage1_v013/README.md).
+The owner submits the same-six protocol check first, then a separately pinned
+six-question fresh dev check after review. The first pass and one feedback
+attempt are reported separately. The 60-question pilot is blocked.
+
+**Prior stage-one 0.2:** [commands and saved contract](stage1_v012/README.md).
+Job 2228196 missed its 4/6 hard-error-free bar (2/6); its outputs are frozen.
 
 **Historical prep4:** [prep4 commands and files](pilot_prep4/README.md).
 The [0.1.4 contract and offline tools](v014/README.md) provide exact

@@ -1,0 +1,31 @@
+{
+  "v": "stage1.0.3",
+  "factors": [
+    {
+      "name": "drought regimes",
+      "e": "drought regimes",
+      "role": "applied",
+      "n_levels": {
+        "amount": 3,
+        "e": "Three unnamed drought regimes"
+      },
+      "levels_complete": true,
+      "assigned_to": {
+        "name": "trays"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "trays",
+      "e": "trays",
+      "role": "experimental"
+    }
+  ],
+  "responses": [
+    {
+      "name": "leaf mass",
+      "e": "leaf mass"
+    }
+  ]
+}

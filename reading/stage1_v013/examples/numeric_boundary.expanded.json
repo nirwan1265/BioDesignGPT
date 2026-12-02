@@ -1,0 +1,114 @@
+{
+  "schema_version": "stage1.0.3",
+  "valid": true,
+  "canonical_pass": false,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/units/0/role_e"
+    },
+    {
+      "code": "evidence_ambiguous",
+      "path": "/counts/0/what",
+      "quote": "vessels",
+      "candidates": [
+        {
+          "start": 14,
+          "end": 21
+        },
+        {
+          "start": 40,
+          "end": 47
+        }
+      ]
+    }
+  ],
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "numeric_boundary",
+      "text": "There are 112 vessels in storage and 12 vessels allocated."
+    },
+    "request": null,
+    "organisms": [],
+    "factors": [],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "vessels",
+        "name_evidence": {
+          "quote": "vessels",
+          "requested_occurrence": 2,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 14,
+              "end": 21
+            },
+            {
+              "start": 40,
+              "end": 47
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 47
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 12,
+        "evidence": {
+          "quote": "12 vessels allocated",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 37,
+              "end": 57
+            }
+          ],
+          "span": {
+            "start": 37,
+            "end": 57
+          }
+        },
+        "what": {
+          "name": "vessels",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "vessels",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 14,
+                "end": 21
+              },
+              {
+                "start": 40,
+                "end": 47
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

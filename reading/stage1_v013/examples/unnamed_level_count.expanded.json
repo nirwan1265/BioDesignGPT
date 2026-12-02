@@ -1,0 +1,136 @@
+{
+  "schema_version": "stage1.0.3",
+  "valid": true,
+  "canonical_pass": true,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/factors/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/factors/0/levels_complete_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/factors/0/assigned_to/e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/0/role_e"
+    }
+  ],
+  "pending_items_by_type": {},
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "synthetic_unnamed_level_count",
+      "text": "Three unnamed drought regimes are assigned to trays; measure leaf mass."
+    },
+    "request": null,
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "drought regimes",
+        "name_evidence": {
+          "quote": "drought regimes",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 14,
+              "end": 29
+            }
+          ],
+          "span": {
+            "start": 14,
+            "end": 29
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 3,
+          "evidence": {
+            "quote": "Three unnamed drought regimes",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 29
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 29
+            }
+          }
+        },
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "trays",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "trays",
+        "name_evidence": {
+          "quote": "trays",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 46,
+              "end": 51
+            }
+          ],
+          "span": {
+            "start": 46,
+            "end": 51
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "leaf mass",
+        "name_evidence": {
+          "quote": "leaf mass",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 61,
+              "end": 70
+            }
+          ],
+          "span": {
+            "start": 61,
+            "end": 70
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

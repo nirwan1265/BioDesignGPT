@@ -1,5 +1,52 @@
 # Teacher-labelling pilot — plan only
 
+## Predeclared stage-one 0.3 feedback check
+
+Recorded after stage-one 0.2 job `2228196` and **before** any stage-one 0.3
+generation. Job `2228196` stays 2/6 hard-error-free and 0/6 fully resolved;
+its raw answers and scores are not changed. A delegated AI review in commit
+`4557383` accepted 4/6 meanings, with intersection `pq_0261` and `pq_1446`;
+its reviewer field explicitly says this is not an owner review. Its old `review_items_by_type`
+summary was empty because it aggregated shortened rows, while the saved
+per-question review entries remain available. See the [read-only audit](stage1_v013/AUDIT_2228196.json).
+
+Stage-one 0.3 is a new version: `counts[].amount` has JSON Schema minimum 1.
+The XGrammar enforcement gate must reject a zero-count witness before teacher
+generation. The same six dev questions as job `2228196` are used only to check
+the protocol. Their first completions are preserved and reported as a distinct
+one-pass measurement. For each first answer with a hard validation failure,
+the teacher receives its original question, its own raw answer and its own
+validator error list, then makes at most **one** complete replacement attempt.
+Code does not edit outputs, retry pending-only answers, pick the better answer
+or try a third time. Record first-pass and final hard-error-free rates, pending
+items and every attempt. This protocol set is seen development material and
+has no generalization or pilot-authorizing bar.
+
+The separate **fresh** six-case dev set and source hashes are fixed in
+`stage1_v013/dev_questions.stage1.0.3.fresh.json` before generation. It uses
+the same schema, prompt, model revision, decoder and one-feedback rule. The
+predeclared fresh bars are: first-pass hard-error-free rate **reported**;
+after-feedback **at least 5/6 hard-error-free**, plus **at least 4/6 accepted
+on meaning by a named reviewer**. The reviewer may be a delegated AI reviewer
+with that provenance explicit; all six final answers, including invalid ones,
+are assessed. An AI review is never recorded as owner sign-off. Report the two counts, their intersection, pending items by
+type, all review items by type, fully resolved count, and the unchanged size
+gate (<=700 r3 tokens per minified final answer, p95 <=640). Pending items do
+not erase a hard-error-free result, but require explicit resolution or
+sign-off before a label may be used. A code-valid answer is not a semantic
+acceptance. If either fresh bar fails, stop; do not tune the prompt on these
+six or substitute questions.
+
+For later bulk label production, only validator-passing outputs could become
+review candidates, and unresolved evidence must still be signed off. The owner
+plans a quick spot-check of a fixed random pilot sample before approving
+training labels; the selection rule and sample size must be fixed beforehand. A fixed
+random sample for semantic auditing may be used only under a separately
+approved sampling plan with seed and size set before production. The current
+six-case evaluations review **all six**. No 60-question pilot, bulk labelling,
+student training or deployment is authorized by this protocol check or its
+fresh run alone.
+
 ## Predeclared stage-one 0.2 fresh-run bar
 
 Recorded **before** submitting the six-question stage-one 0.2 run. This

@@ -1,0 +1,33 @@
+{
+  "v": "stage1.0.3",
+  "request": {
+    "name": "measurement",
+    "e": "Measure nitrogen efficiency"
+  },
+  "organisms": [
+    {
+      "name": "sorghum",
+      "e": "sorghum"
+    }
+  ],
+  "units": [
+    {
+      "name": "plants",
+      "e": "plants",
+      "role": "observation"
+    }
+  ],
+  "responses": [
+    {
+      "name": "nitrogen efficiency",
+      "e": "nitrogen efficiency"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 12,
+      "e": "12 sorghum plants",
+      "what": "plants"
+    }
+  ]
+}

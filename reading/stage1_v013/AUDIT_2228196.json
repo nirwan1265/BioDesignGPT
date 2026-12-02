@@ -1,0 +1,91 @@
+{
+  "source_run": "reading_stage1_0.2_2228196",
+  "method": "Read-only audit of saved 0.2 result JSON; no answer repair or rescoring",
+  "hard_error_free_count": 2,
+  "fully_resolved_count": 0,
+  "pending_items_by_type": {
+    "count_name_unresolved": 4,
+    "evidence_ambiguous": 5
+  },
+  "p95_minified_tokens": 279,
+  "hard_error_codes": {
+    "duplicate_entity_name": 2,
+    "evidence_not_found": 2,
+    "number_not_supported": 2,
+    "unlinked_name": 1
+  },
+  "per_result_review_items_by_type": {
+    "count_name_unresolved": 4,
+    "evidence_ambiguous": 5,
+    "interpreted": 29
+  },
+  "saved_summary_review_items_by_type": {},
+  "review_summary_bug": "0.2 summarized stripped rows, so review_items_by_type was empty; pending_items_by_type remained correct",
+  "rows": [
+    {
+      "id": "pq_0260",
+      "sha256": "b9036339000da7a2788a0a19f0b20a45d66b7e88a8f6ae4b2c3271d2ce61d164",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2
+      }
+    },
+    {
+      "id": "pq_0261",
+      "sha256": "6c26b1f48e6aac9a87b0c05e6b2d6f346f8d812d38b84027411d3d4b569b4042",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      }
+    },
+    {
+      "id": "pq_0318",
+      "sha256": "5a95f07fc1423ce766cbfe2b4c92f6ad1f457931a62928ba5fe5e435c61fcd16",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {}
+    },
+    {
+      "id": "pq_1251",
+      "sha256": "352f03534e423c0d87ba782523998b94f2ecb53af584623feae12f0e5995ffc5",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 1
+      }
+    },
+    {
+      "id": "pq_1446",
+      "sha256": "4f1bd9a2c8726a5e965564ca35479fa92fb2e300a17c35372e7513f4316172e9",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      }
+    },
+    {
+      "id": "pq_1532",
+      "sha256": "aab59476dd758bc8153d4df5224636f131b518a0d880e225d00d30096920d483",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 3
+      }
+    }
+  ],
+  "delegated_review": {
+    "commit": "4557383",
+    "sha256": "86c9b2948dacf276004226e1288677d281ea69947ac8216e5cb3caff57385b0e",
+    "reviewer": "Claude (AI reviewer, delegated by Nirwan Tandukar on 2026-12-01; not an owner review)",
+    "semantic_acceptances": 4,
+    "intersection": [
+      "pq_0261",
+      "pq_1446"
+    ],
+    "owner_review": false,
+    "pilot_authorized": false
+  }
+}
