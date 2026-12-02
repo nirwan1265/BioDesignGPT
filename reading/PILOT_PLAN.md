@@ -1,5 +1,13 @@
 # Teacher-labelling pilot — plan only
 
+## Predeclared stage-one 0.4 fresh check
+
+Recorded after the stage-one 0.3 fresh run `2229724` and **before** stage-one 0.4 generation. That saved run stays at first-pass 3/6, after-feedback hard-error-free 5/6, and meaning accepted 3/6 under the delegated AI review in commit `8d57c3e`. The new validator marks an experimental unit inside an observation unit as a hard structural error; it retains cycle errors. The [read-only audit](stage1_v014/AUDIT_2229171_2229724.json) reports affected attempts only and does not recalculate previous bars. The rule cannot detect the saved pooling reversal where an observation sample is placed inside males; meaning review remains necessary.
+
+The [fixed fresh selection](stage1_v014/dev_questions.stage1.0.4.fresh.json) contains six previously unused `dev` questions from distinct papers, selected by recorded hash ranking before model generation. All earlier committed development question IDs through 0.3 were excluded. The teacher, prompt content, decoder, first pass and one-feedback procedure remain as in stage-one 0.3. Synthetic examples and tests contain no question from the saved evaluation runs or the new six.
+
+Report the first-pass hard-error-free count. The predeclared final bars remain **at least 5/6 after-feedback hard-error-free**, **at least 4/6 meaning accepted by a named reviewer**, and the existing size gate (each minified final answer <=700 r3 tokens, p95 <=640). All six finals receive a meaning decision. A delegated AI reviewer is explicitly identified and is not owner sign-off. Report pending and review items by type, fully resolved count and intersection. Pending items require explicit sign-off before any label can train a student. Passing both bars requires review of the run before a separate pilot decision; it does not start the 60-question pilot.
+
 ## Predeclared stage-one 0.3 feedback check
 
 Recorded after stage-one 0.2 job `2228196` and **before** any stage-one 0.3

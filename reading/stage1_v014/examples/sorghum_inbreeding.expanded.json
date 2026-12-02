@@ -1,0 +1,104 @@
+{
+  "schema_version": "stage1.0.4",
+  "valid": true,
+  "canonical_pass": true,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/factors/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/missing/0/e"
+    }
+  ],
+  "pending_items_by_type": {},
+  "expanded": {
+    "v": "stage1.0.4",
+    "source": {
+      "id": "sorghum_inbreeding",
+      "text": "sorghum genotype inbreeding for 5 generations, then the last generation is checked for nitrogen efficiency"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "sorghum",
+        "name_evidence": {
+          "quote": "sorghum",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 16
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 16
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false
+      }
+    ],
+    "units": [],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "nitrogen efficiency",
+        "name_evidence": {
+          "quote": "nitrogen efficiency",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 87,
+              "end": 106
+            }
+          ],
+          "span": {
+            "start": 87,
+            "end": 106
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "What is the starting material and exact inbreeding scheme?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

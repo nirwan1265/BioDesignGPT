@@ -1,0 +1,71 @@
+{
+  "schema_version": "stage1.0.4",
+  "set": "fresh",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection_rule": "Before any stage-one 0.4 generation, exclude IDs in all committed reading/**/dev_questions*.json and protocol_questions*.json through stage-one 0.3; rank remaining dev rows by SHA256 of fixed salt plus ID; take first six distinct papers. No protected test or owner human test read. One first pass and at most one feedback attempt; no replacement or prompt tuning.",
+  "selection_salt": "stage1.0.4/fresh/2026-12-02/",
+  "excluded_prior_count": 30,
+  "questions": [
+    {
+      "id": "pq_0717",
+      "paper": "paper_0717",
+      "split": "dev",
+      "prompt": "How many flies per sample for mitochondrial haplotype amplicon sequencing in Drosophila adults kept on normal food, water only, or no food and water, males and females separately?",
+      "prompt_sha256": "8a5e749f9ba11a4f5caa4c753b1a95d12368c09a32ef4837ae61a8a3a5401546",
+      "source_line": 156,
+      "source_line_sha256": "83b4b0bee3bbd6cfa5ac993cd30fbead12694204dd684a6bbb150fb9f10a8dbc",
+      "selection_rank_sha256": "001baf68bcd9f0b481d8067c76bc7478223fb53c40537a08017b0bbebe3e8188"
+    },
+    {
+      "id": "pq_1498",
+      "paper": "paper_1498",
+      "split": "dev",
+      "prompt": "Nucleosome/histone ChIP-seq of 6-day-old Arabidopsis Col-0 vs fgt1 seedlings, primed with heat stress vs untreated, all genotypes per treatment on one plate, 3 biological replicates.",
+      "prompt_sha256": "b77e4770c6e7bb8a2a7cd483f1e3f01017d36d2016752591ffdf23dea605126b",
+      "source_line": 298,
+      "source_line_sha256": "a0c3a42c15fc8ed501cd98f9da8aba49d1c06a22e0963ad7e0dbfc9309dab3ac",
+      "selection_rank_sha256": "040cdedcd580599086aefb2bdd364fffe3150ab5bf1bc6fca6327ce4c998721c"
+    },
+    {
+      "id": "pq_0379",
+      "paper": "paper_0379",
+      "split": "dev",
+      "prompt": "ipsc derived neurons from 2 donors, treated with an inflammatory cytokine vs vehicle, rna-seq with 2 replicates per donor. enough to see neuro-immune effects on risk genes?",
+      "prompt_sha256": "a2cfc7022426f3fbd2ac5296f81088bcabcda81138c6119f8d966180dec9107d",
+      "source_line": 91,
+      "source_line_sha256": "83f8df5ded10e3a44edeb1709277cfdb8f4626250fe59c96f9b0027ea13688be",
+      "selection_rank_sha256": "043369ce449fc21c6f2b0318a16655c3e67b0c2a458ff5d66d7944aa935325fb"
+    },
+    {
+      "id": "pq_0406",
+      "paper": "paper_0406",
+      "split": "dev",
+      "prompt": "PRO-seq of Drosophila S2 cells with an induced double-strand break vs no break. How many replicates?",
+      "prompt_sha256": "55a9cbd35b1feb89ef3a0965640efe2474fc90830360c090db1c13e44520de7f",
+      "source_line": 96,
+      "source_line_sha256": "0eacb1dce57fc4bb952a752f07c1194eb33d90a877d242d93d84630b8854af29",
+      "selection_rank_sha256": "048c80aa9e6974d31e5e805bc82242100a3a84f245f3c2fbf9b4ae09f8176e3c"
+    },
+    {
+      "id": "pq_0245",
+      "paper": "paper_0245",
+      "split": "dev",
+      "prompt": "For targeted SSR sequencing to fingerprint sorghum sub-populations, are 3-4 accessions enough for the small races, out of 53 accessions across bicolor, caudatum, durra, guinea, kafir and margaritiferum?",
+      "prompt_sha256": "12199218b63f2bac1fa3204744d986c91cb5b789223602be2fef77d918e7a316",
+      "source_line": 64,
+      "source_line_sha256": "2e1ef9069baa50798fec35b397a07c7db85f648760e6234cbb833a192de03428",
+      "selection_rank_sha256": "05c0fef54f36773e6183d46d3dc2e2a7801a2e49698305e99f4b678079dcb354"
+    },
+    {
+      "id": "pq_0493",
+      "paper": "paper_0493",
+      "split": "dev",
+      "prompt": "Single-cell RNA-seq of C. elegans somatic gonad, germline-less glp-1 vs control, day 1 adults. How many replicates?",
+      "prompt_sha256": "c95fa5d44bab500149c85b3f7695686facaa28780551740dd7c82c92b627a7ce",
+      "source_line": 116,
+      "source_line_sha256": "9d0a5c82f112a219af963aa6fe25d6339fa2d5c004a435b7c368c47a99ac3b73",
+      "selection_rank_sha256": "069f917df3ca59601264a726399e754ea72a7c11de6b4af8e6d458aea75aeb4c"
+    }
+  ]
+}

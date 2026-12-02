@@ -1,9 +1,10 @@
-# Study reading: stage-one 0.3 feedback preparation
+# Study reading: stage-one 0.4 fresh-run preparation
 
-**Current run preparation:** [stage-one 0.3 feedback protocol](stage1_v013/README.md).
-The owner submits the same-six protocol check first, then a separately pinned
-six-question fresh dev check after review. The first pass and one feedback
-attempt are reported separately. The 60-question pilot is blocked.
+**Current preparation:** [stage-one 0.4](stage1_v014/README.md) adds a hard experimental-inside-observation unit check and fixes six new dev questions before generation. The [saved-run audit](stage1_v014/AUDIT_2229171_2229724.json) counts affected prior attempts without changing their scores. Stage-one 0.3 job `2229724` met the after-feedback validation bar (5/6) and missed the meaning bar (3/6 in a delegated AI review). The 60-question pilot remains blocked.
+
+**Prior stage-one 0.3:** [feedback protocol and saved selection](stage1_v013/README.md).
+The first pass and one feedback attempt were reported separately; the fresh
+run missed its meaning bar.
 
 **Prior stage-one 0.2:** [commands and saved contract](stage1_v012/README.md).
 Job 2228196 missed its 4/6 hard-error-free bar (2/6); its outputs are frozen.

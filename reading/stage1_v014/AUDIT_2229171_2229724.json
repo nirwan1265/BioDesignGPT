@@ -1,0 +1,44 @@
+{
+  "version": "stage1.0.4",
+  "audit_type": "read_only_new_invariant_census",
+  "rule": "experimental unit cannot have an observation unit as its inside parent",
+  "method": "Parsed each saved raw attempt, changed only its schema version in memory, and ran the stage-one 0.4 validator; counted only experimental_inside_observation. Stored raw outputs and prior scores were not edited or rescored.",
+  "runs": [
+    {
+      "set": "protocol",
+      "job_id": "2229171",
+      "raw_attempts_read": 10,
+      "affected_attempts": 0,
+      "affected_questions": 0,
+      "affected_first_attempts": 0,
+      "affected_final_answers": 0,
+      "affected": []
+    },
+    {
+      "set": "fresh",
+      "job_id": "2229724",
+      "raw_attempts_read": 9,
+      "affected_attempts": 2,
+      "affected_questions": 2,
+      "affected_first_attempts": 2,
+      "affected_final_answers": 1,
+      "affected": [
+        {
+          "id": "pq_0814",
+          "attempt": "first",
+          "file": "pq_0814_first_raw_stage1_0.3_fresh_2229724.txt",
+          "sha256": "aea318d8f3f2c08e711a59327c060232e5edcb6a23fa33bf07f0871cbdfa05be",
+          "affected_relationship_count": 1
+        },
+        {
+          "id": "pq_1112",
+          "attempt": "first",
+          "file": "pq_1112_first_raw_stage1_0.3_fresh_2229724.txt",
+          "sha256": "c4cbf47a27a46b066440a0bd4395f6dffd2d2d7bccfd86e79c0d5ce1b7a3e063",
+          "affected_relationship_count": 1
+        }
+      ]
+    }
+  ],
+  "note": "The saved pooling reversal has observation inside experimental, which this directional rule does not detect."
+}
