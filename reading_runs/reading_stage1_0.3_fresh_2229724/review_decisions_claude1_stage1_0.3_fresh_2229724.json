@@ -1,0 +1,16 @@
+{
+  "job_id": "2229724",
+  "version": "stage1_0.3",
+  "set": "fresh",
+  "reviewer": "Claude (AI reviewer)",
+  "reviewer_type": "delegated_ai",
+  "delegated_by": "Nirwan Tandukar",
+  "answers": [
+    {"id": "pq_0020", "decision": "accepted", "reason": "Mutant vs wild type with 4 replicates and the 'is it enough?' request kept, with an effect-size clarification; minor: 30 C recorded as a one-level applied factor instead of a constant condition."},
+    {"id": "pq_0757", "decision": "rejected", "reason": "Misses that only 3 per breed are sequenced (MeDIP on 3 of the 9), which is the whole point of 'why not sequence all 9?'; the MeDIP response is also missing."},
+    {"id": "pq_1590", "decision": "accepted", "reason": "Three water treatments applied to rats, 3 rats per group, heart DNA methylation as response."},
+    {"id": "pq_1112", "decision": "rejected", "reason": "Nesting inverted: mice are placed inside splenic B cells, so the experimental unit sits inside its own observation unit; genotype and 2 mice each are otherwise right."},
+    {"id": "pq_0814", "decision": "accepted", "reason": "Genotype x tissue with 3 biological replicates is right; minor: no response recorded and it asks what CUT&Tag measures although H3K9ac is stated."},
+    {"id": "pq_1617", "decision": "rejected", "reason": "Pooling inverted: samples placed inside males although each sample pools 20 males, so the pool is the replicate; it also asks for the duration although 2 days is stated."}
+  ]
+}
