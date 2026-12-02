@@ -1,0 +1,349 @@
+{
+  "test_id": "unit-structure-feasibility-v1",
+  "set": "fresh_dev24",
+  "selection_rule": "Manual curation from prompt text only before generation: four explicit pooling, four shared-source or donor/litter, four repeated-subject challenges; twelve broad controls without those target patterns as the main design question. Exclude every committed development/pilot selection ID and paper. All 24 from dev/dev2 and distinct papers. No test split, hidden owner test, expected_spec, saved answer, or run result used for selection. Frozen order is category then listed ID; hashes verify sources, not model correctness.",
+  "selection_salt": "unit-structure-feasibility/v1/",
+  "source_files": {
+    "dev": {
+      "path": "training/paper_questions/splits/dev.jsonl",
+      "sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232"
+    },
+    "dev2": {
+      "path": "training/paper_questions/splits/dev2.jsonl",
+      "sha256": "13cb54a8a02a3955982b522f633c8215cbadfc8841c5bcd2fdff3f200edb8584"
+    }
+  },
+  "prior_selection_files": [
+    {
+      "path": "reading/pilot/dev_questions.v0.1.2.prep1.json",
+      "sha256": "a45018f41c2763efe9f75a4f129a81ea3b9adb4729eac89f900d5cf39777e7df"
+    },
+    {
+      "path": "reading/pilot_prep3/dev_questions.v0.1.3.prep3.json",
+      "sha256": "c5102ba1bd398009c41af1af0cfef12c5152d66d8613b8df77ff5ddd3bc38158"
+    },
+    {
+      "path": "reading/pilot_prep4/dev_questions.v0.1.4.prep4.json",
+      "sha256": "756f6d63dda4bb4e0c60098cf4cec3c16665d4b5d96d12dedd685b382a2c4a32"
+    },
+    {
+      "path": "reading/pilot_stage1_v015/pilot_questions.stage1.0.5.json",
+      "sha256": "2a9c9ec7a30698309abaf8c5d940dd2bab0560eeb36511abd554861c142bb59a"
+    },
+    {
+      "path": "reading/stage1/dev_questions.stage1.0.1.json",
+      "sha256": "b67a9ca6baadff7701ebb40af39e6f595d767a9073560817568a4b101330d2e6"
+    },
+    {
+      "path": "reading/stage1_v012/dev_questions.stage1.0.2.json",
+      "sha256": "75917a4b2af5560cb2552824f0b27c3d5137c08ad8d6e3e7bac740a94a3e8c41"
+    },
+    {
+      "path": "reading/stage1_v013/dev_questions.stage1.0.3.fresh.json",
+      "sha256": "b9d413cec264d529802f21f2d0608fd423d3fee179e9e19077f7a0df898b241a"
+    },
+    {
+      "path": "reading/stage1_v013/protocol_questions.stage1.0.3.json",
+      "sha256": "dde1aa819687fc77854d9c6ad6e528ce116b6f59b793fbe9f501559bb87be382"
+    },
+    {
+      "path": "reading/stage1_v014/dev_questions.stage1.0.4.fresh.json",
+      "sha256": "a8bf025dfd2e049f376a17e26c251315a70a340e7277894f3a267b064837c6bb"
+    },
+    {
+      "path": "reading/stage1_v015/dev_questions.stage1.0.5.fresh.json",
+      "sha256": "6a9f695c07a2dbf25ab71a337538b3b9d9aedb753d1f6c9913d1d8cf63481a90"
+    }
+  ],
+  "excluded_prior_id_count": 108,
+  "questions": [
+    {
+      "id": "pq_0039",
+      "split": "dev",
+      "paper": "paper_0039",
+      "prompt": "Medicago roots treated with LCOs and sampled at 8 time points from 0 to 24 h for ATAC-seq and RNA-seq. RNA-seq has 3 replicates of 7 pooled plants, ATAC-seq one replicate of 15 pooled plants per time point. Is one ATAC replicate defensible?",
+      "prompt_sha256": "5ae704d984c64eccdaa1533cdab31346bede6a037ca3310c47d7c5b61ae0ecd6",
+      "source_line": 13,
+      "source_line_sha256": "44e254e162bfa00a84168cbb96bfd611a70e81cdfd66cfb9885849d3e0c50507",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "selection_rank_sha256": "4265428b4a5525a13770ae6e188ccb72e893066532ed5fe314012f6801affc4d"
+    },
+    {
+      "id": "pq_0340",
+      "split": "dev",
+      "paper": "paper_0340",
+      "prompt": "chicken embryos collected every day from E1 to E8, 3 bio reps per day, but we pool the 3 reps into one RNA sample per day for lncRNA seq. is that a problem?",
+      "prompt_sha256": "2df2cc6da361ad0af8737c7015cf4873344a8859fda5a0f325f5035da71c83cd",
+      "source_line": 85,
+      "source_line_sha256": "9f4498143f6a31f5c63c1f8e10c39dca2368466d7b3f564e8c0a07751af47746",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "selection_rank_sha256": "07b0e4dc6cc19bfe327ba22f8d52b529102183184ec48b5ae1a81fb657ebef81"
+    },
+    {
+      "id": "pq_8057",
+      "split": "dev2",
+      "paper": "paper_8057",
+      "prompt": "Hippocampus RNA-seq of single-housed adult male Sprague-Dawley rats given corticosterone vs vehicle after training, 4 biological replicates of 2 pooled rats.",
+      "prompt_sha256": "0765b351f6a270ab7c03976d4916b75d3427fc120915625f7f591e8b3722885c",
+      "source_line": 55,
+      "source_line_sha256": "e27f13eb521d3d48028209796e7c24f9e9cddb5ac3e5ba99ea070420acbcdf24",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "selection_rank_sha256": "4d668e468972a95f414f55fc2293113462067e7e6e46adb0d91651b40e4b7916"
+    },
+    {
+      "id": "pq_8172",
+      "split": "dev2",
+      "paper": "paper_8172",
+      "prompt": "RNA-seq of day-7 porcine IVP blastocysts cultured with oviductal extracellular vesicles for days 0-2 or 0-7 vs no supplement, 3 replicates of 4 pooled embryos.",
+      "prompt_sha256": "a613808452f27fd3cd93bc9b7ab6832769053ba45ea806b62fe04c821c77c7fc",
+      "source_line": 136,
+      "source_line_sha256": "d04168632648be138475f9ac522cf3062c8bd889dd2e978a57151d2c0112d3b0",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "selection_rank_sha256": "7b56f70cc0fc95c5c86acafcf1eaef90f17cb03752ffb79372322f06f83784b4"
+    },
+    {
+      "id": "pq_0596",
+      "split": "dev",
+      "paper": "paper_0596",
+      "prompt": "How many litters per diet for WGBS of liver, kidney and cortex from offspring of C57BL/6J dams fed a methyl-donor-supplemented vs control diet?",
+      "prompt_sha256": "a0dad696aedfde9fa03a5874335dfd92987a38ba3d7e5751aa9cab4aaadbda83",
+      "source_line": 131,
+      "source_line_sha256": "df1f37322fe54e39b1228b20fec33b1816ac0800f5cb9d858494e730dcb0c4c8",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "selection_rank_sha256": "fe0f87be1c5ef629c7dfb4f0104f2371fe39bd29dc94097d7f08f6b47c451e35"
+    },
+    {
+      "id": "pq_1310",
+      "split": "dev",
+      "paper": "paper_1310",
+      "prompt": "Pregnant Sprague-Dawley dams given an ethanol liquid diet (13), pair-fed control diet (14) or ad lib chow (12); adult male and female offspring prefrontal cortex MeDIP-seq. How many offspring per group, and how many per litter?",
+      "prompt_sha256": "18d5d7b823ff9bb80662cb9d26b9cebf606b83719161022468859194f61be57b",
+      "source_line": 264,
+      "source_line_sha256": "0e11498d094761b0064230bc35e6e65fb9dcab8a98c78f8793e4aca8e3863c7b",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "selection_rank_sha256": "a664707c50685b8d3b15d69d680c4555fe886ce1acf4a32d729c127c2b908930"
+    },
+    {
+      "id": "pq_8027",
+      "split": "dev2",
+      "paper": "paper_8027",
+      "prompt": "RNA-seq of porcine chondrocytes pre-treated with EPA vs vehicle then stimulated with IL-1 alpha vs not. Is each well a replicate, or the donor pig?",
+      "prompt_sha256": "e9ca816b0055ed95eeffe50e745cadb6a6cc5101ac1858945e8304612b0a7674",
+      "source_line": 31,
+      "source_line_sha256": "af92c1b8bdb664c98e122c35932dd45e2139a08d2e1f2aaa41f540986a19b878",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "selection_rank_sha256": "03aae4472a664a07473acd0f2b43aaff956074a858abe36186da2fb7614ee76b"
+    },
+    {
+      "id": "pq_8094",
+      "split": "dev2",
+      "paper": "paper_8094",
+      "prompt": "Preoptic area RNA-seq of neonatal Sprague Dawley rat pups from several litters randomly assigned to a DNMT inhibitor vs vehicle and cross-fostered, scored blinded. Is the pup or the litter my unit?",
+      "prompt_sha256": "77abbb7704efdda6e824109f9b448e48a13bc1622d7cf14dda2ec14cfe6e2aa1",
+      "source_line": 81,
+      "source_line_sha256": "adfca198213d8125fd96f7938e7b385cae78fa6e90b122c7ccfc472cb1942cc7",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "selection_rank_sha256": "b7c8609f11b35ba935c3f11bb39b7fecf65db34968b51697fbc700761d5850eb"
+    },
+    {
+      "id": "pq_0920",
+      "split": "dev",
+      "paper": "paper_0920",
+      "prompt": "Zucker rat gut microbiome: obese fa/fa, heterozygous fa/+ and lean +/+ males, 6 per genotype, housed as littermate trios (one of each genotype per cage, 6 cages), feces collected weekly from 5 to 14 weeks for 16S.",
+      "prompt_sha256": "c0a42da2bebeb19d3e1e7ccb3deeb14e583fe7c72c231450e9d7ffaec98c50bd",
+      "source_line": 190,
+      "source_line_sha256": "9277e70aeaf9fa26be4032999e1dceee50f8de15e7987880bb69e6713f029734",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "selection_rank_sha256": "dd75f67bbf3c7bedfc5a4a2cfbcb4757f7aa130c2d57bb5826c967963fda8377"
+    },
+    {
+      "id": "pq_0986",
+      "split": "dev",
+      "paper": "paper_0986",
+      "prompt": "PBMC small RNA-seq before and after a maximal and a sub-maximal exercise test in male and female athletes from different sports, healthy omnivores with normal BMI. How many participants per sport x sex?",
+      "prompt_sha256": "ab1c4be827d4dbc01f0850f36bfeb9ba932936cc8ad4c2e0e5c71d3fd5379a35",
+      "source_line": 198,
+      "source_line_sha256": "23acc8dba1cf7a97956adb8b17592b0d3e18fa3f42d6fb81e79a4215e2d9453a",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "selection_rank_sha256": "a705586652c6ea7e8987f3baceaca84d12a55f035514f313ebb16f8facb002ac"
+    },
+    {
+      "id": "pq_1527",
+      "split": "dev",
+      "paper": "paper_1527",
+      "prompt": "Early-life adversity in rats: on P2 pups from several litters mixed and assigned at random (6 male, 6 female) to dams in limited-bedding cages or standard cages until P9; buccal swab methylation from the same rats as pups and again as adults. How many dams and pups per condition?",
+      "prompt_sha256": "d00a147d669b300590fece9586b8d9ca26baf4f422fdf641c8d44455fb0ed19e",
+      "source_line": 301,
+      "source_line_sha256": "bf08d8daa946f9d0b9bb7b31888659a3455c7411cdb530b94c6d42a6862fe96d",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "selection_rank_sha256": "cfa59ff77ee75e5f8fceee8e28bd4d802defc5a35510ab8c9796ee339819b22b"
+    },
+    {
+      "id": "pq_8040",
+      "split": "dev2",
+      "paper": "paper_8040",
+      "prompt": "Blood RNA-seq of 18 SIV-infected rhesus macaques randomly assigned to start ART at day 6, 9 or 12, sampled repeatedly after ART stops. How many macaques per group?",
+      "prompt_sha256": "cb7ad71dc0a20663ee7db3125b6cbf2fb1cf638263eaa8fb5cb625637e75877e",
+      "source_line": 43,
+      "source_line_sha256": "d6b2aa2154cea7bf361a877e1cc6660c3db332f592245081a882cd371088839f",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "selection_rank_sha256": "c3765185793f37dce80fbd39bbaf892362f5c1f642ebacd4d47f9d39b364e153"
+    },
+    {
+      "id": "pq_0123",
+      "split": "dev",
+      "paper": "paper_0123",
+      "prompt": "MeRIP-seq of alveolar macrophages from 7 day old piglets naturally infected with PEDV vs healthy piglets, 5 per group. can i use field infected animals for this",
+      "prompt_sha256": "f0b750e2d0b28e563c641e93edc96dcd0957b102b285fbe941d7487cc1e83250",
+      "source_line": 38,
+      "source_line_sha256": "62ced1210ec028f8cde77064eb81b43d9954309af17c43624ac4e0bd207da2eb",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "e802dfc95d7c9c7381e55f0fedd46a3442efddaeeacae3b2723d086b164e0f18"
+    },
+    {
+      "id": "pq_0568",
+      "split": "dev",
+      "paper": "paper_0568",
+      "prompt": "Postharvest pulsed light on red-ripe tomatoes (Jinfan 3166): pulsed light vs untreated fruit, stored 15 days at 4 C in the dark, transcriptome and metabolome with 3 fruits per group.",
+      "prompt_sha256": "baefa7a481824a048943cd72ad7b9ae2ebe4f2a2f53164cd38ee7aff378c5f3c",
+      "source_line": 126,
+      "source_line_sha256": "299209652afc3967b90d4ec370bce0ac002c7c15ca02db74d4b45563b21458d0",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "3f78a84dc09a7949c94c10a540d789c4a41efb0629e2ab556c39dee22c20758d"
+    },
+    {
+      "id": "pq_0221",
+      "split": "dev",
+      "paper": "paper_0221",
+      "prompt": "c elegans: an ISR-inhibiting mutant from our EMS screen vs N2, day 1 adults on 10 ug/mL tunicamycin or DMSO for 6 h, rna-seq with 3 bio reps. design ok?",
+      "prompt_sha256": "a2263f798e6d187ecc2f44f434427748a7c9fa7469e2ea1efaaadcb5801d5307",
+      "source_line": 59,
+      "source_line_sha256": "d8839b7a0b54698f16a9232b9326382b3e16a1d78f28a8e088e128c07beca466",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "bb84d35945d33c836dee0c62540a63cc37eb701776e9590350ad8aae4cb34c34"
+    },
+    {
+      "id": "pq_0558",
+      "split": "dev",
+      "paper": "paper_0558",
+      "prompt": "RNA-seq of Chlamydomonas cc849 overexpressing a Haematococcus cysteine protease vs empty vector, log phase, 3 replicates.",
+      "prompt_sha256": "f639fa58dcea7f9d13ee0738cbe98c0b1f3fd24913e60fa0e1c7d92e70354ab5",
+      "source_line": 124,
+      "source_line_sha256": "48a1eee0cfaf25647a42c1b7fbcf4159853d27eb32d056c03cc88ea4a8a21f42",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "74a7861799760bafbf4f1794ea351e50690e6fa6b975b098307f99fa61053cbc"
+    },
+    {
+      "id": "pq_0251",
+      "split": "dev",
+      "paper": "paper_0251",
+      "prompt": "newborn holstein bull calves each in their own pen, fed live yeast or not for the first week, then colon mucosa 16S + rna-seq. got 20 calves total, is 10 per group fine?",
+      "prompt_sha256": "3b1e3c9b79cc99689a3d3ccad09bf7daa29a21161b06c8400f3cc9a3c38dfa7a",
+      "source_line": 66,
+      "source_line_sha256": "21a43c488a0b63b8e3799e1e7e208444f69b600e7c4b42594e1034ea7abc8401",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "55795c5bba0bd32c03c8087cd70c55bf5bf1b1449bfcdae6a54cdf3da2144963"
+    },
+    {
+      "id": "pq_0605",
+      "split": "dev",
+      "paper": "paper_0605",
+      "prompt": "sweet orange tissue culture plantlets on boron deficient medium (0.01 mg/L) vs control (0.25 mg/L) for 25 days, leaf rna-seq + metabolomics, 3 each. enough??",
+      "prompt_sha256": "c4d0d42732973eef92284846f120516abe1232e25524f38713f4e410fd25b923",
+      "source_line": 134,
+      "source_line_sha256": "699ad27ce716ee59e9c74daf945cafa3cb165d25c7ff821e87e56252f7b58eee",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "0b5d608de924bf956766bd68f077ad5b4f6214f9b7539912644d5936739c0fce"
+    },
+    {
+      "id": "pq_8021",
+      "split": "dev2",
+      "paper": "paper_8021",
+      "prompt": "Spikelet RNA-seq of barley Golden Promise vs a mads1 mutant in a greenhouse, randomized and scored blinded, 3 biological replicates.",
+      "prompt_sha256": "99ed15d1d99b689e54ee47e138a4f92f93a22a58020a54af471b9da536d028de",
+      "source_line": 28,
+      "source_line_sha256": "8f0ffebdcaa462281065f8113bf1425eb3543b0581a64c1849288ecad6123393",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "26f70527aae60d031ae3930a7ba5592bedc01fd427c2c5b1a635f0564a84ee17"
+    },
+    {
+      "id": "pq_8160",
+      "split": "dev2",
+      "paper": "paper_8160",
+      "prompt": "Leaf RNA-seq of rice wild type vs gcsc1 mutant seedlings in hydroponics in a greenhouse. How many plants per genotype?",
+      "prompt_sha256": "48fded4fca03c6be856bdb9cc7ff776dea561d25a5db0076ae48a9051692b142",
+      "source_line": 126,
+      "source_line_sha256": "894437fac8948a3bcdc04d55fee25f6af22b16e8b8b456f35956fb8ca423df72",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "4ba83721fd0ee16580213ee4fdd41ca9bad649501305f6f9584a645e5eb7dc5c"
+    },
+    {
+      "id": "pq_8035",
+      "split": "dev2",
+      "paper": "paper_8035",
+      "prompt": "Leaf RNA-seq of 6-week-old Moneymaker tomato caged with no psyllids, Lso-free psyllids, LsoA-infected or LsoB-infected psyllids, 3 biological replicates.",
+      "prompt_sha256": "feb98b37b6af647f970c60b4b4493ca2ef87834bdded13b011409f2d4c0d86a7",
+      "source_line": 39,
+      "source_line_sha256": "e0608e4ba7ff78462196da4387b5788ed94bd0172e253f5515389bc9cf39e092",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "c7d268f0c8e9c81bee8ecfe2766ef2d6531c27ff6b2615b5bd5d7daa93108bc0"
+    },
+    {
+      "id": "pq_7990",
+      "split": "dev2",
+      "paper": "paper_7990",
+      "prompt": "Ovary RNA-seq and small RNA-seq of Drosophila with germline knockdown of the methyltransferase CG1239 by two hairpins vs control, 3 biological replicates.",
+      "prompt_sha256": "313c626bd0f6bfee45614c54889bf117d7d585b261174afeaeda77f666a04bfe",
+      "source_line": 9,
+      "source_line_sha256": "3f9391f871ff5c3b69eeab6d608eb6d5ad95997d9fc0bf73cc5c73b08efe852a",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "c3932102d8a23fb584e4ae649dc5f0e28662dac0ae76fdec76a521871e3532c0"
+    },
+    {
+      "id": "pq_8061",
+      "split": "dev2",
+      "paper": "paper_8061",
+      "prompt": "Ovary RNA-seq of young vs 4-week-old Drosophila females, 2 biological replicates.",
+      "prompt_sha256": "93c353773e9f9b7496ed3ecbde1a982efa2d462fdc9bd3201ed219231ef99a83",
+      "source_line": 57,
+      "source_line_sha256": "fe7c444ecff1b1ff37d204b0510579dcf87dc7a9133f0bf2499322f426c826e2",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "0a0a72699f400689c24664b0fbc6726f40cb25b2acc91b4b85a0984cd732f3dd"
+    },
+    {
+      "id": "pq_8113",
+      "split": "dev2",
+      "paper": "paper_8113",
+      "prompt": "RNA-seq of whole adult Drosophila with ubiquitous CG18549 knockdown vs driver-only control flies.",
+      "prompt_sha256": "1445f138c01ab6fddb333641743367255bc89d72f4779a5a07e0f4e2c2075647",
+      "source_line": 93,
+      "source_line_sha256": "4b14554762a50f0043688849adbda16cb1894ece5237ee2f733bcb2dd4b1ff21",
+      "stratum": "control",
+      "structure": "control",
+      "selection_rank_sha256": "6582abfcda9022d56985aaf1e8c964b49dba5bb26824d53eb1b93238e36caeff"
+    }
+  ]
+}

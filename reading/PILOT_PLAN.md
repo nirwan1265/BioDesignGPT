@@ -1,5 +1,16 @@
 # Teacher-labelling pilot — plan only
 
+## Owner direction after the 60-question pilot
+
+The 11/15 kept-label meaning result remains below the predeclared 12/15 gate.
+The owner has deployed a deterministic, user-confirmed replicate panel in
+Biodes and BioCore and deferred the full structural reader and unit resolver.
+Only an [extraction feasibility test](unit_structure_feasibility/README.md)
+is prepared: 24 fresh `dev`/`dev2` questions, relation and factor-completeness
+review, one mechanical-feedback retry, and the predeclared 21/24 plus zero
+invented challenge-relation bars. **No GPU run, bulk labelling, student training
+or live integration is authorized by this preparation.**
+
 ## Pilot 2243813 outcome and reassessment hold
 
 The stage-one 0.5 pilot finished with 24/60 first-pass and 50/60 final

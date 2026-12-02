@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:biodes:test:unit-structure-feasibility-1",
+  "type":"object",
+  "properties":{
+    "v":{"const":"unit-structure-feasibility-1"},
+    "factors":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","minLength":1},"e":{"type":"string","minLength":1},"levels":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","minLength":1},"e":{"type":"string","minLength":1}},"required":["name","e"],"additionalProperties":false}},"n_levels":{"type":"integer","minimum":1},"n_levels_e":{"type":"string","minLength":1}},"required":["name","e"],"additionalProperties":false}},
+    "units":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","minLength":1},"e":{"type":"string","minLength":1}},"required":["name","e"],"additionalProperties":false}},
+    "relations":{"type":"array","items":{"type":"object","properties":{"type":{"enum":["assigned_to","inside","source_from","pooled_into","measured_at"]},"factor":{"type":"string","minLength":1},"unit":{"type":"string","minLength":1},"child":{"type":"string","minLength":1},"parent":{"type":"string","minLength":1},"recipient":{"type":"string","minLength":1},"source":{"type":"string","minLength":1},"contributors":{"type":"string","minLength":1},"sample":{"type":"string","minLength":1},"count":{"type":"integer","minimum":1},"count_e":{"type":"string","minLength":1},"subject":{"type":"string","minLength":1},"occasions":{"type":"array","minItems":2,"items":{"type":"object","properties":{"name":{"type":"string","minLength":1},"e":{"type":"string","minLength":1}},"required":["name","e"],"additionalProperties":false}},"e":{"type":"string","minLength":1}},"required":["type","e"],"additionalProperties":false}}
+  },
+  "required":["v","factors","units","relations"],"additionalProperties":false
+}

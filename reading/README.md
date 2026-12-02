@@ -1,5 +1,12 @@
 # Study reading: 60-question stage-one 0.5 pilot
 
+**Owner decision after the pilot:** Biodes `explain_replication()` and the BioCore
+replicate panel provide a user-confirmed unit and replicate count. The full
+structural reader and Biodes unit resolver in the reassessment are deferred.
+A [test-only structural extraction feasibility run](unit_structure_feasibility/README.md)
+is prepared on 24 fresh development questions. Its GPU job is **not approved or
+submitted**. It changes no live behavior or frozen reading contract.
+
 **Current result:** Pilot `2243813` kept 50/60 final answers after validation,
 but the delegated AI review accepted only 11/15 sampled meanings, below the
 predeclared 12/15 gate. Bulk labelling and student training are stopped. See

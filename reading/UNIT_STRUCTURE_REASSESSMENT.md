@@ -1,5 +1,11 @@
 # Unit-structure reassessment after the stage-one 0.5 pilot
 
+**Owner decision, 2026-12-02:** The full structural reader and Biodes unit
+resolver proposed below are deferred. Biodes and BioCore now provide a
+user-confirmed replicate panel. Only the separate
+[extraction feasibility test](unit_structure_feasibility/README.md) is prepared;
+no GPU run has been approved. The earlier proposal remains below as a record.
+
 Status: **proposal only**. No contract, prompt, validator, StudySpec compiler, app, or model has changed. No GPU job or bulk labelling is authorized. Keep stage-one 0.5, job `2243813`, and its review frozen. The separately held owner test remains unseen.
 
 ## Decision and evidence
