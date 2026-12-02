@@ -1,12 +1,48 @@
 # Teacher-labelling pilot — plan only
 
+## Owner decision before the stage-one 0.5 run
+
+Recorded on 2026-12-02, before the 12-question stage-one 0.5 job. This is the
+last pre-pilot prompt and contract iteration. Use the pinned 0.5 contract,
+teacher and one-feedback protocol for the run; do not tune on its 12 questions.
+The decision below applies after all 12 final answers receive a named meaning
+review. A delegated AI review must be identified as AI, not owner sign-off.
+An incomplete run or failed tokenizer, decoder or output-size gate needs a
+technical diagnosis before a pilot job is submitted.
+
+- **Both predeclared bars pass:** at least 10/12 final answers are hard-error-free
+  after at most one retry and at least 8/12 meanings are accepted. Proceed to
+  the 60-question teacher-labelling pilot.
+- **A bar misses, but meaning is at least 6/12:** proceed to the 60-question
+  pilot to obtain a larger estimate. Use the same one-retry protocol. Retain
+  only final answers that pass the validator; report the first-pass and final
+  rates, rejected answers and pending-review load. A validator pass is not a
+  meaning endorsement.
+- **Meaning is below 6/12:** stop the teacher-labelling path and reassess the
+  approach. Do not continue prompt or contract tuning on these questions and
+  do not start the 60-question pilot.
+
+For either branch that proceeds, freeze the 60-question selection and sample
+rule before generation; exclude protected test splits and the owner's hidden
+test. Review a deterministic **15-answer stratified sample** of final pilot
+answers. The strata are (1) hard-error-free with no pending item, (2)
+hard-error-free with pending items, and (3) hard failure. Within each stratum,
+take up to five answers with the lowest SHA-256 of
+`stage1.0.5/pilot60/review15/` plus question ID; fill any vacant slots from
+the remaining answers by the same hash order. If fewer than 15 answers are
+available, review all. Present the original question and the model's reading
+in plain language for each sampled answer, with the reviewer named. Every
+pending flag on any label proposed for training still needs explicit sign-off,
+whether or not that answer is in the sample. The pilot does not itself approve
+bulk labelling of the paper downloads or student training.
+
 ## Predeclared stage-one 0.5 fresh check
 
 Recorded after stage-one 0.4 job `2234088` and its delegated AI review in commit `6076a69`, before stage-one 0.5 generation. That job remains 2/6 first-pass, 2/6 after-feedback hard-error-free and 4/6 meaning accepted. It missed the validation bar. The new version adds fixed explanations to feedback errors and exact-evidence numeric ranges in counts and `n_levels`; it does not rescore the saved outputs. See the [read-only affected-count audit](stage1_v015/AUDIT_SAVED_RUNS.stage1.0.5.json).
 
 The [new selection](stage1_v015/dev_questions.stage1.0.5.fresh.json) fixes 12 unused dev questions from distinct papers by a SHA-256 rank before generation. All previously committed development IDs through 0.4 are excluded. The 72B teacher, one first pass and at most one feedback replacement, decoder and size gate remain. Feedback guidance is fixed by error code and contains no question-specific rules. All attempts are saved. No question from this selection or previous dev runs is used as a synthetic example or test fixture.
 
-Report first-pass hard-error-free separately. Final bars are **at least 10/12 hard-error-free** and **at least 8/12 meanings accepted by a named reviewer**. Retain the final minified-output size gate (each <=700 r3 tokens, p95 <=640). Review all 12 final answers, including invalid ones; report intersection, pending items and review items by type, fully resolved count and every attempt. A delegated AI review is labelled as such, never as owner sign-off. Pending items require explicit sign-off before any label is used. Meeting both bars requires review of the actual run and a separate pilot decision; the 60-question pilot remains blocked.
+Report first-pass hard-error-free separately. Final bars are **at least 10/12 hard-error-free** and **at least 8/12 meanings accepted by a named reviewer**. Retain the final minified-output size gate (each <=700 r3 tokens, p95 <=640). Review all 12 final answers, including invalid ones; report intersection, pending items and review items by type, fully resolved count and every attempt. A delegated AI review is labelled as such, never as owner sign-off. Pending items require explicit sign-off before any label is used. The 60-question pilot remains blocked until this run and meaning review are available; the owner's predeclared decision above then determines the next action.
 
 ## Predeclared stage-one 0.4 fresh check
 
