@@ -1,0 +1,634 @@
+{
+  "purpose": "development teacher comparison; 32B scores unchanged",
+  "same_contract_prompt_selection": true,
+  "baseline_job": "2200530",
+  "rows": [
+    {
+      "id": "pq_0842",
+      "qwen32": {
+        "canonical_pass": false,
+        "minified_tokens": 465,
+        "errors": [
+          "evidence_not_found",
+          "evidence_not_found",
+          "evidence_not_found",
+          "evidence_not_found",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/1/levels/0/e",
+            "quote": "with",
+            "candidates": [
+              {
+                "start": 116,
+                "end": 120
+              },
+              {
+                "start": 183,
+                "end": 187
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/2/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      },
+      "qwen72": {
+        "canonical_pass": false,
+        "minified_tokens": 407,
+        "errors": [
+          "evidence_not_found",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/2/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/2/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/per_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pq_0861",
+      "qwen32": {
+        "canonical_pass": false,
+        "minified_tokens": 269,
+        "errors": [
+          "unlinked_name",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/levels_complete_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      },
+      "qwen72": {
+        "canonical_pass": false,
+        "minified_tokens": 240,
+        "errors": [
+          "unlinked_name",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/0/levels_complete_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/per_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pq_0910",
+      "qwen32": {
+        "canonical_pass": false,
+        "minified_tokens": 271,
+        "errors": [
+          "evidence_not_found",
+          "unlinked_name",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/0/levels/0/e",
+            "quote": "saline",
+            "candidates": [
+              {
+                "start": 145,
+                "end": 151
+              },
+              {
+                "start": 161,
+                "end": 167
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/2/what_e"
+          }
+        ]
+      },
+      "qwen72": {
+        "canonical_pass": false,
+        "minified_tokens": 300,
+        "errors": [
+          "levels_complete_without_levels",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/1/levels/0/e",
+            "quote": "saline",
+            "candidates": [
+              {
+                "start": 145,
+                "end": 151
+              },
+              {
+                "start": 161,
+                "end": 167
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/per_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/2/what_e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pq_1057",
+      "qwen32": {
+        "canonical_pass": false,
+        "minified_tokens": 155,
+        "errors": [
+          "evidence_not_found"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          }
+        ]
+      },
+      "qwen72": {
+        "canonical_pass": false,
+        "minified_tokens": 198,
+        "errors": [
+          "evidence_not_found"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/levels_complete_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/per_e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pq_1082",
+      "qwen32": {
+        "canonical_pass": false,
+        "minified_tokens": 222,
+        "errors": [
+          "allocation_unit_role"
+        ],
+        "review": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/organisms/0/e",
+            "quote": "piglets",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 24
+              },
+              {
+                "start": 154,
+                "end": 161
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/0/assigned_to/e",
+            "quote": "piglets",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 24
+              },
+              {
+                "start": 154,
+                "end": 161
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/1/e",
+            "quote": "piglets",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 24
+              },
+              {
+                "start": 154,
+                "end": 161
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      },
+      "qwen72": {
+        "canonical_pass": false,
+        "minified_tokens": 250,
+        "errors": [
+          "relationship_role",
+          "unlinked_name",
+          "number_not_supported",
+          "unlinked_name"
+        ],
+        "review": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/organisms/0/e",
+            "quote": "piglets",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 24
+              },
+              {
+                "start": 154,
+                "end": 161
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "piglets",
+            "candidates": [
+              {
+                "start": 17,
+                "end": 24
+              },
+              {
+                "start": 154,
+                "end": 161
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/0/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/what_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/counts/1/per_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pq_1185",
+      "qwen32": {
+        "canonical_pass": false,
+        "minified_tokens": 214,
+        "errors": [],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/0/levels_complete_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/0/observed_on/e",
+            "quote": "plots",
+            "candidates": [
+              {
+                "start": 122,
+                "end": 127
+              },
+              {
+                "start": 169,
+                "end": 174
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/levels_complete_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/1/observed_on/e",
+            "quote": "plots",
+            "candidates": [
+              {
+                "start": 122,
+                "end": 127
+              },
+              {
+                "start": 169,
+                "end": 174
+              }
+            ]
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "plots",
+            "candidates": [
+              {
+                "start": 122,
+                "end": 127
+              },
+              {
+                "start": 169,
+                "end": 174
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      },
+      "qwen72": {
+        "canonical_pass": false,
+        "minified_tokens": 224,
+        "errors": [
+          "levels_complete_without_levels"
+        ],
+        "review": [
+          {
+            "code": "interpreted",
+            "path": "/factors/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/factors/1/role_e"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "plots",
+            "candidates": [
+              {
+                "start": 122,
+                "end": 127
+              },
+              {
+                "start": 169,
+                "end": 174
+              }
+            ]
+          },
+          {
+            "code": "interpreted",
+            "path": "/units/0/role_e"
+          },
+          {
+            "code": "interpreted",
+            "path": "/missing/0/e"
+          }
+        ]
+      }
+    }
+  ],
+  "qwen32_canonical": 0,
+  "qwen72_canonical": 0,
+  "qwen32_human_semantics": "pending",
+  "qwen72_human_semantics": "pending",
+  "fresh_confirmation_required_if_both_bars_pass": true,
+  "pilot_authorized": false
+}

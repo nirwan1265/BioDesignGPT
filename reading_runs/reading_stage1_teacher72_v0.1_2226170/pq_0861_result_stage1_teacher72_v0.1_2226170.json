@@ -1,0 +1,584 @@
+{
+  "id": "pq_0861",
+  "prompt": "chickens vaccinated with ILTV vaccine vs diluent, controls kept in a separate room, MeDIP of 2 birds per group. is 2 birds and separate rooms a problem?",
+  "source": {
+    "id": "pq_0861",
+    "text": "chickens vaccinated with ILTV vaccine vs diluent, controls kept in a separate room, MeDIP of 2 birds per group. is 2 birds and separate rooms a problem?"
+  },
+  "teacher_input_tokens": 834,
+  "teacher_output_tokens": 241,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    16,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    331,
+    865,
+    724,
+    69458,
+    2198,
+    68,
+    3252,
+    331,
+    865,
+    724,
+    69458,
+    448,
+    11344,
+    15653,
+    24467,
+    6165,
+    18840,
+    11680,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    331,
+    865,
+    724,
+    2198,
+    68,
+    3252,
+    331,
+    865,
+    724,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    85,
+    4475,
+    2554,
+    2198,
+    68,
+    3252,
+    85,
+    4475,
+    15479,
+    448,
+    11344,
+    15653,
+    24467,
+    6165,
+    18840,
+    11680,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    1715,
+    15653,
+    24467,
+    2198,
+    68,
+    3252,
+    1715,
+    15653,
+    24467,
+    36509,
+    606,
+    3252,
+    67,
+    321,
+    11680,
+    2198,
+    68,
+    3252,
+    67,
+    321,
+    11680,
+    9207,
+    28503,
+    42564,
+    27675,
+    788,
+    1866,
+    1335,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    331,
+    865,
+    724,
+    2198,
+    68,
+    3252,
+    331,
+    865,
+    724,
+    69458,
+    448,
+    11344,
+    15653,
+    24467,
+    6165,
+    18840,
+    11680,
+    9207,
+    36828,
+    606,
+    3252,
+    2966,
+    2198,
+    68,
+    3252,
+    28517,
+    8604,
+    304,
+    264,
+    8651,
+    3054,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    331,
+    865,
+    724,
+    2198,
+    68,
+    3252,
+    28517,
+    8604,
+    304,
+    264,
+    8651,
+    3054,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    331,
+    865,
+    724,
+    2198,
+    68,
+    3252,
+    331,
+    865,
+    724,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    7823,
+    35,
+    3298,
+    2198,
+    68,
+    3252,
+    7823,
+    35,
+    3298,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    19654,
+    817,
+    1874,
+    2198,
+    12555,
+    3252,
+    66361,
+    2198,
+    712,
+    3252,
+    4074,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3872,
+    220,
+    17,
+    19654,
+    323,
+    8651,
+    12026,
+    264,
+    3491,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "finish_reason": "stop",
+  "raw_tokens": 240,
+  "human_review": "pending",
+  "minified_tokens": 240,
+  "validation": {
+    "schema_version": "stage1.0.1",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/counts/0/what",
+        "target": "birds",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "chickens",
+          "room",
+          "vaccination"
+        ]
+      },
+      {
+        "code": "unlinked_name",
+        "path": "/counts/0/per",
+        "target": "group",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "room",
+          "vaccination",
+          "chickens"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/0/what_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/counts/0/per_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ]
+  },
+  "expanded": {
+    "v": "stage1.0.1",
+    "source": {
+      "id": "pq_0861",
+      "text": "chickens vaccinated with ILTV vaccine vs diluent, controls kept in a separate room, MeDIP of 2 birds per group. is 2 birds and separate rooms a problem?"
+    },
+    "request": {
+      "name": "chickens vaccinated",
+      "e": "chickens vaccinated with ILTV vaccine vs diluent",
+      "evidence": {
+        "quote": "chickens vaccinated with ILTV vaccine vs diluent",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 48
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 48
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "chickens",
+        "name_evidence": {
+          "quote": "chickens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 8
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 8
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "vaccination",
+        "name_evidence": {
+          "quote": "vaccinated with ILTV vaccine vs diluent",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 9,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 9,
+            "end": 48
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "ILTV vaccine",
+            "evidence": {
+              "quote": "ILTV vaccine",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 25,
+                  "end": 37
+                }
+              ],
+              "span": {
+                "start": 25,
+                "end": 37
+              }
+            }
+          },
+          {
+            "name": "diluent",
+            "evidence": {
+              "quote": "diluent",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 41,
+                  "end": 48
+                }
+              ],
+              "span": {
+                "start": 41,
+                "end": 48
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "assigned_to": {
+          "name": "chickens",
+          "evidence": {
+            "quote": "chickens vaccinated with ILTV vaccine vs diluent",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 48
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 48
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "room",
+        "name_evidence": {
+          "quote": "controls kept in a separate room",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 50,
+              "end": 82
+            }
+          ],
+          "span": {
+            "start": 50,
+            "end": 82
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "observed_on": {
+          "name": "chickens",
+          "evidence": {
+            "quote": "controls kept in a separate room",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 50,
+                "end": 82
+              }
+            ],
+            "span": {
+              "start": 50,
+              "end": 82
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "chickens",
+        "name_evidence": {
+          "quote": "chickens",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 8
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 8
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "MeDIP",
+        "name_evidence": {
+          "quote": "MeDIP",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 84,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 84,
+            "end": 89
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 birds per group",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 93,
+              "end": 110
+            }
+          ],
+          "span": {
+            "start": 93,
+            "end": 110
+          }
+        },
+        "what": {
+          "name": "birds",
+          "id": null,
+          "evidence": null,
+          "status": "interpreted"
+        },
+        "per": {
+          "name": "group",
+          "id": null,
+          "evidence": null,
+          "status": "interpreted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Is 2 birds and separate rooms a problem?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}
