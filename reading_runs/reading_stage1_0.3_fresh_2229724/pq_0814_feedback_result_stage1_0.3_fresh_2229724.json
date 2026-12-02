@@ -1,0 +1,501 @@
+{
+  "id": "pq_0814",
+  "prompt": "H3K9ac CUT&Tag of rice ada2 mutant vs wild type, root tips and young panicles, 3 biological replicates.",
+  "source": {
+    "id": "pq_0814",
+    "text": "H3K9ac CUT&Tag of rice ada2 mutant vs wild type, root tips and young panicles, 3 biological replicates."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1055,
+  "teacher_output_tokens": 198,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    23120,
+    2198,
+    68,
+    3252,
+    23120,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    2584,
+    17,
+    60518,
+    6165,
+    8380,
+    943,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    2584,
+    17,
+    60518,
+    2198,
+    68,
+    3252,
+    2584,
+    17,
+    60518,
+    36509,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    9207,
+    60,
+    36828,
+    606,
+    3252,
+    83,
+    11159,
+    2198,
+    68,
+    3252,
+    2888,
+    10414,
+    323,
+    3908,
+    7215,
+    4342,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    2888,
+    10414,
+    2198,
+    68,
+    3252,
+    2888,
+    10414,
+    36509,
+    606,
+    3252,
+    81179,
+    7215,
+    4342,
+    2198,
+    68,
+    3252,
+    81179,
+    7215,
+    4342,
+    9207,
+    13989,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    83,
+    11159,
+    2198,
+    68,
+    3252,
+    2888,
+    10414,
+    323,
+    3908,
+    7215,
+    4342,
+    2198,
+    5778,
+    3252,
+    77960,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    2033,
+    16878,
+    304,
+    279,
+    472,
+    18,
+    42,
+    24,
+    580,
+    72857,
+    5,
+    5668,
+    63933,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 197,
+  "human_review": "pending",
+  "minified_tokens": 197,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_0814",
+      "text": "H3K9ac CUT&Tag of rice ada2 mutant vs wild type, root tips and young panicles, 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "rice",
+        "name_evidence": {
+          "quote": "rice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 18,
+              "end": 22
+            }
+          ],
+          "span": {
+            "start": 18,
+            "end": 22
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "ada2 mutant vs wild type",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 23,
+              "end": 47
+            }
+          ],
+          "span": {
+            "start": 23,
+            "end": 47
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "ada2 mutant",
+            "evidence": {
+              "quote": "ada2 mutant",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 23,
+                  "end": 34
+                }
+              ],
+              "span": {
+                "start": 23,
+                "end": 34
+              }
+            }
+          },
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 38,
+                  "end": 47
+                }
+              ],
+              "span": {
+                "start": 38,
+                "end": 47
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      },
+      {
+        "id": "factor_2",
+        "name": "tissue",
+        "name_evidence": {
+          "quote": "root tips and young panicles",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 49,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 49,
+            "end": 77
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "root tips",
+            "evidence": {
+              "quote": "root tips",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 49,
+                  "end": 58
+                }
+              ],
+              "span": {
+                "start": 49,
+                "end": 58
+              }
+            }
+          },
+          {
+            "name": "young panicles",
+            "evidence": {
+              "quote": "young panicles",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 63,
+                  "end": 77
+                }
+              ],
+              "span": {
+                "start": 63,
+                "end": 77
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 102
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 102
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "tissue",
+        "name_evidence": {
+          "quote": "root tips and young panicles",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 49,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 49,
+            "end": 77
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 102
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 102
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 81,
+                "end": 102
+              }
+            ],
+            "span": {
+              "start": 81,
+              "end": 102
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the response measured in the H3K9ac CUT&Tag assay?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

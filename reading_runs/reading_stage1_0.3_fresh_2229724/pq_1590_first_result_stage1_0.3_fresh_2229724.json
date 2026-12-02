@@ -1,0 +1,541 @@
+{
+  "id": "pq_1590",
+  "prompt": "Heart DNA methylation profiling of male Sprague-Dawley rats given normal water, 12% NaCl, or high salt followed by normal water, 3 rats per group.",
+  "source": {
+    "id": "pq_1590",
+    "text": "Heart DNA methylation profiling of male Sprague-Dawley rats given normal water, 12% NaCl, or high salt followed by normal water, 3 rats per group."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 788,
+  "teacher_output_tokens": 196,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    63405,
+    4663,
+    9420,
+    672,
+    3179,
+    31410,
+    2198,
+    68,
+    3252,
+    63405,
+    4663,
+    9420,
+    672,
+    3179,
+    31410,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    12987,
+    6380,
+    2198,
+    68,
+    3252,
+    8252,
+    3015,
+    11,
+    220,
+    16,
+    17,
+    4,
+    12812,
+    5066,
+    11,
+    476,
+    1550,
+    12021,
+    8110,
+    553,
+    4622,
+    3015,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    8252,
+    3015,
+    2198,
+    68,
+    3252,
+    8252,
+    3015,
+    36509,
+    606,
+    3252,
+    16,
+    17,
+    4,
+    12812,
+    5066,
+    2198,
+    68,
+    3252,
+    16,
+    17,
+    4,
+    12812,
+    5066,
+    36509,
+    606,
+    3252,
+    11892,
+    12021,
+    8110,
+    553,
+    4622,
+    3015,
+    2198,
+    68,
+    3252,
+    11892,
+    12021,
+    8110,
+    553,
+    4622,
+    3015,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    41968,
+    4622,
+    3015,
+    11,
+    220,
+    16,
+    17,
+    4,
+    12812,
+    5066,
+    11,
+    476,
+    1550,
+    12021,
+    8110,
+    553,
+    4622,
+    3015,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    62937,
+    2198,
+    68,
+    3252,
+    62937,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    45384,
+    15552,
+    21068,
+    78833,
+    2198,
+    68,
+    3252,
+    45384,
+    15552,
+    21068,
+    78833,
+    55086,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    31410,
+    817,
+    1874,
+    2198,
+    12555,
+    3252,
+    62937,
+    2198,
+    712,
+    3252,
+    4074,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 3
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 195,
+  "human_review": "pending",
+  "minified_tokens": 195,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/factors/0/levels/0/e",
+        "quote": "normal water",
+        "candidates": [
+          {
+            "start": 66,
+            "end": 78
+          },
+          {
+            "start": 115,
+            "end": 127
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "rats",
+        "candidates": [
+          {
+            "start": 55,
+            "end": 59
+          },
+          {
+            "start": 131,
+            "end": 135
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "rats",
+        "candidates": [
+          {
+            "start": 55,
+            "end": 59
+          },
+          {
+            "start": 131,
+            "end": 135
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "group",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "rats",
+          "water treatment"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 3
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_1590",
+      "text": "Heart DNA methylation profiling of male Sprague-Dawley rats given normal water, 12% NaCl, or high salt followed by normal water, 3 rats per group."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Sprague-Dawley rats",
+        "name_evidence": {
+          "quote": "Sprague-Dawley rats",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 59
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 59
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "water treatment",
+        "name_evidence": {
+          "quote": "normal water, 12% NaCl, or high salt followed by normal water",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 66,
+              "end": 127
+            }
+          ],
+          "span": {
+            "start": 66,
+            "end": 127
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "normal water",
+            "evidence": {
+              "quote": "normal water",
+              "requested_occurrence": null,
+              "resolution": "ambiguous",
+              "candidates": [
+                {
+                  "start": 66,
+                  "end": 78
+                },
+                {
+                  "start": 115,
+                  "end": 127
+                }
+              ],
+              "span": null
+            }
+          },
+          {
+            "name": "12% NaCl",
+            "evidence": {
+              "quote": "12% NaCl",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 80,
+                  "end": 88
+                }
+              ],
+              "span": {
+                "start": 80,
+                "end": 88
+              }
+            }
+          },
+          {
+            "name": "high salt followed by normal water",
+            "evidence": {
+              "quote": "high salt followed by normal water",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 93,
+                  "end": 127
+                }
+              ],
+              "span": {
+                "start": 93,
+                "end": 127
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "rats",
+          "evidence": {
+            "quote": "given normal water, 12% NaCl, or high salt followed by normal water",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 60,
+                "end": 127
+              }
+            ],
+            "span": {
+              "start": 60,
+              "end": 127
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "rats",
+        "name_evidence": {
+          "quote": "rats",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 55,
+              "end": 59
+            },
+            {
+              "start": 131,
+              "end": 135
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Heart DNA methylation",
+        "name_evidence": {
+          "quote": "Heart DNA methylation profiling",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 31
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 31
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 rats per group",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 129,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 129,
+            "end": 145
+          }
+        },
+        "what": {
+          "name": "rats",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "rats",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 55,
+                "end": 59
+              },
+              {
+                "start": 131,
+                "end": 135
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "group",
+          "id": null,
+          "evidence": {
+            "quote": "group",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 140,
+                "end": 145
+              }
+            ],
+            "span": {
+              "start": 140,
+              "end": 145
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

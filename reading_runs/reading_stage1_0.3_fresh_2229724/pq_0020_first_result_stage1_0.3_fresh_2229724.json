@@ -1,0 +1,652 @@
+{
+  "id": "pq_0020",
+  "prompt": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?",
+  "source": {
+    "id": "pq_0020",
+    "text": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 788,
+  "teacher_output_tokens": 315,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    3872,
+    220,
+    19,
+    23275,
+    28541,
+    973,
+    3322,
+    311,
+    9429,
+    435,
+    30720,
+    17030,
+    20872,
+    553,
+    61019,
+    1948,
+    40480,
+    65084,
+    49,
+    26227,
+    87654,
+    31061,
+    862,
+    83395,
+    482,
+    40847,
+    30476,
+    323,
+    8380,
+    943,
+    11,
+    14700,
+    518,
+    220,
+    18,
+    15,
+    356,
+    30,
+    2198,
+    68,
+    3252,
+    3872,
+    220,
+    19,
+    23275,
+    28541,
+    973,
+    3322,
+    311,
+    9429,
+    435,
+    30720,
+    17030,
+    20872,
+    553,
+    61019,
+    1948,
+    40480,
+    65084,
+    49,
+    26227,
+    87654,
+    31061,
+    862,
+    83395,
+    482,
+    40847,
+    30476,
+    323,
+    8380,
+    943,
+    11,
+    14700,
+    518,
+    220,
+    18,
+    15,
+    356,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    9011,
+    559,
+    2198,
+    68,
+    3252,
+    9011,
+    559,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    82,
+    2152,
+    49,
+    26227,
+    87654,
+    2198,
+    68,
+    3252,
+    82,
+    2152,
+    49,
+    26227,
+    87654,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    75,
+    8985,
+    862,
+    83395,
+    482,
+    40847,
+    30476,
+    2198,
+    68,
+    3252,
+    75,
+    8985,
+    862,
+    83395,
+    482,
+    40847,
+    30476,
+    36509,
+    606,
+    3252,
+    67874,
+    943,
+    2198,
+    68,
+    3252,
+    67874,
+    943,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    36828,
+    606,
+    3252,
+    34558,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    356,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    18,
+    15,
+    356,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    356,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    81,
+    30720,
+    17030,
+    20872,
+    2198,
+    68,
+    3252,
+    81,
+    30720,
+    17030,
+    20872,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3838,
+    374,
+    279,
+    3601,
+    2456,
+    1379,
+    369,
+    279,
+    435,
+    30720,
+    17030,
+    20872,
+    1948,
+    279,
+    87654,
+    323,
+    8380,
+    943,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 314,
+  "human_review": "pending",
+  "minified_tokens": 314,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_0020",
+      "text": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?"
+    },
+    "request": {
+      "name": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?",
+      "e": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?",
+      "evidence": {
+        "quote": "Is 4 biological replicates enough to compare rRNA modification profiles by sequencing between yeast snoRNP mutants lacking their lysine-rich domains and wild type, grown at 30 C?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 178
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 178
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "yeast",
+        "name_evidence": {
+          "quote": "yeast",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 94,
+              "end": 99
+            }
+          ],
+          "span": {
+            "start": 94,
+            "end": 99
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "snoRNP mutants",
+        "name_evidence": {
+          "quote": "snoRNP mutants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 100,
+              "end": 114
+            }
+          ],
+          "span": {
+            "start": 100,
+            "end": 114
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "lacking their lysine-rich domains",
+            "evidence": {
+              "quote": "lacking their lysine-rich domains",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 115,
+                  "end": 148
+                }
+              ],
+              "span": {
+                "start": 115,
+                "end": 148
+              }
+            }
+          },
+          {
+            "name": "wild type",
+            "evidence": {
+              "quote": "wild type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 153,
+                  "end": 162
+                }
+              ],
+              "span": {
+                "start": 153,
+                "end": 162
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological replicates",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 5,
+                "end": 26
+              }
+            ],
+            "span": {
+              "start": 5,
+              "end": 26
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "temperature",
+        "name_evidence": {
+          "quote": "30 C",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 173,
+              "end": 177
+            }
+          ],
+          "span": {
+            "start": 173,
+            "end": 177
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "30 C",
+            "evidence": {
+              "quote": "30 C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 173,
+                  "end": 177
+                }
+              ],
+              "span": {
+                "start": 173,
+                "end": 177
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological replicates",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 5,
+                "end": 26
+              }
+            ],
+            "span": {
+              "start": 5,
+              "end": 26
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 5,
+              "end": 26
+            }
+          ],
+          "span": {
+            "start": 5,
+            "end": 26
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "rRNA modification profiles",
+        "name_evidence": {
+          "quote": "rRNA modification profiles",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 45,
+              "end": 71
+            }
+          ],
+          "span": {
+            "start": 45,
+            "end": 71
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 4,
+        "evidence": {
+          "quote": "4 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 3,
+              "end": 26
+            }
+          ],
+          "span": {
+            "start": 3,
+            "end": 26
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 5,
+                "end": 26
+              }
+            ],
+            "span": {
+              "start": 5,
+              "end": 26
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "What is the expected effect size for the rRNA modification profiles between the mutants and wild type?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

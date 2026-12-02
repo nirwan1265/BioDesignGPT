@@ -1,0 +1,40 @@
+{
+  "job_id": "2229724",
+  "version": "stage1_0.3",
+  "set": "fresh",
+  "reviewer": "",
+  "reviewer_type": "",
+  "delegated_by": "",
+  "answers": [
+    {
+      "id": "pq_0020",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0757",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1590",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1112",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0814",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1617",
+      "decision": "pending",
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "revision": "698703eae6604af048a3d2f509995dc302088217",
+  "snapshot": "/gpfs_common/share01/maize/ntanduk/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217",
+  "config_sha256": "ec4813b56d971f7a9c4490c7c148f997c468e97e9e8ae39e80f380d51a6dda1f",
+  "quantization": {
+    "bits": 4,
+    "group_size": 128,
+    "modules_to_not_convert": null,
+    "quant_method": "awq",
+    "version": "gemm",
+    "zero_point": true
+  },
+  "dtype": "float16",
+  "settings": {
+    "model": "/gpfs_common/share01/maize/ntanduk/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217",
+    "tokenizer": "/gpfs_common/share01/maize/ntanduk/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217",
+    "quantization": "awq",
+    "dtype": "float16",
+    "max_model_len": 8192,
+    "max_num_seqs": 2,
+    "tensor_parallel_size": 1,
+    "gpu_memory_utilization": 0.9,
+    "enforce_eager": true,
+    "seed": 1265,
+    "trust_remote_code": false,
+    "generation_config": "vllm",
+    "structured_outputs_config": {
+      "backend": "xgrammar",
+      "disable_any_whitespace": false
+    }
+  },
+  "before": {
+    "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "total_bytes": 102016548864,
+    "free_bytes": 101431246848,
+    "used_bytes": 585302016,
+    "torch_max_reserved_bytes": 0,
+    "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887, 559, 96733"
+  },
+  "after": {
+    "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "total_bytes": 102016548864,
+    "free_bytes": 8490385408,
+    "used_bytes": 93526163456,
+    "torch_max_reserved_bytes": 0,
+    "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887, 89194, 8098"
+  },
+  "seconds": 195.08452619891614,
+  "vllm_version": "0.33.0"
+}

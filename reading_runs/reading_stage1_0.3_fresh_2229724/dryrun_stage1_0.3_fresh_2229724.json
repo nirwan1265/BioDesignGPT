@@ -1,0 +1,148 @@
+{
+  "job_id": "2229724",
+  "version": "stage1_0.3",
+  "set": "fresh",
+  "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "teacher_revision": "698703eae6604af048a3d2f509995dc302088217",
+  "answers": [
+    {
+      "id": "pq_0020",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 314,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0757",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 138,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1590",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 3
+      },
+      "minified_tokens": 195,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1112",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1,
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 180,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0814",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 197,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1617",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 229,
+      "human_review": "pending"
+    }
+  ],
+  "first_pass_summary": {
+    "expected": 6,
+    "attempted": 6,
+    "hard_error_free_count": 3,
+    "pending_items_by_type": {
+      "count_name_unresolved": 3,
+      "evidence_ambiguous": 6
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 3,
+      "evidence_ambiguous": 6,
+      "interpreted": 22
+    },
+    "fully_resolved_count": 1,
+    "canonical_passes": 1,
+    "p95_minified_tokens": 314,
+    "size_gate_passed": true,
+    "semantic_acceptances": null,
+    "human_review": "pending",
+    "pilot_authorized": false
+  },
+  "after_feedback_summary": {
+    "expected": 6,
+    "attempted": 6,
+    "hard_error_free_count": 5,
+    "pending_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 6
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 2,
+      "evidence_ambiguous": 6,
+      "interpreted": 22
+    },
+    "fully_resolved_count": 3,
+    "canonical_passes": 3,
+    "p95_minified_tokens": 314,
+    "size_gate_passed": true,
+    "semantic_acceptances": null,
+    "human_review": "pending",
+    "pilot_authorized": false
+  },
+  "first_pass_hard_error_free_rate": 0.5,
+  "after_feedback_hard_error_free_rate": 0.8333333333333334,
+  "feedback_attempted_count": 3,
+  "feedback_hard_error_free_count": 2,
+  "validator_pass_candidate_ids": [
+    "pq_0020",
+    "pq_0757",
+    "pq_1590",
+    "pq_1112",
+    "pq_0814"
+  ],
+  "validator_rejected_ids": [
+    "pq_1617"
+  ],
+  "protocol_complete": true,
+  "fresh_technical_pass": true,
+  "fresh_bar": {
+    "after_feedback_hard_error_free_required": 5,
+    "owner_semantic_required": 4
+  },
+  "human_review": "pending",
+  "pilot_authorized": false,
+  "training_eligible": false
+}

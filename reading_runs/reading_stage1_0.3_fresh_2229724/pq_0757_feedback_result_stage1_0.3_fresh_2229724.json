@@ -1,0 +1,371 @@
+{
+  "id": "pq_0757",
+  "prompt": "landrace (lean) vs rongchang (fat) gilts, 9 of each slaughtered, MeDIP of backfat on 3 per breed. why not sequence all 9?",
+  "source": {
+    "id": "pq_0757",
+    "text": "landrace (lean) vs rongchang (fat) gilts, 9 of each slaughtered, MeDIP of backfat on 3 per breed. why not sequence all 9?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1008,
+  "teacher_output_tokens": 139,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    60787,
+    2576,
+    2198,
+    68,
+    3252,
+    60787,
+    2576,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    20512,
+    291,
+    2198,
+    68,
+    3252,
+    1933,
+    41183,
+    320,
+    2675,
+    8,
+    6165,
+    435,
+    644,
+    77982,
+    320,
+    44183,
+    79787,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    1933,
+    41183,
+    320,
+    2675,
+    79787,
+    68,
+    3252,
+    1933,
+    41183,
+    320,
+    2675,
+    9940,
+    36828,
+    606,
+    3252,
+    14347,
+    77982,
+    320,
+    44183,
+    79787,
+    68,
+    3252,
+    14347,
+    77982,
+    320,
+    44183,
+    8,
+    9207,
+    13989,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    60787,
+    2576,
+    2198,
+    68,
+    3252,
+    60787,
+    2576,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    24,
+    1335,
+    68,
+    3252,
+    24,
+    315,
+    1817,
+    85747,
+    2198,
+    12555,
+    3252,
+    60787,
+    2576,
+    2198,
+    712,
+    3252,
+    20512,
+    291,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    10234,
+    537,
+    8500,
+    678,
+    220,
+    24,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 138,
+  "human_review": "pending",
+  "minified_tokens": 138,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_0757",
+      "text": "landrace (lean) vs rongchang (fat) gilts, 9 of each slaughtered, MeDIP of backfat on 3 per breed. why not sequence all 9?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "gilts",
+        "name_evidence": {
+          "quote": "gilts",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 35,
+              "end": 40
+            }
+          ],
+          "span": {
+            "start": 35,
+            "end": 40
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "breed",
+        "name_evidence": {
+          "quote": "landrace (lean) vs rongchang (fat)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 34
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 34
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "landrace (lean)",
+            "evidence": {
+              "quote": "landrace (lean)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 0,
+                  "end": 15
+                }
+              ],
+              "span": {
+                "start": 0,
+                "end": 15
+              }
+            }
+          },
+          {
+            "name": "rongchang (fat)",
+            "evidence": {
+              "quote": "rongchang (fat)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 19,
+                  "end": 34
+                }
+              ],
+              "span": {
+                "start": 19,
+                "end": 34
+              }
+            }
+          }
+        ],
+        "level_names_complete": false
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "gilts",
+        "name_evidence": {
+          "quote": "gilts",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 35,
+              "end": 40
+            }
+          ],
+          "span": {
+            "start": 35,
+            "end": 40
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 9,
+        "evidence": {
+          "quote": "9 of each slaughtered",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 42,
+              "end": 63
+            }
+          ],
+          "span": {
+            "start": 42,
+            "end": 63
+          }
+        },
+        "what": {
+          "name": "gilts",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "gilts",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 35,
+                "end": 40
+              }
+            ],
+            "span": {
+              "start": 35,
+              "end": 40
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "breed",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "breed",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 91,
+                "end": 96
+              }
+            ],
+            "span": {
+              "start": 91,
+              "end": 96
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Why not sequence all 9?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

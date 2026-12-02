@@ -1,0 +1,531 @@
+{
+  "id": "pq_1112",
+  "prompt": "hMeDIP-seq of activated splenic B cells from Tet2 knockout vs wild-type mice, 2 mice each.",
+  "source": {
+    "id": "pq_1112",
+    "text": "hMeDIP-seq of activated splenic B cells from Tet2 knockout vs wild-type mice, 2 mice each."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 776,
+  "teacher_output_tokens": 183,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    76,
+    558,
+    2198,
+    68,
+    3252,
+    76,
+    558,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    51,
+    295,
+    17,
+    79185,
+    2198,
+    68,
+    3252,
+    51,
+    295,
+    17,
+    76073,
+    6165,
+    8380,
+    10604,
+    23627,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    19095,
+    1176,
+    411,
+    2198,
+    68,
+    3252,
+    51,
+    295,
+    17,
+    76073,
+    36509,
+    606,
+    3252,
+    67874,
+    10604,
+    2198,
+    68,
+    3252,
+    67874,
+    10604,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    76,
+    558,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    76,
+    558,
+    2198,
+    68,
+    3252,
+    17,
+    23627,
+    1817,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    258,
+    21027,
+    68,
+    22317,
+    606,
+    3252,
+    69095,
+    55889,
+    425,
+    7761,
+    2198,
+    68,
+    3252,
+    69095,
+    55889,
+    425,
+    7761,
+    9207,
+    36828,
+    606,
+    3252,
+    69095,
+    55889,
+    425,
+    7761,
+    2198,
+    68,
+    3252,
+    69095,
+    55889,
+    425,
+    7761,
+    2198,
+    5778,
+    3252,
+    77960,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    71,
+    7823,
+    35,
+    3298,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    71,
+    7823,
+    35,
+    3298,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    23627,
+    1817,
+    2198,
+    12555,
+    3252,
+    76,
+    558,
+    2198,
+    712,
+    3252,
+    9547,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1,
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 180,
+  "human_review": "pending",
+  "minified_tokens": 180,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "evidence_ambiguous",
+        "path": "/organisms/0/e",
+        "quote": "mice",
+        "candidates": [
+          {
+            "start": 72,
+            "end": 76
+          },
+          {
+            "start": 80,
+            "end": 84
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "mice",
+        "candidates": [
+          {
+            "start": 72,
+            "end": 76
+          },
+          {
+            "start": 80,
+            "end": 84
+          }
+        ]
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "each",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "mice",
+          "splenic B cells",
+          "Tet2 genotype"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1,
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_1112",
+      "text": "hMeDIP-seq of activated splenic B cells from Tet2 knockout vs wild-type mice, 2 mice each."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "mice",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 72,
+              "end": 76
+            },
+            {
+              "start": 80,
+              "end": 84
+            }
+          ],
+          "span": null
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "Tet2 genotype",
+        "name_evidence": {
+          "quote": "Tet2 knockout vs wild-type mice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 45,
+              "end": 76
+            }
+          ],
+          "span": {
+            "start": 45,
+            "end": 76
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "knockout",
+            "evidence": {
+              "quote": "Tet2 knockout",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 45,
+                  "end": 58
+                }
+              ],
+              "span": {
+                "start": 45,
+                "end": 58
+              }
+            }
+          },
+          {
+            "name": "wild-type",
+            "evidence": {
+              "quote": "wild-type",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 62,
+                  "end": 71
+                }
+              ],
+              "span": {
+                "start": 62,
+                "end": 71
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "mice",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "2 mice each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 78,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 78,
+            "end": 89
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "splenic B cells",
+          "evidence": {
+            "quote": "splenic B cells",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 24,
+                "end": 39
+              }
+            ],
+            "span": {
+              "start": 24,
+              "end": 39
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "unit_2",
+        "name": "splenic B cells",
+        "name_evidence": {
+          "quote": "splenic B cells",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 39
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "hMeDIP-seq",
+        "name_evidence": {
+          "quote": "hMeDIP-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 10
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 10
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 mice each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 78,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 78,
+            "end": 89
+          }
+        },
+        "what": {
+          "name": "mice",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "mice",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 72,
+                "end": 76
+              },
+              {
+                "start": 80,
+                "end": 84
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "each",
+          "id": null,
+          "evidence": {
+            "quote": "each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 85,
+                "end": 89
+              }
+            ],
+            "span": {
+              "start": 85,
+              "end": 89
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

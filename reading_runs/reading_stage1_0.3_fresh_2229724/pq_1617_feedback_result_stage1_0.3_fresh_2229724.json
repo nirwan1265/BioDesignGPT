@@ -1,0 +1,555 @@
+{
+  "id": "pq_1617",
+  "prompt": "Drosophila males switched for 2 days to food with 3, 30 or 300 g/L sugar; sperm small RNA-seq from seminal vesicles of 20 males pooled per sample, 2 biological replicates.",
+  "source": {
+    "id": "pq_1617",
+    "text": "Drosophila males switched for 2 days to food with 3, 30 or 300 g/L sugar; sperm small RNA-seq from seminal vesicles of 20 males pooled per sample, 2 biological replicates."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1147,
+  "teacher_output_tokens": 230,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    18,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    24037,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    24037,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    13915,
+    448,
+    13163,
+    2198,
+    68,
+    3252,
+    13915,
+    448,
+    220,
+    18,
+    11,
+    220,
+    18,
+    15,
+    476,
+    220,
+    18,
+    15,
+    15,
+    342,
+    7434,
+    13163,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    18,
+    342,
+    7434,
+    2198,
+    68,
+    3252,
+    18,
+    342,
+    7434,
+    36509,
+    606,
+    3252,
+    18,
+    15,
+    342,
+    7434,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    342,
+    7434,
+    36509,
+    606,
+    3252,
+    18,
+    15,
+    15,
+    342,
+    7434,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    15,
+    342,
+    7434,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    1728,
+    642,
+    2198,
+    68,
+    3252,
+    1728,
+    642,
+    29875,
+    369,
+    220,
+    17,
+    2849,
+    311,
+    3607,
+    448,
+    220,
+    18,
+    11,
+    220,
+    18,
+    15,
+    476,
+    220,
+    18,
+    15,
+    15,
+    342,
+    7434,
+    13163,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    1728,
+    642,
+    2198,
+    68,
+    3252,
+    1728,
+    642,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    41118,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    24037,
+    75376,
+    817,
+    6077,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    1728,
+    642,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    24037,
+    75376,
+    817,
+    6077,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    17,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    41118,
+    2198,
+    712,
+    3252,
+    41118,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    2849,
+    1558,
+    279,
+    9342,
+    1598,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 229,
+  "human_review": "pending",
+  "minified_tokens": 229,
+  "validation": {
+    "schema_version": "stage1.0.3",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/0/levels/0/e",
+        "quote": "3 g/L"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/factors/0/levels/1/e",
+        "quote": "30 g/L"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/what",
+        "quote": "samples"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/per",
+        "quote": "samples"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/units/0/e",
+        "quote": "males",
+        "candidates": [
+          {
+            "start": 11,
+            "end": 16
+          },
+          {
+            "start": 122,
+            "end": 127
+          }
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.3",
+    "source": {
+      "id": "pq_1617",
+      "text": "Drosophila males switched for 2 days to food with 3, 30 or 300 g/L sugar; sperm small RNA-seq from seminal vesicles of 20 males pooled per sample, 2 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Drosophila males",
+        "name_evidence": {
+          "quote": "Drosophila males",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 16
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 16
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "food with sugar",
+        "name_evidence": {
+          "quote": "food with 3, 30 or 300 g/L sugar",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 72
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 72
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "3 g/L",
+            "evidence": {
+              "quote": "3 g/L",
+              "requested_occurrence": null,
+              "resolution": "absent",
+              "candidates": [],
+              "span": null
+            }
+          },
+          {
+            "name": "30 g/L",
+            "evidence": {
+              "quote": "30 g/L",
+              "requested_occurrence": null,
+              "resolution": "absent",
+              "candidates": [],
+              "span": null
+            }
+          },
+          {
+            "name": "300 g/L",
+            "evidence": {
+              "quote": "300 g/L",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 59,
+                  "end": 66
+                }
+              ],
+              "span": {
+                "start": 59,
+                "end": 66
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "males",
+          "evidence": {
+            "quote": "males switched for 2 days to food with 3, 30 or 300 g/L sugar",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 11,
+                "end": 72
+              }
+            ],
+            "span": {
+              "start": 11,
+              "end": 72
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "males",
+        "name_evidence": {
+          "quote": "males",
+          "requested_occurrence": null,
+          "resolution": "ambiguous",
+          "candidates": [
+            {
+              "start": 11,
+              "end": 16
+            },
+            {
+              "start": 122,
+              "end": 127
+            }
+          ],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "samples",
+        "name_evidence": {
+          "quote": "20 males pooled per sample",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 119,
+              "end": 145
+            }
+          ],
+          "span": {
+            "start": 119,
+            "end": 145
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "males",
+          "evidence": {
+            "quote": "20 males pooled per sample",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 119,
+                "end": 145
+              }
+            ],
+            "span": {
+              "start": 119,
+              "end": 145
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 2,
+        "evidence": {
+          "quote": "2 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 147,
+              "end": 170
+            }
+          ],
+          "span": {
+            "start": 147,
+            "end": 170
+          }
+        },
+        "what": {
+          "name": "samples",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "samples",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "samples",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "samples",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "How many days does the experiment run?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}
