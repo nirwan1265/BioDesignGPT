@@ -1,0 +1,436 @@
+{
+  "id": "pq_0030",
+  "prompt": "ChIP-seq of histone marks in Drosophila testis tumours induced with nanos>Upd or tj>Upd, males 1-5 days old. Replicates per genotype?",
+  "source": {
+    "id": "pq_0030",
+    "text": "ChIP-seq of histone marks in Drosophila testis tumours induced with nanos>Upd or tj>Upd, males 1-5 days old. Replicates per genotype?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 994,
+  "teacher_output_tokens": 183,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    2198,
+    68,
+    3252,
+    35,
+    3630,
+    5127,
+    10524,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    18759,
+    436,
+    29,
+    2324,
+    67,
+    476,
+    65254,
+    29,
+    2324,
+    67,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    18759,
+    436,
+    29,
+    2324,
+    67,
+    2198,
+    68,
+    3252,
+    18759,
+    436,
+    29,
+    2324,
+    67,
+    36509,
+    606,
+    3252,
+    83,
+    73,
+    29,
+    2324,
+    67,
+    2198,
+    68,
+    3252,
+    83,
+    73,
+    29,
+    2324,
+    67,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    1728,
+    642,
+    2198,
+    68,
+    3252,
+    1728,
+    642,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    1728,
+    642,
+    2198,
+    68,
+    3252,
+    1728,
+    642,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    1143,
+    3298,
+    7806,
+    80,
+    315,
+    12744,
+    603,
+    15423,
+    2198,
+    68,
+    3252,
+    1143,
+    3298,
+    7806,
+    80,
+    315,
+    12744,
+    603,
+    15423,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    7260,
+    788,
+    16,
+    1335,
+    6045,
+    6345,
+    788,
+    20,
+    1335,
+    68,
+    3252,
+    16,
+    12,
+    20,
+    2849,
+    2310,
+    2198,
+    12555,
+    3252,
+    1728,
+    642,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    18327,
+    415,
+    973,
+    817,
+    79185,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 182,
+  "human_review": "pending",
+  "minified_tokens": 182,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0030",
+      "text": "ChIP-seq of histone marks in Drosophila testis tumours induced with nanos>Upd or tj>Upd, males 1-5 days old. Replicates per genotype?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Drosophila",
+        "name_evidence": {
+          "quote": "Drosophila",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 29,
+              "end": 39
+            }
+          ],
+          "span": {
+            "start": 29,
+            "end": 39
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "nanos>Upd or tj>Upd",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 68,
+              "end": 87
+            }
+          ],
+          "span": {
+            "start": 68,
+            "end": 87
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "nanos>Upd",
+            "evidence": {
+              "quote": "nanos>Upd",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 68,
+                  "end": 77
+                }
+              ],
+              "span": {
+                "start": 68,
+                "end": 77
+              }
+            }
+          },
+          {
+            "name": "tj>Upd",
+            "evidence": {
+              "quote": "tj>Upd",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 81,
+                  "end": 87
+                }
+              ],
+              "span": {
+                "start": 81,
+                "end": 87
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "males",
+          "evidence": {
+            "quote": "males",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 89,
+                "end": 94
+              }
+            ],
+            "span": {
+              "start": 89,
+              "end": 94
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "males",
+        "name_evidence": {
+          "quote": "males",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 89,
+              "end": 94
+            }
+          ],
+          "span": {
+            "start": 89,
+            "end": 94
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "ChIP-seq of histone marks",
+        "name_evidence": {
+          "quote": "ChIP-seq of histone marks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 25
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 25
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount_min": 1,
+        "amount_max": 5,
+        "evidence": {
+          "quote": "1-5 days old",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 95,
+              "end": 107
+            }
+          ],
+          "span": {
+            "start": 95,
+            "end": 107
+          }
+        },
+        "what": {
+          "name": "males",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "males",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 89,
+                "end": 94
+              }
+            ],
+            "span": {
+              "start": 89,
+              "end": 94
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Replicates per genotype?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

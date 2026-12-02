@@ -1,0 +1,599 @@
+{
+  "id": "pq_1448",
+  "prompt": "GWAS of agronomic traits in 308 Tibetan qingke barley accessions at 3 locations, 3 replicates each, 30 seeds per two-row plot.",
+  "source": {
+    "id": "pq_1448",
+    "text": "GWAS of agronomic traits in 308 Tibetan qingke barley accessions at 3 locations, 3 replicates each, 30 seeds per two-row plot."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1336,
+  "teacher_output_tokens": 229,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    51,
+    579,
+    295,
+    276,
+    2804,
+    287,
+    440,
+    80717,
+    2198,
+    68,
+    3252,
+    51,
+    579,
+    295,
+    276,
+    2804,
+    287,
+    440,
+    80717,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    31309,
+    2198,
+    68,
+    3252,
+    18,
+    10468,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    10468,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    9207,
+    36828,
+    606,
+    3252,
+    9995,
+    415,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    28541,
+    973,
+    1817,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    28541,
+    973,
+    1817,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    18,
+    15,
+    23,
+    71974,
+    2804,
+    287,
+    440,
+    80717,
+    2615,
+    908,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    19789,
+    19545,
+    7089,
+    2198,
+    68,
+    3252,
+    19789,
+    19545,
+    7089,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    15,
+    23,
+    1335,
+    68,
+    3252,
+    18,
+    15,
+    23,
+    71974,
+    2804,
+    287,
+    440,
+    80717,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    5211,
+    908,
+    36509,
+    6045,
+    788,
+    18,
+    15,
+    1335,
+    68,
+    3252,
+    18,
+    15,
+    19056,
+    817,
+    1378,
+    19545,
+    7089,
+    2198,
+    12555,
+    3252,
+    325,
+    6767,
+    2198,
+    712,
+    3252,
+    19789,
+    19545,
+    7089,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    23085,
+    39474,
+    47128,
+    24055,
+    525,
+    16878,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 228,
+  "human_review": "pending",
+  "minified_tokens": 228,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/what",
+        "target": "seeds",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "replicates",
+          "accessions",
+          "locations"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1448",
+      "text": "GWAS of agronomic traits in 308 Tibetan qingke barley accessions at 3 locations, 3 replicates each, 30 seeds per two-row plot."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Tibetan qingke barley",
+        "name_evidence": {
+          "quote": "Tibetan qingke barley",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 32,
+              "end": 53
+            }
+          ],
+          "span": {
+            "start": 32,
+            "end": 53
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "locations",
+        "name_evidence": {
+          "quote": "3 locations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 68,
+              "end": 79
+            }
+          ],
+          "span": {
+            "start": 68,
+            "end": 79
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 3,
+          "evidence": {
+            "quote": "3 locations",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 68,
+                "end": 79
+              }
+            ],
+            "span": {
+              "start": 68,
+              "end": 79
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "accessions",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "replicates",
+        "name_evidence": {
+          "quote": "3 replicates each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 81,
+              "end": 98
+            }
+          ],
+          "span": {
+            "start": 81,
+            "end": 98
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 3,
+          "evidence": {
+            "quote": "3 replicates each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 81,
+                "end": 98
+              }
+            ],
+            "span": {
+              "start": 81,
+              "end": 98
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "accessions",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "308 Tibetan qingke barley accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 64
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 64
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "two-row plot",
+        "name_evidence": {
+          "quote": "two-row plot",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 113,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 113,
+            "end": 125
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "accessions",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 308,
+        "evidence": {
+          "quote": "308 Tibetan qingke barley accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 28,
+              "end": 64
+            }
+          ],
+          "span": {
+            "start": 28,
+            "end": 64
+          }
+        },
+        "what": {
+          "name": "accessions",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 54,
+                "end": 64
+              }
+            ],
+            "span": {
+              "start": 54,
+              "end": 64
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 30,
+        "evidence": {
+          "quote": "30 seeds per two-row plot",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 100,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 100,
+            "end": 125
+          }
+        },
+        "what": {
+          "name": "seeds",
+          "id": null,
+          "evidence": {
+            "quote": "seeds",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 103,
+                "end": 108
+              }
+            ],
+            "span": {
+              "start": 103,
+              "end": 108
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "two-row plot",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "two-row plot",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 113,
+                "end": 125
+              }
+            ],
+            "span": {
+              "start": 113,
+              "end": 125
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Which agronomic traits are measured?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

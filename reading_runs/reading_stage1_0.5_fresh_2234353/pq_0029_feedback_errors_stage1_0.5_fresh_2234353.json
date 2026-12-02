@@ -1,0 +1,30 @@
+[
+  {
+    "code": "number_not_supported",
+    "path": "/factors/0/n_levels/amount",
+    "value": 4,
+    "quote": "long day vs short day, and 8 day seedlings vs 3 week old plants"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/factors/1/n_levels/amount",
+    "value": 2,
+    "quote": "long day vs short day"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/factors/2/n_levels/amount",
+    "value": 2,
+    "quote": "8 day seedlings vs 3 week old plants"
+  },
+  {
+    "code": "unlinked_name",
+    "path": "/units/0/inside/name",
+    "target": "climate chamber",
+    "target_kind": "units",
+    "candidates": [],
+    "closest_declared_names": [
+      "plants"
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "job_id": "2234353",
+  "version": "stage1_0.5",
+  "set": "fresh",
+  "reviewer": "",
+  "reviewer_type": "",
+  "delegated_by": "",
+  "answers": [
+    {
+      "id": "pq_0586",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0623",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1448",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0029",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1313",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1130",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0030",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1301",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0869",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0336",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_1064",
+      "decision": "pending",
+      "reason": ""
+    },
+    {
+      "id": "pq_0307",
+      "decision": "pending",
+      "reason": ""
+    }
+  ]
+}

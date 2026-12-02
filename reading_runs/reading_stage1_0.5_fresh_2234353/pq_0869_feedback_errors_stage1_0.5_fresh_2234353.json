@@ -1,0 +1,21 @@
+[
+  {
+    "code": "number_not_supported",
+    "path": "/factors/0/n_levels/amount",
+    "value": 3,
+    "quote": "LPS, Poly I:C or left unstimulated"
+  },
+  {
+    "code": "range_not_supported",
+    "path": "/factors/1/n_levels",
+    "amount_min": 2,
+    "amount_max": 100,
+    "quote": "several time points"
+  },
+  {
+    "code": "number_not_supported",
+    "path": "/factors/2/n_levels/amount",
+    "value": 2,
+    "quote": "4 male, 4 female"
+  }
+]

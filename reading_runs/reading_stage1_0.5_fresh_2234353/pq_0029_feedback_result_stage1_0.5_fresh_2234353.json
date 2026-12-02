@@ -1,0 +1,476 @@
+{
+  "id": "pq_0029",
+  "prompt": "for ribo-seq in arabidopsis i want to see how growth conditions change the rRNA contamination: long day vs short day, and 8 day seedlings vs 3 week old plants, all in a climate chamber. how would you set it up",
+  "source": {
+    "id": "pq_0029",
+    "text": "for ribo-seq in arabidopsis i want to see how growth conditions change the rRNA contamination: long day vs short day, and 8 day seedlings vs 3 week old plants, all in a climate chamber. how would you set it up"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1619,
+  "teacher_output_tokens": 191,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    5158,
+    1035,
+    498,
+    738,
+    432,
+    705,
+    2198,
+    68,
+    3252,
+    5158,
+    1035,
+    498,
+    738,
+    432,
+    705,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    277,
+    370,
+    307,
+    32806,
+    2198,
+    68,
+    3252,
+    277,
+    370,
+    307,
+    32806,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    1292,
+    3084,
+    2198,
+    68,
+    3252,
+    4825,
+    1899,
+    6165,
+    2805,
+    1899,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4825,
+    1899,
+    2198,
+    68,
+    3252,
+    4825,
+    1899,
+    36509,
+    606,
+    3252,
+    8676,
+    1899,
+    2198,
+    68,
+    3252,
+    8676,
+    1899,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    424,
+    2198,
+    68,
+    3252,
+    23,
+    1899,
+    10320,
+    18812,
+    6165,
+    220,
+    18,
+    2003,
+    2310,
+    10779,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    23,
+    1899,
+    10320,
+    18812,
+    2198,
+    68,
+    3252,
+    23,
+    1899,
+    10320,
+    18812,
+    36509,
+    606,
+    3252,
+    18,
+    2003,
+    2310,
+    10779,
+    2198,
+    68,
+    3252,
+    18,
+    2003,
+    2310,
+    10779,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    81,
+    30720,
+    46710,
+    2198,
+    68,
+    3252,
+    81,
+    30720,
+    46710,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 190,
+  "human_review": "pending",
+  "minified_tokens": 190,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0029",
+      "text": "for ribo-seq in arabidopsis i want to see how growth conditions change the rRNA contamination: long day vs short day, and 8 day seedlings vs 3 week old plants, all in a climate chamber. how would you set it up"
+    },
+    "request": {
+      "name": "how would you set it up",
+      "e": "how would you set it up",
+      "evidence": {
+        "quote": "how would you set it up",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 186,
+            "end": 209
+          }
+        ],
+        "span": {
+          "start": 186,
+          "end": 209
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "arabidopsis",
+        "name_evidence": {
+          "quote": "arabidopsis",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 16,
+              "end": 27
+            }
+          ],
+          "span": {
+            "start": 16,
+            "end": 27
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "day length",
+        "name_evidence": {
+          "quote": "long day vs short day",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 95,
+              "end": 116
+            }
+          ],
+          "span": {
+            "start": 95,
+            "end": 116
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "long day",
+            "evidence": {
+              "quote": "long day",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 95,
+                  "end": 103
+                }
+              ],
+              "span": {
+                "start": 95,
+                "end": 103
+              }
+            }
+          },
+          {
+            "name": "short day",
+            "evidence": {
+              "quote": "short day",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 107,
+                  "end": 116
+                }
+              ],
+              "span": {
+                "start": 107,
+                "end": 116
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "age",
+        "name_evidence": {
+          "quote": "8 day seedlings vs 3 week old plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 122,
+              "end": 158
+            }
+          ],
+          "span": {
+            "start": 122,
+            "end": 158
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "8 day seedlings",
+            "evidence": {
+              "quote": "8 day seedlings",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 122,
+                  "end": 137
+                }
+              ],
+              "span": {
+                "start": 122,
+                "end": 137
+              }
+            }
+          },
+          {
+            "name": "3 week old plants",
+            "evidence": {
+              "quote": "3 week old plants",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 141,
+                  "end": 158
+                }
+              ],
+              "span": {
+                "start": 141,
+                "end": 158
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 152,
+              "end": 158
+            }
+          ],
+          "span": {
+            "start": 152,
+            "end": 158
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "rRNA contamination",
+        "name_evidence": {
+          "quote": "rRNA contamination",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 75,
+              "end": 93
+            }
+          ],
+          "span": {
+            "start": 75,
+            "end": 93
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

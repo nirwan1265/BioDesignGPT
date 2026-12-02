@@ -1,0 +1,141 @@
+{
+  "version": "stage1.0.5",
+  "set": "fresh",
+  "prompt_tokens": 417,
+  "rows": [
+    {
+      "name": "mouse_knockout_mating",
+      "compact_tokens": 173,
+      "training_tokens": 633
+    },
+    {
+      "name": "nitrogen_efficiency",
+      "compact_tokens": 88,
+      "training_tokens": 532
+    },
+    {
+      "name": "numeric_boundary",
+      "compact_tokens": 56,
+      "training_tokens": 504
+    },
+    {
+      "name": "numeric_range",
+      "compact_tokens": 126,
+      "training_tokens": 580
+    },
+    {
+      "name": "sorghum_inbreeding",
+      "compact_tokens": 77,
+      "training_tokens": 530
+    },
+    {
+      "name": "typed_relationships",
+      "compact_tokens": 140,
+      "training_tokens": 591
+    },
+    {
+      "name": "unnamed_level_count",
+      "compact_tokens": 88,
+      "training_tokens": 533
+    }
+  ],
+  "dev": [
+    {
+      "id": "pq_0586",
+      "question_tokens": 54,
+      "teacher_input_tokens": 1004
+    },
+    {
+      "id": "pq_0623",
+      "question_tokens": 46,
+      "teacher_input_tokens": 996
+    },
+    {
+      "id": "pq_1448",
+      "question_tokens": 38,
+      "teacher_input_tokens": 988
+    },
+    {
+      "id": "pq_0029",
+      "question_tokens": 53,
+      "teacher_input_tokens": 1003
+    },
+    {
+      "id": "pq_1313",
+      "question_tokens": 54,
+      "teacher_input_tokens": 1004
+    },
+    {
+      "id": "pq_1130",
+      "question_tokens": 69,
+      "teacher_input_tokens": 1019
+    },
+    {
+      "id": "pq_0030",
+      "question_tokens": 44,
+      "teacher_input_tokens": 994
+    },
+    {
+      "id": "pq_1301",
+      "question_tokens": 39,
+      "teacher_input_tokens": 989
+    },
+    {
+      "id": "pq_0869",
+      "question_tokens": 60,
+      "teacher_input_tokens": 1010
+    },
+    {
+      "id": "pq_0336",
+      "question_tokens": 58,
+      "teacher_input_tokens": 1008
+    },
+    {
+      "id": "pq_1064",
+      "question_tokens": 47,
+      "teacher_input_tokens": 997
+    },
+    {
+      "id": "pq_0307",
+      "question_tokens": 44,
+      "teacher_input_tokens": 994
+    }
+  ],
+  "output_max": 173,
+  "output_p95": 173,
+  "passed": true,
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+    "tokenizer_config.json": "c4f4c62b741ab2940841480f9942f378d7d3878d47c2babb862af7381c59b952",
+    "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  "job_id": "2234353",
+  "tokenizer_path": "/gpfs_common/share01/maize/ntanduk/intent_pack/biodes-intent-1.5b-r3_2168779/hf",
+  "input_hashes": {
+    "schema.stage1.0.5.json": "d42698eb2aa8d5aade11b9d61923b9b6ff01f2c2ff915e157efe00ab912ea5fc",
+    "contract.py": "256affa08b6ba4d18a9848a8ff325b22d689fe6e99da459a766c6e6fa0617dd8",
+    "stage1_validate.py": "bcaca9743c6698a3b6493563961a23cf4040ed91fa2feb847ab140e2b64fb13f",
+    "measure_tokens.py": "893a132b58c0eba0d02269326ddabfefaea6e20cd282b0a68ebd72af86d4073d",
+    "dry_run.py": "b096eb10dfbdc472072a93a002010cb690ab5050b7bd1ccb9e958f504d19c918",
+    "review.py": "51355e09be6d00f8823c559ecbc90c2164bca6900a7f8efe7fbe161dc59eecfb",
+    "prepare.slurm": "db4a07719d9282314bb064f75e84fddcc65fd074b1fac4ce6fc2b403d839af93",
+    "PROMPT.stage1.0.5.txt": "a3d522cb31924246f75294a8e8edfb2a87d337a75a3483c1b6e282cfc32c5be0",
+    "dev_questions.stage1.0.5.fresh.json": "6a9f695c07a2dbf25ab71a337538b3b9d9aedb753d1f6c9913d1d8cf63481a90",
+    "feedback_guidance.py": "465fbab43f180dfc2983bdcc9f76a949e0f4a74b7a83d954d6e2b4dbbcae8583",
+    "tests/test_stage1_v015.py": "fd062a20bc2daaa459d9cf166d3f4c09036d52dd2822b14de8c76823bbfb8a8e",
+    "examples/mouse_knockout_mating.compact.json": "e78e7738e2701e53af97d4c2484af695cf28665f5b2ab5120872879d7ad6f042",
+    "examples/unnamed_level_count.compact.json": "4e0ceca21b1cfdd5b1c84c043e146f73973fed90cb8b0a063bc2506fb451b6ef",
+    "examples/typed_relationships.compact.json": "82f175e428cc15f63fcadd4cd9b425bac6a5699d99e5b96001adfb6727ce2c9a",
+    "examples/sorghum_inbreeding.compact.json": "7834a1d63d74c64d8921ad6b32fe9372ad7dd7fcc87fdf12437d136b6100b574",
+    "examples/nitrogen_efficiency.compact.json": "ebf7044f536ed5b6b1faad4d67d6af582ef92ea85ce7b1dd981e0ab028cc3d08",
+    "examples/numeric_range.compact.json": "4c324328cb23d0e8b22befc6288b85ad736e84ba2c91e8bb95499ff341845342",
+    "examples/numeric_boundary.compact.json": "0d699869fe294696ae4a803981424c4384c685e67af2e0d8e8c6aacd0b37d9ce",
+    "examples/nitrogen_efficiency.source.json": "a83f6659f57dff245787d889958eb231560ec48572cf4cdb999f5ab158f2cccd",
+    "examples/mouse_knockout_mating.source.json": "2a1f9ddddf329ce678a9a94717b9f14b8a8609d3364907e16ebbbc744bb4254c",
+    "examples/typed_relationships.source.json": "e5a48ceb2ac3be07422e84d2b54120f9deccb5851d2cf6397d7cc63591359fb5",
+    "examples/numeric_boundary.source.json": "4f482db3402e7d44bbbcceabdc1ab6d182f767120616ff0ed9bf4168a69e40bb",
+    "examples/numeric_range.source.json": "303b1c35bd9d2d92e56bd1b1e900f339288e9cc6e7120e8762cf0a49fd35e467",
+    "examples/unnamed_level_count.source.json": "3c9ee0f6b76ca99bdc32ca50b1376c407e4b66e79a121dcaab69d85c00ccbece",
+    "examples/sorghum_inbreeding.source.json": "a049255749e9163bba10e78d2b44f4f23de7ab4d4c512ef02d01978918656d38"
+  }
+}

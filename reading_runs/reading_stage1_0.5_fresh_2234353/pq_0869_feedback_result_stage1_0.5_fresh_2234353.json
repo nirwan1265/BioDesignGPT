@@ -1,0 +1,724 @@
+{
+  "id": "pq_0869",
+  "prompt": "Porcine alveolar macrophages from 8 crossbred pigs (4 male, 4 female), stimulated with LPS, Poly I:C or left unstimulated at each of several time points, H3K27ac ChIP-seq. Should pig be a block?",
+  "source": {
+    "id": "pq_0869",
+    "text": "Porcine alveolar macrophages from 8 crossbred pigs (4 male, 4 female), stimulated with LPS, Poly I:C or left unstimulated at each of several time points, H3K27ac ChIP-seq. Should pig be a block?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1579,
+  "teacher_output_tokens": 318,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    28097,
+    66,
+    482,
+    452,
+    586,
+    7417,
+    18072,
+    759,
+    1134,
+    2198,
+    68,
+    3252,
+    28097,
+    66,
+    482,
+    452,
+    586,
+    7417,
+    18072,
+    759,
+    1134,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    53654,
+    2914,
+    2198,
+    68,
+    3252,
+    53654,
+    7757,
+    448,
+    444,
+    5012,
+    11,
+    18767,
+    358,
+    55992,
+    476,
+    2115,
+    650,
+    53654,
+    7757,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    43,
+    5012,
+    2198,
+    68,
+    3252,
+    43,
+    5012,
+    36509,
+    606,
+    3252,
+    38164,
+    358,
+    55992,
+    2198,
+    68,
+    3252,
+    38164,
+    358,
+    55992,
+    36509,
+    606,
+    3252,
+    359,
+    53654,
+    7757,
+    2198,
+    68,
+    3252,
+    2359,
+    650,
+    53654,
+    7757,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    278,
+    586,
+    7417,
+    18072,
+    759,
+    1134,
+    9207,
+    36828,
+    606,
+    3252,
+    1678,
+    3501,
+    2198,
+    68,
+    3252,
+    266,
+    1817,
+    315,
+    3807,
+    882,
+    3501,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    7260,
+    788,
+    17,
+    1335,
+    6045,
+    6345,
+    788,
+    16,
+    15,
+    15,
+    1335,
+    68,
+    3252,
+    325,
+    17539,
+    882,
+    3501,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    278,
+    586,
+    7417,
+    18072,
+    759,
+    1134,
+    9207,
+    36828,
+    606,
+    3252,
+    11553,
+    2198,
+    68,
+    3252,
+    19,
+    8593,
+    11,
+    220,
+    19,
+    8778,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    36476,
+    2198,
+    68,
+    3252,
+    36476,
+    36509,
+    606,
+    3252,
+    42634,
+    2198,
+    68,
+    3252,
+    42634,
+    9207,
+    28503,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    79,
+    14462,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    79,
+    14462,
+    2198,
+    68,
+    3252,
+    23,
+    5312,
+    90742,
+    48810,
+    2198,
+    5778,
+    3252,
+    80615,
+    36509,
+    606,
+    3252,
+    278,
+    586,
+    7417,
+    18072,
+    759,
+    1134,
+    2198,
+    68,
+    3252,
+    278,
+    586,
+    7417,
+    18072,
+    759,
+    1134,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    79,
+    14462,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    39,
+    18,
+    42,
+    17,
+    22,
+    580,
+    910,
+    3298,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    39,
+    18,
+    42,
+    17,
+    22,
+    580,
+    910,
+    3298,
+    7806,
+    80,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    14996,
+    23694,
+    387,
+    264,
+    2504,
+    30,
+    2198,
+    68,
+    3252,
+    14996,
+    23694,
+    387,
+    264,
+    2504,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 317,
+  "human_review": "pending",
+  "minified_tokens": 317,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "range_not_supported",
+        "path": "/factors/1/n_levels",
+        "amount_min": 2,
+        "amount_max": 100,
+        "quote": "several time points"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0869",
+      "text": "Porcine alveolar macrophages from 8 crossbred pigs (4 male, 4 female), stimulated with LPS, Poly I:C or left unstimulated at each of several time points, H3K27ac ChIP-seq. Should pig be a block?"
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Porcine alveolar macrophages",
+        "name_evidence": {
+          "quote": "Porcine alveolar macrophages",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 28
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 28
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "stimulation",
+        "name_evidence": {
+          "quote": "stimulated with LPS, Poly I:C or left unstimulated",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 71,
+              "end": 121
+            }
+          ],
+          "span": {
+            "start": 71,
+            "end": 121
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "LPS",
+            "evidence": {
+              "quote": "LPS",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 87,
+                  "end": 90
+                }
+              ],
+              "span": {
+                "start": 87,
+                "end": 90
+              }
+            }
+          },
+          {
+            "name": "Poly I:C",
+            "evidence": {
+              "quote": "Poly I:C",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 92,
+                  "end": 100
+                }
+              ],
+              "span": {
+                "start": 92,
+                "end": 100
+              }
+            }
+          },
+          {
+            "name": "unstimulated",
+            "evidence": {
+              "quote": "left unstimulated",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 104,
+                  "end": 121
+                }
+              ],
+              "span": {
+                "start": 104,
+                "end": 121
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "alveolar macrophages",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "time points",
+        "name_evidence": {
+          "quote": "at each of several time points",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 122,
+              "end": 152
+            }
+          ],
+          "span": {
+            "start": 122,
+            "end": 152
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount_min": 2,
+          "amount_max": 100,
+          "evidence": {
+            "quote": "several time points",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 133,
+                "end": 152
+              }
+            ],
+            "span": {
+              "start": 133,
+              "end": 152
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "alveolar macrophages",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "sex",
+        "name_evidence": {
+          "quote": "4 male, 4 female",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 52,
+              "end": 68
+            }
+          ],
+          "span": {
+            "start": 52,
+            "end": 68
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "male",
+            "evidence": {
+              "quote": "male",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 54,
+                  "end": 58
+                }
+              ],
+              "span": {
+                "start": 54,
+                "end": 58
+              }
+            }
+          },
+          {
+            "name": "female",
+            "evidence": {
+              "quote": "female",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 62,
+                  "end": 68
+                }
+              ],
+              "span": {
+                "start": 62,
+                "end": 68
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "pigs",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "pigs",
+        "name_evidence": {
+          "quote": "8 crossbred pigs",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 34,
+              "end": 50
+            }
+          ],
+          "span": {
+            "start": 34,
+            "end": 50
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "alveolar macrophages",
+        "name_evidence": {
+          "quote": "alveolar macrophages",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 28
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 28
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "pigs",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "H3K27ac ChIP-seq",
+        "name_evidence": {
+          "quote": "H3K27ac ChIP-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 154,
+              "end": 170
+            }
+          ],
+          "span": {
+            "start": 154,
+            "end": 170
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": [
+      {
+        "question": "Should pig be a block?",
+        "status": "quoted",
+        "evidence": {
+          "quote": "Should pig be a block?",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 172,
+              "end": 194
+            }
+          ],
+          "span": {
+            "start": 172,
+            "end": 194
+          }
+        }
+      }
+    ]
+  }
+}

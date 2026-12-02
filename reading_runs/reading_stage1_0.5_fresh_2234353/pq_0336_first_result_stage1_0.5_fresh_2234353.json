@@ -1,0 +1,609 @@
+{
+  "id": "pq_0336",
+  "prompt": "holstein calves, rumen epithelium at 14 days (before weaning) vs 70 days (after weaning), 3 calves each, lncRNA + ATAC + WGBS. somebody said 3 is enough for rumen development, true?",
+  "source": {
+    "id": "pq_0336",
+    "text": "holstein calves, rumen epithelium at 14 days (before weaning) vs 70 days (after weaning), 3 calves each, lncRNA + ATAC + WGBS. somebody said 3 is enough for rumen development, true?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1008,
+  "teacher_output_tokens": 255,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    14689,
+    2599,
+    1053,
+    220,
+    18,
+    374,
+    3322,
+    369,
+    13995,
+    268,
+    4401,
+    11,
+    830,
+    30,
+    2198,
+    68,
+    3252,
+    14689,
+    2599,
+    1053,
+    220,
+    18,
+    374,
+    3322,
+    369,
+    13995,
+    268,
+    4401,
+    11,
+    830,
+    7521,
+    51193,
+    75891,
+    66582,
+    606,
+    3252,
+    8452,
+    12429,
+    96210,
+    2198,
+    68,
+    3252,
+    8452,
+    12429,
+    96210,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    896,
+    43059,
+    2198,
+    68,
+    3252,
+    16,
+    19,
+    2849,
+    320,
+    14801,
+    582,
+    43059,
+    8,
+    6165,
+    220,
+    22,
+    15,
+    2849,
+    320,
+    10694,
+    582,
+    43059,
+    79787,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    16,
+    19,
+    2849,
+    320,
+    14801,
+    582,
+    43059,
+    79787,
+    68,
+    3252,
+    16,
+    19,
+    2849,
+    320,
+    14801,
+    582,
+    43059,
+    9940,
+    36828,
+    606,
+    3252,
+    22,
+    15,
+    2849,
+    320,
+    10694,
+    582,
+    43059,
+    79787,
+    68,
+    3252,
+    22,
+    15,
+    2849,
+    320,
+    10694,
+    582,
+    43059,
+    8,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    5416,
+    2342,
+    2198,
+    68,
+    3252,
+    18,
+    96210,
+    1817,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5416,
+    2342,
+    2198,
+    68,
+    3252,
+    18,
+    96210,
+    1817,
+    2198,
+    5778,
+    3252,
+    86703,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    75,
+    1016,
+    30720,
+    2198,
+    68,
+    3252,
+    75,
+    1016,
+    30720,
+    488,
+    7369,
+    1706,
+    488,
+    467,
+    5381,
+    50,
+    36509,
+    606,
+    3252,
+    828,
+    1706,
+    2198,
+    68,
+    3252,
+    75,
+    1016,
+    30720,
+    488,
+    7369,
+    1706,
+    488,
+    467,
+    5381,
+    50,
+    36509,
+    606,
+    3252,
+    54,
+    5381,
+    50,
+    2198,
+    68,
+    3252,
+    75,
+    1016,
+    30720,
+    488,
+    7369,
+    1706,
+    488,
+    467,
+    5381,
+    50,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    96210,
+    1817,
+    2198,
+    12555,
+    3252,
+    5416,
+    2342,
+    2198,
+    712,
+    3252,
+    896,
+    43059,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "evidence_ambiguous": 2
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 254,
+  "human_review": "pending",
+  "minified_tokens": 254,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/what",
+        "quote": "calves",
+        "candidates": [
+          {
+            "start": 9,
+            "end": 15
+          },
+          {
+            "start": 92,
+            "end": 98
+          }
+        ]
+      },
+      {
+        "code": "evidence_ambiguous",
+        "path": "/counts/0/per",
+        "quote": "weaning",
+        "candidates": [
+          {
+            "start": 53,
+            "end": 60
+          },
+          {
+            "start": 80,
+            "end": 87
+          }
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "evidence_ambiguous": 2
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0336",
+      "text": "holstein calves, rumen epithelium at 14 days (before weaning) vs 70 days (after weaning), 3 calves each, lncRNA + ATAC + WGBS. somebody said 3 is enough for rumen development, true?"
+    },
+    "request": {
+      "name": "somebody said 3 is enough for rumen development, true?",
+      "e": "somebody said 3 is enough for rumen development, true?",
+      "evidence": {
+        "quote": "somebody said 3 is enough for rumen development, true?",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 127,
+            "end": 181
+          }
+        ],
+        "span": {
+          "start": 127,
+          "end": 181
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "holstein calves",
+        "name_evidence": {
+          "quote": "holstein calves",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 15
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 15
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "weaning",
+        "name_evidence": {
+          "quote": "14 days (before weaning) vs 70 days (after weaning)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 37,
+              "end": 88
+            }
+          ],
+          "span": {
+            "start": 37,
+            "end": 88
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "14 days (before weaning)",
+            "evidence": {
+              "quote": "14 days (before weaning)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 37,
+                  "end": 61
+                }
+              ],
+              "span": {
+                "start": 37,
+                "end": 61
+              }
+            }
+          },
+          {
+            "name": "70 days (after weaning)",
+            "evidence": {
+              "quote": "70 days (after weaning)",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 65,
+                  "end": 88
+                }
+              ],
+              "span": {
+                "start": 65,
+                "end": 88
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "calves",
+          "evidence": {
+            "quote": "3 calves each",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 90,
+                "end": 103
+              }
+            ],
+            "span": {
+              "start": 90,
+              "end": 103
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "calves",
+        "name_evidence": {
+          "quote": "3 calves each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 90,
+              "end": 103
+            }
+          ],
+          "span": {
+            "start": 90,
+            "end": 103
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "lncRNA",
+        "name_evidence": {
+          "quote": "lncRNA + ATAC + WGBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 105,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 105,
+            "end": 125
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "ATAC",
+        "name_evidence": {
+          "quote": "lncRNA + ATAC + WGBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 105,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 105,
+            "end": 125
+          }
+        }
+      },
+      {
+        "id": "response_3",
+        "name": "WGBS",
+        "name_evidence": {
+          "quote": "lncRNA + ATAC + WGBS",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 105,
+              "end": 125
+            }
+          ],
+          "span": {
+            "start": 105,
+            "end": 125
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 calves each",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 90,
+              "end": 103
+            }
+          ],
+          "span": {
+            "start": 90,
+            "end": 103
+          }
+        },
+        "what": {
+          "name": "calves",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "calves",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 9,
+                "end": 15
+              },
+              {
+                "start": 92,
+                "end": 98
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "weaning",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "weaning",
+            "requested_occurrence": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              {
+                "start": 53,
+                "end": 60
+              },
+              {
+                "start": 80,
+                "end": 87
+              }
+            ],
+            "span": null
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

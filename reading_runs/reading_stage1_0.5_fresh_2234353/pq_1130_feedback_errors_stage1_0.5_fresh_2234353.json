@@ -1,0 +1,28 @@
+[
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/0/e",
+    "quote": "20 Brix"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/1/e",
+    "quote": "22 Brix"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/0/levels/2/e",
+    "quote": "24 Brix"
+  },
+  {
+    "code": "evidence_not_found",
+    "path": "/factors/1/e",
+    "quote": "irrigation block"
+  },
+  {
+    "code": "allocation_unit_role",
+    "path": "/factors/0/assigned_to/name",
+    "unit": "berries",
+    "unit_role": "observation"
+  }
+]

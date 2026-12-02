@@ -1,0 +1,668 @@
+{
+  "id": "pq_0623",
+  "prompt": "RNA-seq and ChIP-seq of C. elegans IκB homolog mutants (nfki-1, ikb-1) vs N2 at L1 and L4, 3 biological replicates.",
+  "source": {
+    "id": "pq_0623",
+    "text": "RNA-seq and ChIP-seq of C. elegans IκB homolog mutants (nfki-1, ikb-1) vs N2 at L1 and L4, 3 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 996,
+  "teacher_output_tokens": 288,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    34,
+    13,
+    17720,
+    596,
+    2198,
+    68,
+    3252,
+    34,
+    13,
+    17720,
+    596,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    34,
+    13,
+    17720,
+    596,
+    358,
+    67337,
+    33,
+    4998,
+    1609,
+    87654,
+    320,
+    31737,
+    6642,
+    12,
+    16,
+    11,
+    13361,
+    65,
+    12,
+    16,
+    8,
+    6165,
+    451,
+    17,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    31737,
+    6642,
+    12,
+    16,
+    2198,
+    68,
+    3252,
+    31737,
+    6642,
+    12,
+    16,
+    36509,
+    606,
+    3252,
+    1579,
+    65,
+    12,
+    16,
+    2198,
+    68,
+    3252,
+    1579,
+    65,
+    12,
+    16,
+    36509,
+    606,
+    3252,
+    45,
+    17,
+    2198,
+    68,
+    3252,
+    45,
+    17,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    36828,
+    606,
+    3252,
+    29571,
+    278,
+    6430,
+    2198,
+    68,
+    3252,
+    43,
+    16,
+    323,
+    444,
+    19,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    43,
+    16,
+    2198,
+    68,
+    3252,
+    43,
+    16,
+    36509,
+    606,
+    3252,
+    43,
+    19,
+    2198,
+    68,
+    3252,
+    43,
+    19,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    2198,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    4370,
+    4156,
+    9207,
+    36828,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    34,
+    13,
+    17720,
+    596,
+    358,
+    67337,
+    33,
+    4998,
+    1609,
+    87654,
+    320,
+    31737,
+    6642,
+    12,
+    16,
+    11,
+    13361,
+    65,
+    12,
+    16,
+    8,
+    6165,
+    451,
+    17,
+    2198,
+    5778,
+    3252,
+    80615,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    36509,
+    606,
+    3252,
+    1143,
+    3298,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    1143,
+    3298,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": true,
+  "canonical_pass": true,
+  "technical_pass": true,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 287,
+  "human_review": "pending",
+  "minified_tokens": 287,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": true,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0623",
+      "text": "RNA-seq and ChIP-seq of C. elegans IκB homolog mutants (nfki-1, ikb-1) vs N2 at L1 and L4, 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "C. elegans",
+        "name_evidence": {
+          "quote": "C. elegans",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 34
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 34
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "C. elegans IκB homolog mutants (nfki-1, ikb-1) vs N2",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 76
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 76
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "nfki-1",
+            "evidence": {
+              "quote": "nfki-1",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 56,
+                  "end": 62
+                }
+              ],
+              "span": {
+                "start": 56,
+                "end": 62
+              }
+            }
+          },
+          {
+            "name": "ikb-1",
+            "evidence": {
+              "quote": "ikb-1",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 64,
+                  "end": 69
+                }
+              ],
+              "span": {
+                "start": 64,
+                "end": 69
+              }
+            }
+          },
+          {
+            "name": "N2",
+            "evidence": {
+              "quote": "N2",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 74,
+                  "end": 76
+                }
+              ],
+              "span": {
+                "start": 74,
+                "end": 76
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological replicates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "developmental stage",
+        "name_evidence": {
+          "quote": "L1 and L4",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 80,
+              "end": 89
+            }
+          ],
+          "span": {
+            "start": 80,
+            "end": 89
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "L1",
+            "evidence": {
+              "quote": "L1",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 80,
+                  "end": 82
+                }
+              ],
+              "span": {
+                "start": 80,
+                "end": 82
+              }
+            }
+          },
+          {
+            "name": "L4",
+            "evidence": {
+              "quote": "L4",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 87,
+                  "end": 89
+                }
+              ],
+              "span": {
+                "start": 87,
+                "end": 89
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "biological replicates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "biological replicates",
+        "name_evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 91,
+              "end": 114
+            }
+          ],
+          "span": {
+            "start": 91,
+            "end": 114
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "genotype",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "unit_2",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "C. elegans IκB homolog mutants (nfki-1, ikb-1) vs N2",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 24,
+              "end": 76
+            }
+          ],
+          "span": {
+            "start": 24,
+            "end": 76
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 7
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "ChIP-seq",
+        "name_evidence": {
+          "quote": "ChIP-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 12,
+              "end": 20
+            }
+          ],
+          "span": {
+            "start": 12,
+            "end": 20
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 91,
+              "end": 114
+            }
+          ],
+          "span": {
+            "start": 91,
+            "end": 114
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 93,
+                "end": 114
+              }
+            ],
+            "span": {
+              "start": 93,
+              "end": 114
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

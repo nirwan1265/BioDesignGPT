@@ -1,0 +1,227 @@
+{
+  "job_id": "2234353",
+  "version": "stage1_0.5",
+  "set": "fresh",
+  "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "teacher_revision": "698703eae6604af048a3d2f509995dc302088217",
+  "answers": [
+    {
+      "id": "pq_0586",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 334,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0623",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 287,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1448",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 228,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0029",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 190,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1313",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 2,
+        "evidence_ambiguous": 1
+      },
+      "minified_tokens": 224,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1130",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 332,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0030",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": true,
+      "pending_items_by_type": {},
+      "minified_tokens": 182,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1301",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 197,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0869",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {},
+      "minified_tokens": 317,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0336",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "evidence_ambiguous": 2
+      },
+      "minified_tokens": 254,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_1064",
+      "first_hard_error_free": false,
+      "feedback_attempted": true,
+      "final_attempt": "feedback",
+      "hard_error_free": false,
+      "fully_resolved": false,
+      "pending_items_by_type": {},
+      "minified_tokens": 199,
+      "human_review": "pending"
+    },
+    {
+      "id": "pq_0307",
+      "first_hard_error_free": true,
+      "feedback_attempted": false,
+      "final_attempt": "first",
+      "hard_error_free": true,
+      "fully_resolved": false,
+      "pending_items_by_type": {
+        "count_name_unresolved": 1
+      },
+      "minified_tokens": 245,
+      "human_review": "pending"
+    }
+  ],
+  "first_pass_summary": {
+    "expected": 12,
+    "attempted": 12,
+    "hard_error_free_count": 4,
+    "pending_items_by_type": {
+      "count_name_unresolved": 5,
+      "evidence_ambiguous": 2
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 5,
+      "evidence_ambiguous": 2,
+      "interpreted": 88
+    },
+    "fully_resolved_count": 2,
+    "canonical_passes": 2,
+    "p95_minified_tokens": 338,
+    "size_gate_passed": true,
+    "semantic_acceptances": null,
+    "human_review": "pending",
+    "pilot_authorized": false
+  },
+  "after_feedback_summary": {
+    "expected": 12,
+    "attempted": 12,
+    "hard_error_free_count": 8,
+    "pending_items_by_type": {
+      "count_name_unresolved": 7,
+      "evidence_ambiguous": 3
+    },
+    "review_items_by_type": {
+      "count_name_unresolved": 7,
+      "evidence_ambiguous": 3,
+      "interpreted": 77
+    },
+    "fully_resolved_count": 3,
+    "canonical_passes": 3,
+    "p95_minified_tokens": 334,
+    "size_gate_passed": true,
+    "semantic_acceptances": null,
+    "human_review": "pending",
+    "pilot_authorized": false
+  },
+  "first_pass_hard_error_free_rate": 0.3333333333333333,
+  "after_feedback_hard_error_free_rate": 0.6666666666666666,
+  "feedback_attempted_count": 8,
+  "feedback_hard_error_free_count": 4,
+  "validator_pass_candidate_ids": [
+    "pq_0623",
+    "pq_1448",
+    "pq_0029",
+    "pq_1313",
+    "pq_0030",
+    "pq_1301",
+    "pq_0336",
+    "pq_0307"
+  ],
+  "validator_rejected_ids": [
+    "pq_0586",
+    "pq_1130",
+    "pq_0869",
+    "pq_1064"
+  ],
+  "run_complete": true,
+  "fresh_technical_pass": false,
+  "fresh_bar": {
+    "after_feedback_hard_error_free_required": 10,
+    "named_semantic_required": 8
+  },
+  "human_review": "pending",
+  "pilot_authorized": false,
+  "training_eligible": false
+}

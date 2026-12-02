@@ -1,0 +1,572 @@
+{
+  "id": "pq_0307",
+  "prompt": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust with detached leaf segments, up to 7 segments per accession each from its own seedling. enough for gwas?",
+  "source": {
+    "id": "pq_0307",
+    "text": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust with detached leaf segments, up to 7 segments per accession each from its own seedling. enough for gwas?"
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 994,
+  "teacher_output_tokens": 246,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    2035,
+    22317,
+    606,
+    3252,
+    8174,
+    287,
+    220,
+    19,
+    11,
+    22,
+    22,
+    19,
+    10464,
+    33053,
+    14862,
+    17033,
+    2615,
+    908,
+    369,
+    15933,
+    23071,
+    323,
+    13753,
+    23071,
+    2198,
+    68,
+    3252,
+    8174,
+    287,
+    220,
+    19,
+    11,
+    22,
+    22,
+    19,
+    10464,
+    33053,
+    14862,
+    17033,
+    2615,
+    908,
+    369,
+    15933,
+    23071,
+    323,
+    13753,
+    23071,
+    58640,
+    75891,
+    66582,
+    606,
+    3252,
+    29223,
+    33053,
+    2198,
+    68,
+    3252,
+    29223,
+    33053,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    35788,
+    2198,
+    68,
+    3252,
+    24153,
+    23071,
+    323,
+    13753,
+    23071,
+    2198,
+    5778,
+    3252,
+    2660,
+    39312,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    24153,
+    20632,
+    2198,
+    68,
+    3252,
+    19285,
+    3854,
+    15933,
+    20632,
+    9207,
+    36828,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    5211,
+    908,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    24153,
+    20632,
+    2198,
+    68,
+    3252,
+    454,
+    311,
+    220,
+    22,
+    20632,
+    817,
+    83945,
+    1817,
+    504,
+    1181,
+    1828,
+    10320,
+    2718,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    5211,
+    908,
+    2198,
+    5778,
+    3252,
+    80615,
+    36509,
+    606,
+    3252,
+    24153,
+    20632,
+    2198,
+    68,
+    3252,
+    24153,
+    20632,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    5211,
+    908,
+    2198,
+    68,
+    3252,
+    454,
+    311,
+    220,
+    22,
+    20632,
+    817,
+    83945,
+    1817,
+    504,
+    1181,
+    1828,
+    10320,
+    2718,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    19,
+    22,
+    22,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    11,
+    22,
+    22,
+    19,
+    10464,
+    33053,
+    14862,
+    17033,
+    2615,
+    908,
+    2198,
+    12555,
+    3252,
+    5211,
+    908,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    3872,
+    419,
+    3322,
+    369,
+    342,
+    16123,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": true,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": true,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 245,
+  "human_review": "pending",
+  "minified_tokens": 245,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": true,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "accessions",
+        "target_kind": "unit_or_factor",
+        "candidates": [
+          "accessions",
+          "accessions"
+        ],
+        "closest_declared_names": [
+          "accessions",
+          "accessions",
+          "leaf segments"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0307",
+      "text": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust with detached leaf segments, up to 7 segments per accession each from its own seedling. enough for gwas?"
+    },
+    "request": {
+      "name": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust",
+      "e": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust",
+      "evidence": {
+        "quote": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 78
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 78
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "spring wheat",
+        "name_evidence": {
+          "quote": "spring wheat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 16,
+              "end": 28
+            }
+          ],
+          "span": {
+            "start": 16,
+            "end": 28
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "rust",
+        "name_evidence": {
+          "quote": "leaf rust and yellow rust",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 53,
+              "end": 78
+            }
+          ],
+          "span": {
+            "start": 53,
+            "end": 78
+          }
+        },
+        "role": "measured",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "leaf segments",
+          "evidence": {
+            "quote": "detached leaf segments",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 84,
+                "end": 106
+              }
+            ],
+            "span": {
+              "start": 84,
+              "end": 106
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 38,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 38,
+            "end": 48
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "leaf segments",
+          "evidence": {
+            "quote": "up to 7 segments per accession each from its own seedling",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 108,
+                "end": 165
+              }
+            ],
+            "span": {
+              "start": 108,
+              "end": 165
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "accessions",
+        "name_evidence": {
+          "quote": "accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 38,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 38,
+            "end": 48
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "leaf segments",
+        "name_evidence": {
+          "quote": "leaf segments",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 93,
+              "end": 106
+            }
+          ],
+          "span": {
+            "start": 93,
+            "end": 106
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "accessions",
+          "evidence": {
+            "quote": "up to 7 segments per accession each from its own seedling",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 108,
+                "end": 165
+              }
+            ],
+            "span": {
+              "start": 108,
+              "end": 165
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 4774,
+        "evidence": {
+          "quote": "4,774 spring wheat genebank accessions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 10,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 10,
+            "end": 48
+          }
+        },
+        "what": {
+          "name": "accessions",
+          "id": null,
+          "evidence": {
+            "quote": "accessions",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 38,
+                "end": 48
+              }
+            ],
+            "span": {
+              "start": 38,
+              "end": 48
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "Is this enough for gwas?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}

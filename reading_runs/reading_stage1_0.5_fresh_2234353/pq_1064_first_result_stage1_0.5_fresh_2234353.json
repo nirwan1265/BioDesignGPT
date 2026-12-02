@@ -1,0 +1,512 @@
+{
+  "id": "pq_1064",
+  "prompt": "Association of LPAAT gene variants with seed oil content in cotton: two parents and 146 backcross inbred lines, randomised complete block with two replications at one location (Anyang) over 3 years.",
+  "source": {
+    "id": "pq_1064",
+    "text": "Association of LPAAT gene variants with seed oil content in cotton: two parents and 146 backcross inbred lines, randomised complete block with two replications at one location (Anyang) over 3 years."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 997,
+  "teacher_output_tokens": 194,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    66,
+    16881,
+    2198,
+    68,
+    3252,
+    66,
+    16881,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    43,
+    8041,
+    828,
+    14862,
+    26012,
+    2198,
+    68,
+    3252,
+    43,
+    8041,
+    828,
+    14862,
+    26012,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    16,
+    19,
+    23,
+    1335,
+    68,
+    3252,
+    19789,
+    6562,
+    323,
+    220,
+    16,
+    19,
+    21,
+    1182,
+    28842,
+    304,
+    90742,
+    5128,
+    58640,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    7969,
+    9207,
+    36828,
+    606,
+    3252,
+    9995,
+    10709,
+    2198,
+    68,
+    3252,
+    9995,
+    10709,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    19789,
+    2064,
+    10709,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    7969,
+    9207,
+    36828,
+    606,
+    3252,
+    41720,
+    2198,
+    68,
+    3252,
+    41720,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    1635,
+    58640,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    7969,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    7969,
+    2198,
+    68,
+    3252,
+    7969,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    2527,
+    2198,
+    68,
+    3252,
+    2527,
+    320,
+    8610,
+    524,
+    79787,
+    5778,
+    3252,
+    80615,
+    9207,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    22602,
+    5590,
+    2213,
+    2198,
+    68,
+    3252,
+    22602,
+    5590,
+    2213,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {},
+  "finish_reason": "stop",
+  "raw_tokens": 193,
+  "human_review": "pending",
+  "minified_tokens": 193,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "number_not_supported",
+        "path": "/factors/0/n_levels/amount",
+        "value": 148,
+        "quote": "two parents and 146 backcross inbred lines"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/observed_on/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      }
+    ],
+    "pending_items_by_type": {}
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1064",
+      "text": "Association of LPAAT gene variants with seed oil content in cotton: two parents and 146 backcross inbred lines, randomised complete block with two replications at one location (Anyang) over 3 years."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "cotton",
+        "name_evidence": {
+          "quote": "cotton",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 60,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 60,
+            "end": 66
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "LPAAT gene variants",
+        "name_evidence": {
+          "quote": "LPAAT gene variants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 15,
+              "end": 34
+            }
+          ],
+          "span": {
+            "start": 15,
+            "end": 34
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 148,
+          "evidence": {
+            "quote": "two parents and 146 backcross inbred lines",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 68,
+                "end": 110
+              }
+            ],
+            "span": {
+              "start": 68,
+              "end": 110
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "lines",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "replications",
+        "name_evidence": {
+          "quote": "replications",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 147,
+              "end": 159
+            }
+          ],
+          "span": {
+            "start": 147,
+            "end": 159
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "two replications",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 143,
+                "end": 159
+              }
+            ],
+            "span": {
+              "start": 143,
+              "end": 159
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "lines",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "years",
+        "name_evidence": {
+          "quote": "years",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 192,
+              "end": 197
+            }
+          ],
+          "span": {
+            "start": 192,
+            "end": 197
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 3,
+          "evidence": {
+            "quote": "3 years",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 190,
+                "end": 197
+              }
+            ],
+            "span": {
+              "start": 190,
+              "end": 197
+            }
+          }
+        },
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "lines",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "lines",
+        "name_evidence": {
+          "quote": "lines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 105,
+              "end": 110
+            }
+          ],
+          "span": {
+            "start": 105,
+            "end": 110
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "location",
+        "name_evidence": {
+          "quote": "location (Anyang)",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 167,
+              "end": 184
+            }
+          ],
+          "span": {
+            "start": 167,
+            "end": 184
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "seed oil content",
+        "name_evidence": {
+          "quote": "seed oil content",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 56
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 56
+          }
+        }
+      }
+    ],
+    "counts": [],
+    "missing": []
+  }
+}

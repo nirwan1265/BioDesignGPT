@@ -1,0 +1,547 @@
+{
+  "id": "pq_1301",
+  "prompt": "Leaf RNA-seq of a Medicago truncatula phytochromobilin synthase mutant vs wild-type Jester, fifth trifoliate under long days, 3 biological replicates.",
+  "source": {
+    "id": "pq_1301",
+    "text": "Leaf RNA-seq of a Medicago truncatula phytochromobilin synthase mutant vs wild-type Jester, fifth trifoliate under long days, 3 biological replicates."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 989,
+  "teacher_output_tokens": 208,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    13310,
+    9440,
+    62850,
+    266,
+    5607,
+    2198,
+    68,
+    3252,
+    13310,
+    9440,
+    62850,
+    266,
+    5607,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    12700,
+    983,
+    40384,
+    27929,
+    258,
+    42898,
+    519,
+    2198,
+    68,
+    3252,
+    12700,
+    983,
+    40384,
+    27929,
+    258,
+    42898,
+    519,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    6984,
+    517,
+    2198,
+    68,
+    3252,
+    6984,
+    517,
+    36509,
+    606,
+    3252,
+    67874,
+    10604,
+    619,
+    5191,
+    2198,
+    68,
+    3252,
+    67874,
+    10604,
+    619,
+    5191,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    1292,
+    3084,
+    2198,
+    68,
+    3252,
+    4825,
+    2849,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    4825,
+    2849,
+    2198,
+    68,
+    3252,
+    4825,
+    2849,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    69,
+    57610,
+    89103,
+    337,
+    6493,
+    2198,
+    68,
+    3252,
+    69,
+    57610,
+    89103,
+    337,
+    6493,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    31461,
+    40114,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    31461,
+    40114,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    23275,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    8221,
+    5729,
+    28541,
+    973,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 207,
+  "human_review": "pending",
+  "minified_tokens": 207,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/units/0/e",
+        "quote": "plants"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "biological replicates",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "fifth trifoliate",
+          "plants",
+          "day length"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1301",
+      "text": "Leaf RNA-seq of a Medicago truncatula phytochromobilin synthase mutant vs wild-type Jester, fifth trifoliate under long days, 3 biological replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Medicago truncatula",
+        "name_evidence": {
+          "quote": "Medicago truncatula",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 18,
+              "end": 37
+            }
+          ],
+          "span": {
+            "start": 18,
+            "end": 37
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "phytochromobilin synthase",
+        "name_evidence": {
+          "quote": "phytochromobilin synthase",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 38,
+              "end": 63
+            }
+          ],
+          "span": {
+            "start": 38,
+            "end": 63
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "mutant",
+            "evidence": {
+              "quote": "mutant",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 64,
+                  "end": 70
+                }
+              ],
+              "span": {
+                "start": 64,
+                "end": 70
+              }
+            }
+          },
+          {
+            "name": "wild-type Jester",
+            "evidence": {
+              "quote": "wild-type Jester",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 74,
+                  "end": 90
+                }
+              ],
+              "span": {
+                "start": 74,
+                "end": 90
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "day length",
+        "name_evidence": {
+          "quote": "long days",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 115,
+              "end": 124
+            }
+          ],
+          "span": {
+            "start": 115,
+            "end": 124
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "long days",
+            "evidence": {
+              "quote": "long days",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 115,
+                  "end": 124
+                }
+              ],
+              "span": {
+                "start": 115,
+                "end": 124
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "fifth trifoliate",
+        "name_evidence": {
+          "quote": "fifth trifoliate",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 92,
+              "end": 108
+            }
+          ],
+          "span": {
+            "start": 92,
+            "end": 108
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "Leaf RNA-seq",
+        "name_evidence": {
+          "quote": "Leaf RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 12
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 12
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 biological replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 126,
+              "end": 149
+            }
+          ],
+          "span": {
+            "start": 126,
+            "end": 149
+          }
+        },
+        "what": {
+          "name": "biological replicates",
+          "id": null,
+          "evidence": {
+            "quote": "biological replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 128,
+                "end": 149
+              }
+            ],
+            "span": {
+              "start": 128,
+              "end": 149
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

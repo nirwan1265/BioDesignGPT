@@ -1,0 +1,864 @@
+{
+  "id": "pq_1130",
+  "prompt": "Cabernet Sauvignon berry skins from vineyards in different regions, sampled at 20, 22, 24 and 26 Brix; at each site berries from many clusters and vines in each of 3 independently drip-irrigated blocks, each block one replicate. RNA-seq. How many sites?",
+  "source": {
+    "id": "pq_1130",
+    "text": "Cabernet Sauvignon berry skins from vineyards in different regions, sampled at 20, 22, 24 and 26 Brix; at each site berries from many clusters and vines in each of 3 independently drip-irrigated blocks, each block one replicate. RNA-seq. How many sites?"
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1608,
+  "teacher_output_tokens": 333,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    33,
+    18356,
+    2198,
+    68,
+    3252,
+    33,
+    18356,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    17,
+    15,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    11,
+    220,
+    17,
+    17,
+    11,
+    220,
+    17,
+    19,
+    323,
+    220,
+    17,
+    21,
+    425,
+    18356,
+    36509,
+    606,
+    3252,
+    17,
+    17,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    11,
+    220,
+    17,
+    17,
+    11,
+    220,
+    17,
+    19,
+    323,
+    220,
+    17,
+    21,
+    425,
+    18356,
+    36509,
+    606,
+    3252,
+    17,
+    19,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    11,
+    220,
+    17,
+    17,
+    11,
+    220,
+    17,
+    19,
+    323,
+    220,
+    17,
+    21,
+    425,
+    18356,
+    36509,
+    606,
+    3252,
+    17,
+    21,
+    2198,
+    68,
+    3252,
+    17,
+    15,
+    11,
+    220,
+    17,
+    17,
+    11,
+    220,
+    17,
+    19,
+    323,
+    220,
+    17,
+    21,
+    425,
+    18356,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    78521,
+    2198,
+    68,
+    3252,
+    78521,
+    9207,
+    36828,
+    606,
+    3252,
+    404,
+    14408,
+    367,
+    2504,
+    2198,
+    68,
+    3252,
+    258,
+    19510,
+    4402,
+    72499,
+    12,
+    404,
+    14408,
+    657,
+    10010,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    78521,
+    2198,
+    68,
+    3252,
+    258,
+    19510,
+    4402,
+    72499,
+    12,
+    404,
+    14408,
+    657,
+    10010,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    3943,
+    2198,
+    68,
+    3252,
+    57708,
+    2198,
+    5778,
+    3252,
+    80615,
+    36509,
+    606,
+    3252,
+    9513,
+    2198,
+    68,
+    3252,
+    9513,
+    2198,
+    5778,
+    3252,
+    80615,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    3943,
+    9207,
+    36828,
+    606,
+    3252,
+    61201,
+    2198,
+    68,
+    3252,
+    85,
+    1543,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    9513,
+    9207,
+    36828,
+    606,
+    3252,
+    18855,
+    2198,
+    68,
+    3252,
+    78521,
+    2198,
+    5778,
+    3252,
+    86703,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    61201,
+    9207,
+    36828,
+    606,
+    3252,
+    35889,
+    2198,
+    68,
+    3252,
+    35889,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    18855,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    30720,
+    7806,
+    80,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    18,
+    1335,
+    68,
+    3252,
+    18,
+    28135,
+    72499,
+    12,
+    404,
+    14408,
+    657,
+    10010,
+    2198,
+    12555,
+    3252,
+    21928,
+    2198,
+    712,
+    3252,
+    9513,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    6594,
+    30,
+    2198,
+    68,
+    3252,
+    4340,
+    1657,
+    6594,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 332,
+  "human_review": "pending",
+  "minified_tokens": 332,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "unlinked_name",
+        "path": "/factors/0/assigned_to/name",
+        "target": "clusters",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": [
+          "cluster",
+          "site",
+          "berries"
+        ]
+      },
+      {
+        "code": "unlinked_name",
+        "path": "/factors/1/observed_on/name",
+        "target": "clusters",
+        "target_kind": "units",
+        "candidates": [],
+        "closest_declared_names": [
+          "cluster",
+          "site",
+          "berries"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/3/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/3/inside/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/4/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/4/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/what",
+        "target": "blocks",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "irrigation block",
+          "cluster",
+          "berries"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1130",
+      "text": "Cabernet Sauvignon berry skins from vineyards in different regions, sampled at 20, 22, 24 and 26 Brix; at each site berries from many clusters and vines in each of 3 independently drip-irrigated blocks, each block one replicate. RNA-seq. How many sites?"
+    },
+    "request": null,
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "Brix",
+        "name_evidence": {
+          "quote": "Brix",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 97,
+              "end": 101
+            }
+          ],
+          "span": {
+            "start": 97,
+            "end": 101
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "20",
+            "evidence": {
+              "quote": "20, 22, 24 and 26 Brix",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 79,
+                  "end": 101
+                }
+              ],
+              "span": {
+                "start": 79,
+                "end": 101
+              }
+            }
+          },
+          {
+            "name": "22",
+            "evidence": {
+              "quote": "20, 22, 24 and 26 Brix",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 79,
+                  "end": 101
+                }
+              ],
+              "span": {
+                "start": 79,
+                "end": 101
+              }
+            }
+          },
+          {
+            "name": "24",
+            "evidence": {
+              "quote": "20, 22, 24 and 26 Brix",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 79,
+                  "end": 101
+                }
+              ],
+              "span": {
+                "start": 79,
+                "end": 101
+              }
+            }
+          },
+          {
+            "name": "26",
+            "evidence": {
+              "quote": "20, 22, 24 and 26 Brix",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 79,
+                  "end": 101
+                }
+              ],
+              "span": {
+                "start": 79,
+                "end": 101
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "clusters",
+          "evidence": {
+            "quote": "clusters",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 134,
+                "end": 142
+              }
+            ],
+            "span": {
+              "start": 134,
+              "end": 142
+            }
+          },
+          "status": "quoted",
+          "id": null
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "irrigation block",
+        "name_evidence": {
+          "quote": "independently drip-irrigated blocks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 166,
+              "end": 201
+            }
+          ],
+          "span": {
+            "start": 166,
+            "end": 201
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "clusters",
+          "evidence": {
+            "quote": "independently drip-irrigated blocks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 166,
+                "end": 201
+              }
+            ],
+            "span": {
+              "start": 166,
+              "end": 201
+            }
+          },
+          "status": "quoted",
+          "id": null
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "region",
+        "name_evidence": {
+          "quote": "regions",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 66
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 66
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "site",
+        "name_evidence": {
+          "quote": "site",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 111,
+              "end": 115
+            }
+          ],
+          "span": {
+            "start": 111,
+            "end": 115
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "region",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "unit_3",
+        "name": "vine",
+        "name_evidence": {
+          "quote": "vines",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 147,
+              "end": 152
+            }
+          ],
+          "span": {
+            "start": 147,
+            "end": 152
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "site",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "unit_4",
+        "name": "cluster",
+        "name_evidence": {
+          "quote": "clusters",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 134,
+              "end": 142
+            }
+          ],
+          "span": {
+            "start": 134,
+            "end": 142
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "vine",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_3"
+        }
+      },
+      {
+        "id": "unit_5",
+        "name": "berries",
+        "name_evidence": {
+          "quote": "berries",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 116,
+              "end": 123
+            }
+          ],
+          "span": {
+            "start": 116,
+            "end": 123
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "cluster",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_4"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "RNA-seq",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 229,
+              "end": 236
+            }
+          ],
+          "span": {
+            "start": 229,
+            "end": 236
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 3,
+        "evidence": {
+          "quote": "3 independently drip-irrigated blocks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 164,
+              "end": 201
+            }
+          ],
+          "span": {
+            "start": 164,
+            "end": 201
+          }
+        },
+        "what": {
+          "name": "blocks",
+          "id": null,
+          "evidence": {
+            "quote": "blocks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 195,
+                "end": 201
+              }
+            ],
+            "span": {
+              "start": 195,
+              "end": 201
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "site",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "site",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 111,
+                "end": 115
+              }
+            ],
+            "span": {
+              "start": 111,
+              "end": 115
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "How many sites?",
+        "status": "quoted",
+        "evidence": {
+          "quote": "How many sites?",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 238,
+              "end": 253
+            }
+          ],
+          "span": {
+            "start": 238,
+            "end": 253
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,844 @@
+{
+  "id": "pq_0586",
+  "prompt": "Wheat TaSPL13-2B overexpression lines vs Bobwhite control: spikelet RNA-seq at floret primordium stage in the greenhouse, plus a field yield trial at 2 stations in randomised complete blocks with 4 replicates.",
+  "source": {
+    "id": "pq_0586",
+    "text": "Wheat TaSPL13-2B overexpression lines vs Bobwhite control: spikelet RNA-seq at floret primordium stage in the greenhouse, plus a field yield trial at 2 stations in randomised complete blocks with 4 replicates."
+  },
+  "attempt": "feedback",
+  "teacher_input_tokens": 1702,
+  "teacher_output_tokens": 335,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    54,
+    19963,
+    2198,
+    68,
+    3252,
+    54,
+    19963,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    4370,
+    4156,
+    2198,
+    68,
+    3252,
+    55999,
+    50,
+    2916,
+    16,
+    18,
+    12,
+    17,
+    33,
+    916,
+    28099,
+    5128,
+    6165,
+    14261,
+    5782,
+    2524,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    55999,
+    50,
+    2916,
+    16,
+    18,
+    12,
+    17,
+    33,
+    916,
+    28099,
+    5128,
+    2198,
+    68,
+    3252,
+    55999,
+    50,
+    2916,
+    16,
+    18,
+    12,
+    17,
+    33,
+    916,
+    28099,
+    5128,
+    36509,
+    606,
+    3252,
+    32388,
+    5782,
+    2524,
+    2198,
+    68,
+    3252,
+    32388,
+    5782,
+    2524,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    23294,
+    2198,
+    68,
+    3252,
+    13250,
+    7675,
+    11,
+    5519,
+    264,
+    2070,
+    7540,
+    9091,
+    2198,
+    5778,
+    3252,
+    391,
+    3440,
+    2198,
+    42564,
+    66582,
+    606,
+    3252,
+    13250,
+    7675,
+    2198,
+    68,
+    3252,
+    13250,
+    7675,
+    36509,
+    606,
+    3252,
+    2566,
+    2198,
+    68,
+    3252,
+    2566,
+    7540,
+    9091,
+    9207,
+    28503,
+    39021,
+    2346,
+    22317,
+    606,
+    3252,
+    63705,
+    9207,
+    36828,
+    606,
+    3252,
+    20155,
+    2198,
+    68,
+    3252,
+    17,
+    17337,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    2566,
+    30694,
+    2198,
+    68,
+    3252,
+    266,
+    220,
+    17,
+    17337,
+    9207,
+    36828,
+    606,
+    3252,
+    4574,
+    2198,
+    68,
+    3252,
+    11463,
+    4056,
+    4583,
+    10010,
+    2198,
+    5778,
+    3252,
+    70356,
+    2198,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    2566,
+    30694,
+    2198,
+    68,
+    3252,
+    11463,
+    4056,
+    4583,
+    10010,
+    448,
+    220,
+    19,
+    28541,
+    973,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    63705,
+    2198,
+    68,
+    3252,
+    63705,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    2566,
+    30694,
+    2198,
+    68,
+    3252,
+    2566,
+    30694,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    2154,
+    2970,
+    9942,
+    2198,
+    68,
+    3252,
+    2154,
+    2970,
+    9942,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    63705,
+    30975,
+    28503,
+    71000,
+    66582,
+    606,
+    3252,
+    30720,
+    7806,
+    80,
+    2198,
+    68,
+    3252,
+    2154,
+    2970,
+    1149,
+    40114,
+    7806,
+    80,
+    518,
+    9744,
+    2122,
+    8860,
+    539,
+    2356,
+    6430,
+    36509,
+    606,
+    3252,
+    29696,
+    2198,
+    68,
+    3252,
+    2566,
+    7540,
+    9091,
+    9207,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    19,
+    1335,
+    68,
+    3252,
+    19,
+    28541,
+    973,
+    2198,
+    12555,
+    3252,
+    2566,
+    30694,
+    2198,
+    712,
+    3252,
+    11463,
+    4056,
+    4583,
+    10010,
+    9207,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 334,
+  "human_review": "pending",
+  "minified_tokens": 334,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "evidence_not_found",
+        "path": "/units/0/e",
+        "quote": "plants"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/units/1/e",
+        "quote": "field plots"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/units/2/e",
+        "quote": "spikelets"
+      },
+      {
+        "code": "evidence_not_found",
+        "path": "/counts/0/what",
+        "quote": "field plots"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/1/assigned_to/e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/3/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/2/inside/e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/0/per",
+        "target": "randomised complete blocks",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "field plots",
+          "spikelets",
+          "block"
+        ]
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_0586",
+      "text": "Wheat TaSPL13-2B overexpression lines vs Bobwhite control: spikelet RNA-seq at floret primordium stage in the greenhouse, plus a field yield trial at 2 stations in randomised complete blocks with 4 replicates."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Wheat",
+        "name_evidence": {
+          "quote": "Wheat",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 5
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "TaSPL13-2B overexpression lines vs Bobwhite control",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 6,
+              "end": 57
+            }
+          ],
+          "span": {
+            "start": 6,
+            "end": 57
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "TaSPL13-2B overexpression lines",
+            "evidence": {
+              "quote": "TaSPL13-2B overexpression lines",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 6,
+                  "end": 37
+                }
+              ],
+              "span": {
+                "start": 6,
+                "end": 37
+              }
+            }
+          },
+          {
+            "name": "Bobwhite control",
+            "evidence": {
+              "quote": "Bobwhite control",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 41,
+                  "end": 57
+                }
+              ],
+              "span": {
+                "start": 41,
+                "end": 57
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_2",
+        "name": "environment",
+        "name_evidence": {
+          "quote": "greenhouse, plus a field yield trial",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 110,
+              "end": 146
+            }
+          ],
+          "span": {
+            "start": 110,
+            "end": 146
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "greenhouse",
+            "evidence": {
+              "quote": "greenhouse",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 110,
+                  "end": 120
+                }
+              ],
+              "span": {
+                "start": 110,
+                "end": 120
+              }
+            }
+          },
+          {
+            "name": "field",
+            "evidence": {
+              "quote": "field yield trial",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 129,
+                  "end": 146
+                }
+              ],
+              "span": {
+                "start": 129,
+                "end": 146
+              }
+            }
+          }
+        ],
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      },
+      {
+        "id": "factor_3",
+        "name": "station",
+        "name_evidence": {
+          "quote": "2 stations",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 150,
+              "end": 160
+            }
+          ],
+          "span": {
+            "start": 150,
+            "end": 160
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "field plots",
+          "evidence": {
+            "quote": "at 2 stations",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 147,
+                "end": 160
+              }
+            ],
+            "span": {
+              "start": 147,
+              "end": 160
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      },
+      {
+        "id": "factor_4",
+        "name": "block",
+        "name_evidence": {
+          "quote": "randomised complete blocks",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 164,
+              "end": 190
+            }
+          ],
+          "span": {
+            "start": 164,
+            "end": 190
+          }
+        },
+        "role": "blocking",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "field plots",
+          "evidence": {
+            "quote": "randomised complete blocks with 4 replicates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 164,
+                "end": 208
+              }
+            ],
+            "span": {
+              "start": 164,
+              "end": 208
+            }
+          },
+          "status": "quoted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "field plots",
+        "name_evidence": {
+          "quote": "field plots",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_3",
+        "name": "spikelets",
+        "name_evidence": {
+          "quote": "spikelets",
+          "requested_occurrence": null,
+          "resolution": "absent",
+          "candidates": [],
+          "span": null
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "plants",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "RNA-seq",
+        "name_evidence": {
+          "quote": "spikelet RNA-seq at floret primordium stage",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 59,
+              "end": 102
+            }
+          ],
+          "span": {
+            "start": 59,
+            "end": 102
+          }
+        }
+      },
+      {
+        "id": "response_2",
+        "name": "yield",
+        "name_evidence": {
+          "quote": "field yield trial",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 129,
+              "end": 146
+            }
+          ],
+          "span": {
+            "start": 129,
+            "end": 146
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 4,
+        "evidence": {
+          "quote": "4 replicates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 196,
+              "end": 208
+            }
+          ],
+          "span": {
+            "start": 196,
+            "end": 208
+          }
+        },
+        "what": {
+          "name": "field plots",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "field plots",
+            "requested_occurrence": null,
+            "resolution": "absent",
+            "candidates": [],
+            "span": null
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "randomised complete blocks",
+          "id": null,
+          "evidence": {
+            "quote": "randomised complete blocks",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 164,
+                "end": 190
+              }
+            ],
+            "span": {
+              "start": 164,
+              "end": 190
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

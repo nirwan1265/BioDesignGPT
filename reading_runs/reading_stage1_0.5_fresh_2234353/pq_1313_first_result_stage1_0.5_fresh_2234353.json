@@ -1,0 +1,591 @@
+{
+  "id": "pq_1313",
+  "prompt": "Dairy cows a week after calving: 5 with subclinical ketosis and 5 non-ketotic, visceral and subcutaneous adipose biopsied by laparotomy (one ketotic and one control cow each day), snRNA-seq.",
+  "source": {
+    "id": "pq_1313",
+    "text": "Dairy cows a week after calving: 5 with subclinical ketosis and 5 non-ketotic, visceral and subcutaneous adipose biopsied by laparotomy (one ketotic and one control cow each day), snRNA-seq."
+  },
+  "attempt": "first",
+  "teacher_input_tokens": 1004,
+  "teacher_output_tokens": 223,
+  "teacher_output_token_ids": [
+    4913,
+    85,
+    3252,
+    20743,
+    16,
+    13,
+    15,
+    13,
+    20,
+    2198,
+    75891,
+    66582,
+    606,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    68,
+    3252,
+    35,
+    21939,
+    45166,
+    9207,
+    28503,
+    69,
+    21161,
+    66582,
+    606,
+    3252,
+    1966,
+    90799,
+    31281,
+    10704,
+    2198,
+    68,
+    3252,
+    1966,
+    90799,
+    31281,
+    10704,
+    2198,
+    5778,
+    3252,
+    4074,
+    287,
+    2198,
+    77,
+    37819,
+    22317,
+    6045,
+    788,
+    17,
+    1335,
+    68,
+    3252,
+    20,
+    448,
+    1186,
+    90799,
+    31281,
+    10704,
+    323,
+    220,
+    20,
+    2477,
+    12646,
+    295,
+    14212,
+    58640,
+    42564,
+    27675,
+    788,
+    1866,
+    1335,
+    5481,
+    2771,
+    4470,
+    22317,
+    606,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    68,
+    3252,
+    35,
+    21939,
+    45166,
+    30975,
+    28503,
+    25643,
+    66582,
+    606,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    68,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    5778,
+    3252,
+    86703,
+    36509,
+    606,
+    3252,
+    2682,
+    66,
+    3253,
+    323,
+    1186,
+    10242,
+    17666,
+    29266,
+    960,
+    2198,
+    68,
+    3252,
+    2682,
+    66,
+    3253,
+    323,
+    1186,
+    10242,
+    17666,
+    29266,
+    960,
+    2198,
+    5778,
+    3252,
+    77960,
+    2198,
+    41350,
+    22317,
+    606,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    68,
+    3252,
+    35,
+    21939,
+    45166,
+    30975,
+    28503,
+    44859,
+    66582,
+    6045,
+    788,
+    20,
+    1335,
+    68,
+    3252,
+    20,
+    448,
+    1186,
+    90799,
+    31281,
+    10704,
+    2198,
+    12555,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    712,
+    3252,
+    1966,
+    90799,
+    31281,
+    10704,
+    36509,
+    6045,
+    788,
+    20,
+    1335,
+    68,
+    3252,
+    20,
+    2477,
+    12646,
+    295,
+    14212,
+    2198,
+    12555,
+    3252,
+    35,
+    21939,
+    45166,
+    2198,
+    712,
+    3252,
+    6280,
+    12646,
+    295,
+    14212,
+    9207,
+    28503,
+    30616,
+    66582,
+    7841,
+    3252,
+    4340,
+    1657,
+    2849,
+    525,
+    6398,
+    304,
+    279,
+    24892,
+    7521,
+    92,
+    13989,
+    151645
+  ],
+  "raw_json_valid": true,
+  "schema_valid": true,
+  "hard_error_free": false,
+  "fully_resolved": false,
+  "canonical_pass": false,
+  "technical_pass": false,
+  "pending_items_by_type": {
+    "count_name_unresolved": 1
+  },
+  "finish_reason": "stop",
+  "raw_tokens": 222,
+  "human_review": "pending",
+  "minified_tokens": 222,
+  "validation": {
+    "schema_version": "stage1.0.5",
+    "valid": false,
+    "canonical_pass": false,
+    "training_eligible": false,
+    "human_review_required": true,
+    "errors": [
+      {
+        "code": "number_not_supported",
+        "path": "/factors/0/n_levels/amount",
+        "value": 2,
+        "quote": "5 with subclinical ketosis and 5 non-ketotic"
+      }
+    ],
+    "review": [
+      {
+        "code": "interpreted",
+        "path": "/factors/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/factors/0/levels_complete_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/0/role_e"
+      },
+      {
+        "code": "interpreted",
+        "path": "/units/1/role_e"
+      },
+      {
+        "code": "count_name_unresolved",
+        "path": "/counts/1/per",
+        "target": "non-ketotic",
+        "target_kind": "unit_or_factor",
+        "candidates": [],
+        "closest_declared_names": [
+          "subclinical ketosis",
+          "Dairy cows",
+          "visceral and subcutaneous adipose"
+        ]
+      },
+      {
+        "code": "interpreted",
+        "path": "/missing/0/e"
+      }
+    ],
+    "pending_items_by_type": {
+      "count_name_unresolved": 1
+    }
+  },
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "id": "pq_1313",
+      "text": "Dairy cows a week after calving: 5 with subclinical ketosis and 5 non-ketotic, visceral and subcutaneous adipose biopsied by laparotomy (one ketotic and one control cow each day), snRNA-seq."
+    },
+    "request": null,
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "Dairy cows",
+        "name_evidence": {
+          "quote": "Dairy cows",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 10
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 10
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "subclinical ketosis",
+        "name_evidence": {
+          "quote": "subclinical ketosis",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 40,
+              "end": 59
+            }
+          ],
+          "span": {
+            "start": 40,
+            "end": 59
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount": 2,
+          "evidence": {
+            "quote": "5 with subclinical ketosis and 5 non-ketotic",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 33,
+                "end": 77
+              }
+            ],
+            "span": {
+              "start": 33,
+              "end": 77
+            }
+          }
+        },
+        "levels_complete": true,
+        "levels_complete_status": "interpreted",
+        "levels_complete_evidence": null,
+        "level_names_complete": false,
+        "observed_on": {
+          "name": "Dairy cows",
+          "evidence": {
+            "quote": "Dairy cows",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 10
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 10
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "Dairy cows",
+        "name_evidence": {
+          "quote": "Dairy cows",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 0,
+              "end": 10
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 10
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "visceral and subcutaneous adipose",
+        "name_evidence": {
+          "quote": "visceral and subcutaneous adipose",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 79,
+              "end": 112
+            }
+          ],
+          "span": {
+            "start": 79,
+            "end": 112
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "Dairy cows",
+          "evidence": {
+            "quote": "Dairy cows",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 10
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 10
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 5,
+        "evidence": {
+          "quote": "5 with subclinical ketosis",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 59
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 59
+          }
+        },
+        "what": {
+          "name": "Dairy cows",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "Dairy cows",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 10
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 10
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "subclinical ketosis",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "subclinical ketosis",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 40,
+                "end": 59
+              }
+            ],
+            "span": {
+              "start": 40,
+              "end": 59
+            }
+          },
+          "status": "quoted"
+        }
+      },
+      {
+        "id": "count_2",
+        "amount": 5,
+        "evidence": {
+          "quote": "5 non-ketotic",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 64,
+              "end": 77
+            }
+          ],
+          "span": {
+            "start": 64,
+            "end": 77
+          }
+        },
+        "what": {
+          "name": "Dairy cows",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "Dairy cows",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 0,
+                "end": 10
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 10
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "non-ketotic",
+          "id": null,
+          "evidence": {
+            "quote": "non-ketotic",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 66,
+                "end": 77
+              }
+            ],
+            "span": {
+              "start": 66,
+              "end": 77
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": [
+      {
+        "question": "How many days are involved in the sampling?",
+        "status": "interpreted",
+        "evidence": null
+      }
+    ]
+  }
+}
