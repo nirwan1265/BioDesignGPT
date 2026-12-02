@@ -1,0 +1,255 @@
+{
+ "shards": [
+  "corpus_runs/corpus_relevance_shard0of6_2235724",
+  "corpus_runs/corpus_relevance_shard1of6_2235725",
+  "corpus_runs/corpus_relevance_shard2of6_2235726",
+  "corpus_runs/corpus_relevance_shard3of6_2235727",
+  "corpus_runs/corpus_relevance_shard4of6_2235728",
+  "corpus_runs/corpus_relevance_shard5of6_2235729"
+ ],
+ "n_shards": 6,
+ "manifest_sha256": "542291c8520d61668b6c1fb330a41bf02232414782d19696b5e268033ffd714d",
+ "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+ "revision": "698703eae6604af048a3d2f509995dc302088217",
+ "version": "relevance_v1",
+ "counts": {
+  "screened": 41950,
+  "not_experiment": 8416,
+  "candidates": 33449,
+  "invalid_json": 85
+ },
+ "candidates_already_used_for_training": null,
+ "by_first_topic": {
+  "agreement_methods": {
+   "not_experiment": 246,
+   "candidate": 121
+  },
+  "apple": {
+   "candidate": 130,
+   "not_experiment": 39
+  },
+  "arabidopsis": {
+   "not_experiment": 255,
+   "candidate": 1768,
+   "invalid": 2
+  },
+  "barley": {
+   "not_experiment": 75,
+   "candidate": 181
+  },
+  "brachypodium": {
+   "not_experiment": 230,
+   "candidate": 409,
+   "invalid": 2
+  },
+  "cattle": {
+   "not_experiment": 277,
+   "candidate": 907,
+   "invalid": 2
+  },
+  "chicken": {
+   "candidate": 919,
+   "not_experiment": 144,
+   "invalid": 2
+  },
+  "chlamydomonas": {
+   "candidate": 491,
+   "not_experiment": 144
+  },
+  "citrus": {
+   "candidate": 425,
+   "not_experiment": 185,
+   "invalid": 3
+  },
+  "cotton": {
+   "candidate": 264,
+   "not_experiment": 84,
+   "invalid": 1
+  },
+  "dose_response": {
+   "candidate": 433,
+   "not_experiment": 277,
+   "invalid": 1
+  },
+  "eucalyptus": {
+   "candidate": 306,
+   "not_experiment": 236
+  },
+  "feeding_trial": {
+   "candidate": 883,
+   "not_experiment": 51,
+   "invalid": 3
+  },
+  "field_trial": {
+   "candidate": 1218,
+   "not_experiment": 72,
+   "invalid": 5
+  },
+  "fly": {
+   "candidate": 1553,
+   "not_experiment": 221
+  },
+  "genomic_prediction": {
+   "not_experiment": 263,
+   "candidate": 431,
+   "invalid": 2
+  },
+  "grape": {
+   "candidate": 237,
+   "not_experiment": 72,
+   "invalid": 3
+  },
+  "greenhouse_pot": {
+   "candidate": 785,
+   "not_experiment": 45,
+   "invalid": 3
+  },
+  "gwas_phenotyping": {
+   "not_experiment": 342,
+   "candidate": 498,
+   "invalid": 1
+  },
+  "heritability": {
+   "candidate": 334,
+   "not_experiment": 84,
+   "invalid": 2
+  },
+  "human": {
+   "candidate": 1865,
+   "not_experiment": 834,
+   "invalid": 2
+  },
+  "loblolly_pine": {
+   "candidate": 181,
+   "not_experiment": 125
+  },
+  "macaque": {
+   "candidate": 296,
+   "not_experiment": 128
+  },
+  "maize": {
+   "candidate": 644,
+   "not_experiment": 152,
+   "invalid": 3
+  },
+  "medicago": {
+   "not_experiment": 235,
+   "candidate": 529
+  },
+  "microbiome": {
+   "candidate": 654,
+   "not_experiment": 146,
+   "invalid": 2
+  },
+  "mouse": {
+   "candidate": 2712,
+   "not_experiment": 318,
+   "invalid": 7
+  },
+  "nbenthamiana": {
+   "candidate": 695,
+   "not_experiment": 99
+  },
+  "physcomitrium": {
+   "candidate": 248,
+   "not_experiment": 133,
+   "invalid": 1
+  },
+  "pig": {
+   "candidate": 1009,
+   "not_experiment": 148,
+   "invalid": 2
+  },
+  "poplar": {
+   "candidate": 442,
+   "not_experiment": 253,
+   "invalid": 2
+  },
+  "potato": {
+   "not_experiment": 44,
+   "candidate": 163
+  },
+  "qtl_mapping": {
+   "candidate": 601,
+   "not_experiment": 114,
+   "invalid": 2
+  },
+  "rat": {
+   "not_experiment": 122,
+   "candidate": 1451,
+   "invalid": 6
+  },
+  "rice": {
+   "candidate": 852,
+   "not_experiment": 157,
+   "invalid": 2
+  },
+  "segregation_ratio": {
+   "candidate": 367,
+   "not_experiment": 31,
+   "invalid": 2
+  },
+  "setaria": {
+   "candidate": 306,
+   "not_experiment": 128
+  },
+  "single_cell": {
+   "not_experiment": 193,
+   "candidate": 274,
+   "invalid": 1
+  },
+  "sorghum": {
+   "candidate": 682,
+   "not_experiment": 270,
+   "invalid": 6
+  },
+  "soybean": {
+   "candidate": 366,
+   "not_experiment": 101,
+   "invalid": 2
+  },
+  "time_course_phenotype": {
+   "candidate": 385,
+   "not_experiment": 68
+  },
+  "time_to_event": {
+   "candidate": 387,
+   "not_experiment": 169,
+   "invalid": 1
+  },
+  "tomato": {
+   "not_experiment": 78,
+   "candidate": 449,
+   "invalid": 1
+  },
+  "variety_trial": {
+   "candidate": 564,
+   "not_experiment": 94,
+   "invalid": 1
+  },
+  "wheat": {
+   "invalid": 4,
+   "candidate": 496,
+   "not_experiment": 150
+  },
+  "worm": {
+   "candidate": 911,
+   "not_experiment": 72
+  },
+  "xenopus": {
+   "candidate": 518,
+   "not_experiment": 173,
+   "invalid": 1
+  },
+  "yeast": {
+   "candidate": 1475,
+   "not_experiment": 273,
+   "invalid": 2
+  },
+  "zebrafish": {
+   "candidate": 1634,
+   "not_experiment": 266,
+   "invalid": 3
+  }
+ }
+}

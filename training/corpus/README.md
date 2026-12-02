@@ -43,3 +43,16 @@ MANIFEST=$OUT/manifest.jsonl LIMIT=300 sbatch --exclude=gpu42 training/corpus/re
 
 Review the 300-paper sample (precision of `designed_experiment`, quote verification rate, papers per second)
 before running the shards. Tests: `python -m unittest discover -s training/corpus/tests`.
+
+## After screening: merge
+
+`merge_relevance.py` checks that shards 0..N-1 are all present once, screened the same manifest with the same
+prompt and teacher, and share no paper; then writes `candidates.jsonl.gz` (papers the teacher called a designed
+experiment) and `summary.json` (counts by search topic). With `--draw N --per-topic-cap C --seed S --manifest M
+--skip-used` it also writes a topic-balanced draw of PMCIDs for teacher labelling, leaving out papers already used
+for training questions. Run the draw on the cluster, where the manifest is.
+
+Screen of 2026-12-02 (`corpus_runs/candidates_v1`): 41,950 papers screened, 33,449 candidates, 8,416 not
+experiments, 85 invalid (output hit the 200-token cap). From a 25-paper spot check of the sample run, about 80%
+of candidates are real designed experiments; the rest (extraction chemistry, method comparisons, prediction
+models) are left for the teacher reading and validator to reject.
