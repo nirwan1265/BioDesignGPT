@@ -1,0 +1,13 @@
+{
+  "job_id": "2228196",
+  "version": "stage1_0.2",
+  "reviewer": "Claude (AI reviewer, delegated by Nirwan Tandukar on 2026-12-01; not an owner review)",
+  "answers": [
+    {"id": "pq_0260", "decision": "accepted", "reason": "Infection applied to flasks, cells nested in flasks, both assays kept; exosomes wrongly nested inside cells (they are released into the medium), minor."},
+    {"id": "pq_1251", "decision": "accepted", "reason": "Ejaculator class is a grouping factor observed on rats and the rat is the unit; the three classes were quoted but not listed as levels, minor."},
+    {"id": "pq_1446", "decision": "accepted", "reason": "Correct 2x2 of genotype (TAK1 knockout vs control) x surgery (sham vs MI) with the mouse as unit."},
+    {"id": "pq_1532", "decision": "rejected", "reason": "Depot written as two separate factors with the same name instead of one factor with two levels; misses that depot is confounded with animal, which is the point of the question."},
+    {"id": "pq_0318", "decision": "rejected", "reason": "No unit declared and the two stages are not separated as levels; too thin to design from."},
+    {"id": "pq_0261", "decision": "accepted", "reason": "283 genotypes as a counted grouping factor, years as blocking, replicate trees nested in genotype, question kept as a clarification."}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": "stage1_0.2",
+  "job_id": "2228196",
+  "reviewer": "Claude (AI reviewer, delegated by Nirwan Tandukar on 2026-12-01; not an owner review)",
+  "denominator": 6,
+  "hard_error_free_count": 2,
+  "pending_items_by_type": {
+    "count_name_unresolved": 4,
+    "evidence_ambiguous": 5
+  },
+  "review_items_by_type": {},
+  "fully_resolved_count": 0,
+  "semantic_acceptances": 4,
+  "intersection": [
+    "pq_0261",
+    "pq_1446"
+  ],
+  "both_bars_met": false,
+  "stop_prompt_tuning": true,
+  "next_fallback": "stop_and_reassess",
+  "size_gate_passed": true,
+  "pilot_authorized": false,
+  "training_eligible": false,
+  "decisions": [
+    {
+      "id": "pq_0260",
+      "decision": "accepted",
+      "reason": "Infection applied to flasks, cells nested in flasks, both assays kept; exosomes wrongly nested inside cells (they are released into the medium), minor."
+    },
+    {
+      "id": "pq_1251",
+      "decision": "accepted",
+      "reason": "Ejaculator class is a grouping factor observed on rats and the rat is the unit; the three classes were quoted but not listed as levels, minor."
+    },
+    {
+      "id": "pq_1446",
+      "decision": "accepted",
+      "reason": "Correct 2x2 of genotype (TAK1 knockout vs control) x surgery (sham vs MI) with the mouse as unit."
+    },
+    {
+      "id": "pq_1532",
+      "decision": "rejected",
+      "reason": "Depot written as two separate factors with the same name instead of one factor with two levels; misses that depot is confounded with animal, which is the point of the question."
+    },
+    {
+      "id": "pq_0318",
+      "decision": "rejected",
+      "reason": "No unit declared and the two stages are not separated as levels; too thin to design from."
+    },
+    {
+      "id": "pq_0261",
+      "decision": "accepted",
+      "reason": "283 genotypes as a counted grouping factor, years as blocking, replicate trees nested in genotype, question kept as a clarification."
+    }
+  ]
+}
