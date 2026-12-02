@@ -1,5 +1,13 @@
 # Teacher-labelling pilot — plan only
 
+## Predeclared stage-one 0.5 fresh check
+
+Recorded after stage-one 0.4 job `2234088` and its delegated AI review in commit `6076a69`, before stage-one 0.5 generation. That job remains 2/6 first-pass, 2/6 after-feedback hard-error-free and 4/6 meaning accepted. It missed the validation bar. The new version adds fixed explanations to feedback errors and exact-evidence numeric ranges in counts and `n_levels`; it does not rescore the saved outputs. See the [read-only affected-count audit](stage1_v015/AUDIT_SAVED_RUNS.stage1.0.5.json).
+
+The [new selection](stage1_v015/dev_questions.stage1.0.5.fresh.json) fixes 12 unused dev questions from distinct papers by a SHA-256 rank before generation. All previously committed development IDs through 0.4 are excluded. The 72B teacher, one first pass and at most one feedback replacement, decoder and size gate remain. Feedback guidance is fixed by error code and contains no question-specific rules. All attempts are saved. No question from this selection or previous dev runs is used as a synthetic example or test fixture.
+
+Report first-pass hard-error-free separately. Final bars are **at least 10/12 hard-error-free** and **at least 8/12 meanings accepted by a named reviewer**. Retain the final minified-output size gate (each <=700 r3 tokens, p95 <=640). Review all 12 final answers, including invalid ones; report intersection, pending items and review items by type, fully resolved count and every attempt. A delegated AI review is labelled as such, never as owner sign-off. Pending items require explicit sign-off before any label is used. Meeting both bars requires review of the actual run and a separate pilot decision; the 60-question pilot remains blocked.
+
 ## Predeclared stage-one 0.4 fresh check
 
 Recorded after the stage-one 0.3 fresh run `2229724` and **before** stage-one 0.4 generation. That saved run stays at first-pass 3/6, after-feedback hard-error-free 5/6, and meaning accepted 3/6 under the delegated AI review in commit `8d57c3e`. The new validator marks an experimental unit inside an observation unit as a hard structural error; it retains cycle errors. The [read-only audit](stage1_v014/AUDIT_2229171_2229724.json) reports affected attempts only and does not recalculate previous bars. The rule cannot detect the saved pooling reversal where an observation sample is placed inside males; meaning review remains necessary.

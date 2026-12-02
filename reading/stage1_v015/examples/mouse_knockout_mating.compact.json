@@ -1,0 +1,60 @@
+{
+  "v": "stage1.0.5",
+  "request": {
+    "name": "comparison",
+    "e": "Compare pregnancy rate"
+  },
+  "organisms": [
+    {
+      "name": "mice",
+      "e": "mice"
+    }
+  ],
+  "factors": [
+    {
+      "name": "genotype",
+      "e": "genotype",
+      "role": "grouping",
+      "levels": [
+        {
+          "name": "knockout",
+          "e": "knockout"
+        },
+        {
+          "name": "wild-type",
+          "e": {
+            "q": "wild-type",
+            "n": 1
+          }
+        }
+      ],
+      "levels_complete": true,
+      "levels_complete_e": "knockout vs wild-type",
+      "observed_on": {
+        "name": "female mice",
+        "e": "female mice"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "female mice",
+      "e": "female mice",
+      "role": "experimental"
+    }
+  ],
+  "responses": [
+    {
+      "name": "pregnancy rate",
+      "e": "pregnancy rate"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 8,
+      "e": "8 females per genotype",
+      "what": "female mice",
+      "per": "genotype"
+    }
+  ]
+}

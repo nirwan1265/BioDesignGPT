@@ -1,0 +1,19 @@
+{
+  "v": "stage1.0.5",
+  "factors": [
+    {
+      "name": "media types",
+      "e": "media types",
+      "role": "applied",
+      "n_levels": {"amount_min": 2, "amount_max": 4, "e": "between 2 and 4 media types"},
+      "assigned_to": {"name": "culture plates"}
+    }
+  ],
+  "units": [
+    {"name": "site", "e": "site", "role": "housing"},
+    {"name": "culture plates", "e": "culture plates", "role": "experimental", "inside": {"name": "site"}}
+  ],
+  "counts": [
+    {"amount_min": 3, "amount_max": 5, "e": "3–5 culture plates", "what": "culture plates", "per": "site"}
+  ]
+}

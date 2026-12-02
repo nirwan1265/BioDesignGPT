@@ -1,0 +1,165 @@
+{
+  "version": "stage1.0.5",
+  "audit_type": "read_only_affected_count_census",
+  "method": "Read committed development-run selection, raw attempt and feedback error files only. Count range expressions in saved source prompts and in the evidence strings of saved numeric fields. Count saved feedback attempts whose error codes have fixed guidance. No output is repaired, no prior validator result or score is recalculated, and this does not estimate new pass rates.",
+  "scope": "stage-one 0.3 protocol/fresh and stage-one 0.4 fresh saved runs; no test split read",
+  "runs": [
+    {
+      "version": "stage1.0.3",
+      "set": "protocol",
+      "job_id": "2229171",
+      "question_count": 6,
+      "source_questions_with_range_expression_count": 0,
+      "source_questions_with_range_expression_ids": [],
+      "saved_feedback_attempts": 4,
+      "feedback_attempts_with_all_codes_mapped": 4,
+      "feedback_error_codes": {
+        "duplicate_entity_name": 2,
+        "evidence_not_found": 4,
+        "number_not_supported": 2,
+        "unlinked_name": 1
+      },
+      "saved_raw_attempts_with_range_quote_count": 0,
+      "saved_range_quoted_fields_count": 0,
+      "range_attempts": [],
+      "feedback": [
+        {
+          "id": "pq_0260",
+          "file": "pq_0260_feedback_errors_stage1_0.3_protocol_2229171.json",
+          "sha256": "58883e71362cd38cef1dd67b58910acd3be1bf0634799379fc1e9e299c9587ac",
+          "error_count": 3,
+          "mapped_count": 3
+        },
+        {
+          "id": "pq_0318",
+          "file": "pq_0318_feedback_errors_stage1_0.3_protocol_2229171.json",
+          "sha256": "93064b53ce17e49b75acebe30759e861c7f4f7d70ce5618c08f8b81fd6b69e8a",
+          "error_count": 1,
+          "mapped_count": 1
+        },
+        {
+          "id": "pq_1251",
+          "file": "pq_1251_feedback_errors_stage1_0.3_protocol_2229171.json",
+          "sha256": "0950704216159b03dc72e16e68580e8e3123792ead66de172bddb1f1382f8c37",
+          "error_count": 2,
+          "mapped_count": 2
+        },
+        {
+          "id": "pq_1532",
+          "file": "pq_1532_feedback_errors_stage1_0.3_protocol_2229171.json",
+          "sha256": "3636652d85bcbb7d9fa3a867599a0d043341b8e381cb6c266d71785a19af7bc0",
+          "error_count": 3,
+          "mapped_count": 3
+        }
+      ]
+    },
+    {
+      "version": "stage1.0.3",
+      "set": "fresh",
+      "job_id": "2229724",
+      "question_count": 6,
+      "source_questions_with_range_expression_count": 0,
+      "source_questions_with_range_expression_ids": [],
+      "saved_feedback_attempts": 3,
+      "feedback_attempts_with_all_codes_mapped": 3,
+      "feedback_error_codes": {
+        "evidence_not_found": 5,
+        "number_not_supported": 1
+      },
+      "saved_raw_attempts_with_range_quote_count": 0,
+      "saved_range_quoted_fields_count": 0,
+      "range_attempts": [],
+      "feedback": [
+        {
+          "id": "pq_0757",
+          "file": "pq_0757_feedback_errors_stage1_0.3_fresh_2229724.json",
+          "sha256": "d54a732d9eb86bd0ccfe019a27ee22364c803d2824c0bbff121a1370b80d6cad",
+          "error_count": 1,
+          "mapped_count": 1
+        },
+        {
+          "id": "pq_0814",
+          "file": "pq_0814_feedback_errors_stage1_0.3_fresh_2229724.json",
+          "sha256": "38d1af82f9b66515db5c98c1dd2834ad989866f0adae24fe3292a79d561de6fc",
+          "error_count": 1,
+          "mapped_count": 1
+        },
+        {
+          "id": "pq_1617",
+          "file": "pq_1617_feedback_errors_stage1_0.3_fresh_2229724.json",
+          "sha256": "aebcdcaba17657b9a00205fa81a4d3a91a5d0be9b8d3a08d04c61f6b782c75ba",
+          "error_count": 4,
+          "mapped_count": 4
+        }
+      ]
+    },
+    {
+      "version": "stage1.0.4",
+      "set": "fresh",
+      "job_id": "2234088",
+      "question_count": 6,
+      "source_questions_with_range_expression_count": 1,
+      "source_questions_with_range_expression_ids": [
+        "pq_0245"
+      ],
+      "saved_feedback_attempts": 4,
+      "feedback_attempts_with_all_codes_mapped": 4,
+      "feedback_error_codes": {
+        "evidence_not_found": 1,
+        "number_not_supported": 4,
+        "relationship_role": 1,
+        "unlinked_name": 2
+      },
+      "saved_raw_attempts_with_range_quote_count": 2,
+      "saved_range_quoted_fields_count": 4,
+      "range_attempts": [
+        {
+          "file": "pq_0245_feedback_raw_stage1_0.4_fresh_2234088.txt",
+          "sha256": "a935c6eec8a4640bd342037cebe657e5d3ce853f2111905b308667d0032473c2",
+          "field_paths": [
+            "/counts/1",
+            "/counts/2"
+          ]
+        },
+        {
+          "file": "pq_0245_first_raw_stage1_0.4_fresh_2234088.txt",
+          "sha256": "44d43b5f185b045fee1b4a0958d11257b5ba87bda192858728d4ab71dc74d09f",
+          "field_paths": [
+            "/counts/1",
+            "/counts/2"
+          ]
+        }
+      ],
+      "feedback": [
+        {
+          "id": "pq_0245",
+          "file": "pq_0245_feedback_errors_stage1_0.4_fresh_2234088.json",
+          "sha256": "a915a11de33a07bf959de322cd45bde515139c54e1fe6d19961edabc885ca24d",
+          "error_count": 3,
+          "mapped_count": 3
+        },
+        {
+          "id": "pq_0406",
+          "file": "pq_0406_feedback_errors_stage1_0.4_fresh_2234088.json",
+          "sha256": "11c48eaeef62b2e8e9cabb3e780528e05ea54649fd2a29c663f1cf609b960e3f",
+          "error_count": 1,
+          "mapped_count": 1
+        },
+        {
+          "id": "pq_0717",
+          "file": "pq_0717_feedback_errors_stage1_0.4_fresh_2234088.json",
+          "sha256": "dd97e41aff8eb760ce54e0d4fae82251e7aed71aad99332197012104c24174c9",
+          "error_count": 2,
+          "mapped_count": 2
+        },
+        {
+          "id": "pq_1498",
+          "file": "pq_1498_feedback_errors_stage1_0.4_fresh_2234088.json",
+          "sha256": "cd7733d254dbc32d0a85c20d045386a1b2562d6db2c7c9466456dfa02e8493c4",
+          "error_count": 2,
+          "mapped_count": 2
+        }
+      ]
+    }
+  ]
+}

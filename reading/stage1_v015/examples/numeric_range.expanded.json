@@ -1,0 +1,206 @@
+{
+  "schema_version": "stage1.0.5",
+  "valid": true,
+  "canonical_pass": true,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/factors/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/factors/0/assigned_to/e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/1/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/1/inside/e"
+    }
+  ],
+  "pending_items_by_type": {},
+  "expanded": {
+    "v": "stage1.0.5",
+    "source": {
+      "text": "At each site, use 3–5 culture plates and choose between 2 and 4 media types."
+    },
+    "request": null,
+    "organisms": [],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "media types",
+        "name_evidence": {
+          "quote": "media types",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 64,
+              "end": 75
+            }
+          ],
+          "span": {
+            "start": 64,
+            "end": 75
+          }
+        },
+        "role": "applied",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [],
+        "n_levels": {
+          "amount_min": 2,
+          "amount_max": 4,
+          "evidence": {
+            "quote": "between 2 and 4 media types",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 48,
+                "end": 75
+              }
+            ],
+            "span": {
+              "start": 48,
+              "end": 75
+            }
+          }
+        },
+        "level_names_complete": false,
+        "assigned_to": {
+          "name": "culture plates",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_2"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "site",
+        "name_evidence": {
+          "quote": "site",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 12
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 12
+          }
+        },
+        "role": "housing",
+        "role_status": "interpreted",
+        "role_evidence": null
+      },
+      {
+        "id": "unit_2",
+        "name": "culture plates",
+        "name_evidence": {
+          "quote": "culture plates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 22,
+              "end": 36
+            }
+          ],
+          "span": {
+            "start": 22,
+            "end": 36
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "inside": {
+          "name": "site",
+          "evidence": null,
+          "status": "interpreted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "responses": [],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount_min": 3,
+        "amount_max": 5,
+        "evidence": {
+          "quote": "3–5 culture plates",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 18,
+              "end": 36
+            }
+          ],
+          "span": {
+            "start": 18,
+            "end": 36
+          }
+        },
+        "what": {
+          "name": "culture plates",
+          "id": "unit_2",
+          "evidence": {
+            "quote": "culture plates",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 22,
+                "end": 36
+              }
+            ],
+            "span": {
+              "start": 22,
+              "end": 36
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "site",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "site",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 8,
+                "end": 12
+              }
+            ],
+            "span": {
+              "start": 8,
+              "end": 12
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

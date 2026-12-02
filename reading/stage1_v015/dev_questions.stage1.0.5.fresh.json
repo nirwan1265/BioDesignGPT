@@ -1,0 +1,131 @@
+{
+  "schema_version": "stage1.0.5",
+  "set": "fresh",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection_rule": "Before stage-one 0.5 generation, exclude IDs in all committed reading/**/dev_questions*.json and protocol_questions*.json through stage-one 0.4; rank remaining dev rows by SHA256 of fixed salt plus ID; take first 12 distinct papers. No protected test or owner human test read. One first pass and at most one feedback attempt; no replacement or prompt tuning.",
+  "selection_salt": "stage1.0.5/fresh/2026-12-02/",
+  "excluded_prior_count": 36,
+  "questions": [
+    {
+      "id": "pq_0586",
+      "paper": "paper_0586",
+      "split": "dev",
+      "prompt": "Wheat TaSPL13-2B overexpression lines vs Bobwhite control: spikelet RNA-seq at floret primordium stage in the greenhouse, plus a field yield trial at 2 stations in randomised complete blocks with 4 replicates.",
+      "prompt_sha256": "ad0b137853c8c9f36cac5f1b4e1765e8e8fb2f56db619d929322fe62e0657e4f",
+      "source_line": 129,
+      "source_line_sha256": "c98039697fe76062ff9c37be751959e5baaf8e0a6fad93fdf8a563624d82bd1a",
+      "selection_rank_sha256": "00b7085252427d0bf6ec2778f028bb732cf62b437bf7332ebdc64ac61f56baa6"
+    },
+    {
+      "id": "pq_0623",
+      "paper": "paper_0623",
+      "split": "dev",
+      "prompt": "RNA-seq and ChIP-seq of C. elegans IκB homolog mutants (nfki-1, ikb-1) vs N2 at L1 and L4, 3 biological replicates.",
+      "prompt_sha256": "b188c48e7847268eec810caa181eb647489ba09d2bb29e7657f38145b1cc0d33",
+      "source_line": 139,
+      "source_line_sha256": "13e1f830bb91ce91502843cb900c687dfbb629591367eecb1740407048713069",
+      "selection_rank_sha256": "02ba7afa473e134df69b391d969f7fce782a1f053c427052571cdba9f3cf2df6"
+    },
+    {
+      "id": "pq_1448",
+      "paper": "paper_1448",
+      "split": "dev",
+      "prompt": "GWAS of agronomic traits in 308 Tibetan qingke barley accessions at 3 locations, 3 replicates each, 30 seeds per two-row plot.",
+      "prompt_sha256": "4bda2d09e97c9cd39406432c983067a95fe7c0dafe8afef17eb425de70e75f61",
+      "source_line": 286,
+      "source_line_sha256": "c559cdfb3bf83b46f3b1086a81544f2bc02eb0d09505613d860be9cb08bc07d0",
+      "selection_rank_sha256": "03209a398a19954ed8e6a1557ecfb96ee4e7cc6260a3dfefdb8b7cc348735cdf"
+    },
+    {
+      "id": "pq_0029",
+      "paper": "paper_0029",
+      "split": "dev",
+      "prompt": "for ribo-seq in arabidopsis i want to see how growth conditions change the rRNA contamination: long day vs short day, and 8 day seedlings vs 3 week old plants, all in a climate chamber. how would you set it up",
+      "prompt_sha256": "cbf1538aaac2cc5e29c5df71f99bab12a469a631617286eb778a5f73b17e36ef",
+      "source_line": 9,
+      "source_line_sha256": "99cacffc8f40abc7b79cd04b65b5ceae510f11193705322ceff58b6f8f49f063",
+      "selection_rank_sha256": "048244e78c76af369925a2c42e3cbc6e2d837a6da8868979925cb2a265e5d81f"
+    },
+    {
+      "id": "pq_1313",
+      "paper": "paper_1313",
+      "split": "dev",
+      "prompt": "Dairy cows a week after calving: 5 with subclinical ketosis and 5 non-ketotic, visceral and subcutaneous adipose biopsied by laparotomy (one ketotic and one control cow each day), snRNA-seq.",
+      "prompt_sha256": "5b73dec5d896ae9d08d6443a5ac3c5ae8779dce8f9d3c0de748cbea68a68b042",
+      "source_line": 266,
+      "source_line_sha256": "5621d3e23248f695184016ce3fe2bbad350fb9058ca960ddc46c1e9ff68532d1",
+      "selection_rank_sha256": "05f48d54073e5a8a44d062ce335d0d1a82665df48709e18dd38bbc9d46c3775c"
+    },
+    {
+      "id": "pq_1130",
+      "paper": "paper_1130",
+      "split": "dev",
+      "prompt": "Cabernet Sauvignon berry skins from vineyards in different regions, sampled at 20, 22, 24 and 26 Brix; at each site berries from many clusters and vines in each of 3 independently drip-irrigated blocks, each block one replicate. RNA-seq. How many sites?",
+      "prompt_sha256": "a100aba0c71eb360a396aeb99b2cf1c75cc0ac8d334b6d69108d64686f72c50b",
+      "source_line": 228,
+      "source_line_sha256": "7ca58a56cd917e473eff19597b78f9e4e041ad7befb79ae6768be0443d1597f0",
+      "selection_rank_sha256": "0872f734aa0e176cb315be3437cce700bb8b0d6946556a82db64adc3667985a4"
+    },
+    {
+      "id": "pq_0030",
+      "paper": "paper_0030",
+      "split": "dev",
+      "prompt": "ChIP-seq of histone marks in Drosophila testis tumours induced with nanos>Upd or tj>Upd, males 1-5 days old. Replicates per genotype?",
+      "prompt_sha256": "b8a272bbe0e65dbee9bc000dee470b48697e8fa3282126ee554f09b71d3409ac",
+      "source_line": 10,
+      "source_line_sha256": "5d8b838943cbfcb51625527035466fc5cb9d7aada8dc8b3ac3e50873a2fcaee6",
+      "selection_rank_sha256": "087e66110fbe24628fdc8dac5ce77eadd63b6f8347dff85eea4747712a23f012"
+    },
+    {
+      "id": "pq_1301",
+      "paper": "paper_1301",
+      "split": "dev",
+      "prompt": "Leaf RNA-seq of a Medicago truncatula phytochromobilin synthase mutant vs wild-type Jester, fifth trifoliate under long days, 3 biological replicates.",
+      "prompt_sha256": "78dc93072c3773af08310c16c8e478314aa44c1957fed75583780d72257f4e73",
+      "source_line": 261,
+      "source_line_sha256": "3df3a570aaa9b4a8965089413acf561cdaa70edea5fb4d7e3db8cc330a4b0b0b",
+      "selection_rank_sha256": "09cb4663b848358bd0df2f8dbef38f6d81d874574d21d953e6d4afe75376b5d3"
+    },
+    {
+      "id": "pq_0869",
+      "paper": "paper_0869",
+      "split": "dev",
+      "prompt": "Porcine alveolar macrophages from 8 crossbred pigs (4 male, 4 female), stimulated with LPS, Poly I:C or left unstimulated at each of several time points, H3K27ac ChIP-seq. Should pig be a block?",
+      "prompt_sha256": "f9eccbe68840875ccc132522e6ba1cf5f9d00297c0786819478d9b70c62f15fb",
+      "source_line": 183,
+      "source_line_sha256": "486ad62f891f70703356cbbd27f0c137114e30470b266df71d8ba7310f908119",
+      "selection_rank_sha256": "0c6b158a8ed622a4079ed5f768245cb2dae854edfc074d1e4b65da73f264451c"
+    },
+    {
+      "id": "pq_0336",
+      "paper": "paper_0336",
+      "split": "dev",
+      "prompt": "holstein calves, rumen epithelium at 14 days (before weaning) vs 70 days (after weaning), 3 calves each, lncRNA + ATAC + WGBS. somebody said 3 is enough for rumen development, true?",
+      "prompt_sha256": "e49756e889961255253544bfc70b66c7af29d5cab11e09728a941a3fde9c433b",
+      "source_line": 84,
+      "source_line_sha256": "b823acc28c32e8185b0c6053fc0ad8e4cec624b2c1d6ae4dfc69ed5b4d7eb954",
+      "selection_rank_sha256": "0ea1de16ab1c2429f9c6595501a4e903f40efe8b0a70ff0fa8f79a210f05a85b"
+    },
+    {
+      "id": "pq_1064",
+      "paper": "paper_1064",
+      "split": "dev",
+      "prompt": "Association of LPAAT gene variants with seed oil content in cotton: two parents and 146 backcross inbred lines, randomised complete block with two replications at one location (Anyang) over 3 years.",
+      "prompt_sha256": "b96b5032194175532dcd5bd7a5557650f11bcfe5e51fdbf97facc2ca1bc15887",
+      "source_line": 210,
+      "source_line_sha256": "cc1ed00886b2fbc9c00c202f421afd980b568eb2fb4e6bdc9543db7fa4fecc2e",
+      "selection_rank_sha256": "0ec47b17d1737ce9a9442b728a51e6f07d96b97dfcaf85bb026619bb91f9b2a5"
+    },
+    {
+      "id": "pq_0307",
+      "paper": "paper_0307",
+      "split": "dev",
+      "prompt": "screening 4,774 spring wheat genebank accessions for leaf rust and yellow rust with detached leaf segments, up to 7 segments per accession each from its own seedling. enough for gwas?",
+      "prompt_sha256": "5c64fd066afa57ddd151ca5cab01ac80b75169ebd59072ab27e0654bc4b669b7",
+      "source_line": 76,
+      "source_line_sha256": "f0996edaa4122e8f20577911d34c5fa4647da6fe3d70f9d258a48639c46eb17a",
+      "selection_rank_sha256": "0f2b495da4942bb7257d299f54bd8d6f251466f6c5b7b80c720820d754b86c5a"
+    }
+  ]
+}

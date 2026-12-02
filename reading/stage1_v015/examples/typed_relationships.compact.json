@@ -1,0 +1,48 @@
+{
+  "v": "stage1.0.5",
+  "request": {
+    "name": "design",
+    "e": "Design this"
+  },
+  "factors": [
+    {
+      "name": "stimulus",
+      "e": "stimulus",
+      "role": "applied",
+      "assigned_to": {
+        "name": "wells",
+        "e": "assign stimulus to wells"
+      }
+    },
+    {
+      "name": "batch",
+      "e": "batch",
+      "role": "blocking",
+      "observed_on": {
+        "name": "wells",
+        "e": "block wells by batch"
+      }
+    }
+  ],
+  "units": [
+    {
+      "name": "wells",
+      "e": "assign stimulus to wells",
+      "role": "experimental"
+    },
+    {
+      "name": "cells",
+      "e": "cells",
+      "role": "observation",
+      "inside": {
+        "name": "wells",
+        "e": "cells within wells"
+      }
+    }
+  ],
+  "missing": [
+    {
+      "question": "Which stimulus levels are assigned?"
+    }
+  ]
+}
