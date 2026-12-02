@@ -1,0 +1,20 @@
+{
+  "v": "stage1.0.2",
+  "units": [
+    {
+      "name": "vessels",
+      "e": {
+        "q": "vessels",
+        "n": 2
+      },
+      "role": "experimental"
+    }
+  ],
+  "counts": [
+    {
+      "amount": 12,
+      "e": "12 vessels allocated",
+      "what": "vessels"
+    }
+  ]
+}

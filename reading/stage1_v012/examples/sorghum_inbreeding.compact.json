@@ -1,0 +1,27 @@
+{
+  "v": "stage1.0.2",
+  "organisms": [
+    {
+      "name": "sorghum",
+      "e": "sorghum"
+    }
+  ],
+  "factors": [
+    {
+      "name": "genotype",
+      "e": "genotype",
+      "role": "grouping"
+    }
+  ],
+  "responses": [
+    {
+      "name": "nitrogen efficiency",
+      "e": "nitrogen efficiency"
+    }
+  ],
+  "missing": [
+    {
+      "question": "What is the starting material and exact inbreeding scheme?"
+    }
+  ]
+}

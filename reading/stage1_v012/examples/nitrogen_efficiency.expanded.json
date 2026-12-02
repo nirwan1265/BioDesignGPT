@@ -1,0 +1,149 @@
+{
+  "schema_version": "stage1.0.2",
+  "valid": true,
+  "canonical_pass": true,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/units/0/role_e"
+    }
+  ],
+  "expanded": {
+    "v": "stage1.0.2",
+    "source": {
+      "id": "nitrogen_efficiency",
+      "text": "Measure nitrogen efficiency in 12 sorghum plants."
+    },
+    "request": {
+      "name": "measurement",
+      "e": "Measure nitrogen efficiency",
+      "evidence": {
+        "quote": "Measure nitrogen efficiency",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 27
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 27
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "sorghum",
+        "name_evidence": {
+          "quote": "sorghum",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 34,
+              "end": 41
+            }
+          ],
+          "span": {
+            "start": 34,
+            "end": 41
+          }
+        }
+      }
+    ],
+    "factors": [],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "plants",
+        "name_evidence": {
+          "quote": "plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 42,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 42,
+            "end": 48
+          }
+        },
+        "role": "observation",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "nitrogen efficiency",
+        "name_evidence": {
+          "quote": "nitrogen efficiency",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 27
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 27
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 12,
+        "evidence": {
+          "quote": "12 sorghum plants",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 31,
+              "end": 48
+            }
+          ],
+          "span": {
+            "start": 31,
+            "end": 48
+          }
+        },
+        "what": {
+          "name": "plants",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "plants",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 42,
+                "end": 48
+              }
+            ],
+            "span": {
+              "start": 42,
+              "end": 48
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

@@ -1,7 +1,10 @@
-# Study reading: 0.1.4 / prep4 preparation
+# Study reading: stage-one 0.2 preparation
 
-**Current run preparation:** [prep4 commands and files](pilot_prep4/README.md).
-Six fresh dev questions are pinned for one pass each; only the owner submits.
+**Current run preparation:** [stage-one 0.2 commands and files](stage1_v012/README.md).
+Six fresh dev questions are pinned for a one-pass Qwen 72B candidate check; only the owner submits.
+The prior 32B and matched 72B results remain unchanged and the 60-question pilot is blocked.
+
+**Historical prep4:** [prep4 commands and files](pilot_prep4/README.md).
 The [0.1.4 contract and offline tools](v014/README.md) provide exact
 lexical/numeric evidence resolution, reviewable ambiguous matches, strict
 relationships and full-error preflight. Older contracts, validators and run

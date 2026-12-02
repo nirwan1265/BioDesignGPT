@@ -1,0 +1,276 @@
+{
+  "schema_version": "stage1.0.2",
+  "valid": true,
+  "canonical_pass": true,
+  "training_eligible": false,
+  "human_review_required": true,
+  "errors": [],
+  "review": [
+    {
+      "code": "interpreted",
+      "path": "/factors/0/role_e"
+    },
+    {
+      "code": "interpreted",
+      "path": "/units/0/role_e"
+    }
+  ],
+  "expanded": {
+    "v": "stage1.0.2",
+    "source": {
+      "id": "mouse_knockout_mating",
+      "text": "Compare pregnancy rate in female mice, knockout vs wild-type, each mated to a wild-type male. Use 8 females per genotype."
+    },
+    "request": {
+      "name": "comparison",
+      "e": "Compare pregnancy rate",
+      "evidence": {
+        "quote": "Compare pregnancy rate",
+        "requested_occurrence": null,
+        "resolution": "resolved",
+        "candidates": [
+          {
+            "start": 0,
+            "end": 22
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 22
+        }
+      }
+    },
+    "organisms": [
+      {
+        "id": "organism_1",
+        "name": "mice",
+        "name_evidence": {
+          "quote": "mice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 33,
+              "end": 37
+            }
+          ],
+          "span": {
+            "start": 33,
+            "end": 37
+          }
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": "factor_1",
+        "name": "genotype",
+        "name_evidence": {
+          "quote": "genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 112,
+              "end": 120
+            }
+          ],
+          "span": {
+            "start": 112,
+            "end": 120
+          }
+        },
+        "role": "grouping",
+        "role_status": "interpreted",
+        "role_evidence": null,
+        "levels": [
+          {
+            "name": "knockout",
+            "evidence": {
+              "quote": "knockout",
+              "requested_occurrence": null,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 39,
+                  "end": 47
+                }
+              ],
+              "span": {
+                "start": 39,
+                "end": 47
+              }
+            }
+          },
+          {
+            "name": "wild-type",
+            "evidence": {
+              "quote": "wild-type",
+              "requested_occurrence": 1,
+              "resolution": "resolved",
+              "candidates": [
+                {
+                  "start": 51,
+                  "end": 60
+                },
+                {
+                  "start": 78,
+                  "end": 87
+                }
+              ],
+              "span": {
+                "start": 51,
+                "end": 60
+              }
+            }
+          }
+        ],
+        "levels_complete": true,
+        "levels_complete_status": "quoted",
+        "levels_complete_evidence": {
+          "quote": "knockout vs wild-type",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 39,
+              "end": 60
+            }
+          ],
+          "span": {
+            "start": 39,
+            "end": 60
+          }
+        },
+        "level_names_complete": true,
+        "observed_on": {
+          "name": "female mice",
+          "evidence": {
+            "quote": "female mice",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 26,
+                "end": 37
+              }
+            ],
+            "span": {
+              "start": 26,
+              "end": 37
+            }
+          },
+          "status": "quoted",
+          "id": "unit_1"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_1",
+        "name": "female mice",
+        "name_evidence": {
+          "quote": "female mice",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 26,
+              "end": 37
+            }
+          ],
+          "span": {
+            "start": 26,
+            "end": 37
+          }
+        },
+        "role": "experimental",
+        "role_status": "interpreted",
+        "role_evidence": null
+      }
+    ],
+    "responses": [
+      {
+        "id": "response_1",
+        "name": "pregnancy rate",
+        "name_evidence": {
+          "quote": "pregnancy rate",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 8,
+              "end": 22
+            }
+          ],
+          "span": {
+            "start": 8,
+            "end": 22
+          }
+        }
+      }
+    ],
+    "counts": [
+      {
+        "id": "count_1",
+        "amount": 8,
+        "evidence": {
+          "quote": "8 females per genotype",
+          "requested_occurrence": null,
+          "resolution": "resolved",
+          "candidates": [
+            {
+              "start": 98,
+              "end": 120
+            }
+          ],
+          "span": {
+            "start": 98,
+            "end": 120
+          }
+        },
+        "what": {
+          "name": "female mice",
+          "id": "unit_1",
+          "evidence": {
+            "quote": "female mice",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 26,
+                "end": 37
+              }
+            ],
+            "span": {
+              "start": 26,
+              "end": 37
+            }
+          },
+          "status": "quoted"
+        },
+        "per": {
+          "name": "genotype",
+          "id": "factor_1",
+          "evidence": {
+            "quote": "genotype",
+            "requested_occurrence": null,
+            "resolution": "resolved",
+            "candidates": [
+              {
+                "start": 112,
+                "end": 120
+              }
+            ],
+            "span": {
+              "start": 112,
+              "end": 120
+            }
+          },
+          "status": "quoted"
+        }
+      }
+    ],
+    "missing": []
+  }
+}

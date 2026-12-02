@@ -1,0 +1,70 @@
+{
+  "schema_version": "stage1.0.2",
+  "source_path": "training/paper_questions/splits/dev.jsonl",
+  "source_sha256": "4625d9d9b48e1010dc211a772af32ac576abff1a0d8e75dea920de1e721e8232",
+  "selection_rule": "Before new teacher generation, exclude all IDs in committed reading/**/dev_questions*.json; rank remaining dev rows by SHA256 of stage1.0.2/fresh72/2026-12-01/ + question ID, take first six from distinct papers. No test split or previous answers used. One pass, no replacement.",
+  "selection_salt": "stage1.0.2/fresh72/2026-12-01/",
+  "excluded_prior_count": 18,
+  "questions": [
+    {
+      "id": "pq_0260",
+      "paper": "paper_0260",
+      "split": "dev",
+      "prompt": "infecting newborn pig trachea cells (NPTr) with Mycoplasma hyopneumoniae for 24h vs uninfected, rna-seq of the cells and small rna-seq of the exosomes. how many replicate flasks?",
+      "prompt_sha256": "178f962c90cd019bb2d75f30483e7b2b2d357ee21629b228b1fe20bc9586e304",
+      "source_line": 68,
+      "source_line_sha256": "8acb9a5781bfc26f4b71f2159fa46aa430986cb40a5cb1d2153b8df62e2d6a01",
+      "selection_rank_sha256": "0024883021a9da61a3d2c111b1398577509bf4775c32119a3acc713cbad247da"
+    },
+    {
+      "id": "pq_1251",
+      "paper": "paper_1251",
+      "split": "dev",
+      "prompt": "Male Sprague-Dawley rats classified by copulatory testing with ovariectomised, hormone-primed females into rapid, normal and sluggish ejaculators: how many rats per group for brain Iso-Seq?",
+      "prompt_sha256": "09d5e02234bb560fa7f0466fdc2a0997c756ddcd1c387a6a538c03caf4a2b6fd",
+      "source_line": 249,
+      "source_line_sha256": "2907d7b8d85d1d5853e5d848a23bacf22c7c79d046a2e67b31bdfc09b163c6fa",
+      "selection_rank_sha256": "011edba9818f88fc076ee3457bb9b0566cf054ec60cff52b294a33e5b2598057"
+    },
+    {
+      "id": "pq_1446",
+      "paper": "paper_1446",
+      "split": "dev",
+      "prompt": "How many mice per group for RNA-seq of cardiac fibroblasts from male fibroblast-specific TAK1 knockout vs control mice, after sham surgery or myocardial infarction?",
+      "prompt_sha256": "261ef77195b0117cc671846376dcd01c0d5dff6fa4b00aa650f58ab275a022d3",
+      "source_line": 285,
+      "source_line_sha256": "9aa56b4247efbeae48e1a026e9b1ccf5b7f2d8ea5acd47f0c7b5f702a55c0fcb",
+      "selection_rank_sha256": "048517580fc9df7714f5aba876f53814c3aa61bf3d446b449fd63e0673b32ae4"
+    },
+    {
+      "id": "pq_1532",
+      "paper": "paper_1532",
+      "split": "dev",
+      "prompt": "scRNA-seq of adipose progenitors from intramuscular fat of 2 grain-finished steers and subcutaneous fat of 2 different steers. Can I compare the depots?",
+      "prompt_sha256": "46ef8f2b67df1ee9478bf02f410834b161f774542841d0de73ac5c96e79e9670",
+      "source_line": 302,
+      "source_line_sha256": "9f87e2908234aa85eeaedac3640c45dc9b2c8e9a7635b16aed9e55ee4f65a283",
+      "selection_rank_sha256": "04c5f7059c510a57eba23a7f6fb21e271ff4991ca2eaa6554aa13e857553c9bf"
+    },
+    {
+      "id": "pq_0318",
+      "paper": "paper_0318",
+      "split": "dev",
+      "prompt": "Chromatin accessibility (MNase hypersensitivity) of Chinese Spring wheat 9-day seedlings vs booting spikelets, greenhouse. Replicates?",
+      "prompt_sha256": "e5cc50f4e4511a129327acd93d29609f10dad7dfd1f0285d4e015b71bc8a6548",
+      "source_line": 80,
+      "source_line_sha256": "6ac25806df14a4c8ca0165c2ba7b1c967ed60357141a1c41eac77be5b0752053",
+      "selection_rank_sha256": "04dc3a896c62f7f3d531520916cc00dc4f6ca9d794de0126f9104c7ee67899b2"
+    },
+    {
+      "id": "pq_0261",
+      "paper": "paper_0261",
+      "split": "dev",
+      "prompt": "GWAS for budbreak date in apple: 283 cultivars and selections genotyped by target-enrichment sequencing, budbreak scored over several years in a field collection with replicate trees per genotype. How many replicate trees and years do I need for a decent heritability?",
+      "prompt_sha256": "4c87c3cd2e99b8a06517bb8008d5c4f51d23efd85f713992f2202461ebbf1a78",
+      "source_line": 69,
+      "source_line_sha256": "90e06e93fffd46075cc8d24aafac1e148210b203ef69f9d4926248e54f33ee44",
+      "selection_rank_sha256": "059c8faa0bb51f1d63fcdf605cd8fe135466a8372b079278a78ddaabeb0e845b"
+    }
+  ]
+}

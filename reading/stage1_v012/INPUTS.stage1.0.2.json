@@ -1,0 +1,26 @@
+{
+  "version": "stage1.0.2",
+  "sha256": {
+    "schema.stage1.0.2.json": "8f1468fdf0d54388de61a4b491523740f862960e5a8f19f24dc5dfe22a33979e",
+    "contract.py": "6931915e100ef80f8dea2f5db5d72f2413035eb35d9a441485061a649d9aea6c",
+    "stage1_validate.py": "a32cc1636a051b88ff5b04f0ea78761df7c25dcfe7ecaf7adaf928533b696df5",
+    "measure_tokens.py": "dce9f53364c7164eae872717fcac285c6cb3539100227225b57f4c38d85c1529",
+    "dry_run.py": "3ccb5b43a683ea1af6e4c9e678930815d3c0eeb2d945cfcf440e03d27d115edf",
+    "review.py": "e8dda46aa6db849853bcf3b8a9b2d5483c52487a0dd07bd6a3caa854137aa63f",
+    "prepare.slurm": "1fa617df6866d856427516bb33484826f7494fb59e2cf9aa7baea42664190d45",
+    "PROMPT.stage1.0.2.txt": "16f8436eb848549947f243e88adce8df71a38f1ba140f30a44b2916a37d0fe6c",
+    "dev_questions.stage1.0.2.json": "75917a4b2af5560cb2552824f0b27c3d5137c08ad8d6e3e7bac740a94a3e8c41",
+    "examples/numeric_boundary.compact.json": "99e5f8bb29de0a03fffe10ba7e7c3ea73dafdf2be9946b371e6fce416834cb25",
+    "examples/nitrogen_efficiency.compact.json": "4c259413738ffbab8cabf03f7d30f8e0748690db4f5dbc3daaf9d8d64c64ce6f",
+    "examples/unnamed_level_count.compact.json": "dd0e51e0371acddc81eafd87f5b541c0c8d532eccf6df19a50c4b9566fff1460",
+    "examples/sorghum_inbreeding.compact.json": "fe66a5b99a6be9ca6497ef4a5a14c9240606bafd2dc1769580d617cf542750e1",
+    "examples/typed_relationships.compact.json": "080c5190510094c607529db3b6dc224b8e375bc823c4349529682b56b39d2e5b",
+    "examples/mouse_knockout_mating.compact.json": "c151bb36a58ef792925fdcea58d72aa949e64056bba31a85fe89d27048e0894d",
+    "examples/unnamed_level_count.source.json": "3c9ee0f6b76ca99bdc32ca50b1376c407e4b66e79a121dcaab69d85c00ccbece",
+    "examples/numeric_boundary.source.json": "4f482db3402e7d44bbbcceabdc1ab6d182f767120616ff0ed9bf4168a69e40bb",
+    "examples/sorghum_inbreeding.source.json": "a049255749e9163bba10e78d2b44f4f23de7ab4d4c512ef02d01978918656d38",
+    "examples/mouse_knockout_mating.source.json": "2a1f9ddddf329ce678a9a94717b9f14b8a8609d3364907e16ebbbc744bb4254c",
+    "examples/nitrogen_efficiency.source.json": "a83f6659f57dff245787d889958eb231560ec48572cf4cdb999f5ab158f2cccd",
+    "examples/typed_relationships.source.json": "e5a48ceb2ac3be07422e84d2b54120f9deccb5851d2cf6397d7cc63591359fb5"
+  }
+}
