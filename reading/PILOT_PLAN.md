@@ -1,5 +1,7 @@
 # Teacher-labelling pilot — plan only
 
+**Current decision:** See [STATUS.md](STATUS.md). The structural feasibility job `2272677` failed both predeclared meaning bars; teacher labelling and structural-reader work are paused. Older preparation and submission instructions below are historical.
+
 ## Owner direction after the 60-question pilot
 
 The 11/15 kept-label meaning result remains below the predeclared 12/15 gate.

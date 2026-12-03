@@ -1,6 +1,6 @@
 # Test-only structural extraction feasibility
 
-**Prepared, not submitted.** This is a small, extraction-only comparison for the pinned Qwen2.5-72B-Instruct-AWQ teacher (revision `698703eae6604af048a3d2f509995dc302088217`). It does not change the frozen stage-one 0.5 contract, Biodes, BioCore, unit derivation, student training, or the live app. The 60-question pilot missed its predeclared 12/15 meaning gate, so bulk labelling remains stopped. Owner approval is required before any GPU submission.
+**Completed test, failed meaning gates.** Job `2272677` had 23/24 final mechanically valid answers, but only 9/24 were both mechanically and meaning-correct (bar 21/24), and two challenge answers invented relations (bar zero). The attributed review is a delegated AI review. See [current status](../STATUS.md). The setup below is preserved as the historical test protocol. This was a small, extraction-only comparison for the pinned Qwen2.5-72B-Instruct-AWQ teacher (revision `698703eae6604af048a3d2f509995dc302088217`). It does not change the frozen stage-one 0.5 contract, Biodes, BioCore, unit derivation, student training, or the live app. The 60-question pilot missed its predeclared 12/15 meaning gate, so bulk labelling remains stopped. Owner approval is required before any GPU submission.
 
 ## Test scope and fixed decision rule
 

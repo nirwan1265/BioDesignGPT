@@ -1,5 +1,7 @@
 # Study reading: 60-question stage-one 0.5 pilot
 
+**Current status:** [Teacher labelling and structural-reader work are paused](STATUS.md) after the 60-question kept-label gate and 24-question structural feasibility gate both failed. The deployed goal reader and user-confirmed replicate panel continue.
+
 **Owner decision after the pilot:** Biodes `explain_replication()` and the BioCore
 replicate panel provide a user-confirmed unit and replicate count. The full
 structural reader and Biodes unit resolver in the reassessment are deferred.
