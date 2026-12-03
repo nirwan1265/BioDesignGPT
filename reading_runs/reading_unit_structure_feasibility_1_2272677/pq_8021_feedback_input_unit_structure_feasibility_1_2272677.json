@@ -1,0 +1,34 @@
+{
+  "errors": [
+    {
+      "code": "unlinked_name",
+      "path": "/relations/1/parent",
+      "name": "greenhouse",
+      "guidance": "Reuse a declared factor or unit name exactly, or declare the missing entity with its own quote."
+    },
+    {
+      "code": "unlinked_name",
+      "path": "/relations/2/sample",
+      "name": "biological replicates",
+      "guidance": "Reuse a declared factor or unit name exactly, or declare the missing entity with its own quote."
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "Read the question and return one compact JSON object matching the test schema. This is extraction only; do not choose the experimental unit, calculate n, give design advice, or fill missing facts. Use exact case-sensitive substrings from the question for every e and count_e. Reuse each declared factor or unit name exactly in relation fields. Output all study factors, including genotype or cultivar panels, even when their levels are unnamed. List named levels; use n_levels with n_levels_e only when the text states a total without naming every level. Do not invent levels or relations. No IDs, role labels, JSON pointers, inferred containment, or commentary.\n\nRelations: assigned_to(factor,unit) means the treatment is assigned to that entity; inside(child,parent) means physical nesting; source_from(recipient,source) means shared donor or material source, not physical containment; pooled_into(contributors,sample,count,count_e) means several contributors combined into one assay sample; measured_at(subject,occasions) means the SAME subject was sampled on at least two occasions. Add a relation only when the quoted evidence supports it. If assignment or repeated identity is not stated, omit the relation. For pooled_into, include count only when an exact count is stated; keep an approximate count if the quoted number is approximate. For measured_at, each occasion needs a distinct exact quote. A time course alone does not prove the same subject was sampled repeatedly.\n"
+    },
+    {
+      "role": "user",
+      "content": "Spikelet RNA-seq of barley Golden Promise vs a mads1 mutant in a greenhouse, randomized and scored blinded, 3 biological replicates."
+    },
+    {
+      "role": "assistant",
+      "content": "{\"v\":\"unit-structure-feasibility-1\",\"factors\":[{\"name\":\"genotype\",\"e\":\"Golden Promise vs a mads1 mutant\",\"levels\":[{\"name\":\"Golden Promise\",\"e\":\"Golden Promise\"},{\"name\":\"mads1 mutant\",\"e\":\"a mads1 mutant\"}]}],\"units\":[{\"name\":\"spikelets\",\"e\":\"Spikelet\"}],\"relations\":[{\"type\":\"assigned_to\",\"factor\":\"genotype\",\"unit\":\"spikelets\",\"e\":\"Golden Promise vs a mads1 mutant\"},{\"type\":\"inside\",\"child\":\"spikelets\",\"parent\":\"greenhouse\",\"e\":\"in a greenhouse\"},{\"type\":\"pooled_into\",\"contributors\":\"spikelets\",\"sample\":\"biological replicates\",\"count\":3,\"count_e\":\"3 biological replicates\",\"e\":\"3 biological replicates\"}]}"
+    },
+    {
+      "role": "user",
+      "content": "Mechanical errors in your answer: [{\"code\":\"unlinked_name\",\"path\":\"/relations/1/parent\",\"name\":\"greenhouse\",\"guidance\":\"Reuse a declared factor or unit name exactly, or declare the missing entity with its own quote.\"},{\"code\":\"unlinked_name\",\"path\":\"/relations/2/sample\",\"name\":\"biological replicates\",\"guidance\":\"Reuse a declared factor or unit name exactly, or declare the missing entity with its own quote.\"}]\nReturn one complete corrected JSON object. Keep only facts supported by the question."
+    }
+  ]
+}

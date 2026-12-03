@@ -1,0 +1,29 @@
+{
+  "errors": [
+    {
+      "code": "number_not_supported",
+      "path": "/factors/0/n_levels",
+      "amount": 8,
+      "quote": "E1 to E8",
+      "guidance": "The exact quote must contain this positive number in digits or a supported number word; otherwise omit the unsupported count."
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "Read the question and return one compact JSON object matching the test schema. This is extraction only; do not choose the experimental unit, calculate n, give design advice, or fill missing facts. Use exact case-sensitive substrings from the question for every e and count_e. Reuse each declared factor or unit name exactly in relation fields. Output all study factors, including genotype or cultivar panels, even when their levels are unnamed. List named levels; use n_levels with n_levels_e only when the text states a total without naming every level. Do not invent levels or relations. No IDs, role labels, JSON pointers, inferred containment, or commentary.\n\nRelations: assigned_to(factor,unit) means the treatment is assigned to that entity; inside(child,parent) means physical nesting; source_from(recipient,source) means shared donor or material source, not physical containment; pooled_into(contributors,sample,count,count_e) means several contributors combined into one assay sample; measured_at(subject,occasions) means the SAME subject was sampled on at least two occasions. Add a relation only when the quoted evidence supports it. If assignment or repeated identity is not stated, omit the relation. For pooled_into, include count only when an exact count is stated; keep an approximate count if the quoted number is approximate. For measured_at, each occasion needs a distinct exact quote. A time course alone does not prove the same subject was sampled repeatedly.\n"
+    },
+    {
+      "role": "user",
+      "content": "chicken embryos collected every day from E1 to E8, 3 bio reps per day, but we pool the 3 reps into one RNA sample per day for lncRNA seq. is that a problem?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"v\":\"unit-structure-feasibility-1\",\"factors\":[{\"name\":\"embryo_age\",\"e\":\"E1 to E8\",\"n_levels\":8,\"n_levels_e\":\"E1 to E8\"}],\"units\":[{\"name\":\"days\",\"e\":\"day from E1 to E8\"},{\"name\":\"biological_replicates\",\"e\":\"3 bio reps per day\"},{\"name\":\"RNA_samples\",\"e\":\"one RNA sample per day\"}],\"relations\":[{\"type\":\"measured_at\",\"subject\":\"biological_replicates\",\"occasions\":[{\"name\":\"E1\",\"e\":\"E1\"},{\"name\":\"E2\",\"e\":\"E1 to E8\"},{\"name\":\"E3\",\"e\":\"E1 to E8\"},{\"name\":\"E4\",\"e\":\"E1 to E8\"},{\"name\":\"E5\",\"e\":\"E1 to E8\"},{\"name\":\"E6\",\"e\":\"E1 to E8\"},{\"name\":\"E7\",\"e\":\"E1 to E8\"},{\"name\":\"E8\",\"e\":\"E8\"}],\"e\":\"collected every day from E1 to E8, 3 bio reps per day\"},{\"type\":\"pooled_into\",\"contributors\":\"biological_replicates\",\"sample\":\"RNA_samples\",\"count\":3,\"count_e\":\"3 bio reps per day\",\"e\":\"pool the 3 reps into one RNA sample per day\"}]}"
+    },
+    {
+      "role": "user",
+      "content": "Mechanical errors in your answer: [{\"code\":\"number_not_supported\",\"path\":\"/factors/0/n_levels\",\"amount\":8,\"quote\":\"E1 to E8\",\"guidance\":\"The exact quote must contain this positive number in digits or a supported number word; otherwise omit the unsupported count.\"}]\nReturn one complete corrected JSON object. Keep only facts supported by the question."
+    }
+  ]
+}

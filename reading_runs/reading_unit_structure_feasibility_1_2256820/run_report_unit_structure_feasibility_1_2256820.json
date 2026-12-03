@@ -1,0 +1,508 @@
+{
+  "version": "unit_structure_feasibility_1",
+  "job_id": "2256820",
+  "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "revision": "698703eae6604af048a3d2f509995dc302088217",
+  "complete": true,
+  "first_hard_error_free": 18,
+  "final_hard_error_free": 23,
+  "feedback_attempted": 6,
+  "max_minified_r3_tokens": 399,
+  "p95_minified_r3_tokens": 322,
+  "rows": [
+    {
+      "id": "pq_0039",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 315,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "plants"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0340",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "first_hard_error_free": false,
+      "final_hard_error_free": true,
+      "feedback_used": true,
+      "final_attempt": "feedback",
+      "final_minified_r3_tokens": 261,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8057",
+      "split": "dev2",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 161,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "rats"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8172",
+      "split": "dev2",
+      "stratum": "challenge",
+      "structure": "pooling",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 219,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0596",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 229,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_1310",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 245,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/1/e",
+            "quote": "offspring"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8027",
+      "split": "dev2",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 264,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8094",
+      "split": "dev2",
+      "stratum": "challenge",
+      "structure": "shared_source",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 136,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0920",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 399,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0986",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "first_hard_error_free": false,
+      "final_hard_error_free": false,
+      "feedback_used": true,
+      "final_attempt": "feedback",
+      "final_minified_r3_tokens": 270,
+      "final_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "evidence_not_found",
+            "path": "/factors/0/levels/0/e",
+            "quote": "before a maximal"
+          },
+          {
+            "code": "evidence_not_found",
+            "path": "/factors/0/levels/2/e",
+            "quote": "before a sub-maximal"
+          },
+          {
+            "code": "evidence_not_found",
+            "path": "/factors/0/levels/3/e",
+            "quote": "after a sub-maximal"
+          },
+          {
+            "code": "evidence_not_found",
+            "path": "/relations/0/occasions/0/e",
+            "quote": "before a maximal"
+          },
+          {
+            "code": "evidence_not_found",
+            "path": "/relations/0/occasions/2/e",
+            "quote": "before a sub-maximal"
+          },
+          {
+            "code": "evidence_not_found",
+            "path": "/relations/0/occasions/3/e",
+            "quote": "after a sub-maximal"
+          }
+        ],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_1527",
+      "split": "dev",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "first_hard_error_free": false,
+      "final_hard_error_free": true,
+      "feedback_used": true,
+      "final_attempt": "feedback",
+      "final_minified_r3_tokens": 208,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/1/e",
+            "quote": "pups"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/2/e",
+            "quote": "dams"
+          },
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/3/e",
+            "quote": "rats"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8040",
+      "split": "dev2",
+      "stratum": "challenge",
+      "structure": "repeated",
+      "first_hard_error_free": false,
+      "final_hard_error_free": true,
+      "feedback_used": true,
+      "final_attempt": "feedback",
+      "final_minified_r3_tokens": 151,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0123",
+      "split": "dev",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 158,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "piglets"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0568",
+      "split": "dev",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 158,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/factors/0/levels/0/e",
+            "quote": "pulsed light"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0221",
+      "split": "dev",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 322,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0558",
+      "split": "dev",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 194,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0251",
+      "split": "dev",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": false,
+      "final_hard_error_free": true,
+      "feedback_used": true,
+      "final_attempt": "feedback",
+      "final_minified_r3_tokens": 132,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [
+          {
+            "code": "evidence_ambiguous",
+            "path": "/units/0/e",
+            "quote": "calves"
+          }
+        ],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_0605",
+      "split": "dev",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 147,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8021",
+      "split": "dev2",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": false,
+      "final_hard_error_free": true,
+      "feedback_used": true,
+      "final_attempt": "feedback",
+      "final_minified_r3_tokens": 189,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8160",
+      "split": "dev2",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 109,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8035",
+      "split": "dev2",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 228,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_7990",
+      "split": "dev2",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 252,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8061",
+      "split": "dev2",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 159,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    },
+    {
+      "id": "pq_8113",
+      "split": "dev2",
+      "stratum": "control",
+      "structure": "control",
+      "first_hard_error_free": true,
+      "final_hard_error_free": true,
+      "feedback_used": false,
+      "final_attempt": "first",
+      "final_minified_r3_tokens": 129,
+      "final_validation": {
+        "valid": true,
+        "errors": [],
+        "pending": [],
+        "meaning_review_required": true
+      }
+    }
+  ],
+  "meaning_review": "pending",
+  "bulk_labelling_authorized": false,
+  "student_training_authorized": false
+}

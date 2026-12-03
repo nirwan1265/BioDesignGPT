@@ -1,0 +1,177 @@
+{
+  "version": "unit_structure_feasibility_1",
+  "job_id": "2256820",
+  "reviewer": "",
+  "reviewer_type": "",
+  "owner_review": false,
+  "decisions": [
+    {
+      "id": "pq_0039",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0340",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8057",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8172",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0596",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_1310",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8027",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8094",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0920",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0986",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_1527",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8040",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0123",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0568",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0221",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0558",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0251",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_0605",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8021",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8160",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8035",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_7990",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8061",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    },
+    {
+      "id": "pq_8113",
+      "all_relations_correct": null,
+      "factors_complete": null,
+      "invented_relation": null,
+      "reason": ""
+    }
+  ]
+}

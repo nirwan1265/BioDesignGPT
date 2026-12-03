@@ -1,0 +1,34 @@
+{
+  "errors": [
+    {
+      "code": "evidence_not_found",
+      "path": "/relations/1/e",
+      "quote": "assigned at random to dams in limited-bedding cages or standard cages",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    },
+    {
+      "code": "evidence_not_found",
+      "path": "/relations/2/e",
+      "quote": "assigned at random to dams",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "Read the question and return one compact JSON object matching the test schema. This is extraction only; do not choose the experimental unit, calculate n, give design advice, or fill missing facts. Use exact case-sensitive substrings from the question for every e and count_e. Reuse each declared factor or unit name exactly in relation fields. Output all study factors, including genotype or cultivar panels, even when their levels are unnamed. List named levels; use n_levels with n_levels_e only when the text states a total without naming every level. Do not invent levels or relations. No IDs, role labels, JSON pointers, inferred containment, or commentary.\n\nRelations: assigned_to(factor,unit) means the treatment is assigned to that entity; inside(child,parent) means physical nesting; source_from(recipient,source) means shared donor or material source, not physical containment; pooled_into(contributors,sample,count,count_e) means several contributors combined into one assay sample; measured_at(subject,occasions) means the SAME subject was sampled on at least two occasions. Add a relation only when the quoted evidence supports it. If assignment or repeated identity is not stated, omit the relation. For pooled_into, include count only when an exact count is stated; keep an approximate count if the quoted number is approximate. For measured_at, each occasion needs a distinct exact quote. A time course alone does not prove the same subject was sampled repeatedly.\n"
+    },
+    {
+      "role": "user",
+      "content": "Early-life adversity in rats: on P2 pups from several litters mixed and assigned at random (6 male, 6 female) to dams in limited-bedding cages or standard cages until P9; buccal swab methylation from the same rats as pups and again as adults. How many dams and pups per condition?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"v\":\"unit-structure-feasibility-1\",\"factors\":[{\"name\":\"cage\",\"e\":\"limited-bedding cages or standard cages\",\"levels\":[{\"name\":\"limited-bedding\",\"e\":\"limited-bedding cages\"},{\"name\":\"standard\",\"e\":\"standard cages\"}]}],\"units\":[{\"name\":\"litters\",\"e\":\"litters\"},{\"name\":\"pups\",\"e\":\"pups\"},{\"name\":\"dams\",\"e\":\"dams\"},{\"name\":\"rats\",\"e\":\"rats\"}],\"relations\":[{\"type\":\"source_from\",\"recipient\":\"pups\",\"source\":\"litters\",\"e\":\"pups from several litters\"},{\"type\":\"assigned_to\",\"factor\":\"cage\",\"unit\":\"dams\",\"e\":\"assigned at random to dams in limited-bedding cages or standard cages\"},{\"type\":\"inside\",\"child\":\"pups\",\"parent\":\"dams\",\"e\":\"assigned at random to dams\"},{\"type\":\"measured_at\",\"subject\":\"rats\",\"occasions\":[{\"name\":\"pups\",\"e\":\"as pups\"},{\"name\":\"adults\",\"e\":\"as adults\"}],\"e\":\"buccal swab methylation from the same rats as pups and again as adults\"}]}"
+    },
+    {
+      "role": "user",
+      "content": "Mechanical errors in your answer: [{\"code\":\"evidence_not_found\",\"path\":\"/relations/1/e\",\"quote\":\"assigned at random to dams in limited-bedding cages or standard cages\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"},{\"code\":\"evidence_not_found\",\"path\":\"/relations/2/e\",\"quote\":\"assigned at random to dams\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"}]\nReturn one complete corrected JSON object. Keep only facts supported by the question."
+    }
+  ]
+}

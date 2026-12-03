@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "prompt_r3_tokens": 288,
+  "fixtures": [
+    {
+      "name": "assay.answer",
+      "output_r3_tokens": 204
+    },
+    {
+      "name": "field.answer",
+      "output_r3_tokens": 126
+    },
+    {
+      "name": "repeated.answer",
+      "output_r3_tokens": 156
+    }
+  ],
+  "questions": [
+    {
+      "id": "pq_0039",
+      "teacher_input_tokens": 975
+    },
+    {
+      "id": "pq_0340",
+      "teacher_input_tokens": 948
+    },
+    {
+      "id": "pq_8057",
+      "teacher_input_tokens": 943
+    },
+    {
+      "id": "pq_8172",
+      "teacher_input_tokens": 954
+    },
+    {
+      "id": "pq_0596",
+      "teacher_input_tokens": 942
+    },
+    {
+      "id": "pq_1310",
+      "teacher_input_tokens": 966
+    },
+    {
+      "id": "pq_8027",
+      "teacher_input_tokens": 943
+    },
+    {
+      "id": "pq_8094",
+      "teacher_input_tokens": 950
+    },
+    {
+      "id": "pq_0920",
+      "teacher_input_tokens": 968
+    },
+    {
+      "id": "pq_0986",
+      "teacher_input_tokens": 947
+    },
+    {
+      "id": "pq_1527",
+      "teacher_input_tokens": 971
+    },
+    {
+      "id": "pq_8040",
+      "teacher_input_tokens": 953
+    },
+    {
+      "id": "pq_0123",
+      "teacher_input_tokens": 946
+    },
+    {
+      "id": "pq_0568",
+      "teacher_input_tokens": 957
+    },
+    {
+      "id": "pq_0221",
+      "teacher_input_tokens": 958
+    },
+    {
+      "id": "pq_0558",
+      "teacher_input_tokens": 942
+    },
+    {
+      "id": "pq_0251",
+      "teacher_input_tokens": 955
+    },
+    {
+      "id": "pq_0605",
+      "teacher_input_tokens": 954
+    },
+    {
+      "id": "pq_8021",
+      "teacher_input_tokens": 935
+    },
+    {
+      "id": "pq_8160",
+      "teacher_input_tokens": 933
+    },
+    {
+      "id": "pq_8035",
+      "teacher_input_tokens": 954
+    },
+    {
+      "id": "pq_7990",
+      "teacher_input_tokens": 948
+    },
+    {
+      "id": "pq_8061",
+      "teacher_input_tokens": 928
+    },
+    {
+      "id": "pq_8113",
+      "teacher_input_tokens": 930
+    }
+  ],
+  "r3_tokenizer_path": "/gpfs_common/share01/maize/ntanduk/intent_pack/biodes-intent-1.5b-r3_2168779/hf",
+  "job_id": "2272677",
+  "input_hashes": {
+    "reading/unit_structure_feasibility/schema.json": "846af24c4be082277a92326d679c274b67070135076215e033cf0c34d12b1f95",
+    "reading/unit_structure_feasibility/PROMPT.txt": "29b8f05f12802562a1582083b0d2b64a5825a377018ed833c1d81e7625cdcbab",
+    "reading/unit_structure_feasibility/questions.json": "3f6f924a54ed61b27118a88a2b816bb24c3611b09c7adb6de6dda6f037996686",
+    "reading/unit_structure_feasibility/support.py": "af347c1c08fa6e45b14170368fb2833e159bb60b189e2bc8defd7f843121f9ee",
+    "reading/unit_structure_feasibility/feasibility_validate.py": "cc7683f837bcb0bb400ecaef6ae1a67033199e6fd5cd120a22e7b5e6aa615fb0",
+    "reading/unit_structure_feasibility/run.py": "9c581dfaa59ef50b6078e4df6d93d267011a5743281823ef4c72e48a5c54ac83",
+    "reading/unit_structure_feasibility/review.py": "30282debdd9ee0b4f32c57fb0c34066e15b2ff667a87d3ad250c0bcb002cdd07",
+    "reading/unit_structure_feasibility/prepare.slurm": "f234947171764aab7de6de34b77c9c16f23b79ff2a1f9cfe70f3c04b5ec54693",
+    "reading/unit_structure_feasibility/tests/test_feasibility.py": "934e77ee54c4b203aeb3c9ede6b963879028537ee668d63ce52b039bf9f9009f",
+    "reading/unit_structure_feasibility/examples/assay.answer.json": "e337a8aa332e1de3293cdf1c0617e46ad12ab9b02db11a6afae6d07667f3e127",
+    "reading/unit_structure_feasibility/examples/assay.source.json": "4e791f08b94016c63874b054b86267844bcc95d0265667dd7c50bafd450a955f",
+    "reading/unit_structure_feasibility/examples/field.answer.json": "bd4b48375f78fbcf0377b9abf0e0a426bd455816d7152e95e6f5aa3b127b8bb3",
+    "reading/unit_structure_feasibility/examples/field.source.json": "aee8b7edac9dd0042b707384a3d1107d708e66948ec755f24db2245e8944400e",
+    "reading/unit_structure_feasibility/examples/repeated.answer.json": "d77d75daff76014bac834a20c87dea59846a3451278052b73144785f712ed6ec",
+    "reading/unit_structure_feasibility/examples/repeated.source.json": "51d8ed04216b1c6547ae5d55d9c4810fb8a071a7de2a5f06d0b9885dda41223f",
+    "reading/pilot/tokenizer.v0.1.2.prep1.json": "68873a9947e0d81940692fee5df8bc398995876e7851fc8493f8dd9a96257d3a"
+  },
+  "source_verification": {
+    "passed": true,
+    "questions": 24,
+    "excluded_prior_id_count": 108
+  }
+}

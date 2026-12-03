@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "probes": [
+    {
+      "name": "assay.answer",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "name": "field.answer",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "name": "repeated.answer",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "name": "wrong_version",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "name": "wrong_relation",
+      "expected": false,
+      "accepted": false
+    }
+  ]
+}

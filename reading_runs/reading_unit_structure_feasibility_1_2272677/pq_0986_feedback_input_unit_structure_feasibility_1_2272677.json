@@ -1,0 +1,59 @@
+{
+  "errors": [
+    {
+      "code": "evidence_not_found",
+      "path": "/factors/0/levels/2/e",
+      "quote": "before and after a sub-maximal",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    },
+    {
+      "code": "evidence_not_found",
+      "path": "/factors/0/levels/3/e",
+      "quote": "after a sub-maximal",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    },
+    {
+      "code": "number_not_supported",
+      "path": "/factors/2/n_levels",
+      "amount": 1,
+      "quote": "different sports",
+      "guidance": "The exact quote must contain this positive number in digits or a supported number word; otherwise omit the unsupported count."
+    },
+    {
+      "code": "evidence_not_found",
+      "path": "/relations/0/occasions/0/e",
+      "quote": "before a maximal",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    },
+    {
+      "code": "evidence_not_found",
+      "path": "/relations/0/occasions/2/e",
+      "quote": "before a sub-maximal",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    },
+    {
+      "code": "evidence_not_found",
+      "path": "/relations/0/occasions/3/e",
+      "quote": "after a sub-maximal",
+      "guidance": "Use an exact case-sensitive substring from the question, or remove the unsupported claim."
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "Read the question and return one compact JSON object matching the test schema. This is extraction only; do not choose the experimental unit, calculate n, give design advice, or fill missing facts. Use exact case-sensitive substrings from the question for every e and count_e. Reuse each declared factor or unit name exactly in relation fields. Output all study factors, including genotype or cultivar panels, even when their levels are unnamed. List named levels; use n_levels with n_levels_e only when the text states a total without naming every level. Do not invent levels or relations. No IDs, role labels, JSON pointers, inferred containment, or commentary.\n\nRelations: assigned_to(factor,unit) means the treatment is assigned to that entity; inside(child,parent) means physical nesting; source_from(recipient,source) means shared donor or material source, not physical containment; pooled_into(contributors,sample,count,count_e) means several contributors combined into one assay sample; measured_at(subject,occasions) means the SAME subject was sampled on at least two occasions. Add a relation only when the quoted evidence supports it. If assignment or repeated identity is not stated, omit the relation. For pooled_into, include count only when an exact count is stated; keep an approximate count if the quoted number is approximate. For measured_at, each occasion needs a distinct exact quote. A time course alone does not prove the same subject was sampled repeatedly.\n"
+    },
+    {
+      "role": "user",
+      "content": "PBMC small RNA-seq before and after a maximal and a sub-maximal exercise test in male and female athletes from different sports, healthy omnivores with normal BMI. How many participants per sport x sex?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"v\":\"unit-structure-feasibility-1\",\"factors\":[{\"name\":\"exercise\",\"e\":\"before and after a maximal and a sub-maximal exercise test\",\"levels\":[{\"name\":\"before maximal\",\"e\":\"before and after a maximal\"},{\"name\":\"after maximal\",\"e\":\"after a maximal\"},{\"name\":\"before sub-maximal\",\"e\":\"before and after a sub-maximal\"},{\"name\":\"after sub-maximal\",\"e\":\"after a sub-maximal\"}]},{\"name\":\"sex\",\"e\":\"male and female\",\"levels\":[{\"name\":\"male\",\"e\":\"male and female\"},{\"name\":\"female\",\"e\":\"male and female\"}]},{\"name\":\"sport\",\"e\":\"from different sports\",\"n_levels\":1,\"n_levels_e\":\"different sports\"},{\"name\":\"diet\",\"e\":\"healthy omnivores with normal BMI\",\"levels\":[{\"name\":\"omnivore\",\"e\":\"healthy omnivores with normal BMI\"}]}],\"units\":[{\"name\":\"participants\",\"e\":\"participants\"}],\"relations\":[{\"type\":\"measured_at\",\"subject\":\"participants\",\"occasions\":[{\"name\":\"before maximal\",\"e\":\"before a maximal\"},{\"name\":\"after maximal\",\"e\":\"after a maximal\"},{\"name\":\"before sub-maximal\",\"e\":\"before a sub-maximal\"},{\"name\":\"after sub-maximal\",\"e\":\"after a sub-maximal\"}],\"e\":\"PBMC small RNA-seq before and after a maximal and a sub-maximal exercise test\"}]}"
+    },
+    {
+      "role": "user",
+      "content": "Mechanical errors in your answer: [{\"code\":\"evidence_not_found\",\"path\":\"/factors/0/levels/2/e\",\"quote\":\"before and after a sub-maximal\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"},{\"code\":\"evidence_not_found\",\"path\":\"/factors/0/levels/3/e\",\"quote\":\"after a sub-maximal\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"},{\"code\":\"number_not_supported\",\"path\":\"/factors/2/n_levels\",\"amount\":1,\"quote\":\"different sports\",\"guidance\":\"The exact quote must contain this positive number in digits or a supported number word; otherwise omit the unsupported count.\"},{\"code\":\"evidence_not_found\",\"path\":\"/relations/0/occasions/0/e\",\"quote\":\"before a maximal\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"},{\"code\":\"evidence_not_found\",\"path\":\"/relations/0/occasions/2/e\",\"quote\":\"before a sub-maximal\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"},{\"code\":\"evidence_not_found\",\"path\":\"/relations/0/occasions/3/e\",\"quote\":\"after a sub-maximal\",\"guidance\":\"Use an exact case-sensitive substring from the question, or remove the unsupported claim.\"}]\nReturn one complete corrected JSON object. Keep only facts supported by the question."
+    }
+  ]
+}
