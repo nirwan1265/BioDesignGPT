@@ -59,6 +59,17 @@ CUES = {
         ("interaction", "whether a treatment works only in one genotype, sex or site and not the other", True),
         ("treatment_effect", "whether a treatment works, in a study that uses only one genotype or sex", True),
     ],
+    # round 4: finding a gene (mapping; the trait is measured, it is the response) against testing one
+    "find": [
+        ("qtl_mapping", "how to find the gene(s) behind a trait by crossing two parents that differ in it and measuring the "
+                        "trait in the progeny (the trait is measured in every individual, not applied)", False),
+        ("association", "how to find the gene(s) behind a trait by randomly mating or open-pollinating a group of founder plants "
+                        "or animals and measuring the trait in their offspring (the trait is measured, not applied)", False),
+        ("association", "how to find which genes are behind differences in a trait among many unrelated lines, accessions or "
+                        "individuals", False),
+        ("treatment_effect", "whether a gene that is already known changes a trait, by comparing a knockout, edited or transgenic "
+                             "line with wild type", True),
+    ],
     "related": [
         ("correlation", "whether two traits measured on the same units are related", False),
         ("regression", "how an outcome changes with a measured continuous predictor, adjusting for another", False),
@@ -93,6 +104,11 @@ def keep(lb, q, goal, needs_treatment, name_levels):
         return False, "; ".join(probs)
     if lb.get("analysis_goal") != goal:
         return False, f"blind goal {lb.get('analysis_goal')} != {goal}"
+    if goal in common.MAPPING_GOALS:
+        if not lb.get("response"):
+            return False, "mapping question without a measured trait in the blind label"
+        if common.trait_as_factor(lb):
+            return False, "the blind label lists the measured trait as a factor"
     if needs_treatment:
         tr = [t for t in lb.get("goal_terms") or [] if isinstance(t, dict) and t.get("role") in ("treatment", "dose", "time")]
         if not tr:
@@ -116,6 +132,7 @@ def main():
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--prefix", default="confusable", help="output file stem (round 4: confusable4)")
     a = ap.parse_args()
     if a.source.startswith("test"):
         sys.exit("questions are never written from test splits")
@@ -134,7 +151,7 @@ def main():
     be = Fake() if a.backend == "fake" else Teacher(a.model, a.tp)
     qs = [clean(x) for x in be.write([write_msgs(j["ctx"]["prompt"], j["cue"], j["ask"], j["style"], j["name_levels"]) for j in jobs])]
     blind = [common.parse(x) for x in be.label(qs)]
-    out = os.path.join(a.out, f"confusable_{a.role}_{a.source}_{tag}.jsonl")
+    out = os.path.join(a.out, f"{a.prefix}_{a.role}_{a.source}_{tag}.jsonl")
     stats = {}
     with common.new_file(out) as fh:
         for n, (j, q, lb) in enumerate(zip(jobs, qs, blind)):

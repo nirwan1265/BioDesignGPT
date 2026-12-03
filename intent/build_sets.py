@@ -39,10 +39,16 @@ def paper(path, split):
     for l in open(path, encoding="utf-8"):
         r = json.loads(l)
         lab, status, _ = common.resolve(r, r["prompt"])
+        if status in ("agreed", "one_valid") and common.trait_as_factor(lab):
+            TRAIT_DROPPED[split] = TRAIT_DROPPED.get(split, 0) + 1
+            continue
         if status in ("agreed", "one_valid"):
             out.append({"id": r["id"], "group": r["id"], "source": "paper", "split": split, "question": r["prompt"], "prompt": r["prompt"],
                         "gold": lab, "status": status})
     return out
+
+
+TRAIT_DROPPED = {}
 
 
 def generated(paths, split):
@@ -63,6 +69,9 @@ def _generated(path, split):
             continue
         if LEAK.search(r["question"]):
             leaks += 1
+            continue
+        if common.trait_as_factor(r["label"]):   # v4 convention: a mapping question's trait is the response, never a factor
+            TRAIT_DROPPED[split] = TRAIT_DROPPED.get(split, 0) + 1
             continue
         out.append({"id": r["id"], "group": r["pair_id"], "source": "generated", "split": split, "question": r["question"], "prompt": r["question"],
                     "gold": r["label"], "intent_key": r.get("intent_key"), "source_id": r.get("source_id")})
@@ -86,9 +95,9 @@ def main():
     ap.add_argument("--gen-eval", default=None)
     a = ap.parse_args()
     gt = [a.gen_train or newest("generated/variants_train_train_*.jsonl"), newest("generated/seeded_train_train_*.jsonl"),
-          newest("generated/confusable_train_train_*.jsonl")]
+          newest("generated/confusable_train_train_*.jsonl"), newest("generated/confusable4_train_train_*.jsonl")]
     gd = [a.gen_dev or newest("generated/variants_dev_dev_*.jsonl"), newest("generated/seeded_dev_dev_*.jsonl"),
-          newest("generated/confusable_dev_dev_*.jsonl")]
+          newest("generated/confusable_dev_dev_*.jsonl"), newest("generated/confusable4_dev_dev_*.jsonl")]
     ge = a.gen_eval or newest("generated/variants_eval_*.jsonl")
     tl = a.test_labels or newest("labels/teacher_*_test_draw5_*.jsonl")
     print("inputs:", json.dumps({"train_labels": a.train_labels, "dev_labels": a.dev_labels, "test_labels": tl,
@@ -112,6 +121,7 @@ def main():
             "val/eval_dev": {"paper": len(p_dev), "generated": len(g_dev), "goals": goals(p_dev + g_dev)},
             "eval_test": {"paper": len(p_test), "generated": len(g_test), "goals": goals(g_test + p_test)},
             "left out for copying instruction wording": {"train": l1, "dev": l2, "test": l3},
+            "left out: mapping label with its trait as a factor": TRAIT_DROPPED,
             "inputs": {"train_labels": a.train_labels, "dev_labels": a.dev_labels, "test_labels": tl, "gen_train": gt, "gen_dev": gd, "gen_eval": ge}}
     with common.new_file(os.path.join(a.out, "sets.json")) as f:
         json.dump(info, f, indent=1)

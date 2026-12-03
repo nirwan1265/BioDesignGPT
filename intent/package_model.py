@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", required=True, help="file stem, e.g. biodes-intent-1.5b-r2")
     ap.add_argument("--llama", required=True, help="llama.cpp source folder")
+    ap.add_argument("--instructions", default=None, help="instructions version the model was trained with (r1, r2: v2; r3: v3; default: current)")
     a = ap.parse_args()
 
     if os.path.exists(a.out):
@@ -83,9 +84,9 @@ def main():
     prompt = {
         "model": a.name,
         "base": a.base,
-        "instructions_version": common.INSTRUCTIONS_VERSION,
+        "instructions_version": a.instructions or common.INSTRUCTIONS_VERSION,
         "schema_version": schema.get("version"),
-        "system": common.INSTRUCTIONS,
+        "system": common.INSTRUCTIONS_BY_VERSION[a.instructions or common.INSTRUCTIONS_VERSION],
         "schema": schema,
         "decoding": {"temperature": 0.0, "max_tokens": 700},
         "usage": "messages = [{role: system, content: system}, {role: user, content: <question>}]; "
@@ -115,7 +116,7 @@ Biodes / Simitall / Bioana suite ([BioCore](https://github.com/nirwan1265/BioCor
 
 - Base: `{a.base}` (Apache 2.0) with a LoRA adapter trained on questions from published methods sections
   and generated minimal pairs, labelled by a larger teacher model and checked by rules.
-- Prompt: `prompt.json` holds the exact system instructions ({common.INSTRUCTIONS_VERSION}), the JSON schema
+- Prompt: `prompt.json` holds the exact system instructions ({a.instructions or common.INSTRUCTIONS_VERSION}), the JSON schema
   and the decoding settings. Send the question as the user message; constrain the answer to the schema.
 - Scores and the training data: `intent/README.md` in the Biodes repository.
 

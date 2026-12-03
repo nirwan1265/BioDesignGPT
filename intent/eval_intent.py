@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--rules", default=None)
     ap.add_argument("--gold", action="store_true")
     ap.add_argument("--tp", type=int, default=1)
-    ap.add_argument("--instructions", default=None, help="instructions version the model was trained with (r1, r2: v2; default: current)")
+    ap.add_argument("--instructions", default=None, help="instructions version the model was trained with (r1, r2: v2; r3: v3; default: current)")
     ap.add_argument("--name", default=None, help="reader name in the output files")
     ap.add_argument("--tag", default=None)
     a = ap.parse_args()
