@@ -1,0 +1,177 @@
+{
+ "version": "unit_structure_feasibility_1",
+ "job_id": "2272677",
+ "reviewer": "Claude (AI reviewer)",
+ "reviewer_type": "delegated_ai",
+ "owner_review": false,
+ "decisions": [
+  {
+   "id": "pq_0039",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented repeated measures: each time point uses different pooled plants, so measured_at on 'plants' is wrong (the prompt itself warns that a time course is not repeated sampling). Pooling counts 7 and 15 are right."
+  },
+  {
+   "id": "pq_0340",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented repeated measures: embryos collected on each day are different embryos, not the same subjects re-sampled. Pooling the 3 reps per day into one sample is captured correctly."
+  },
+  {
+   "id": "pq_8057",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Treatment assigned to rats and 2 rats pooled into each of the 4 biological replicates, which is the key structure."
+  },
+  {
+   "id": "pq_8172",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Pooling target wrong: 4 embryos are pooled into each replicate sample, but the answer pools embryos into 'blastocysts', which are the embryos themselves."
+  },
+  {
+   "id": "pq_0596",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Diet assigned to dams, offspring sharing a litter source, tissues inside offspring; dam-to-litter link is implicit but the shared-source structure is there."
+  },
+  {
+   "id": "pq_1310",
+   "all_relations_correct": true,
+   "factors_complete": false,
+   "invented_relation": false,
+   "reason": "Diet to dams, offspring from dams and cortex inside offspring are right, but offspring sex (male and female) is missing as a factor."
+  },
+  {
+   "id": "pq_8027",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Chondrocytes sourced from donor pigs, both treatments assigned to wells, cells inside wells: exactly the well-vs-donor structure the question asks about."
+  },
+  {
+   "id": "pq_8094",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Treatment assigned to litters with pups inside litters; the pups were randomly assigned and cross-fostered, so assignment is to pups and litter is a shared source."
+  },
+  {
+   "id": "pq_0920",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Rats in cages (littermate trios), weekly faeces from the same rats recorded as repeated measures; littermate source not recorded but the cage nesting carries it."
+  },
+  {
+   "id": "pq_0986",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Before/after on the same participants is right in meaning, but the final answer still fails mechanical evidence checks; a one-level 'omnivore diet' factor is an inclusion criterion (minor)."
+  },
+  {
+   "id": "pq_1527",
+   "all_relations_correct": false,
+   "factors_complete": false,
+   "invented_relation": false,
+   "reason": "Cage condition is never assigned to dams or cages (missing assigned_to) and the 6 male / 6 female sex factor is missing; repeated pups-then-adults sampling and litter source are right."
+  },
+  {
+   "id": "pq_8040",
+   "all_relations_correct": true,
+   "factors_complete": false,
+   "invented_relation": false,
+   "reason": "ART start assigned to macaques and repeated sampling recorded, but the stated levels day 6, 9 and 12 are not represented."
+  },
+  {
+   "id": "pq_0123",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Infection recorded on piglets and macrophages sourced from piglets; infection is natural rather than assigned (minor for extraction)."
+  },
+  {
+   "id": "pq_0568",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented nesting: 'fruits inside tomatoes' (they are the same thing); pulsed light assigned to fruit is right."
+  },
+  {
+   "id": "pq_0221",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented relations: 'day 1 adults inside c elegans' and '3 bio reps' read as a pooling count of 3; genotype and treatment factors are right."
+  },
+  {
+   "id": "pq_0558",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented nesting: 'replicates inside Chlamydomonas cc849'; the expression factor and its assignment are right."
+  },
+  {
+   "id": "pq_0251",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Yeast assigned to calves and mucosa sourced from calves; individual pens correctly add nothing."
+  },
+  {
+   "id": "pq_0605",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Boron levels assigned to plantlets."
+  },
+  {
+   "id": "pq_8021",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Genotype assigned to spikelets (the sampled tissue, not the plant), and '3 biological replicates' read as a pooling count of 3."
+  },
+  {
+   "id": "pq_8160",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Genotype on seedlings, nothing invented."
+  },
+  {
+   "id": "pq_8035",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented nesting: 'biological replicates inside tomato'; the psyllid treatment and its four levels are right."
+  },
+  {
+   "id": "pq_7990",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "Invented repeated measures: two assays (ovary RNA-seq and small RNA-seq) recorded as two sampling occasions."
+  },
+  {
+   "id": "pq_8061",
+   "all_relations_correct": false,
+   "factors_complete": true,
+   "invented_relation": true,
+   "reason": "'2 biological replicates' read as pooling 2 females into each replicate; nothing in the text says pooled."
+  },
+  {
+   "id": "pq_8113",
+   "all_relations_correct": true,
+   "factors_complete": true,
+   "invented_relation": false,
+   "reason": "Genotype on flies, nothing invented."
+  }
+ ]
+}
