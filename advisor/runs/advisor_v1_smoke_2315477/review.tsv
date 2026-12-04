@@ -1,0 +1,23 @@
+q	item	section	text	pmcid	useful (y/n)	citation supports it (y/n/na)	note
+Q1	answer	whole answer	How should I set up a field experiment to compare maize lines under low and high nitrogen?				
+Q1	P1	published	maize inbred lines B73 and CO441	PMC5807830			
+Q1	P2	published	low and high nitrogen conditions	PMC9470161			
+Q1	P3	published	field conditions	PMC5807830			
+Q1	P4	published	incomplete block design with 4 quadrants	PMC9470161			
+Q1	P5	published	230 maize lines, 4 quadrants, 2 years	PMC9470161			
+Q1	O1	published	Field experiment with 230 maize lines in an incomplete block design with 4 quadrants, low and high nitrogen treatments, and measurements of plant phenotypes and root-colonizing microbes	PMC9470161			
+Q1	O2	published	Field experiment with 150 NCD II crosses and 6 hybrid checks in a 12 x 13 simple lattice design, low and high nitrogen treatments, and measurements of plant phenotypes	PMC7508164			
+Q1	O3	published	Field experiment with a recombinant inbred line (RIL) population of 199 lines in a randomized plot design, low and high nitrogen treatments, and measurements of kernel moisture and dehydration traits	PMC13787082			
+Q1	O4	suggestion	Field experiment with a diverse panel of 250 tropical maize inbred lines in a randomized complete block design, low and high nitrogen treatments, and measurements of plant phenotypes and root architecture	PMC12929552		na	
+Q1	O5	published	Field experiment with a single maize hybrid (LG Conclusion) in a factorial design with different rates and sources of N, P, and K, and measurements of plant growth and yield	PMC13807743			
+Q2	answer	whole answer	I want to find genes for nitrogen use efficiency in maize. What population should I use?				
+Q2	P1	published	139 maize germplasms	PMC12573827			
+Q2	P2	published	CIMBL83/GEMS41 population	PMC12573827			
+Q2	P3	published	CML496/GEMS41 population	PMC12573827			
+Q2	P4	published	field	PMC10470023			
+Q2	P5	published	differentially expressed genes	PMC3912931			
+Q2	O1	published	Use a recombinant inbred line (RIL) population such as CIMBL83/GEMS41 or CML496/GEMS41 for QTL mapping	PMC12573827			
+Q2	O2	published	Use a diverse panel of 139 maize germplasms for genome-wide association studies (GWAS)	PMC12573827			
+Q2	O3	published	Use a hybrid maize and its parents for RNA sequencing under nitrogen limitation	PMC3912931			
+Q2	O4	published	Use a field experiment with 494 maize inbred lines under normal and high temperature treatments	PMC10470023			
+Q2	O5	suggestion	Use a nested association mapping (NAM) population for high-resolution QTL mapping			na	
