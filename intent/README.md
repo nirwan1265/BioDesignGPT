@@ -264,6 +264,22 @@ RUN=r4 sbatch --exclude=gpu42 intent/package.slurm                              
 
 r4 replaces r3 in the Space only if it is better on hand-written v4 and no worse on v1-v3 and eval_test.
 
+Results (goal accuracy, 1.5B; jobs 2293323/2293324; each run with its own prompt):
+
+| set | r3 | r4 |
+|---|---|---|
+| hand-written v4 (22) | 68.2% | 95.5% |
+| hand-written v3 (30) | 93.3% | 96.7% |
+| hand-written v2 (24) | 83.3% | 87.5% |
+| hand-written v1 (32) | 90.6% | 93.8% |
+| eval_test (344) | 98.8% | 98.0% |
+
+Round 4 data kept: train 444 of 600, dev 43 of 64. r4 reads both poplar questions as mapping with dwarfism as the
+response (r3: treatment_effect for the 20-seed one). Still wrong: "randomly mate 50 seedlings" → qtl_mapping instead
+of association (both go to the population route in BioCore); on eval_test it loses three time_course/interaction
+questions to treatment_effect, and on v2 one survival question. Full match on v4 is lower than goal accuracy because
+the model names a panel's term as a marker where the hand labels used group.
+
 ## Step 5: pack for CPU, publish, use in Biodes
 
 The 1.5B student is the one served: r2 first, now r3 (`nirwan1265/biodes-intent-1.5b-r3`, set by the Space variable
