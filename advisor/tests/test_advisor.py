@@ -31,9 +31,23 @@ class T(unittest.TestCase):
                         "--out", cls.idx], check=True, capture_output=True)
 
     def test_retrieval_ranks_the_maize_nitrogen_papers_first(self):
-        hits = retrieve.retrieve(retrieve.Index(self.idx), "maize nitrogen field trial design", 3)
+        hits = retrieve.retrieve(retrieve.Index(self.idx), "maize under nitrogen", 3)
         self.assertEqual({h["paper"]["pmcid"] for h in hits[:2]}, {"PMC1", "PMC3"})
         self.assertNotIn("PMC4", [h["paper"]["pmcid"] for h in hits])
+
+    def test_a_paper_must_use_the_specific_terms(self):
+        ix = retrieve.Index(self.idx)
+        # 'measured' is in three of four papers (low idf), 'chlorophyll' in one: only chlorophyll is required
+        req = {t for t, j in ix.vocab.items() if j in set(ix.required("chlorophyll measured"))}
+        self.assertEqual(req, {"chlorophyll"})
+        self.assertEqual([h["paper"]["pmcid"] for h in retrieve.retrieve(ix, "chlorophyll measured", 3)], ["PMC3"])
+
+    def test_must_phrases_and_stemming(self):
+        ix = retrieve.Index(self.idx)
+        hits = retrieve.retrieve(ix, "how do lines compare", 4, must=[("maize Zea mays", "any"), ("nitrogen", "top")])
+        self.assertEqual({h["paper"]["pmcid"] for h in hits}, {"PMC1", "PMC3"})
+        self.assertEqual(retrieve.stem("compared"), retrieve.stem("compare"))
+        self.assertEqual(retrieve.stem("lines"), "line")
 
     def test_index_is_never_overwritten(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "retrieve.py"), "build", "--manifest", "x", "--candidates", "y",
@@ -53,6 +67,16 @@ class T(unittest.TestCase):
         self.assertEqual(len(c["dropped"]), 2)
         self.assertEqual(c["options"][0]["basis"], "suggestion")
         self.assertIn("PHZ51", c["unfound_names"])
+        # the judge: an unsupported fact is dropped, an option whose cited study used it for something else is a suggestion
+        c2 = answer.apply_judgements(answer.check(ans, ps, "maize nitrogen"), [{"supports": False, "on_question": True}],
+                                     [])
+        self.assertEqual(c2["published"], [])
+        c3 = answer.check(dict(ans, options=[{"design": "split plot", "why": "x", "basis": "published", "passages": ["P1"]}]), ps, "q")
+        c3 = answer.apply_judgements(c3, [{"supports": True, "on_question": True}], [{"used_there": True, "fits_question": False}])
+        self.assertEqual(c3["options"][0]["basis"], "suggestion")
+        # a quote taken from the title shown with the passage is accepted
+        c4 = answer.check({"published": [{"kind": "setting", "what": "t", "quote": "title PMC1", "passage": "P1"}]}, ps, "q", {"P1": "title PMC1"})
+        self.assertEqual(len(c4["published"]), 1)
         self.assertNotIn("B73", c["unfound_names"])
 
     def test_fake_run_writes_report(self):
@@ -61,7 +85,8 @@ class T(unittest.TestCase):
                         "--out-root", self.d, "--job-id", "t", "--backend", "fake"], check=True, capture_output=True)
         out = os.path.join(self.d, "advisor_q_t")
         s = json.load(open(os.path.join(out, "summary.json")))
-        self.assertEqual((s["n_questions"], s["published_kept"], s["published_dropped"], s["options_published"]), (1, 1, 1, 0))
+        self.assertEqual((s["n_questions"], s["published_kept"], s["published_dropped_quote"], s["options_published"]), (1, 1, 1, 0))
+        self.assertEqual(s["papers_relevant_yes"], s["papers_judged"])
         rep = open(os.path.join(out, "report.md")).read()
         self.assertIn("BioCore's suggestion", rep)
         self.assertIn("XZ123", rep)   # flagged in the checks

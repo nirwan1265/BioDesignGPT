@@ -24,8 +24,18 @@ shall should do does did done has have had having i you he she his her my your""
 TOKEN = re.compile(r"[a-z0-9][a-z0-9\-]*[a-z0-9]|[a-z0-9]")
 
 
+def stem(t):
+    """A light, general suffix strip so 'compared' meets 'compare' and 'lines' meets 'line' (no word lists)."""
+    if len(t) > 5 and t.endswith("ies"):
+        return t[:-3] + "y"
+    for suf, keep in (("ing", 5), ("ed", 4), ("es", 4), ("s", 3)):
+        if t.endswith(suf) and len(t) - len(suf) >= keep and not t.endswith("ss"):
+            return t[: -len(suf)]
+    return t
+
+
 def tokens(text):
-    return [t for t in TOKEN.findall((text or "").lower()) if t not in STOP and len(t) > 1]
+    return [stem(t) for t in TOKEN.findall((text or "").lower()) if t not in STOP and len(t) > 1]
 
 
 def read_text(path):
@@ -102,14 +112,49 @@ class Index:
     def _terms(self, q):
         return [self.vocab[t] for t in dict.fromkeys(tokens(q)) if t in self.vocab]
 
-    def papers_for(self, q, k=30):
+    def required(self, q):
+        """The question's specific terms: those whose idf is at least the median idf of the question's terms
+        (common words like 'field', 'lines' or 'experiment' fall below it). A paper must use all of them."""
+        cols = self._terms(q)
+        if len(cols) < 2:
+            return cols
+        med = float(np.median(self.idf[cols]))
+        return [j for j in cols if self.idf[j] >= med]
+
+    def has_any(self, phrase, mode="any"):
+        """Papers using a phrase (boolean mask), or None if none of its words is indexed. mode any: at least one of its
+        words (names: 'maize Zea mays'); top: its most specific word (factors: 'low and high nitrogen' -> nitrogen)."""
+        cols = self._terms(phrase)
+        if not cols:
+            return None
+        if mode == "top":
+            cols = [max(cols, key=lambda j: self.idf[j])]
+        m = np.zeros(len(self.papers), dtype=bool)
+        for j in cols:
+            m[self.tf[:, j].indices] = True
+        return m
+
+    def papers_for(self, q, k=30, require=True, must=None):
+        """BM25 over papers. must: phrases each of which a paper has to use (any one word of each phrase), e.g. the
+        organism and the factor read from the question; without them, the question's specific terms (required)."""
         cols = self._terms(q)
         score = np.zeros(len(self.papers), dtype=np.float32)
+        has = np.ones(len(self.papers), dtype=bool)
+        if must:
+            for ph, mode in must:
+                m = self.has_any(ph, mode)
+                if m is not None:
+                    has &= m
+        elif require:
+            for j in self.required(q):
+                m = np.zeros(len(self.papers), dtype=bool); m[self.tf[:, j].indices] = True
+                has &= m
         norm = K1 * (1 - B + B * self.len / self.avg)
         for j in cols:
             col = self.tf[:, j]
             idx, tf = col.indices, col.data
             score[idx] += self.idf[j] * tf * (K1 + 1) / (tf + norm[idx])
+        score[~has] = 0
         top = np.argsort(-score)[:k]
         return [(self.papers[i], float(score[i])) for i in top if score[i] > 0]
 
@@ -138,11 +183,12 @@ class Index:
         return [(p, float(s)) for s, i, p in sorted(best, key=lambda x: x[1]) if s > 0]
 
 
-def retrieve(index, question, n_papers=8, per_paper=2, pool=30):
-    """The n_papers best papers that have at least one passage matching the question, each with its passages."""
+def retrieve(index, question, n_papers=8, per_paper=2, pool=30, must=None, terms=()):
+    """Papers using all of the question's specific terms (Index.required), best first, each with its best passages."""
     out = []
-    for paper, score in index.papers_for(question, pool):
-        ps = index.passages_for(question, paper, per_paper)
+    q = " ".join([question, *terms])
+    for paper, score in index.papers_for(q, pool, must=must):
+        ps = index.passages_for(q, paper, per_paper)
         if ps:
             out.append({"paper": paper, "paper_score": score, "passages": ps})
         if len(out) >= n_papers:
@@ -161,7 +207,9 @@ def main():
     if a.cmd == "build":
         build(a)
     else:
-        for r in retrieve(Index(a.index), a.query, a.n):
+        ix = Index(a.index)
+        print("required terms:", [t for t, j in ix.vocab.items() if j in set(ix.required(a.query))])
+        for r in retrieve(ix, a.query, a.n):
             p = r["paper"]
             print(f"{p['pmcid']}  {r['paper_score']:.1f}  {p['title'][:90]}")
             for text, sc in r["passages"]:

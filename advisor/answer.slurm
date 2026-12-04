@@ -23,6 +23,6 @@ if command -v nvcc >/dev/null; then export CUDA_HOME=$(dirname "$(dirname "$(com
 cd "${SLURM_SUBMIT_DIR:?submit from the BioDesignGPT root}"
 mkdir -p logs
 : "${QUESTIONS:?set QUESTIONS to a question file}"
-INDEX=${INDEX:-$BASE/advisor_index/corpus_v1}
+INDEX=${INDEX:-$BASE/advisor_index/corpus_v2}
 nvidia-smi --query-gpu=name,memory.total --format=csv
 "$PY" advisor/answer.py --index "$INDEX" --questions "$QUESTIONS" --out-root "${OUT_ROOT:-$BASE/advisor_runs}" --job-id "$SLURM_JOB_ID"
