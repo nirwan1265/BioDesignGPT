@@ -61,7 +61,8 @@
 #' rules.
 #'
 #' @param question Text.
-#' @param url Model address; default BIODES_INTENT_URL.
+#' @param url Model address; default BIODES_INTENT_URL. "gemini" uses Google's Gemini API with the round-5
+#'   instructions (key GEMINI_API_KEY, model BIODES_GEMINI_MODEL).
 #' @param timeout Seconds.
 #' @param token Hugging Face token for the Space (optional); default HF_TOKEN.
 #' @return A list, or NULL.
@@ -70,7 +71,12 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
   if (!nzchar(url %||% "")) return(NULL)
   url <- sub("/+$", "", url)
   gradio <- grepl("\\.hf\\.space", url) || identical(Sys.getenv("BIODES_INTENT_KIND"), "gradio")
-  if (gradio) {
+  if (identical(url, "gemini")) {
+    # Google's Gemini API with the round-5 instructions and schema (inst/intent/prompt_v5.json); the answer goes
+    # through the same checks as the student's (.sf_apply_intent): evidence in the question, numbers stated
+    r <- .sf_intent_gemini(question, timeout)
+    out <- r$answer
+  } else if (gradio) {
     r <- tryCatch(.sf_intent_gradio(question, url, token %||% "", timeout), error = function(e) list(status = 0L, text = conditionMessage(e)))
     out <- r$answer
   } else {
@@ -95,6 +101,31 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
   }
   if (is.null(out$analysis_goal)) { message("intent model: answer was not the expected JSON; using rules."); return(NULL) }
   out
+}
+
+# Gemini (generateContent): key from GEMINI_API_KEY, model from BIODES_GEMINI_MODEL (default gemini-flash-latest).
+# The schema is sent as responseJsonSchema; if the model or endpoint refuses it (HTTP 400), the request is repeated
+# asking for JSON only, with the schema still in the instructions. Returns list(status, text, answer).
+.sf_intent_gemini <- function(question, timeout = 120) {
+  key <- Sys.getenv("GEMINI_API_KEY")
+  if (!nzchar(key)) return(list(status = 0L, text = "GEMINI_API_KEY is not set"))
+  p <- .sf_intent_prompt(system.file("intent", "prompt_v5.json", package = "studyforge"))
+  model <- Sys.getenv("BIODES_GEMINI_MODEL", "gemini-flash-latest")
+  url <- sprintf("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent", model)
+  body <- function(schema) list(
+    systemInstruction = list(parts = list(list(text = p$system))),
+    contents = list(list(role = "user", parts = list(list(text = question)))),
+    generationConfig = c(list(temperature = 0, maxOutputTokens = p$decoding$max_tokens %||% 900, responseMimeType = "application/json"),
+                         if (schema) list(responseJsonSchema = p$schema)))
+  post <- function(schema) tryCatch(.sf_http_post_json(url, body(schema), headers = c("x-goog-api-key" = key), timeout = timeout),
+                                    error = function(e) list(status = 0L, text = conditionMessage(e)))
+  r <- post(TRUE)
+  if (identical(as.integer(r$status), 400L)) r <- post(FALSE)
+  if (!identical(as.integer(r$status), 200L)) return(r)
+  txt <- tryCatch(jsonlite::fromJSON(r$text, simplifyVector = FALSE)$candidates[[1]]$content$parts[[1]]$text, error = function(e) NULL)
+  ans <- tryCatch(jsonlite::fromJSON(sub("^[^{]*", "", txt %||% ""), simplifyVector = FALSE), error = function(e) NULL)
+  if (!is.null(ans)) ans$instructions_version <- paste0(p$instructions_version, " (", model, ")")
+  c(r, list(answer = ans))
 }
 
 # the spec factor a goal term names: its name, a level it lists, the factor vocabulary (rules.tsv aliases), a noun

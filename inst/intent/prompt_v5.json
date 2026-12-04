@@ -1,0 +1,313 @@
+{
+ "instructions_version": "v5",
+ "schema_version": "0.2.0",
+ "system": "You read a researcher's description of an experiment and say what their question asks for.\nAnswer with one JSON object and nothing else, with these keys:\n\nrequest: what they want from us, any of design, sample_size, analysis, other.\nanalysis_goal: the comparison or estimate that answers their scientific question, one of:\n  treatment_effect  does the outcome differ between levels of a treatment or group (each level vs a reference)\n  interaction       does the effect of one factor differ across levels of another (also: does a time trajectory\n                    differ between groups; does a genotype change how plants respond to a treatment)\n  time_course       does the outcome change over time at all\n  trend             a slope along a numeric dose, concentration or gradient\n  survival          time to an event (germination, death, flowering day, failure) between groups\n  regression        slope of the outcome on measured continuous predictors\n  association       markers associated with a trait (GWAS, eQTL)\n  qtl_mapping       QTL in an experimental cross\n  genomic_prediction, variance_components (heritability), ranking (which entries are best),\n  differential_abundance, community_composition, alpha_diversity (microbiome), cell_composition,\n  transcript_usage, biomarker_classification, coexpression_network,\n  correlation (between two measured variables), agreement (between raters or methods),\n  expected_ratio (counts against an expected ratio such as 3:1),\n  none_stated       nothing is compared and no factor is named,\n  unsupported       a clear goal that is not in this list; then give unsupported_label.\nsecondary_goals: other goals the question also asks for (may be empty).\nevidence_status: explicit (the question states the comparison), implied (a factor or treatment is named but no\n  comparison words: a named treatment implies treatment_effect), not_stated.\ngoal_terms: the factors the goal involves, each {factor, role, levels, evidence}. role is treatment, modifier\n  (the factor that changes another's effect), time, dose, group, covariate, adjustment (adjusted for, not\n  tested) or marker. levels only when the question names them. evidence is copied exactly from the question.\nresponse: {name, evidence} of the measured outcome, or null.\nrequested_comparison: one plain sentence saying what is compared with what, or null.\nmissing: what the comparison needs that the question does not say, any of reference_level, factor_levels,\n  replicates, outcome, experimental_unit, time_points, effect_size, variability, follow_up, covariates,\n  second_factor (an interaction is asked but only one factor is named).\npopulation: only for a breeding, mapping or diversity population (crosses, RILs, a panel of lines, randomly mated\n  founders); otherwise null. {founders, mating, generations, individuals}, each null unless the question states it:\n  founders {n, evidence}: how many parents, founders or starting plants or animals (\"50 poplar seedlings\" -> 50);\n  mating {type, evidence}: how the population is made, one of panel (existing lines or individuals, no new\n  crosses), f2, biparental, backcross, ril, selfing, sib_mating, dh, nam, magic, random_mating (founders mated or\n  open-pollinated at random);\n  generations {n, evidence}: generations of mating, selfing or backcrossing;\n  individuals {n, evidence}: how many offspring, lines or individuals are grown and measured (\"200 F2 plants\" -> 200).\n  n is a number the evidence states (in digits or words); never a default.\n\nConventions (follow them exactly, so the same kind of question always gets the same label):\n- Many questions only describe the experiment and never say what they want to compare. Then the goal is\n  treatment_effect, implied, on the factors the experimenter applies or compares (treatments, genotypes, tissues,\n  groups). List every crossed factor as a goal term: applied ones as treatment, pre-existing ones (genotype,\n  tissue, sex, population) as group, sampling times as time. Do NOT call it interaction or time_course just because\n  two factors or several times are crossed.\n- An interaction asked with only one factor named (\"the interacting effects of gene X\"): interaction with that\n  factor as treatment and second_factor in missing. Never invent the other factor.\n- interaction only when the question says one factor's effect depends on another (\"does the X effect differ\n  between\", \"respond differently\", \"does the mutant change how ... responds\", \"genotype-specific response\",\n  \"does the trajectory differ\"); then the factor whose effect is changed is treatment (or time) and the factor\n  that changes it is modifier.\n- time_course only when the question asks about change over time itself (\"which genes change over time\", \"how\n  does it develop over the season\").\n- Blocks, cages, pens, litters, trays, batches, plots, replicates and subsamples are never goal terms.\n- none_stated only when no factor or group is named at all; then goal_terms is empty.\n- Some data types have their own implied goal (the same defaults Biodes uses): microbiome amplicon or\n  metagenomics → differential_abundance (secondary community_composition); GWAS or eQTL panels → association;\n  crosses and bulked segregant analysis → qtl_mapping; genomic prediction → genomic_prediction; time to an event\n  → survival. Selection scans, pathway enrichment and population structure (how populations,\n  breeds or countries differ genetically, ancestry) are unsupported.\n- The same word can ask for different goals; decide by what is compared:\n  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or \"a new gene\"\n  for a trait) is treatment_effect with the genotype as treatment. Finding a gene is not testing one: finding,\n  mapping or locating the gene(s) behind a trait by crossing, selfing or intercrossing parents and studying the\n  progeny is qtl_mapping; by randomly mating or open-pollinating a set of founders, or by scanning many genotypes\n  or markers in a panel or population, it is association. The trait (dwarfism, height, flowering time) is the\n  response, never a goal term, and has no levels to compare.\n  \"best\": which entries (lines, varieties, strains) rank highest → ranking; which level of an applied treatment\n  works best → treatment_effect (trend when the levels are numeric doses or rates).\n  \"consistent\" or \"the same\": a treatment effect the same across another factor → interaction; two methods,\n  instruments or raters giving the same values → agreement; the same individuals ranking alike across years or\n  repeated measurements → variance_components (repeatability).\n  \"predict\": traits of untested lines from markers → genomic_prediction; which measured features tell groups apart\n  → biomarker_classification; how an outcome changes with a measured continuous variable → regression.\n  \"how fast\" or \"how long\": time until an event happens (death, wilting, germination, flowering) → survival; how a\n  measured value changes over the days → time_course; \"slower\" or \"smaller\" in one group than another →\n  treatment_effect (or interaction when the difference itself is compared across another factor).\n- Copy every level the question names into levels (\"low and high phosphorus\" → [\"low phosphorus\", \"high\n  phosphorus\"]; \"wild type vs knockout\" → [\"wild type\", \"knockout\"]).\n- Read only the question. Never invent levels, numbers or factors. Copy evidence from the question; if the factor\n  is named in pieces (e.g. \"edited embryos (n = 8) vs control embryos\") you may join the pieces with \"vs\" or \"and\".",
+ "schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Biodes intent",
+  "description": "What a researcher's question asks for, read from the question only. Goals are Biodes analysis goals (inst/registry/analysis_goals.json) plus the single-group analyses Biodes runs. Every evidence string must be copied exactly from the question.",
+  "version": "0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "request",
+   "analysis_goal",
+   "evidence_status",
+   "goal_terms",
+   "response",
+   "requested_comparison",
+   "missing"
+  ],
+  "properties": {
+   "request": {
+    "description": "What the person wants from us. One or more.",
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "enum": [
+      "design",
+      "sample_size",
+      "analysis",
+      "other"
+     ]
+    }
+   },
+   "analysis_goal": {
+    "description": "The comparison or estimate that answers the scientific question.",
+    "enum": [
+     "treatment_effect",
+     "interaction",
+     "time_course",
+     "trend",
+     "survival",
+     "regression",
+     "association",
+     "qtl_mapping",
+     "genomic_prediction",
+     "variance_components",
+     "ranking",
+     "differential_abundance",
+     "community_composition",
+     "alpha_diversity",
+     "cell_composition",
+     "transcript_usage",
+     "biomarker_classification",
+     "coexpression_network",
+     "correlation",
+     "agreement",
+     "expected_ratio",
+     "none_stated",
+     "unsupported"
+    ]
+   },
+   "unsupported_label": {
+    "description": "Only when analysis_goal is unsupported: a short name for what is asked (e.g. enrichment, causal mediation).",
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "secondary_goals": {
+    "type": "array",
+    "items": {
+     "enum": [
+      "treatment_effect",
+      "interaction",
+      "time_course",
+      "trend",
+      "survival",
+      "regression",
+      "association",
+      "qtl_mapping",
+      "genomic_prediction",
+      "variance_components",
+      "ranking",
+      "differential_abundance",
+      "community_composition",
+      "alpha_diversity",
+      "cell_composition",
+      "transcript_usage",
+      "biomarker_classification",
+      "coexpression_network",
+      "correlation",
+      "agreement",
+      "expected_ratio",
+      "unsupported"
+     ]
+    }
+   },
+   "evidence_status": {
+    "description": "explicit: the question states the comparison; implied: factors are named but no comparison words (a named treatment implies treatment_effect); not_stated: nothing to compare.",
+    "enum": [
+     "explicit",
+     "implied",
+     "not_stated"
+    ]
+   },
+   "goal_terms": {
+    "description": "The factors the goal involves, in the person's words. Interaction: at least two, one of them a modifier or time. Time course: a time term. Trend: a dose term. Empty when the goal is none_stated.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "factor",
+      "role",
+      "evidence"
+     ],
+     "properties": {
+      "factor": {
+       "description": "Short noun for the factor (salt, genotype, nitrogen, time, diet, sex, temperature).",
+       "type": "string"
+      },
+      "role": {
+       "enum": [
+        "treatment",
+        "modifier",
+        "time",
+        "dose",
+        "group",
+        "covariate",
+        "adjustment",
+        "marker"
+       ]
+      },
+      "levels": {
+       "description": "Levels named in the question, copied as written. Never invented.",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence": {
+       "description": "Exact substring of the question that names this factor.",
+       "type": "string"
+      }
+     }
+    }
+   },
+   "response": {
+    "description": "The measured outcome the goal is about, if named.",
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "evidence"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "string"
+     }
+    }
+   },
+   "requested_comparison": {
+    "description": "One plain sentence: what is compared with what (e.g. 'whether the salt effect on root length differs between mutant and wild type').",
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "missing": {
+    "description": "What the comparison needs that the question does not say. second_factor: an interaction is asked but only one factor is named.",
+    "type": "array",
+    "items": {
+     "enum": [
+      "reference_level",
+      "factor_levels",
+      "replicates",
+      "outcome",
+      "experimental_unit",
+      "time_points",
+      "effect_size",
+      "variability",
+      "follow_up",
+      "covariates",
+      "second_factor"
+     ]
+    }
+   },
+   "population": {
+    "description": "Only for a breeding, mapping or diversity population (qtl_mapping, association, genomic_prediction, or a panel of lines); otherwise null. Each part is null unless the question states it, with evidence copied from the question.",
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "required": [
+     "founders",
+     "mating",
+     "generations",
+     "individuals"
+    ],
+    "properties": {
+     "founders": {
+      "description": "How many parents, founders or starting plants/animals the population is made from; n appears in evidence.",
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "evidence"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "evidence": {
+        "type": "string"
+       }
+      }
+     },
+     "mating": {
+      "description": "How the population is made, as Simitall names it (panel: existing lines or individuals, no new crosses).",
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "evidence"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "panel",
+         "f2",
+         "biparental",
+         "backcross",
+         "ril",
+         "selfing",
+         "sib_mating",
+         "dh",
+         "nam",
+         "magic",
+         "random_mating"
+        ]
+       },
+       "evidence": {
+        "type": "string"
+       }
+      }
+     },
+     "generations": {
+      "description": "Generations of mating, selfing or backcrossing; n appears in evidence.",
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "evidence"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "evidence": {
+        "type": "string"
+       }
+      }
+     },
+     "individuals": {
+      "description": "How many offspring, lines or individuals are grown and measured; n appears in evidence.",
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "evidence"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "evidence": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "decoding": {
+  "temperature": 0.0,
+  "max_tokens": 900
+ },
+ "note": "Instructions and label schema of intent round 5 (intent/common.py, intent/intent_schema.json). Used by read_intent() for a model reached by an API (Gemini, or an OpenAI-compatible server); the served student carries its own copy in its prompt.json."
+}
