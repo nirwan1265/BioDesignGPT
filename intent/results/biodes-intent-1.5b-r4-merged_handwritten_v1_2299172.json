@@ -1,0 +1,99 @@
+{
+ "reader": "biodes-intent-1.5b-r4-merged",
+ "set": "intent/handwritten/handwritten_v1.jsonl",
+ "overall": {
+  "n": 32,
+  "goal_accuracy": 0.938,
+  "goal_macro_f1": 0.89,
+  "full_match": 0.875,
+  "valid_labels": 1.0,
+  "minimal_pairs": 9,
+  "minimal_pairs_all_right": 0.889,
+  "interaction": {
+   "n": 10,
+   "precision": 1.0,
+   "recall": 0.9,
+   "f1": 0.947
+  },
+  "per_goal": {
+   "association": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "differential_abundance": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "expected_ratio": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "interaction": {
+    "n": 10,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.947
+   },
+   "none_stated": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "ranking": {
+    "n": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667
+   },
+   "regression": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "survival": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "time_course": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "treatment_effect": {
+    "n": 11,
+    "precision": 0.917,
+    "recall": 1.0,
+    "f1": 0.957
+   },
+   "trend": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "variance_components": {
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}

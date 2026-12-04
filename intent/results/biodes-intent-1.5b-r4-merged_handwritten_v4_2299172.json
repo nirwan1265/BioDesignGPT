@@ -1,0 +1,34 @@
+{
+ "reader": "biodes-intent-1.5b-r4-merged",
+ "set": "intent/handwritten/handwritten_v4.jsonl",
+ "overall": {
+  "n": 22,
+  "goal_accuracy": 0.955,
+  "goal_macro_f1": 0.937,
+  "full_match": 0.545,
+  "valid_labels": 1.0,
+  "minimal_pairs": 11,
+  "minimal_pairs_all_right": 0.909,
+  "interaction": null,
+  "per_goal": {
+   "association": {
+    "n": 7,
+    "precision": 1.0,
+    "recall": 0.857,
+    "f1": 0.923
+   },
+   "qtl_mapping": {
+    "n": 4,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.889
+   },
+   "treatment_effect": {
+    "n": 11,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}
