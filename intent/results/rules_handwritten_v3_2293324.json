@@ -1,0 +1,123 @@
+{
+ "reader": "rules",
+ "set": "intent/handwritten/handwritten_v3.jsonl",
+ "overall": {
+  "n": 30,
+  "goal_accuracy": 0.167,
+  "goal_macro_f1": 0.062,
+  "full_match": null,
+  "valid_labels": null,
+  "minimal_pairs": 10,
+  "minimal_pairs_all_right": 0.1,
+  "interaction": {
+   "n": 4,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "per_goal": {
+   "agreement": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "association": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "biomarker_classification": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "correlation": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "differential_abundance": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "genomic_prediction": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "interaction": {
+    "n": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "none_stated": {
+    "n": 1,
+    "precision": 0.083,
+    "recall": 1.0,
+    "f1": 0.154
+   },
+   "qtl_mapping": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "ranking": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "regression": {
+    "n": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667
+   },
+   "survival": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "time_course": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "treatment_effect": {
+    "n": 11,
+    "precision": 0.2,
+    "recall": 0.273,
+    "f1": 0.231
+   },
+   "trend": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "unsupported": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "variance_components": {
+    "n": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ }
+}
