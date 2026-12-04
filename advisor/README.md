@@ -4,16 +4,22 @@ BioCore's first job is to answer "how could I run this study?" from what publish
 layout, simulation or analysis. This folder tests that on the screened paper corpus
 (`training/corpus`, 33,449 candidate papers with methods text on the cluster).
 
-How an answer is made (advisor_v2, after the smoke run 2315477 let in off-topic papers and facts):
+How an answer is made (advisor_v3). Smoke run 2315477 (v1) let in off-topic papers; 2316720 (v2) still cited a
+water-use and a dwarf-mutant study for nitrogen-use mapping, because the question's reading required only
+"population" and the judges accepted "related" topics. v3: the reading names the question's topic, which papers
+must use; every judge first writes the study's own topic, then decides whether it is the same (not merely
+related); only papers judged the same topic in the same organism ("yes") answer; same topic in another organism
+("partly") is listed as related.
 
-0. **Read the question**: the 72B turns it into search words: organism names, factors, traits.
+0. **Read the question**: the 72B turns it into search words: organism names, the topic (the factor or trait
+   the question is about), factors, traits.
 1. **Search** (`retrieve.py`): BM25 over the papers (title, the screen's organism and comparison words, the
-   methods text, lightly stemmed), keeping only papers that name the organism (any of its names) and each factor's
-   most specific word; then the best methods passages (~1,000 characters, cut at sentence ends). Every passage is
+   methods text, lightly stemmed), keeping only papers that name the organism (any of its names) and each topic
+   phrase's most specific word; then the best methods passages (~1,000 characters, cut at sentence ends). Every passage is
    the paper's own text.
-1b. **Relevance judge**: the 72B marks each of the 20 retrieved papers yes / partly / no for the question (same
-   organism and same factor or trait); only yes, then partly, papers (up to 8) go into the answer. The verdicts
-   and reasons are in the report.
+1b. **Relevance judge**: for each of the 30 retrieved papers the 72B writes the study's own topic, then yes (same
+   topic, same organism) / partly (same topic, other organism) / no; only yes papers (up to 8) answer. Verdicts,
+   topics and reasons are in the report.
 2. **Answer** (`answer.py`): the pinned 72B teacher (Qwen2.5-72B-Instruct-AWQ, 698703e) gets the question and
    the numbered passages and returns, under a JSON schema:
    - **published**: what the studies did (material, treatments, setting, layout, measurements, population,

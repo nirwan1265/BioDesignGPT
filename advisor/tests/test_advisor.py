@@ -79,6 +79,14 @@ class T(unittest.TestCase):
         self.assertEqual(len(c4["published"]), 1)
         self.assertNotIn("B73", c["unfound_names"])
 
+    def test_titles_with_markup_and_passage_numbers(self):
+        c = answer.check({"published": [{"kind": "setting", "what": "t", "quote": "in maize (Zea mays L.) lines", "passage": "P1"}],
+                          "options": [{"design": "as in P1, use B73", "why": "x", "basis": "suggestion", "passages": []}]},
+                         {"P1": TEXTS["PMC1"]}, "q", {"P1": "N in maize (<i>Zea mays</i> L.) lines"})
+        self.assertEqual(len(c["published"]), 1)
+        self.assertNotIn("P1", c["unfound_names"])
+        self.assertEqual(answer.unnumber("as in P1 and P2", {"P1": "PMC1"}), "as in PMC1 and P2")
+
     def test_fake_run_writes_report(self):
         q = os.path.join(self.d, "q.txt"); open(q, "w").write("# comment\nmaize nitrogen field experiment\n")
         subprocess.run([sys.executable, os.path.join(ROOT, "answer.py"), "--index", self.idx, "--questions", q,
