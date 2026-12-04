@@ -61,7 +61,8 @@
 #' rules.
 #'
 #' @param question Text.
-#' @param url Model address; default BIODES_INTENT_URL.
+#' @param url Model address; default BIODES_INTENT_URL. "gemini" uses Google's Gemini API with the round-5
+#'   instructions (key GEMINI_API_KEY, model BIODES_GEMINI_MODEL).
 #' @param timeout Seconds.
 #' @param token Hugging Face token for the Space (optional); default HF_TOKEN.
 #' @return A list, or NULL.
@@ -70,7 +71,12 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
   if (!nzchar(url %||% "")) return(NULL)
   url <- sub("/+$", "", url)
   gradio <- grepl("\\.hf\\.space", url) || identical(Sys.getenv("BIODES_INTENT_KIND"), "gradio")
-  if (gradio) {
+  if (identical(url, "gemini")) {
+    # Google's Gemini API with the round-5 instructions and schema (inst/intent/prompt_v5.json); the answer goes
+    # through the same checks as the student's (.sf_apply_intent): evidence in the question, numbers stated
+    r <- .sf_intent_gemini(question, timeout)
+    out <- r$answer
+  } else if (gradio) {
     r <- tryCatch(.sf_intent_gradio(question, url, token %||% "", timeout), error = function(e) list(status = 0L, text = conditionMessage(e)))
     out <- r$answer
   } else {
@@ -97,6 +103,31 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
   out
 }
 
+# Gemini (generateContent): key from GEMINI_API_KEY, model from BIODES_GEMINI_MODEL (default gemini-flash-latest).
+# The schema is sent as responseJsonSchema; if the model or endpoint refuses it (HTTP 400), the request is repeated
+# asking for JSON only, with the schema still in the instructions. Returns list(status, text, answer).
+.sf_intent_gemini <- function(question, timeout = 120) {
+  key <- Sys.getenv("GEMINI_API_KEY")
+  if (!nzchar(key)) return(list(status = 0L, text = "GEMINI_API_KEY is not set"))
+  p <- .sf_intent_prompt(system.file("intent", "prompt_v5.json", package = "studyforge"))
+  model <- Sys.getenv("BIODES_GEMINI_MODEL", "gemini-flash-latest")
+  url <- sprintf("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent", model)
+  body <- function(schema) list(
+    systemInstruction = list(parts = list(list(text = p$system))),
+    contents = list(list(role = "user", parts = list(list(text = question)))),
+    generationConfig = c(list(temperature = 0, maxOutputTokens = p$decoding$max_tokens %||% 900, responseMimeType = "application/json"),
+                         if (schema) list(responseJsonSchema = p$schema)))
+  post <- function(schema) tryCatch(.sf_http_post_json(url, body(schema), headers = c("x-goog-api-key" = key), timeout = timeout),
+                                    error = function(e) list(status = 0L, text = conditionMessage(e)))
+  r <- post(TRUE)
+  if (identical(as.integer(r$status), 400L)) r <- post(FALSE)
+  if (!identical(as.integer(r$status), 200L)) return(r)
+  txt <- tryCatch(jsonlite::fromJSON(r$text, simplifyVector = FALSE)$candidates[[1]]$content$parts[[1]]$text, error = function(e) NULL)
+  ans <- tryCatch(jsonlite::fromJSON(sub("^[^{]*", "", txt %||% ""), simplifyVector = FALSE), error = function(e) NULL)
+  if (!is.null(ans)) ans$instructions_version <- paste0(p$instructions_version, " (", model, ")")
+  c(r, list(answer = ans))
+}
+
 # the spec factor a goal term names: its name, a level it lists, the factor vocabulary (rules.tsv aliases), a noun
 # that counts genotypes ("hybrids", "cultivars"), or the occasion factor for a time term; NA when none
 .sf_intent_factor <- function(term, spec) {
@@ -121,15 +152,66 @@ read_intent <- function(question, url = Sys.getenv("BIODES_INTENT_URL"), timeout
 # write the model's answer into the spec: analysis.goals (primary then secondary goals Biodes knows), the two factors
 # of an interaction when both are design factors, and analysis.intent (what the model said, for the record).
 # none_stated clears goals the rules read from cue words, so the data-type default applies and the goal is asked.
+# evidence copied from the question, as a whole or as pieces joined by vs / and / or / commas (the same test the
+# training labels pass, intent/common.py in_question)
+.sf_in_question <- function(evidence, question) {
+  norm <- function(x) trimws(gsub("\\s+", " ", tolower(x %||% "")))
+  e <- norm(evidence); q <- norm(question)
+  if (!nzchar(e)) return(FALSE)
+  if (grepl(e, q, fixed = TRUE)) return(TRUE)
+  pieces <- trimws(strsplit(e, "\\s+(?:vs\\.?|versus|and|or|compared (?:to|with)|relative to|against)\\s+|[,;]\\s*", perl = TRUE)[[1]], whitespace = "[ .;:()]")
+  pieces <- pieces[nchar(pieces) >= 2]
+  length(pieces) > 0 && all(vapply(pieces, function(x) grepl(x, q, fixed = TRUE), logical(1)))
+}
+
+# the number n written in the evidence, in digits or as a number word (intent/common.py number_in)
+.sf_number_in <- function(n, evidence) {
+  t <- tolower(evidence %||% "")
+  d <- suppressWarnings(as.numeric(gsub(",", "", regmatches(t, gregexpr("(?<![a-z])[0-9][0-9,]*", t, perl = TRUE))[[1]])))
+  if (n %in% d) return(TRUE)
+  w <- c(one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9, ten = 10, eleven = 11, twelve = 12,
+         thirteen = 13, fourteen = 14, fifteen = 15, sixteen = 16, seventeen = 17, eighteen = 18, nineteen = 19, twenty = 20,
+         thirty = 30, forty = 40, fifty = 50, sixty = 60, seventy = 70, eighty = 80, ninety = 90, hundred = 100, dozen = 12, thousand = 1000)
+  any(vapply(names(w)[w == n], function(x) grepl(sprintf("\\b%s\\b", x), t, perl = TRUE), logical(1)))
+}
+
+# the population block of a v5 reading, as spec$population (mating, parents, generations, offspring), each part kept
+# only when its evidence is in the question and states its number; recorded as read by the intent model
+.sf_intent_population <- function(spec, question, pop) {
+  if (!is.list(pop) || !length(pop)) return(spec)
+  num <- function(x) if (is.list(x) && is.numeric(x$n) && .sf_in_question(x$evidence, question) && .sf_number_in(x$n, x$evidence)) x else NULL
+  put <- function(spec, key, value, evidence) {
+    if (is.null(spec$population[[key]])) {
+      spec$population[[key]] <- value
+      spec$assumptions[[paste0("population.", key)]] <- sprintf("read by the intent model from \"%s\"", evidence)
+    }
+    spec
+  }
+  if (!is.null(f <- num(pop$founders))) spec <- put(spec, "parents", as.integer(f$n), f$evidence)
+  if (!is.null(g <- num(pop$generations))) spec <- put(spec, "generations", as.integer(g$n), g$evidence)
+  if (!is.null(i <- num(pop$individuals))) spec <- put(spec, "offspring_phenotyped", as.integer(i$n), i$evidence)
+  m <- pop$mating
+  if (is.list(m) && nzchar(m$type %||% "") && .sf_in_question(m$evidence, question)) spec <- put(spec, "mating", m$type, m$evidence)
+  spec
+}
+
 .sf_apply_intent <- function(spec, question, intent) {
   reg <- names(.sf_goal_registry())
   g <- intent$analysis_goal
+  # a term whose evidence is not in the question was not read from it: dropped, and said so
+  given <- intent$goal_terms %||% list()
+  keep <- vapply(given, function(t) .sf_in_question(t$evidence, question), logical(1))
+  if (any(!keep)) spec$analysis$note <- paste(c(spec$analysis$note, sprintf("intent model term %s dropped: its words are not in the question",
+    paste(vapply(given[!keep], function(t) t$factor %||% "?", ""), collapse = ", "))), collapse = "; ")
+  intent$goal_terms <- given[keep]
+  if (!is.null(intent$response) && !.sf_in_question(intent$response$evidence, question)) intent$response <- NULL
+  spec <- .sf_intent_population(spec, question, intent$population)
   terms <- lapply(intent$goal_terms %||% list(), function(t) c(t, list(spec_factor = .sf_intent_factor(t, spec))))
   spec$analysis$intent <- list(source = "model", instructions_version = intent$instructions_version,
                                analysis_goal = g, evidence_status = intent$evidence_status,
                                secondary_goals = intent$secondary_goals, goal_terms = terms,
                                response = intent$response, missing = intent$missing,
-                               unsupported_label = intent$unsupported_label)
+                               unsupported_label = intent$unsupported_label, population = intent$population)
   rules_goals <- unlist(spec$analysis$goals)
   # a factor the rules read from a word that also sits inside the response the model read ("nitrogen" in
   # "nitrogen efficiency") can be read two ways: measured (part of the response) or applied (a compared factor).

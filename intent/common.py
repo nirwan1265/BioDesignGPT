@@ -99,6 +99,51 @@ _V3_ADDED_V3 = _V3_ADDED.replace(_V4_GENE, _V3_GENE)
 # the instructions each student was trained with (r1, r2: v2; r3: v3), so a model is scored with its own prompt
 INSTRUCTIONS_BY_VERSION = {"v2": _INSTRUCTIONS_V3.replace(_V3_ADDED_V3, ""), "v3": _INSTRUCTIONS_V3, "v4": INSTRUCTIONS}
 
+# round 5 (v5): the population block, an interaction with only one factor named, population structure unsupported.
+# v4 stays byte for byte in INSTRUCTIONS_BY_VERSION["v4"]; v5 is built from it by three replacements and one addition.
+_V4_MISSING = """missing: what the comparison needs that the question does not say, any of reference_level, factor_levels,
+  replicates, outcome, experimental_unit, time_points, effect_size, variability, follow_up, covariates."""
+_V5_MISSING = """missing: what the comparison needs that the question does not say, any of reference_level, factor_levels,
+  replicates, outcome, experimental_unit, time_points, effect_size, variability, follow_up, covariates,
+  second_factor (an interaction is asked but only one factor is named).
+population: only for a breeding, mapping or diversity population (crosses, RILs, a panel of lines, randomly mated
+  founders); otherwise null. {founders, mating, generations, individuals}, each null unless the question states it:
+  founders {n, evidence}: how many parents, founders or starting plants or animals ("50 poplar seedlings" -> 50);
+  mating {type, evidence}: how the population is made, one of panel (existing lines or individuals, no new
+  crosses), f2, biparental, backcross, ril, selfing, sib_mating, dh, nam, magic, random_mating (founders mated or
+  open-pollinated at random);
+  generations {n, evidence}: generations of mating, selfing or backcrossing;
+  individuals {n, evidence}: how many offspring, lines or individuals are grown and measured ("200 F2 plants" -> 200).
+  n is a number the evidence states (in digits or words); never a default."""
+_V4_INTERACTION = """- interaction only when the question says one factor's effect depends on another"""
+_V5_INTERACTION = """- An interaction asked with only one factor named ("the interacting effects of gene X"): interaction with that
+  factor as treatment and second_factor in missing. Never invent the other factor.
+- interaction only when the question says one factor's effect depends on another"""
+_V4_UNSUPPORTED = "Selection scans and pathway enrichment are unsupported."
+_V5_UNSUPPORTED = ("Selection scans, pathway enrichment and population structure (how populations,\n"
+                   "  breeds or countries differ genetically, ancestry) are unsupported.")
+_INSTRUCTIONS_V4 = INSTRUCTIONS
+for _a, _b in ((_V4_MISSING, _V5_MISSING), (_V4_INTERACTION, _V5_INTERACTION), (_V4_UNSUPPORTED, _V5_UNSUPPORTED)):
+    assert _INSTRUCTIONS_V4.count(_a) == 1, _a[:40]
+INSTRUCTIONS = (_INSTRUCTIONS_V4.replace(_V4_MISSING, _V5_MISSING).replace(_V4_INTERACTION, _V5_INTERACTION)
+                .replace(_V4_UNSUPPORTED, _V5_UNSUPPORTED))
+INSTRUCTIONS_VERSION = "v5"
+INSTRUCTIONS_BY_VERSION["v5"] = INSTRUCTIONS
+MATINGS = SCHEMA["properties"]["population"]["properties"]["mating"]["properties"]["type"]["enum"]
+_NUM_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                         "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_NUM_WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100,
+                   "a hundred": 100, "one hundred": 100, "a thousand": 1000, "one thousand": 1000, "dozen": 12, "a dozen": 12})
+
+
+def number_in(n, text):
+    """True when the integer n is written in text, in digits (also with thousands commas) or as a number word."""
+    t = (text or "").lower()
+    digits = [int(x.replace(",", "")) for x in re.findall(r"(?<![a-z])\d[\d,]*", t) if x.replace(",", "").isdigit()]
+    if n in digits:
+        return True
+    return any(v == n and re.search(rf"\b{re.escape(w)}\b", t) for w, v in _NUM_WORDS.items())
+
 
 def run_tag():
     """Tag that makes every output file name unique: the SLURM job id on the cluster, else the local time."""
@@ -211,10 +256,34 @@ def check(label, question):
             p.append(f"bad missing {m}")
     roles = [t.get("role") for t in terms if isinstance(t, dict)]
     tested = [r for r in roles if r not in ("adjustment", "covariate")]
-    if g == "interaction" and len(tested) < 2:
-        p.append("interaction needs two tested terms")
-    if g == "interaction" and not any(r in ("modifier", "time") for r in roles):
+    one_named = "second_factor" in (label.get("missing") or [])
+    if g == "interaction" and len(tested) < 2 and not (one_named and len(tested) == 1):
+        p.append("interaction needs two tested terms (or one, with second_factor in missing)")
+    if g == "interaction" and not one_named and not any(r in ("modifier", "time") for r in roles):
         p.append("interaction needs a modifier or time term")
+    if one_named and (g != "interaction" or len(tested) != 1):
+        p.append("second_factor only for an interaction with one named factor")
+    pop = label.get("population")
+    if pop is not None:
+        if not isinstance(pop, dict):
+            p.append("bad population")
+        else:
+            for k in ("founders", "generations", "individuals"):
+                v = pop.get(k)
+                if v is None:
+                    continue
+                if not isinstance(v, dict) or not isinstance(v.get("n"), int) or v["n"] < 1:
+                    p.append(f"bad population.{k}")
+                elif not in_question(v.get("evidence"), q):
+                    p.append(f"population.{k} evidence not in question: {v.get('evidence')!r}")
+                elif not number_in(v["n"], v.get("evidence")):
+                    p.append(f"population.{k} n {v['n']} not written in its evidence")
+            m = pop.get("mating")
+            if m is not None:
+                if not isinstance(m, dict) or m.get("type") not in MATINGS:
+                    p.append("bad population.mating")
+                elif not in_question(m.get("evidence"), q):
+                    p.append(f"population.mating evidence not in question: {m.get('evidence')!r}")
     if g == "time_course" and "time" not in roles:
         p.append("time_course needs a time term")
     if g == "trend" and "dose" not in roles:

@@ -78,6 +78,26 @@ def _generated(path, split):
     return out, leaks
 
 
+POP_DROPPED = {}
+_NUMBER = re.compile(r"(?<![a-z])\d|\b(?:two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|thousand)\b", re.I)
+
+
+def with_population(rows, split):
+    """v5 labels always carry population. Labels from earlier rounds have none: they get population null, except a
+    mapping or prediction question that states a number, which may state its population size and is left out
+    (an old label would teach the model to drop it)."""
+    out = []
+    for r in rows:
+        g = r["gold"]
+        if "population" not in g:
+            if g.get("analysis_goal") in ("qtl_mapping", "association", "genomic_prediction") and _NUMBER.search(r["question"]):
+                POP_DROPPED[split] = POP_DROPPED.get(split, 0) + 1
+                continue
+            r = dict(r, gold=dict(g, population=None))
+        out.append(r)
+    return out
+
+
 def write(path, rows):
     with common.new_file(path) as f:
         for r in rows:
@@ -95,9 +115,13 @@ def main():
     ap.add_argument("--gen-eval", default=None)
     a = ap.parse_args()
     gt = [a.gen_train or newest("generated/variants_train_train_*.jsonl"), newest("generated/seeded_train_train_*.jsonl"),
-          newest("generated/confusable_train_train_*.jsonl"), newest("generated/confusable4_train_train_*.jsonl")]
+          newest("generated/confusable_train_train_*.jsonl"), newest("generated/confusable4_train_train_*.jsonl"),
+          newest("generated/corpus5_train_corpus_*.jsonl"), newest("generated/confusable5_train_corpus_*.jsonl"),
+          newest("generated/repop5_train_relabel_*.jsonl")]
     gd = [a.gen_dev or newest("generated/variants_dev_dev_*.jsonl"), newest("generated/seeded_dev_dev_*.jsonl"),
-          newest("generated/confusable_dev_dev_*.jsonl"), newest("generated/confusable4_dev_dev_*.jsonl")]
+          newest("generated/confusable_dev_dev_*.jsonl"), newest("generated/confusable4_dev_dev_*.jsonl"),
+          newest("generated/corpus5_dev_corpus_*.jsonl"), newest("generated/confusable5_dev_corpus_*.jsonl"),
+          newest("generated/repop5_dev_relabel_*.jsonl")]
     ge = a.gen_eval or newest("generated/variants_eval_*.jsonl")
     tl = a.test_labels or newest("labels/teacher_*_test_draw5_*.jsonl")
     print("inputs:", json.dumps({"train_labels": a.train_labels, "dev_labels": a.dev_labels, "test_labels": tl,
@@ -111,6 +135,9 @@ def main():
     held = {r["id"] for r in p_dev + p_test} | {r["source_id"] for r in g_dev + g_test}
     assert not (train_ids & held), f"{len(train_ids & held)} source questions in both train and held-out sets"
     os.makedirs(a.out, exist_ok=True)
+    if common.INSTRUCTIONS_VERSION >= "v5":
+        p_train, p_dev, g_train, g_dev = (with_population(p_train, "train"), with_population(p_dev, "dev"),
+                                          with_population(g_train, "train"), with_population(g_dev, "dev"))
     msg = lambda r: {"messages": common.messages(r["question"], shots=False, answer=r["gold"]), "id": r["id"], "source": r["source"]}
     write(os.path.join(a.out, "train.jsonl"), [msg(r) for r in p_train + g_train])
     write(os.path.join(a.out, "val.jsonl"), [msg(r) for r in p_dev + g_dev])
@@ -122,6 +149,7 @@ def main():
             "eval_test": {"paper": len(p_test), "generated": len(g_test), "goals": goals(g_test + p_test)},
             "left out for copying instruction wording": {"train": l1, "dev": l2, "test": l3},
             "left out: mapping label with its trait as a factor": TRAIT_DROPPED,
+            "left out: earlier-round mapping label whose question states numbers (no population read)": POP_DROPPED,
             "inputs": {"train_labels": a.train_labels, "dev_labels": a.dev_labels, "test_labels": tl, "gen_train": gt, "gen_dev": gd, "gen_eval": ge}}
     with common.new_file(os.path.join(a.out, "sets.json")) as f:
         json.dump(info, f, indent=1)

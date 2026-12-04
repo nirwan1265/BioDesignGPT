@@ -756,6 +756,13 @@ studyforge_ask <- function(question, provider = c("local", "ollama"), engine = c
     if (is.null(spec$primary_outcome$baseline_mean))
       spec$assumptions[["primary_outcome.baseline_mean"]] <- sprintf("not stated: asked (in %s)", spec$primary_outcome$unit)
   }
+  # an interaction asked with one named factor (the intent model's missing second_factor): ask what it interacts with
+  # (rules.tsv question_rule second_factor; {F} the named factor)
+  if ("second_factor" %in% unlist(spec$analysis$intent$missing)) {
+    qr <- .sf_rules_rows("question_rule"); qr <- qr$note[qr$term == "second_factor"][1]
+    f1 <- vapply(spec$analysis$intent$goal_terms %||% list(), function(t) t$factor %||% "", "")
+    if (!is.na(qr)) questions <- unique(c(gsub("{F}", if (length(f1) && nzchar(f1[1])) f1[1] else "the factor", qr, fixed = TRUE), questions))
+  }
   # no goal named and the design can answer more than one: ask which (rules.tsv goal_question)
   if (!length(spec$analysis$goals)) { gq <- .sf_goal_question(spec); if (!is.null(gq)) questions <- unique(c(questions, gq)) }
   # an occasion factor (time, stage, age) without "same units at every level?" answered: ask it (rules.tsv
