@@ -42,10 +42,10 @@ class VLLM:
         self.llm = LLM(model=model, dtype="bfloat16", max_model_len=max_len, tensor_parallel_size=tp, gpu_memory_utilization=0.90, **kw)
         self.tok = self.llm.get_tokenizer()
         if constrain:
-            self.params, how = schema_params(700)
+            self.params, how = schema_params(900)   # v5 labels carry a population block
         else:
             from vllm import SamplingParams
-            self.params, how = SamplingParams(temperature=0.0, max_tokens=700), "none"
+            self.params, how = SamplingParams(temperature=0.0, max_tokens=900), "none"
         print(f"schema-constrained decoding: {how}", flush=True)
         self.lora = None
         if adapter:

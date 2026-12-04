@@ -39,7 +39,7 @@ LLAMA=${LLAMA:-$BASE/llama.cpp}
 OUT=$BASE/intent_pack/${NAME}_${SLURM_JOB_ID}
 
 [ -s "$WORK/adapter/adapter_config.json" ] || { echo "!! no adapter in $WORK/adapter"; exit 1; }
-INSTR=(); case $RUN in r1|r2) INSTR=(--instructions v2) ;; r3) INSTR=(--instructions v3) ;; esac   # the prompt the run was trained with
+INSTR=(); case $RUN in r1|r2) INSTR=(--instructions v2) ;; r3) INSTR=(--instructions v3) ;; r4) INSTR=(--instructions v4) ;; esac   # the prompt the run was trained with
 $PY intent/package_model.py --base "$STUDENT" --adapter "$WORK/adapter" --out "$OUT" --name "$NAME" --llama "$LLAMA" ${INSTR[@]+"${INSTR[@]}"}
 
 echo "== merged model on the hand-written sets (must match the adapter's scores)"

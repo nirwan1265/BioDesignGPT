@@ -16,6 +16,7 @@ import argparse, json, os, random, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
 from generate_variants import STYLES, SPLITS, Fake, Teacher, clean  # noqa: E402
 
 SHORT = "a very short note of 6 to 14 words naming only the organism, what is tested and the trait, no question mark needed"
@@ -84,6 +85,30 @@ CUES = {
         ("differential_abundance", "which microbial taxa are enriched in one group of samples compared with another", False),
         ("treatment_effect", "which genes are up- or down-regulated by a treatment", True),
     ],
+    # round 5. A fourth element names what the blind label must also have: "population" (a population block with
+    # founders or individuals read from the question), "second_factor" (an interaction with one named factor).
+    "population": [
+        ("qtl_mapping", "how to map the gene(s) behind a trait in a population they will make by crossing parents; say how "
+                        "many parents, the kind of cross (F2, backcross, RILs or doubled haploids), how many generations "
+                        "if any, and how many progeny they will grow", False, "population"),
+        ("association", "how to find the gene(s) behind a trait by randomly mating or open-pollinating a stated number of "
+                        "founder plants or animals and measuring a stated number of their offspring", False, "population"),
+        ("association", "how to find the gene(s) behind a trait in a stated number of existing lines, accessions or "
+                        "individuals that they will genotype", False, "population"),
+        ("genomic_prediction", "how to predict a trait of untested lines from markers, training on a stated number of "
+                                "genotyped and phenotyped lines", False, "population"),
+    ],
+    "interacting": [
+        ("interaction", "about the interacting effects of one named gene, treatment or genotype, without saying what it "
+                        "interacts with", False, "second_factor"),
+        ("interaction", "whether the effect of one named treatment differs between two named genotypes", True),
+    ],
+    "ancestry": [
+        ("unsupported", "how populations, breeds or varieties from different countries or regions differ genetically "
+                        "(their population structure or ancestry), not about any trait", False),
+        ("association", "which genetic markers are linked to a trait in individuals sampled from different countries or "
+                        "regions", False),
+    ],
 }
 
 
@@ -98,12 +123,18 @@ def write_msgs(context, cue, ask, style, name_levels):
                                         f"name the statistical method or the type of goal. Write only the question."}]
 
 
-def keep(lb, q, goal, needs_treatment, name_levels):
+def keep(lb, q, goal, needs_treatment, name_levels, needs=None):
     probs = common.check(lb, q) if q else ["empty question"]
     if probs:
         return False, "; ".join(probs)
     if lb.get("analysis_goal") != goal:
         return False, f"blind goal {lb.get('analysis_goal')} != {goal}"
+    if needs == "population":
+        pop = lb.get("population") or {}
+        if not (pop.get("founders") or pop.get("individuals")):
+            return False, "no population size read from the question"
+    if needs == "second_factor" and "second_factor" not in (lb.get("missing") or []):
+        return False, "one-factor interaction without second_factor in missing"
     if goal in common.MAPPING_GOALS:
         if not lb.get("response"):
             return False, "mapping question without a measured trait in the blind label"
@@ -138,15 +169,19 @@ def main():
         sys.exit("questions are never written from test splits")
     tag = a.tag or common.run_tag()
     rng = random.Random(a.seed)
-    src = [json.loads(l) for l in open(os.path.join(SPLITS, f"{a.source}.jsonl"), encoding="utf-8") if l.strip()]
+    # --source corpus: contexts from the screened paper corpus (corpus_contexts/<role>.jsonl, build_corpus_contexts.py)
+    path = (os.path.join(HERE, "corpus_contexts", f"{a.role}.jsonl") if a.source == "corpus"
+            else os.path.join(SPLITS, f"{a.source}.jsonl"))
+    src = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
     styles = STYLES + [SHORT, SHORT]
     jobs = []
     for cue in a.cues:
         for i in range(a.per_cue):
             ctx = rng.choice(src)
-            for goal, ask, needs_tr in CUES[cue]:
+            for goal, ask, needs_tr, *extra in CUES[cue]:
                 name_levels = needs_tr and rng.random() < 0.5
                 jobs.append(dict(cue=cue, i=i, ctx=ctx, goal=goal, ask=ask, needs_tr=needs_tr, name_levels=name_levels,
+                                 needs=extra[0] if extra else None,
                                  style=rng.choice(styles)))
     be = Fake() if a.backend == "fake" else Teacher(a.model, a.tp)
     qs = [clean(x) for x in be.write([write_msgs(j["ctx"]["prompt"], j["cue"], j["ask"], j["style"], j["name_levels"]) for j in jobs])]
@@ -155,7 +190,7 @@ def main():
     stats = {}
     with common.new_file(out) as fh:
         for n, (j, q, lb) in enumerate(zip(jobs, qs, blind)):
-            ok, why = keep(lb, q, j["goal"], j["needs_tr"], j["name_levels"]) if isinstance(lb, dict) else (False, "no label")
+            ok, why = keep(lb, q, j["goal"], j["needs_tr"], j["name_levels"], j["needs"]) if isinstance(lb, dict) else (False, "no label")
             s = stats.setdefault((j["cue"], j["goal"]), [0, 0]); s[0] += 1; s[1] += ok
             pid = f"{a.role}_conf_{j['cue']}_{j['i']:04d}"
             fh.write(json.dumps({"id": f"{pid}_{j['goal']}_{n:05d}", "source_id": j["ctx"]["id"], "role": a.role, "pair_id": pid,

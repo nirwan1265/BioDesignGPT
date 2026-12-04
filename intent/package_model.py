@@ -88,7 +88,7 @@ def main():
         "schema_version": schema.get("version"),
         "system": common.INSTRUCTIONS_BY_VERSION[a.instructions or common.INSTRUCTIONS_VERSION],
         "schema": schema,
-        "decoding": {"temperature": 0.0, "max_tokens": 700},
+        "decoding": {"temperature": 0.0, "max_tokens": 900},
         "usage": "messages = [{role: system, content: system}, {role: user, content: <question>}]; "
                  "response constrained to `schema`; no examples (shots) in the prompt.",
         "packed": time.strftime("%Y-%m-%d %H:%M:%S"),

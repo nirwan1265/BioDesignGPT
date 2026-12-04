@@ -280,6 +280,38 @@ of association (both go to the population route in BioCore); on eval_test it los
 questions to treatment_effect, and on v2 one survival question. Full match on v4 is lower than goal accuracy because
 the model names a panel's term as a marker where the hand labels used group.
 
+### Round 5: the population, one-factor interactions, population structure, and the paper corpus
+
+What the app showed with r4: "50 poplar seedlings, randomly mate them" lost both the 50 and the mating (the label
+had no place for them); "the interacting effects of gene X" got an invented second factor (every interaction label
+had two); "how countries separate dog breeds" came back none_stated. Round 5 changes what the model can say, and
+writes its questions from far more papers:
+
+- Instructions v5 and schema 0.2.0: a `population` block {founders, mating, generations, individuals}, each with
+  evidence copied from the question and a number the evidence states (`common.number_in`); mating is one of
+  Simitall's mating types or `panel`. `missing` gains `second_factor`: an interaction with one named factor is
+  labelled with that factor and second_factor, never an invented one. Population structure and ancestry are
+  unsupported. v2-v4 are kept byte for byte.
+- Contexts from the screened corpus: `build_corpus_contexts.py` turns the candidates whose organism and comparison
+  quotes were verified (14,270 of 33,449) into short contexts (title, organism, comparison), split 95/5 by PMCID.
+- `generate_r5.slurm`, three parts: `new` (cues population, interacting, ancestry), `corpus` (the earlier cues from
+  the corpus contexts), `relabel` (the 560 earlier mapping questions that state numbers, relabelled with v5 so
+  they carry a population block; build_sets leaves the old labels of those out).
+- `handwritten/handwritten_v5.jsonl`: 19 held-out questions (population sizes and matings, one-factor
+  interactions, population structure, two of the questions typed in the app). `eval_intent.py` adds
+  `population_match`.
+- Biodes (`R/intent_model.R`): the population block fills `spec$population` (parents, mating, generations,
+  offspring_phenotyped) when its evidence is in the question and states the number; a goal term or response whose
+  evidence is not in the question is dropped and noted; `second_factor` asks "Interacting with what?" (rules.tsv).
+
+```bash
+git fetch origin && git reset --hard origin/main
+for P in new corpus relabel; do PART=$P sbatch --exclude=gpu42 intent/generate_r5.slurm; done
+# when all three are done:
+RUN=r5 sbatch --exclude=gpu42 intent/train_student.slurm
+RUN=r5 STUDENT=Qwen/Qwen2.5-7B-Instruct sbatch --exclude=gpu42 intent/train_student.slurm
+```
+
 ## Step 5: pack for CPU, publish, use in Biodes
 
 The 1.5B student is the one served: r2 first, now r3 (`nirwan1265/biodes-intent-1.5b-r3`, set by the Space variable
