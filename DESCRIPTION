@@ -1,6 +1,6 @@
 Package: studyforge
 Title: Conversational Experimental Design with Deterministic Statistics
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: person("Nirwan", "Tandukar", email = "ntanduk@ncsu.edu", role = c("aut", "cre"))
 Description: An LLM agent that turns a researcher's description of an
     experiment into a structured study specification, asks the questions that
