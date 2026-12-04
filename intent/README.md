@@ -235,6 +235,35 @@ Confusable data kept: train 1,111 of 1,740, dev 148 of 232. r3 still misses: a s
 transgenic" (interaction), "delay wilting" (survival), "consistent ranking from site to site" (interaction), and it
 rarely copies levels like "low and high phosphorus". r3 is the served model (`biodes-intent-1.5b-r3`).
 
+### Round 4: finding a gene is not testing one
+
+In the app, "50 poplar seedlings, randomly mate them, find the gene for dwarfism" came back from r3 as
+treatment_effect with dwarfism as a factor to compare, because v3 said "a new gene for a trait = treatment_effect".
+Round 4 teaches the difference by convention and data, not by rules in the app:
+
+- `common.py` instructions v4: finding or mapping the gene(s) behind a trait by crossing, selfing or intercrossing
+  parents is qtl_mapping; by randomly mating or open-pollinating founders, or scanning a panel, it is association;
+  the trait is the response, never a goal term, with no levels. Testing a known gene (mutant, knockout, transgenic vs
+  wild type) stays treatment_effect. v2 and v3 are rebuilt byte for byte (`INSTRUCTIONS_BY_VERSION`), and
+  `train_student.slurm` / `package.slurm` score and pack r3 with v3, so `prompt.json` always matches the run.
+- `generate_confusable.py --cues find --prefix confusable4`: four readings from the same paper context (cross and
+  progeny; random mating of founders; many unrelated lines; a known gene against wild type). A mapping question is
+  kept only when the blind label has the trait as the response and not also as a factor (`common.trait_as_factor`).
+- `build_sets.py` adds the newest `confusable4_*` files and leaves out any mapping label whose trait is also a goal
+  term (61 train and 12 dev labels from earlier rounds), so r4's eval_dev is not r3's; compare on eval_test and the
+  hand-written sets.
+- `handwritten/handwritten_v4.jsonl`: 22 questions in 11 find/test pairs over 9 organisms, including the two poplar
+  questions typed in the app, labelled by hand. Never used for training.
+
+```bash
+git fetch origin && git reset --hard origin/main
+JOB=$(sbatch --parsable --exclude=gpu42 intent/generate_r4.slurm)                    # confusable4 dev + train; r3 scored on v4
+RUN=r4 sbatch --exclude=gpu42 --dependency=afterok:$JOB intent/train_student.slurm   # 1.5B r4, scored on everything
+RUN=r4 sbatch --exclude=gpu42 intent/package.slurm                                    # only if r4 beats r3 (below)
+```
+
+r4 replaces r3 in the Space only if it is better on hand-written v4 and no worse on v1-v3 and eval_test.
+
 ## Step 5: pack for CPU, publish, use in Biodes
 
 The 1.5B student is the one served: r2 first, now r3 (`nirwan1265/biodes-intent-1.5b-r3`, set by the Space variable

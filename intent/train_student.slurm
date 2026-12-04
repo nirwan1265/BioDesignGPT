@@ -32,10 +32,10 @@ cd "$SLURM_SUBMIT_DIR"; mkdir -p logs intent/results
 nvidia-smi --query-gpu=name,memory.total --format=csv
 STUDENT=${STUDENT:-Qwen/Qwen2.5-1.5B-Instruct}
 SHORT=$(basename "$STUDENT")
-RUN=${RUN:-r2}          # r1 = minimal pairs only; r2 adds varied phrasing and the rare goals; r3 adds the confusable cue words (v3 instructions)
+RUN=${RUN:-r2}          # r1 = minimal pairs only; r2 adds varied phrasing and the rare goals; r3 adds the confusable cue words (v3 instructions); r4 adds finding vs testing a gene (v4)
 WORK=${WORK:-$BASE/intent_work/${SHORT}_$RUN}
 [ "$RUN" = r1 ] && WORK=${WORK_R1:-$BASE/intent_work/$SHORT}
-INSTR=(); case $RUN in r1|r2) INSTR=(--instructions v2) ;; esac   # r1, r2 were trained with the v2 instructions
+INSTR=(); case $RUN in r1|r2) INSTR=(--instructions v2) ;; r3) INSTR=(--instructions v3) ;; esac   # each run is scored with the instructions it was trained with (r4: v4, the current)
 DEADLINE=$(( $(date +%s) + 100 * 60 ))   # training stops by then; the rest of the 2 h is for scoring
 
 echo "== sets ($WORK)"

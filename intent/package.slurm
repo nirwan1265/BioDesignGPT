@@ -18,6 +18,7 @@
 # Then:
 #   sbatch intent/package.slurm                              # 1.5B r2 (default)
 #   STUDENT=Qwen/Qwen2.5-7B-Instruct sbatch intent/package.slurm
+#   RUN=r4 sbatch intent/package.slurm                      # prompt.json carries the instructions that run was trained with
 # Output: $BASE/intent_pack/<name>_<jobid>/ (never overwritten). Upload from the LOGIN node (see the log's last lines).
 set -euo pipefail
 BASE=${BASE:-/gpfs_common/share01/maize/ntanduk}
@@ -38,11 +39,12 @@ LLAMA=${LLAMA:-$BASE/llama.cpp}
 OUT=$BASE/intent_pack/${NAME}_${SLURM_JOB_ID}
 
 [ -s "$WORK/adapter/adapter_config.json" ] || { echo "!! no adapter in $WORK/adapter"; exit 1; }
-$PY intent/package_model.py --base "$STUDENT" --adapter "$WORK/adapter" --out "$OUT" --name "$NAME" --llama "$LLAMA"
+INSTR=(); case $RUN in r1|r2) INSTR=(--instructions v2) ;; r3) INSTR=(--instructions v3) ;; esac   # the prompt the run was trained with
+$PY intent/package_model.py --base "$STUDENT" --adapter "$WORK/adapter" --out "$OUT" --name "$NAME" --llama "$LLAMA" ${INSTR[@]+"${INSTR[@]}"}
 
 echo "== merged model on the hand-written sets (must match the adapter's scores)"
 for h in intent/handwritten/*.jsonl; do
-  $PY intent/eval_intent.py --set "$h" --model "$OUT/hf" --name "${NAME}-merged" --out intent/results
+  $PY intent/eval_intent.py --set "$h" --model "$OUT/hf" ${INSTR[@]+"${INSTR[@]}"} --name "${NAME}-merged" --out intent/results
 done
 ls -la "$OUT"
 cat <<EOF

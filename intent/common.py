@@ -67,8 +67,11 @@ Conventions (follow them exactly, so the same kind of question always gets the s
   → survival. Selection scans and pathway enrichment are unsupported.
 - The same word can ask for different goals; decide by what is compared:
   testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"
-  for a trait) is treatment_effect with the genotype as treatment; association only when many genotypes or markers
-  in a panel or population are scanned for links to a trait; qtl_mapping only for a cross.
+  for a trait) is treatment_effect with the genotype as treatment. Finding a gene is not testing one: finding,
+  mapping or locating the gene(s) behind a trait by crossing, selfing or intercrossing parents and studying the
+  progeny is qtl_mapping; by randomly mating or open-pollinating a set of founders, or by scanning many genotypes
+  or markers in a panel or population, it is association. The trait (dwarfism, height, flowering time) is the
+  response, never a goal term, and has no levels to compare.
   "best": which entries (lines, varieties, strains) rank highest → ranking; which level of an applied treatment
   works best → treatment_effect (trend when the levels are numeric doses or rates).
   "consistent" or "the same": a treatment effect the same across another factor → interaction; two methods,
@@ -85,10 +88,16 @@ Conventions (follow them exactly, so the same kind of question always gets the s
   is named in pieces (e.g. "edited embryos (n = 8) vs control embryos") you may join the pieces with "vs" or "and"."""
 
 
-_V3_ADDED = '- The same word can ask for different goals; decide by what is compared:\n  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"\n  for a trait) is treatment_effect with the genotype as treatment; association only when many genotypes or markers\n  in a panel or population are scanned for links to a trait; qtl_mapping only for a cross.\n  "best": which entries (lines, varieties, strains) rank highest → ranking; which level of an applied treatment\n  works best → treatment_effect (trend when the levels are numeric doses or rates).\n  "consistent" or "the same": a treatment effect the same across another factor → interaction; two methods,\n  instruments or raters giving the same values → agreement; the same individuals ranking alike across years or\n  repeated measurements → variance_components (repeatability).\n  "predict": traits of untested lines from markers → genomic_prediction; which measured features tell groups apart\n  → biomarker_classification; how an outcome changes with a measured continuous variable → regression.\n  "how fast" or "how long": time until an event happens (death, wilting, germination, flowering) → survival; how a\n  measured value changes over the days → time_course; "slower" or "smaller" in one group than another →\n  treatment_effect (or interaction when the difference itself is compared across another factor).\n- Copy every level the question names into levels ("low and high phosphorus" → ["low phosphorus", "high\n  phosphorus"]; "wild type vs knockout" → ["wild type", "knockout"]).\n'
-INSTRUCTIONS_VERSION = "v3"
-# the instructions each student was trained with (r1, r2: v2), so a model is scored with its own prompt
-INSTRUCTIONS_BY_VERSION = {"v2": INSTRUCTIONS.replace(_V3_ADDED, ""), "v3": INSTRUCTIONS}
+_V3_ADDED = '- The same word can ask for different goals; decide by what is compared:\n  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"\n  for a trait) is treatment_effect with the genotype as treatment. Finding a gene is not testing one: finding,\n  mapping or locating the gene(s) behind a trait by crossing, selfing or intercrossing parents and studying the\n  progeny is qtl_mapping; by randomly mating or open-pollinating a set of founders, or by scanning many genotypes\n  or markers in a panel or population, it is association. The trait (dwarfism, height, flowering time) is the\n  response, never a goal term, and has no levels to compare.\n  "best": which entries (lines, varieties, strains) rank highest → ranking; which level of an applied treatment\n  works best → treatment_effect (trend when the levels are numeric doses or rates).\n  "consistent" or "the same": a treatment effect the same across another factor → interaction; two methods,\n  instruments or raters giving the same values → agreement; the same individuals ranking alike across years or\n  repeated measurements → variance_components (repeatability).\n  "predict": traits of untested lines from markers → genomic_prediction; which measured features tell groups apart\n  → biomarker_classification; how an outcome changes with a measured continuous variable → regression.\n  "how fast" or "how long": time until an event happens (death, wilting, germination, flowering) → survival; how a\n  measured value changes over the days → time_course; "slower" or "smaller" in one group than another →\n  treatment_effect (or interaction when the difference itself is compared across another factor).\n- Copy every level the question names into levels ("low and high phosphorus" → ["low phosphorus", "high\n  phosphorus"]; "wild type vs knockout" → ["wild type", "knockout"]).\n'
+INSTRUCTIONS_VERSION = "v4"
+# round 4 (v4) splits finding a gene (qtl_mapping / association, trait = response) from testing one (treatment_effect);
+# v3 is rebuilt exactly from it so r3 is scored with its own prompt
+_V3_GENE = '  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"\n  for a trait) is treatment_effect with the genotype as treatment; association only when many genotypes or markers\n  in a panel or population are scanned for links to a trait; qtl_mapping only for a cross.\n'
+_V4_GENE = '  testing a gene (a mutant, knockout, edited, transgenic or overexpression line against wild type, or "a new gene"\n  for a trait) is treatment_effect with the genotype as treatment. Finding a gene is not testing one: finding,\n  mapping or locating the gene(s) behind a trait by crossing, selfing or intercrossing parents and studying the\n  progeny is qtl_mapping; by randomly mating or open-pollinating a set of founders, or by scanning many genotypes\n  or markers in a panel or population, it is association. The trait (dwarfism, height, flowering time) is the\n  response, never a goal term, and has no levels to compare.\n'
+_INSTRUCTIONS_V3 = INSTRUCTIONS.replace(_V4_GENE, _V3_GENE)
+_V3_ADDED_V3 = _V3_ADDED.replace(_V4_GENE, _V3_GENE)
+# the instructions each student was trained with (r1, r2: v2; r3: v3), so a model is scored with its own prompt
+INSTRUCTIONS_BY_VERSION = {"v2": _INSTRUCTIONS_V3.replace(_V3_ADDED_V3, ""), "v3": _INSTRUCTIONS_V3, "v4": INSTRUCTIONS}
 
 
 def run_tag():
@@ -226,6 +235,27 @@ _STOP = {"vs", "and", "or", "the", "of", "a", "an", "with", "without", "at", "in
 
 def _toks(s):
     return set(re.findall(r"[a-z0-9]+", (s or "").lower())) - _STOP
+
+
+MAPPING_GOALS = ("qtl_mapping", "association")
+
+
+def trait_as_factor(label):
+    """True when a mapping label (qtl_mapping, association) also lists its measured trait as a goal term: under the
+    v4 convention the trait is the response only. Matched by overlapping words between a term and the response,
+    the same overlap rule as same()."""
+    if not isinstance(label, dict) or label.get("analysis_goal") not in MAPPING_GOALS:
+        return False
+    r = label.get("response") if isinstance(label.get("response"), dict) else {}
+    R = _toks(r.get("evidence")) | _toks(r.get("name"))
+    if not R:
+        return False
+    for t in label.get("goal_terms") or []:
+        if isinstance(t, dict):
+            T = _toks(t.get("evidence"))
+            if T and len(T & R) / len(T | R) >= 0.3:
+                return True
+    return False
 
 
 def same(la, lb):
