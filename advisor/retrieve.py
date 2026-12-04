@@ -30,8 +30,9 @@ def stem(t):
         return t[:-3] + "y"
     for suf, keep in (("ing", 5), ("ed", 4), ("es", 4), ("s", 3)):
         if t.endswith(suf) and len(t) - len(suf) >= keep and not t.endswith("ss"):
-            return t[: -len(suf)]
-    return t
+            t = t[: -len(suf)]
+            break
+    return t[:-1] if len(t) > 4 and t.endswith("e") else t   # 'compare' and 'compar(ed)' meet
 
 
 def tokens(text):
