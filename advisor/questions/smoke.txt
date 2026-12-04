@@ -1,0 +1,3 @@
+# Pipeline check only (not the review set): two questions to confirm retrieval and answering run end to end.
+How should I set up a field experiment to compare maize lines under low and high nitrogen?
+I want to find genes for nitrogen use efficiency in maize. What population should I use?
