@@ -94,7 +94,7 @@ class T(unittest.TestCase):
         out = os.path.join(self.d, "advisor_q_t")
         s = json.load(open(os.path.join(out, "summary.json")))
         self.assertEqual((s["n_questions"], s["published_kept"], s["published_dropped_quote"], s["options_published"]), (1, 1, 1, 0))
-        self.assertEqual(s["papers_relevant_yes"], s["papers_judged"])
+        self.assertEqual(s["papers_direct"], s["papers_judged"])
         rep = open(os.path.join(out, "report.md")).read()
         self.assertIn("BioCore's suggestion", rep)
         self.assertIn("XZ123", rep)   # flagged in the checks

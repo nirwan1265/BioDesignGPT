@@ -154,7 +154,12 @@ class Index:
         has = np.ones(len(self.papers), dtype=bool)
         if must:
             for ph, mode in must:
-                m = self.has_any(ph, mode)
+                if mode == "oneof":   # a list of phrases: the paper uses the most specific word of at least one
+                    ms = [self.has_any(x, "top") for x in ph]
+                    ms = [x for x in ms if x is not None]
+                    m = np.logical_or.reduce(ms) if ms else None
+                else:
+                    m = self.has_any(ph, mode)
                 if m is not None:
                     has &= m
         elif require:

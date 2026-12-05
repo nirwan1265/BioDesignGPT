@@ -33,7 +33,7 @@ import retrieve  # noqa: E402
 
 TEACHER = "Qwen/Qwen2.5-72B-Instruct-AWQ"
 REVISION = "698703eae6604af048a3d2f509995dc302088217"
-VERSION = "advisor_v5"  # v5: option parts separate, taken only from the cited study; foreign characters flagged; topic words used by half the corpus not required
+VERSION = "advisor_v6"  # v6: the judge picks which of the question's topics a study covers; direct, then partial papers; space-insensitive quotes. Was v5  # v5: option parts separate, taken only from the cited study; foreign characters flagged; topic words used by half the corpus not required
 KINDS = ["material", "treatment", "setting", "layout", "measurement", "population", "sample_size"]
 
 SCHEMA = {
@@ -42,7 +42,7 @@ SCHEMA = {
         "published": {"type": "array", "maxItems": 12, "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "what", "quote", "passage"],
             "properties": {"kind": {"enum": KINDS}, "what": {"type": "string", "maxLength": 300},
-                           "quote": {"type": "string", "maxLength": 250}, "passage": {"type": "string", "pattern": "P[0-9]+"}}}},
+                           "quote": {"type": "string", "minLength": 10, "maxLength": 250}, "passage": {"type": "string", "pattern": "P[0-9]+"}}}},
         "options": {"type": "array", "maxItems": 5, "items": {
             "type": "object", "additionalProperties": False,
             "required": ["design", "material", "treatments", "layout", "replication", "why", "basis", "passages"],
@@ -76,6 +76,7 @@ SYSTEM = (
     "decide: one decision per item, a short phrase each: what the researcher still has to settle (available material, field or greenhouse, treatment levels, "
     "experimental unit, replication, the measurement that matters most), only what the question leaves open.\n"
     "Write design, why and decide for the researcher: never mention passage numbers (P1, P2) in them.\n"
+    "A passage marked 'covers only: X' comes from a study of X alone: use it only for X and say so.\n"
     "If the passages do not fit the question, keep published short and say so in decide."
 )
 
@@ -92,26 +93,31 @@ READ_SYSTEM = (
     "population, lines, field or design. factors: what the researcher varies, compares or maps, as short search words "
     "(a treatment, genotype, environment; empty if none). traits: what is measured or mapped. Use words methods "
     "sections would use; no full sentences.")
-PAPER_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["study_topic", "relevant", "reason"],
-                "properties": {"study_topic": {"type": "string", "maxLength": 120},
-                               "relevant": {"enum": ["yes", "partly", "no"]}, "reason": {"type": "string", "maxLength": 250}}}
+def paper_schema(topics):
+    """The paper judge's answer for one question: the study's own topic, which of the question's topics it covers
+    (chosen from the question's own list), whether it is on the question's organism, and a reason."""
+    return {"type": "object", "additionalProperties": False, "required": ["study_topic", "covers", "same_organism", "reason"],
+            "properties": {"study_topic": {"type": "string", "maxLength": 120},
+                           "covers": {"type": "array", "maxItems": len(topics), "items": {"enum": list(topics)}},
+                           "same_organism": {"type": "boolean"}, "reason": {"type": "string", "maxLength": 250}}}
+
+
 PAPER_SYSTEM = (
-    "You decide whether a published study is direct evidence for a researcher planning an experiment. First write "
-    "study_topic: the factor the study varies or the trait it studies or maps, in the study's own words. Then "
-    "relevant: yes only if study_topic is the same factor or trait as the question's topic given below, whatever "
-    "method the study used (field trial, RNA-seq, mutants, a mapping population are all fine); not merely related: "
-    "water-use efficiency is not nitrogen-use efficiency, plant height is not yield) and the organism matches or the "
-    "question names none; partly only if it is the same factor or trait in a different organism; no otherwise, including "
-    "studies of the same organism about another factor or trait. Judge only from the title and passages shown; "
-    "reason in one sentence.")
+    "You decide what a published study can offer a researcher planning an experiment. First write study_topic: the "
+    "factor the study varies or the trait it studies or maps, in the study's own words. Then covers: which of the "
+    "question's topics (listed) the study itself varies, compares, measures or maps, whatever its method (field "
+    "trial, RNA-seq, proteomics, mutants, mapping); a topic counts only if the study works on that exact thing, not "
+    "something merely related (water-use efficiency does not cover nitrogen-use efficiency). Empty if none. "
+    "same_organism: the study works on the question's organism (true if the question names none). Judge only from the "
+    "title and passages shown; reason in one sentence.")
 CLAIM_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["study_topic", "supports", "on_question"],
                 "properties": {"study_topic": {"type": "string", "maxLength": 120}, "supports": {"type": "boolean"},
                                "on_question": {"type": "boolean"}}}
 CLAIM_SYSTEM = (
     "You check one fact taken from a published methods passage for a researcher's planning question. First write "
     "study_topic: the factor or trait that study worked on, in its own words. supports: true only if the quote "
-    "itself states the fact. on_question: true only if study_topic is the same factor or trait as the question's "
-    "topic given (not merely related), whatever method the study used.")
+    "itself states the fact. on_question: true only if study_topic covers at least one of the question's topics "
+    "(the same thing, not merely related), whatever method the study used.")
 OPTION_SCHEMA = {"type": "object", "additionalProperties": False,
                  "required": ["study_topic", "used_there", "fits_question", "details_from_cited"],
                  "properties": {"study_topic": {"type": "string", "maxLength": 120}, "used_there": {"type": "boolean"},
@@ -119,8 +125,8 @@ OPTION_SCHEMA = {"type": "object", "additionalProperties": False,
 OPTION_SYSTEM = (
     "You check a design suggested to a researcher against the published passages it cites. First write "
     "study_topic: the factor or trait the cited study worked on, in its own words. used_there: true only if the "
-    "passages show the study used this design or this material. fits_question: true only if study_topic is the same "
-    "factor or trait as the question's topic given (not merely related), whatever method the study used. "
+    "passages show the study used this design or this material. fits_question: true only if study_topic covers at "
+    "least one of the question's topics (the same thing, not merely related), whatever method the study used. "
     "details_from_cited: true only if every stated material, treatment, layout and replication detail appears in "
     "the cited passages ('not stated' parts are fine).")
 
@@ -131,6 +137,11 @@ def norm(s):
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", " ".join(s.split())))
     return s.lower()
+
+
+def nospace(s):
+    """Quote matching ignores whitespace: extracted text splits formulas and units ('H 2 O 2', 'CaSO 4')."""
+    return re.sub(r"\s+", "", norm(s))
 
 
 CODE = re.compile(r"\b(?=[A-Za-z0-9\-]*[A-Z])(?=[A-Za-z0-9\-]*\d)[A-Za-z][A-Za-z0-9\-]{1,14}\b")
@@ -147,7 +158,7 @@ def check(ans, passages, question, titles=None):
         t = by_id.get(it.get("passage"))
         if t is None:
             dropped.append(dict(it, why="cites a passage that was not shown"))
-        elif not norm(it.get("quote")) or norm(it["quote"]) not in norm(t + " " + titles.get(it["passage"], "")):
+        elif not nospace(it.get("quote")) or nospace(it["quote"]) not in nospace(t + " " + titles.get(it["passage"], "")):
             dropped.append(dict(it, why="quote is not word for word in its passage"))
         else:
             kept.append(it)
@@ -198,17 +209,20 @@ def report(rows, path, meta):
          "Mark each answer useful or not, and each citation supports or not, in review.tsv.", ""]
     for r in rows:
         L += [f"## Q{r['q']}. {r['question']}", ""]
-        L += [f"Topic: {topic_line(r.get('read', {}), r['question'])}. Every paper had to use: " + (", ".join(r["required"]) or "(nothing required)") +
+        L += [f"Topics: {'; '.join(r.get('read', {}).get('topics') or [])}. Every paper had to use: " + (", ".join(r["required"]) or "(nothing required)") +
               (f"; ranked also by: {', '.join(r['read'].get('traits') or [])}" if r.get("read", {}).get("traits") else ""), ""]
-        L += ["<details><summary>Papers judged (" + f"{sum(p['relevant'] != 'no' for p in r['judged'])} of {len(r['judged'])} kept)</summary>", ""]
-        L += [f"- [{p['pmcid']}]({link(p['pmcid'])}) **{p['relevant']}** (studies: {p.get('study_topic') or '?'}): {p['title']} — {p['reason']}"
-              for p in r["judged"]]
+        nd = sum(p['relevant'] == 'direct' for p in r['judged']); npart = sum(p['relevant'] == 'partial' for p in r['judged'])
+        L += [f"<details><summary>Papers judged: {nd} direct, {npart} partial, of {len(r['judged'])}</summary>", ""]
+        L += [f"- [{p['pmcid']}]({link(p['pmcid'])}) **{p['relevant']}**" + (f" (covers: {', '.join(p.get('covers') or [])})" if p.get('covers') else "") +
+              f" — studies: {p.get('study_topic') or '?'}. {p['title']} — {p['reason']}" for p in r["judged"]]
         L += ["", "</details>", ""]
         if r.get("error"):
             L += [f"**No answer:** {r['error']}", ""]; continue
         c = r["checked"]; pm = r["passage_pmcid"]
         L += ["### 1. What published studies did", ""]
-        L += [f"- **{i['kind']}**: {i['what']}  \n  > \"{i['quote']}\" ([{pm[i['passage']]}]({link(pm[i['passage']])}), {i['passage']})"
+        cv = r.get("covers_of", {})
+        L += [f"- **{i['kind']}**: {i['what']}" + (f" *(from a study of {', '.join(cv[i['passage']])} only)*" if cv.get(i['passage']) else "") +
+              f"  \n  > \"{i['quote']}\" ([{pm[i['passage']]}]({link(pm[i['passage']])}), {i['passage']})"
               for i in c["published"]] or ["- (nothing from these papers fits the question)"]
         L += ["", "### 2. Designs you could consider", ""]
         for o in c["options"]:
@@ -256,8 +270,9 @@ class Fake:
         for system, user, schema in jobs:
             if schema is READ_SCHEMA:
                 out.append(json.dumps({"organism": ["maize"], "topic": ["nitrogen", "lines"], "factors": [], "traits": []}))
-            elif schema is PAPER_SCHEMA:
-                out.append(json.dumps({"study_topic": "fake", "relevant": "yes", "reason": "fake"}))
+            elif "covers" in schema.get("properties", {}):
+                out.append(json.dumps({"study_topic": "fake", "covers": schema["properties"]["covers"]["items"]["enum"],
+                                       "same_organism": True, "reason": "fake"}))
             elif schema is CLAIM_SCHEMA:
                 out.append(json.dumps({"study_topic": "fake", "supports": True, "on_question": "UNRELATED" not in user}))
             elif schema is OPTION_SCHEMA:
@@ -285,8 +300,9 @@ class Teacher:
         self.llm = LLM(model=str(snap), tokenizer=str(snap), quantization="awq", dtype="float16", max_model_len=12288,
                        max_num_seqs=max_num_seqs, tensor_parallel_size=1, gpu_memory_utilization=0.90, enforce_eager=True,
                        seed=1265, trust_remote_code=False, generation_config="vllm", structured_outputs_config={"backend": "xgrammar"})
-        mk = lambda schema, n: SamplingParams(temperature=0, max_tokens=n, seed=1265, structured_outputs=StructuredOutputsParams(json=schema))
-        self.params = {id(SCHEMA): mk(SCHEMA, 2000), id(READ_SCHEMA): mk(READ_SCHEMA, 150), id(PAPER_SCHEMA): mk(PAPER_SCHEMA, 200),
+        self._mk = lambda schema, n: SamplingParams(temperature=0, max_tokens=n, seed=1265, structured_outputs=StructuredOutputsParams(json=schema))
+        mk = self._mk
+        self.params = {id(SCHEMA): mk(SCHEMA, 2000), id(READ_SCHEMA): mk(READ_SCHEMA, 150),
                        id(CLAIM_SCHEMA): mk(CLAIM_SCHEMA, 80), id(OPTION_SCHEMA): mk(OPTION_SCHEMA, 80)}
 
     def run(self, jobs):
@@ -294,6 +310,9 @@ class Teacher:
             return []
         chats = [self.tok.apply_chat_template([{"role": "system", "content": sy}, {"role": "user", "content": us}],
                                               tokenize=False, add_generation_prompt=True) for sy, us, _ in jobs]
+        for _, _, sc in jobs:
+            if id(sc) not in self.params:
+                self.params[id(sc)] = self._mk(sc, 250)
         return [o.outputs[0].text for o in self.llm.generate(chats, [self.params[id(sc)] for _, _, sc in jobs])]
 
 
@@ -336,42 +355,52 @@ def main():
     be = Fake() if a.backend == "fake" else Teacher(a.max_num_seqs)
     t0 = time.time()
 
-    # 0. read the question into search words: a paper must name the organism (any of its names) and each factor's
-    #    most specific word; traits only help the ranking. If the reading fails, the question's specific terms.
+    # 0. read the question into search words: a paper must name the organism (any of its names) and at least one
+    #    topic's most specific word; factors and traits help the ranking. If the reading fails, the question's terms.
     reads = [parse(t) or {} for t in be.run([(READ_SYSTEM, q, READ_SCHEMA) for q in qs])]
     # 1. retrieve a pool and judge each paper's relevance
     rows, jobs = [], []
     for i, (q, rd) in enumerate(zip(qs, reads), 1):
-        # required: the organism (any of its names) and each topic phrase's most specific word; factors and traits rank
         topic = [t for t in rd.get("topic") or [] if index.specific(t)]
-        must = ([(" ".join(rd["organism"]), "any")] if rd.get("organism") else []) + [(t, "top") for t in topic]
+        must = ([(" ".join(rd["organism"]), "any")] if rd.get("organism") else []) + ([(topic, "oneof")] if topic else [])
         rd["topic_used"] = topic
         terms = [*rd.get("organism", []), *rd.get("topic", []), *rd.get("factors", []), *rd.get("traits", [])]
         hits = retrieve.retrieve(index, q, a.pool, a.per_paper, pool=max(30, a.pool + 10), must=must or None, terms=terms)
-        req = ([f"{ph} ({mode})" for ph, mode in must] if must else
+        req = ([("one of: " + ", ".join(ph)) if mode == "oneof" else f"{ph} ({mode})" for ph, mode in must] if must else
                [t for t, j in index.vocab.items() if j in set(index.required(q))])
+        # the judges' topics: the specific ones (a word half the corpus uses, like 'lines', is not a topic)
+        topics = list(dict.fromkeys(topic or rd.get("topic") or [])) or [q[:40]]
+        rd["topics"] = topics
+        schema = paper_schema(topics)
         rows.append({"q": i, "question": q, "read": rd, "required": req, "hits": hits})
         for h in hits:
             body = "\n\n".join(t for t, _ in h["passages"])
-            jobs.append((PAPER_SYSTEM, f"Question: {q}\nQuestion's topic: {topic_line(rd, q)}\n\nStudy: {h['paper']['title']}\n\nPassages:\n{body}", PAPER_SCHEMA))
+            jobs.append((PAPER_SYSTEM, f"Question: {q}\nQuestion's topics: {'; '.join(topics)}\nQuestion's organism: "
+                                       f"{', '.join(rd.get('organism') or []) or 'none named'}\n\nStudy: {h['paper']['title']}\n\nPassages:\n{body}", schema))
     verdicts = iter(be.run(jobs))
     prompts = []
     for r in rows:
         judged = []
         for h in r["hits"]:
-            v = parse(next(verdicts)) or {"relevant": "no", "reason": "the judgement did not parse"}
+            v = parse(next(verdicts)) or {"covers": [], "same_organism": False, "reason": "the judgement did not parse"}
+            cov = [t for t in dict.fromkeys(v.get("covers") or []) if t in r["read"]["topics"]]
+            # direct: every topic, same organism; partial: some topics, same organism; other organism: some topics
+            rel = ("no" if not cov else "other organism" if not v.get("same_organism") else
+                   "direct" if len(cov) == len(r["read"]["topics"]) else "partial")
             judged.append({"pmcid": h["paper"]["pmcid"], "title": h["paper"]["title"], "year": h["paper"]["year"],
-                           "relevant": v["relevant"], "reason": v["reason"], "study_topic": v.get("study_topic", ""), "hit": h})
-        # only direct evidence (yes) goes into the answer; partly (same topic, other organism) is listed as related
-        keep = [j for j in judged if j["relevant"] == "yes"][:a.papers]
-        passages, pid2pmc, titles, blocks, k = {}, {}, {}, [], 0
+                           "relevant": rel, "covers": cov, "reason": v.get("reason", ""), "study_topic": v.get("study_topic", ""), "hit": h})
+        # direct papers first, then partial ones (labelled with what they cover); other organisms are only listed
+        keep = ([j for j in judged if j["relevant"] == "direct"] + [j for j in judged if j["relevant"] == "partial"])[:a.papers]
+        passages, pid2pmc, titles, blocks, k, covers_of = {}, {}, {}, [], 0, {}
         for j in keep:
             p = j["hit"]["paper"]
             for text, _ in j["hit"]["passages"]:
                 k += 1; pid = f"P{k}"
                 passages[pid], pid2pmc[pid], titles[pid] = text, p["pmcid"], p["title"]
-                blocks.append(f"[{pid}] ({p['pmcid']}, {p['year']}) {p['title']}\n{text}")
-        r.update(judged=[{k2: v for k2, v in j.items() if k2 != "hit"} for j in judged], passages=passages,
+                cover = "" if j["relevant"] == "direct" else f"; covers only: {', '.join(j['covers'])}"
+                blocks.append(f"[{pid}] ({p['pmcid']}, {p['year']}{cover}) {p['title']}\n{text}")
+                covers_of[pid] = None if j["relevant"] == "direct" else j["covers"]
+        r.update(judged=[{k2: v for k2, v in j.items() if k2 != "hit"} for j in judged], passages=passages, covers_of=covers_of,
                  passage_pmcid=pid2pmc, titles=titles)
         r.pop("hits")
         prompts.append(f"Question: {r['question']}\n\nPassages:\n\n" + "\n\n".join(blocks) if blocks else None)
@@ -380,7 +409,7 @@ def main():
     answers = iter(be.run([(SYSTEM, p, SCHEMA) for p in prompts if p]))
     for r, p in zip(rows, prompts):
         if not p:
-            r["error"] = "no retrieved paper studies the question's topic directly (see the judged papers)"; continue
+            r["error"] = "no retrieved study on this organism works on any of the question's topics (see the judged papers)"; continue
         ans = parse(next(answers))
         if ans is None:
             r["error"] = "the model's answer is not valid JSON"; continue
@@ -394,12 +423,12 @@ def main():
             continue
         c = r["checked"]
         for it in c["published"]:
-            cj.append((CLAIM_SYSTEM, f"Question: {r['question']}\nQuestion's topic: {topic_line(r['read'], r['question'])}\n\nStudy: {r['titles'][it['passage']]}\nPassage: {r['passages'][it['passage']]}\n\n"
+            cj.append((CLAIM_SYSTEM, f"Question: {r['question']}\nQuestion's topics: {'; '.join(r['read']['topics'])}\n\nStudy: {r['titles'][it['passage']]}\nPassage: {r['passages'][it['passage']]}\n\n"
                                      f"Fact: {it['what']}\nQuote: {it['quote']}", CLAIM_SCHEMA))
         for o in c["options"]:
             if o["basis"] == "published":
                 cited = "\n\n".join(f"Study: {r['titles'][p]}\nPassage: {r['passages'][p]}" for p in o["passages"])
-                oj.append((OPTION_SYSTEM, f"Question: {r['question']}\nQuestion's topic: {topic_line(r['read'], r['question'])}\n\n{cited}\n\n"
+                oj.append((OPTION_SYSTEM, f"Question: {r['question']}\nQuestion's topics: {'; '.join(r['read']['topics'])}\n\n{cited}\n\n"
                                           f"Design: {o['design']}\n{option_details(o)}", OPTION_SCHEMA))
     cjr, ojr = iter([parse(t) for t in be.run(cj)]), iter([parse(t) for t in be.run(oj)])
     for r in rows:
@@ -425,8 +454,9 @@ def main():
     ok = [r for r in rows if "checked" in r]
     s = {"n_questions": len(rows), "answered": len(ok),
          "papers_judged": sum(len(r["judged"]) for r in rows),
-         "papers_relevant_yes": sum(p["relevant"] == "yes" for r in rows for p in r["judged"]),
-         "papers_relevant_partly": sum(p["relevant"] == "partly" for r in rows for p in r["judged"]),
+         "papers_direct": sum(p["relevant"] == "direct" for r in rows for p in r["judged"]),
+         "papers_partial": sum(p["relevant"] == "partial" for r in rows for p in r["judged"]),
+         "papers_other_organism": sum(p["relevant"] == "other organism" for r in rows for p in r["judged"]),
          "published_kept": sum(len(r["checked"]["published"]) for r in ok),
          "published_dropped_quote": sum(d["why"].startswith("quote") or d["why"].startswith("cites") for r in ok for d in r["checked"]["dropped"]),
          "published_dropped_judge": sum(d["why"].startswith("judge") for r in ok for d in r["checked"]["dropped"]),
