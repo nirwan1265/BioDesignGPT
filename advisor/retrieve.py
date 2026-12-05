@@ -122,6 +122,16 @@ class Index:
         med = float(np.median(self.idf[cols]))
         return [j for j in cols if self.idf[j] >= med]
 
+    def specific(self, phrase, max_share=0.25):
+        """True when the phrase's most specific word is used by fewer than max_share of all papers: a word most
+        papers use ('lines', 'plants', 'field') cannot narrow the search to a topic."""
+        cols = self._terms(phrase)
+        if not cols:
+            return False
+        n = len(self.papers)
+        best = max(cols, key=lambda j: self.idf[j])
+        return self.tf[:, best].nnz < max_share * n
+
     def has_any(self, phrase, mode="any"):
         """Papers using a phrase (boolean mask), or None if none of its words is indexed. mode any: at least one of its
         words (names: 'maize Zea mays'); top: its most specific word (factors: 'low and high nitrogen' -> nitrogen)."""
