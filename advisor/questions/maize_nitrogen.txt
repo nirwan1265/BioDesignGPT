@@ -1,4 +1,17 @@
-# Your maize nitrogen questions, one per line, in your own words (the way a student or collaborator would ask).
-# Lines starting with # are ignored. Aim for about 15. Replace the two examples below; they only check the pipeline.
-# example: How should I set up a field experiment to compare maize lines under low and high nitrogen?
-# example: I want to find genes for nitrogen use efficiency in maize. What population should I use?
+# Nirwan's maize nitrogen planning questions (2026-12-04), as written with the species set to maize.
+# Review set for the advisor test: never training data.
+i want to find a new nitrogen gene in maize. what experiments should i do?
+i have a gene called NRT1 gene. and i want to see what is its promoters. in maize
+I want to grow plants in nitrogen sufficient and deficient condition for maize and do some proteomics experiment.
+i want to study BNI for maize. what to do?
+i want to study rhizobium interaction for nitrogen metabolism in maize. and i want to develop a variety that has high NUE.
+i want to find the opening region for nitrogen binding proteins in maize.
+i want to study the natural variation of soil N on grain nitrogen levels in maize.
+how to study nitrogen effects in binding capacity of nitrogen related genes in maize.
+what is the maximum amount of nitrogen i can add to the soil without affecting the yield in maize.
+how does nitrogen interact with phosphorus in maize.
+i want to develop a maize variety that can grow in low nitrogen.
+i want to screen for rhizobium bacteria that helps in nitrification in maize.
+i want to study the effect of nitrogen addition as fertilizers during different stages of growth in maize.
+design an experiment for studying nitrogen on root growths in maize
+i want to produce a maize variety that has high nitrogen in the grains.

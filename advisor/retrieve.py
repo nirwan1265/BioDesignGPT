@@ -122,9 +122,10 @@ class Index:
         med = float(np.median(self.idf[cols]))
         return [j for j in cols if self.idf[j] >= med]
 
-    def specific(self, phrase, max_share=0.25):
+    def specific(self, phrase, max_share=0.5):
         """True when the phrase's most specific word is used by fewer than max_share of all papers: a word most
-        papers use ('lines', 'plants', 'field') cannot narrow the search to a topic."""
+        papers use ('lines', 'plants', 'field') cannot narrow the search to a topic. Half, not less: topic words
+        also turn up in lab methods (liquid nitrogen) and a quarter dropped real topics."""
         cols = self._terms(phrase)
         if not cols:
             return False
