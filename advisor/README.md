@@ -4,7 +4,14 @@ BioCore's first job is to answer "how could I run this study?" from what publish
 layout, simulation or analysis. This folder tests that on the screened paper corpus
 (`training/corpus`, 33,449 candidate papers with methods text on the cluster).
 
-How an answer is made (advisor_v5). v4 smoke 2328539: Q2 cites only nitrogen-use studies and keeps their facts;
+How an answer is made (advisor_v6). The 15-question run 2329768 (v5) answered 6 of 15: the yes/partly/no judge
+called on-topic maize papers "partly" (nitrate and root transcriptome for "nitrogen on root growth", N-rate trials
+for "N during growth stages") because they did not cover every part of the question, and search required every
+topic (rhizobium AND nitrification gave no papers); 18 quotes failed, mostly empty quotes or formulas split by the
+text extraction ("H 2 O 2"). v6: the judge picks, from the question's own topic list, which topics a study covers,
+and code decides: direct (all, same organism), partial (some, same organism; labelled "from a study of X only"),
+other organism (listed only); search requires the organism and at least one topic; quotes are at least 10
+characters and matched ignoring whitespace. Before that (advisor_v5). v4 smoke 2328539: Q2 cites only nitrogen-use studies and keeps their facts;
 Q1 got 14 relevant papers and four different designs. Left: one option took its plot layout from another paper,
 an option repeated its "why" inside its details with a stray character from another script, and "nitrogen" was
 dropped from the required words (it is in a quarter of all methods, liquid nitrogen included). v5: an option's
