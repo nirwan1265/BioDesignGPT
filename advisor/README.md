@@ -81,3 +81,32 @@ Outputs: `$BASE/advisor_runs/advisor_<questions>_<job>/` with `report.md`, `revi
 `review.tsv` and `summary.json` into `advisor/runs/` to share them; the passages stay on the cluster.
 
 Tests: `python -m unittest discover -s advisor/tests`.
+
+## Study paths (paths_v1)
+
+Owner review of the v7 run 2338464: 3 useful, 4 partly, 8 not. The answers matched the topic but not the
+researcher's objective (a breeding question got nitrogen trials, a timing question got rate studies, natural soil N
+variation got applied treatments), and a design assembled from exact quotes was still not a design any one study
+used. Study paths fix both: one card per paper, start -> steps -> outcome, every part quoted from that paper; answers
+match the question's objective, show each path whole, count agreeing studies together, and mark every plan step
+with the paper it comes from (or as BioCore's suggestion).
+
+- `fetch_abstracts.py` (login node, internet): abstracts from Europe PMC for the selected papers (the corpus keeps
+  methods only; outcomes are in abstracts). `--select maize` takes 1,194 papers whose title or screened organism
+  says maize.
+- `paths.py`: the 72B writes each card (objective, approach, topic, start, steps, setting, outcome with direction)
+  from title + abstract + methods; quotes checked word for word against that paper (failed steps dropped, start
+  and outcome marked unverified).
+- `advise.py`: reads the question's objective, topics and specific ask; ranks cards; the 72B judges each card for
+  same objective, topics covered and the specific ask; keeps same-objective cards; groups them by approach and
+  outcome (e.g. "treatment trial -> yield increased: 3 studies"); writes "for your case" steps, each checked
+  against the path it names. No matching objective: says so and lists the closest studies as such.
+
+```bash
+cd /share/maize/ntanduk/BioDesignGPT && git fetch origin && git reset --hard origin/main
+BASE=/gpfs_common/share01/maize/ntanduk; PY=/usr/local/usrapps/maize/ntanduk/biodes-gpu/bin/python
+INDEX=$(ls -dt $BASE/advisor_index/corpus_v2* | head -1)
+$PY advisor/fetch_abstracts.py --index $INDEX --select maize --out $BASE/advisor_index/abstracts_maize_v1.jsonl   # login node
+STEP=cards ABSTRACTS=$BASE/advisor_index/abstracts_maize_v1.jsonl sbatch --exclude=gpu42 advisor/paths.slurm
+STEP=answer QUESTIONS=advisor/questions/maize_nitrogen.txt sbatch --exclude=gpu42 advisor/paths.slurm  # after the cards
+```

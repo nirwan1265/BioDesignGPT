@@ -1,0 +1,135 @@
+"""Study paths: one card per paper, start -> steps -> outcome, every part quoted from that paper.
+
+A path card is what one study did, in order, so an answer can show a design that really existed instead of one
+assembled from scattered passages:
+  objective  what the study set out to do (develop a variety, find genes, test a treatment, ...)
+  approach   how (breeding and selection, a mapping population, a treatment trial, a survey, omics, ...)
+  topic      the factor or trait it is about, in the paper's words
+  start      the starting material, with a quote
+  steps      what was done, in order (crossing, selection, generations, treatments and their levels, setting,
+             layout and replication, measurements, analysis), each with a quote
+  outcome    what was found: the measure, its direction (increased, decreased, no change, mixed, identified) and
+             a quote, normally from the abstract
+The pinned 72B writes the card from the title, abstract and methods text under a JSON schema; code then checks
+every quote word for word (whitespace ignored; a drifted ending is cut, see answer.verified_quote) against that
+paper's own text. A step whose quote fails is dropped; a start or outcome whose quote fails is kept but marked
+unverified. Nothing is repaired.
+    python advisor/paths.py --index INDEX_DIR --abstracts ABSTRACTS.jsonl --out $BASE/advisor_index/paths_maize_<job>.jsonl
+The output is never overwritten.
+"""
+import argparse, json, os, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import answer, retrieve  # noqa: E402
+
+OBJECTIVES = ["develop_variety", "find_genes", "test_treatment", "compare_genotypes", "natural_variation",
+              "mechanism", "method_development", "other"]
+APPROACHES = ["breeding_selection", "mapping_population", "association_panel", "treatment_trial", "field_survey",
+              "omics_profiling", "mutant_or_transgenic", "molecular_assay", "modeling", "other"]
+SETTINGS = ["field", "greenhouse", "growth_chamber", "hydroponic", "laboratory", "mixed", "not_stated"]
+DIRECTIONS = ["increased", "decreased", "no_change", "mixed", "identified", "not_stated"]
+Q = {"type": "string", "maxLength": 250}
+PATH_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["objective", "approach", "topic", "start", "steps", "setting", "outcome"],
+    "properties": {
+        "objective": {"enum": OBJECTIVES}, "approach": {"enum": APPROACHES},
+        "topic": {"type": "string", "maxLength": 80},
+        "start": {"type": "object", "additionalProperties": False, "required": ["what", "quote"],
+                  "properties": {"what": {"type": "string", "maxLength": 200}, "quote": Q}},
+        "steps": {"type": "array", "maxItems": 8, "items": {
+            "type": "object", "additionalProperties": False, "required": ["step", "quote"],
+            "properties": {"step": {"type": "string", "maxLength": 200}, "quote": Q}}},
+        "setting": {"enum": SETTINGS},
+        "outcome": {"type": "object", "additionalProperties": False, "required": ["measure", "direction", "what", "quote"],
+                    "properties": {"measure": {"type": "string", "maxLength": 80}, "direction": {"enum": DIRECTIONS},
+                                   "what": {"type": "string", "maxLength": 250}, "quote": Q}}},
+}
+SYSTEM = (
+    "You turn one published study into its path: what it started from, what it did in order, and what it found. "
+    "objective: what the study set out to do: develop_variety (breed or select an improved line, hybrid or variety), "
+    "find_genes (map or identify genes or loci), test_treatment (effect of a treatment, rate, timing or management), "
+    "compare_genotypes (compare existing lines or varieties), natural_variation (observe variation without "
+    "applying treatments), mechanism (how a gene, protein or pathway works), method_development, other. approach: "
+    "how it did it. topic: the factor or trait it is about, in the paper's words. start: the starting material "
+    "(lines, varieties, populations, strains) with the exact words that name it. steps: what was done, in order: "
+    "crossing and population development, selection and its cycles, generations, treatments with their levels, "
+    "setting, layout and replication, measurements, analysis; one step each, with the exact words that show it. "
+    "outcome: what the study found for its main measure, with the direction and the exact words, usually from the "
+    "abstract; direction not_stated if the text gives no result. Every quote is the shortest exact words (under 200 "
+    "characters) copied from the title, abstract or methods given; never write 'not stated' as a quote.")
+
+
+def text_of(paper, abstract, limit=24000):
+    methods = retrieve.read_text(paper["path"])[:limit]
+    return f"Title: {paper['title']}\n\nAbstract: {abstract or '(none)'}\n\nMethods: {methods}"
+
+
+def verify(card, source):
+    """Quotes checked against the paper's own title + abstract + methods; failed steps dropped, start/outcome marked."""
+    out = dict(card, checks=[])
+    v = answer.verified_quote(card["start"].get("quote"), source)
+    out["start"] = dict(card["start"], quote=v or card["start"].get("quote"), verified=v is not None)
+    steps = []
+    for s in card.get("steps") or []:
+        v = answer.verified_quote(s.get("quote"), source)
+        if v is None:
+            out["checks"].append(f"step dropped, quote not in the paper: {s.get('step', '')}")
+        else:
+            steps.append(dict(s, quote=v))
+    out["steps"] = steps
+    v = answer.verified_quote(card["outcome"].get("quote"), source)
+    out["outcome"] = dict(card["outcome"], quote=v or card["outcome"].get("quote"), verified=v is not None)
+    return out
+
+
+class FakePaths:
+    def run(self, jobs):
+        return [json.dumps({"objective": "test_treatment", "approach": "treatment_trial", "topic": "nitrogen",
+                            "start": {"what": "lines", "quote": u.split("Methods: ", 1)[1][:40]},
+                            "steps": [{"step": "made up", "quote": "not in the paper at all here"}],
+                            "setting": "field", "outcome": {"measure": "yield", "direction": "not_stated", "what": "", "quote": "nothing like this"}})
+                for _, u, _ in jobs]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--index", required=True)
+    ap.add_argument("--abstracts", required=True, help="fetch_abstracts.py output; its papers are the ones carded")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--backend", default="vllm", choices=["vllm", "fake"])
+    ap.add_argument("--max-num-seqs", type=int, default=32)
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    if os.path.exists(a.out):
+        sys.exit(f"{a.out} exists; never overwritten")
+    papers = {json.loads(l)["pmcid"]: json.loads(l) for l in open(os.path.join(a.index, "papers.jsonl"), encoding="utf-8")}
+    absr = [json.loads(l) for l in open(a.abstracts, encoding="utf-8")]
+    todo = [(papers[r["pmcid"]], r.get("abstract", "")) for r in absr if r["pmcid"] in papers]
+    if a.limit:
+        todo = todo[:a.limit]
+    sources = [text_of(p, ab) for p, ab in todo]
+    if a.backend == "fake":
+        be = FakePaths()
+    else:
+        be = answer.Teacher(a.max_num_seqs, max_model_len=16384)
+        be.params[id(PATH_SCHEMA)] = be._mk(PATH_SCHEMA, 1600)
+    t0 = time.time()
+    texts = be.run([(SYSTEM, s, PATH_SCHEMA) for s in sources])
+    n_ok = n_steps = n_drop = 0
+    with open(a.out, "x", encoding="utf-8") as f:
+        for (p, ab), src, t in zip(todo, sources, texts):
+            card = answer.parse(t)
+            row = {"pmcid": p["pmcid"], "title": p["title"], "year": p.get("year", ""), "has_abstract": bool(ab)}
+            if card is None:
+                row["error"] = "the card is not valid JSON"
+            else:
+                v = verify(card, src)
+                row.update(v); n_ok += 1; n_steps += len(v["steps"]); n_drop += len(v["checks"])
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(json.dumps({"papers": len(todo), "cards": n_ok, "steps_kept": n_steps, "steps_dropped": n_drop,
+                      "seconds": round(time.time() - t0, 1), "out": a.out}))
+
+
+if __name__ == "__main__":
+    main()

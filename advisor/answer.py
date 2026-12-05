@@ -326,7 +326,7 @@ class Fake:
 
 
 class Teacher:
-    def __init__(self, max_num_seqs):
+    def __init__(self, max_num_seqs, max_model_len=12288):
         from huggingface_hub import snapshot_download
         from transformers import AutoTokenizer
         from vllm import LLM, SamplingParams
@@ -335,7 +335,7 @@ class Teacher:
         if snap.name != REVISION:
             raise SystemExit("cached teacher revision differs from the pin")
         self.tok = AutoTokenizer.from_pretrained(str(snap), local_files_only=True)
-        self.llm = LLM(model=str(snap), tokenizer=str(snap), quantization="awq", dtype="float16", max_model_len=12288,
+        self.llm = LLM(model=str(snap), tokenizer=str(snap), quantization="awq", dtype="float16", max_model_len=max_model_len,
                        max_num_seqs=max_num_seqs, tensor_parallel_size=1, gpu_memory_utilization=0.90, enforce_eager=True,
                        seed=1265, trust_remote_code=False, generation_config="vllm", structured_outputs_config={"backend": "xgrammar"})
         self._mk = lambda schema, n: SamplingParams(temperature=0, max_tokens=n, seed=1265, structured_outputs=StructuredOutputsParams(json=schema))
