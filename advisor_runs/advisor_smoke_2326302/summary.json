@@ -1,0 +1,23 @@
+{
+ "n_questions": 2,
+ "answered": 2,
+ "papers_judged": 60,
+ "papers_relevant_yes": 7,
+ "papers_relevant_partly": 10,
+ "published_kept": 9,
+ "published_dropped_quote": 4,
+ "published_dropped_judge": 3,
+ "options_published": 5,
+ "options_suggestion": 3,
+ "unfound_names": 0,
+ "questions": "advisor/questions/smoke.txt",
+ "teacher": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+ "revision": "698703eae6604af048a3d2f509995dc302088217",
+ "version": "advisor_v3",
+ "index": "/gpfs_common/share01/maize/ntanduk/advisor_index/corpus_v2_2316178",
+ "job_id": "2326302",
+ "papers": 8,
+ "pool": 30,
+ "per_paper": 2,
+ "seconds": 63.6
+}

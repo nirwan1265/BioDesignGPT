@@ -1,0 +1,20 @@
+q	item	section	text	pmcid	useful (y/n)	citation supports it (y/n/na)	note
+Q1	answer	whole answer	How should I set up a field experiment to compare maize lines under low and high nitrogen?				
+Q1	P1	published	230 maize lines from the maize diversity panel	PMC9470161			
+Q1	P2	published	low and high nitrogen treatments	PMC9470161			
+Q1	P3	published	field setting	PMC9470161			
+Q1	P4	published	incomplete block design	PMC9470161			
+Q1	P5	published	plant phenotypes	PMC9470161			
+Q1	O1	published	Use a completely randomized block design with 230 maize lines from the maize diversity panel, with low and high nitrogen treatments in a field setting. Each block will have 2 row plots, 5.3 m long, with 0.75 m alleyways between plots, 75 cm spacing between rows, and 15 cm spacing between plants. The	PMC9470161			
+Q1	O2	suggestion	Use a completely randomized block design with 230 maize lines from the maize diversity panel, with low and high nitrogen treatments in a field setting. Each block will have 3 replications of each line, with 2 row plots, 5.3 m long, with 0.75 m alleyways between plots, 75 cm spacing between rows, and	PMC9470161		na	
+Q1	O3	published	Use a completely randomized block design with 230 maize lines from the maize diversity panel, with low and high nitrogen treatments in a field setting. Each block will have 2 row plots, 5.3 m long, with 0.75 m alleyways between plots, 75 cm spacing between rows, and 15 cm spacing between plants. The	PMC9470161,PMC10826987			
+Q1	O4	suggestion	Use a completely randomized block design with 230 maize lines from the maize diversity panel, with low and high nitrogen treatments in a field setting. Each block will have 2 row plots, 5.3 m long, with 0.75 m alleyways between plots, 75 cm spacing between rows, and 15 cm spacing between plants. The	PMC9470161,PMC9470161		na	
+Q2	answer	whole answer	I want to find genes for nitrogen use efficiency in maize. What population should I use?				
+Q2	P1	published	maize inbred line B73	PMC10826987			
+Q2	P2	published	maize diversity panel (230 lines)	PMC9470161			
+Q2	P3	published	nitrogen stress (no N fertilizer)	PMC10590880			
+Q2	P4	published	gene expression	PMC8913646			
+Q2	O1	published	Use the maize diversity panel (230 lines) in a field setting with an incomplete block design, applying nitrogen fertilizer at 168 kg/ha to some quadrants and leaving others unfertilized to identify genes for nitrogen use efficiency.	PMC9470161			
+Q2	O2	published	Use exotic introgression lines in a field and greenhouse setting, with nitrogen stress treatments (no N fertilizer) and control treatments (168 kg/ha N fertilizer) to identify genes for nitrogen use efficiency.	PMC10590880			
+Q2	O3	published	Use the maize inbred line B73 and its loss-of-function mutants in a hydroponic setting to study the role of specific genes (e.g., ZmNRT1.1B) in nitrogen use efficiency.	PMC10826987			
+Q2	O4	suggestion	Use a mapping population derived from a cross between high and low nitrogen use efficiency lines in a field setting with an incomplete block design, applying nitrogen fertilizer at 168 kg/ha to some plots and leaving others unfertilized to identify QTLs for nitrogen use efficiency.			na	
