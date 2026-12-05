@@ -1,0 +1,137 @@
+q	item	section	text	pmcid	useful (y/n)	citation supports it (y/n/na)	note
+Q1	answer	whole answer	i want to find a new nitrogen gene in maize. what experiments should i do?				
+Q1	P1	published	maize inbred line B73 and ND101, and mutants	PMC10826987			
+Q1	P2	published	hydroponic and field	PMC10826987			
+Q1	O1	published	Hydroponic nitrogen stress in inbred lines	PMC10826987,PMC10826987			
+Q1	O2	suggestion	Diversity panel in an incomplete block design under two N levels			na	
+Q1	O3	published	Gene expression analysis in response to nitrogen treatments	PMC8913646			
+Q2	answer	whole answer	i have a gene called NRT1 gene. and i want to see what is its promoters. in maize				
+Q2	P1	published	maize lines B73, W22, F7, PH207, CML247, EP1, and Z. mays ssp. mexicana	PMC9546038			
+Q2	P2	published	BLASTn alignment of nkd2, r1, and region7 sequences to the assembled genomes	PMC9546038			
+Q2	P3	published	in silico analysis	PMC9546038			
+Q2	O1	published	Promoter analysis in silico using BLASTn and multiple sequence alignments	PMC9546038			
+Q2	O2	published	Promoter analysis using RNA-seq and differential expression analysis	PMC9546038			
+Q2	O3	published	Promoter analysis using ChIP-seq and methylation status	PMC6904520			
+Q2	O4	suggestion	Promoter analysis using single-molecule long-read sequencing	PMC11685423		na	
+Q2	O5	suggestion	Promoter analysis using RNA-seq and promoter prediction tools	PMC10229843,PMC10229843		na	
+Q3	answer	whole answer	I want to grow plants in nitrogen sufficient and deficient condition for maize and do some proteomics experiment.				
+Q3	P1	published	maize inbred lines (QS21 and CIM18)	PMC12655829			
+Q3	P2	published	control (no stress) and combined drought and heat stress (CDHS)	PMC12655829			
+Q3	P3	published	9 x 5 randomized incomplete block design, with two replications	PMC12655829			
+Q3	P4	published	three biological replications (cycles) for each stress condition	PMC12655829			
+Q3	O1	suggestion	Diversity panel in an incomplete block design under two N levels	PMC12655829,PMC8913646		na	
+Q3	O2	published	Hydroponic growth in a controlled environment under two N levels	PMC8913646			
+Q3	O3	suggestion	Field trial with a randomized complete block design under two N levels			na	
+Q3	O4	suggestion	Greenhouse study with a split-plot design under two N levels and two genotypes			na	
+Q4	answer	whole answer	i want to study BNI for maize. what to do?				
+Q4	P1	published	maize lines B73, NIL021, and NIL047	PMC12757070			
+Q4	P2	published	hydroponic growth in Hoagland's nutrient solution	PMC12757070			
+Q4	P3	published	growth chamber with 12-hour light/12-hour dark photoperiod	PMC12757070			
+Q4	O1	published	Hydroponic exudate collection in a growth chamber	PMC12757070			
+Q4	O2	suggestion	Field trial with BNI maize lines under different nitrogen levels			na	
+Q4	O3	suggestion	Greenhouse trial with BNI maize lines under controlled conditions			na	
+Q4	O4	published	Metabolomics and nitrification suppression assays in a growth chamber	PMC12757070,PMC12757070			
+Q5	answer	whole answer	i want to study rhizobium interaction for nitrogen metabolism in maize. and i want to develop a variety that has high NUE.				
+Q5	P1	published	commercial maize hybrid, Single Hybrid 10 White Pioneer	PMC13726347			
+Q5	P2	published	nitrogen and nickel application	PMC13726347			
+Q5	P3	published	greenhouse	PMC13726347			
+Q5	O1	suggestion	Diversity panel in an incomplete block design under two N levels			na	
+Q5	O2	published	Greenhouse pot experiment with nickel and nitrogen treatments	PMC13726347,PMC13726347			
+Q5	O3	suggestion	Field trial with nitrogen and rhizobium inoculation			na	
+Q5	O4	published	RNA sequencing of maize under nitrogen stress	PMC8913646,PMC8913646			
+Q6	answer	whole answer	i want to find the opening region for nitrogen binding proteins in maize.				
+Q6	P1	published	maize inbred line B73	PMC11932762			
+Q6	P2	published	ATAC-seq and RNA-seq experiments	PMC11932762			
+Q6	P3	published	field	PMC11932762			
+Q6	P4	published	2 or 3 biological replicates	PMC11932762			
+Q6	P5	published	2 or 3 biological replicates	PMC11932762			
+Q6	O1	published	ATAC-seq and RNA-seq in B73 under field conditions	PMC11932762			
+Q6	O2	published	DAP-seq in B104 under greenhouse conditions	PMC12899871			
+Q6	O3	published	Single-cell transcriptome analysis in B73 under growth chamber conditions	PMC8872562			
+Q6	O4	published	Bulk RNA-seq in B73 under growth chamber conditions	PMC8872562			
+Q6	O5	suggestion	Chromatin accessibility and gene expression in a diversity panel under field conditions			na	
+Q7	answer	whole answer	i want to study the natural variation of soil N on grain nitrogen levels in maize.				
+Q7	P1	published	four maize genotypes (P0725, P9889, P9757, P9074) of different maturity classes	PMC10255084			
+Q7	P2	published	four different levels of nitrogen	PMC10255084			
+Q7	P3	published	Randomized Complete Block Design (RCBD) with three replications	PMC13038609			
+Q7	P4	published	grain yield, plant height, grain number per row, and number of rows per ear	PMC10255084			
+Q7	P5	published	ten average maize plants from each replication of each plot	PMC10255084			
+Q7	O1	published	Diversity panel in an incomplete block design under two N levels	PMC10255084,PMC10255084			
+Q7	O2	suggestion	Field trial with a single genotype under varying soil nitrogen levels	PMC13709314,PMC13038609		na	
+Q7	O3	published	Inoculation with rhizobacteria and nitrogen fertilizer levels	PMC13609048,PMC13609048			
+Q7	O4	suggestion	Multi-year evaluation of inbred lines under different soil nitrogen levels	PMC13038609,PMC13038609		na	
+Q7	O5	suggestion	Field trial with a diversity panel under natural soil nitrogen variation	PMC13038609,PMC13038609		na	
+Q8	answer	whole answer	how to study nitrogen effects in binding capacity of nitrogen related genes in maize.				
+Q8	P1	published	yield and nitrogen fertilizer dependence	PMC13609048			
+Q8	O1	published	Field trial with nitrogen levels in semi-arid conditions	PMC13609048,PMC13609048			
+Q8	O2	published	Greenhouse study with nitrogen treatments and gene expression analysis	PMC13512694,PMC13512694			
+Q8	O3	published	Field trial with nitrogen reduction and calcium amendments	PMC13709314,PMC13709314			
+Q8	O4	published	Field trial with biochar and nitrogen treatments	PMC13637364,PMC13637364			
+Q9	answer	whole answer	what is the maximum amount of nitrogen i can add to the soil without affecting the yield in maize.				
+Q9	P1	published	four levels of nitrogen (N) applied to the soil	PMC10255084			
+Q9	P2	published	field trial in Ravno Selo, Serbia, on chernozem-type soil	PMC10255084			
+Q9	P3	published	yield-related traits	PMC10255084			
+Q9	O1	published	Diversity panel in a randomized complete block design under four N levels	PMC10255084			
+Q9	O2	published	Greenhouse pot experiment with a commercial maize hybrid under four N levels	PMC13726347			
+Q9	O3	published	Field trial with a commercial maize hybrid under four N levels and split application	PMC11400618			
+Q9	O4	published	Field trial with a commercial maize hybrid under four N levels and calcium-based amendments	PMC13709314			
+Q9	O5	suggestion	Field trial with a commercial maize hybrid under four N levels and bioinoculation	PMC13609048		na	
+Q10	answer	whole answer	how does nitrogen interact with phosphorus in maize.				
+Q10	P1	published	nano-potassium and conventional potassium fertilization	PMC13137681			
+Q10	P2	published	greenhouse	PMC8178920			
+Q10	P3	published	nitrogen and phosphorus content in plant tissue	PMC13137681			
+Q10	O1	published	Greenhouse study with controlled nutrient solutions	PMC8178920			
+Q10	O2	published	Field trial with mixed manure and inorganic fertilizers	PMC11365320,PMC11365320			
+Q10	O3	published	Long-term field experiment with different fertilization treatments	PMC13319121,PMC13319121			
+Q11	answer	whole answer	i want to develop a maize variety that can grow in low nitrogen.				
+Q11	P1	published	four maize genotypes (P0725, P9889, P9757, P9074) of different maturity classes	PMC10255084			
+Q11	P2	published	four different levels of nitrogen (0, 70, 140, 200 kg N ha-1)	PMC10255084			
+Q11	P3	published	field trial in Serbia	PMC10255084			
+Q11	P4	published	completely randomized block design (RBCD) with three replications	PMC10255084			
+Q11	P5	published	yield-related traits	PMC10255084			
+Q11	O1	suggestion	Diversity panel in an incomplete block design under two N levels	PMC10400152		na	
+Q11	O2	suggestion	Greenhouse study with controlled nutrient conditions	PMC5751227		na	
+Q11	O3	suggestion	Field trial with multiple nitrogen levels and planting densities	PMC11400618		na	
+Q11	O4	suggestion	RNA-Seq analysis of low nitrogen response	PMC5751227		na	
+Q12	answer	whole answer	i want to screen for rhizobium bacteria that helps in nitrification in maize.				
+Q12	P1	published	inoculation with rhizobium strains and phyllosphere bacteria, and N-fertilized positive control	PMC12914934			
+Q12	P2	published	plant growth promoting traits (IAA production, organic phosphate solubilization, siderophore secretion, exopolysaccharide production, nitrogenase activity)	PMC12914934			
+Q12	P3	published	116 leaves from six provinces	PMC12914934			
+Q12	O1	suggestion	Diversity panel in an incomplete block design under two N levels	PMC12914934		na	
+Q12	O2	published	Hydroponic system with controlled N treatments	PMC8597056			
+Q12	O3	suggestion	Field trial with different N levels and rhizobium inoculation	PMC10826987		na	
+Q12	O4	published	Greenhouse pot experiment with N and Ni treatments	PMC13726347			
+Q12	O5	suggestion	Field experiment with bio-organic fertilizers and rhizobium inoculation	PMC13278927		na	
+Q13	answer	whole answer	i want to study the effect of nitrogen addition as fertilizers during different stages of growth in maize.				
+Q13	P1	published	four maize genotypes (P0725, P9889, P9757, P9074) of different maturity classes	PMC10255084			
+Q13	P2	published	four different levels of nitrogen (0, 70, 140, 200 kg N ha-1)	PMC10255084			
+Q13	P3	published	field trial in Serbia	PMC10255084			
+Q13	P4	published	completely randomized block design (RBCD) with three replications	PMC10255084			
+Q13	P5	published	yield-related traits	PMC10255084			
+Q13	P6	published	three replications of each treatment	PMC10255084			
+Q13	O1	suggestion	Diversity panel in an incomplete block design under two N levels	PMC10255084,PMC10255084		na	
+Q13	O2	published	Field trial with a split-plot design under varying N levels and planting densities	PMC12899690,PMC12899690			
+Q13	O3	suggestion	Greenhouse trial with a factorial design under varying N levels and growth stages	PMC13031626,PMC13031626		na	
+Q13	O4	suggestion	Field trial with a randomized complete block design under varying N levels and biochar applications	PMC13637364,PMC13637364		na	
+Q14	answer	whole answer	design an experiment for studying nitrogen on root growths in maize				
+Q14	P1	published	230 maize lines from the maize diversity panel	PMC9470161			
+Q14	P2	published	two nitrogen levels: 168 kg/ha urea and no nitrogen	PMC9470161			
+Q14	P3	published	field at the University of Nebraska-Lincoln's Havelock Farm	PMC9470161			
+Q14	P4	published	incomplete block design with 4 quadrants	PMC9470161			
+Q14	P5	published	root-colonizing microbes and plant phenotypes	PMC9470161			
+Q14	P6	published	230 maize lines, 4 quadrants, 2 years	PMC9470161			
+Q14	O1	published	Diversity panel in an incomplete block design under two N levels	PMC9470161			
+Q14	O2	published	Greenhouse study with a single maize variety under different nitrogen levels	PMC8178920			
+Q14	O3	suggestion	Field study with a single maize variety under different nitrogen levels	PMC13137681		na	
+Q14	O4	suggestion	GWAS and RNA-seq analysis of maize inbred lines under nitrogen stress	PMC9340071		na	
+Q14	O5	suggestion	Field study with a diverse panel of tropical maize inbred lines under nitrogen stress	PMC12929552		na	
+Q15	answer	whole answer	i want to produce a maize variety that has high nitrogen in the grains.				
+Q15	P1	published	maize genotypes of different maturity classes and lengths of vegetation period	PMC10255084			
+Q15	P2	published	four different levels of nitrogen	PMC10255084			
+Q15	P3	published	field trial	PMC10255084			
+Q15	P4	published	grain yield and yield-related traits	PMC10255084			
+Q15	P5	published	ten average maize plants from each replication of each plot	PMC10255084			
+Q15	O1	published	Field trial with different nitrogen levels and maturity classes	PMC10255084,PMC10255084			
+Q15	O2	suggestion	Diversity panel in an incomplete block design under two N levels	PMC10400152		na	
+Q15	O3	published	Greenhouse trial with nitrogen and planting density interaction	PMC12899690,PMC12899690			
+Q15	O4	suggestion	Field trial with nitrogen and plant density interaction	PMC11400618,PMC11400618		na	
