@@ -4,7 +4,13 @@ BioCore's first job is to answer "how could I run this study?" from what publish
 layout, simulation or analysis. This folder tests that on the screened paper corpus
 (`training/corpus`, 33,449 candidate papers with methods text on the cluster).
 
-How an answer is made (advisor_v3). Smoke run 2315477 (v1) let in off-topic papers; 2316720 (v2) still cited a
+How an answer is made (advisor_v4). v3 smoke 2326302 fixed the off-topic citations (Q2 cites only nitrogen
+papers; water-use, dwarf and EMS papers judged no), but the judges compared studies with the whole question, so
+low-N RNA-seq papers in maize became "partly" and facts from a paper judged relevant were dropped; options repeated
+one design with truncated text; "lines" was required as a topic. v4: the judges are given the question's topic and
+ignore method; a topic word used by a quarter or more of all papers is not required; options must be different
+approaches, with a short name and details; quotes are the shortest exact words; spaces inside parentheses do not
+break a quote match. Earlier: Smoke run 2315477 (v1) let in off-topic papers; 2316720 (v2) still cited a
 water-use and a dwarf-mutant study for nitrogen-use mapping, because the question's reading required only
 "population" and the judges accepted "related" topics. v3: the reading names the question's topic, which papers
 must use; every judge first writes the study's own topic, then decides whether it is the same (not merely

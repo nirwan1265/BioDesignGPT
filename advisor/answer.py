@@ -33,7 +33,7 @@ import retrieve  # noqa: E402
 
 TEACHER = "Qwen/Qwen2.5-72B-Instruct-AWQ"
 REVISION = "698703eae6604af048a3d2f509995dc302088217"
-VERSION = "advisor_v3"  # v3: a required topic; judges name the study's own topic before deciding; only direct papers answer
+VERSION = "advisor_v4"  # v4: judges see the question's topic; common words never required; distinct, concise options
 KINDS = ["material", "treatment", "setting", "layout", "measurement", "population", "sample_size"]
 
 SCHEMA = {
@@ -42,13 +42,14 @@ SCHEMA = {
         "published": {"type": "array", "maxItems": 12, "items": {
             "type": "object", "additionalProperties": False, "required": ["kind", "what", "quote", "passage"],
             "properties": {"kind": {"enum": KINDS}, "what": {"type": "string", "maxLength": 300},
-                           "quote": {"type": "string", "maxLength": 400}, "passage": {"type": "string", "pattern": "P[0-9]+"}}}},
+                           "quote": {"type": "string", "maxLength": 250}, "passage": {"type": "string", "pattern": "P[0-9]+"}}}},
         "options": {"type": "array", "maxItems": 5, "items": {
-            "type": "object", "additionalProperties": False, "required": ["design", "why", "basis", "passages"],
-            "properties": {"design": {"type": "string", "maxLength": 300}, "why": {"type": "string", "maxLength": 400},
+            "type": "object", "additionalProperties": False, "required": ["design", "details", "why", "basis", "passages"],
+            "properties": {"design": {"type": "string", "maxLength": 120}, "details": {"type": "string", "maxLength": 400},
+                           "why": {"type": "string", "maxLength": 300},
                            "basis": {"enum": ["published", "suggestion"]},
                            "passages": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "P[0-9]+"}}}}},
-        "decide": {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 250}},
+        "decide": {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 160}},
     },
 }
 
@@ -59,12 +60,16 @@ SYSTEM = (
     "(lines, varieties, strains, populations), the treatments and their levels, the setting (field, greenhouse, "
     "growth chamber), the layout (blocks, plots, replication), what was measured, and sample sizes. Each item "
     "states one fact in plain words (what) and copies the exact words from ONE passage that show it (quote), with "
-    "that passage's number. Copy the quote exactly, same spelling and case. Only facts the passages state.\n"
-    "options: two to five designs the researcher could use for their question. basis published when a cited "
+    "that passage's number. The quote is the shortest exact words (under 200 characters) that show the fact, copied "
+    "with the same spelling, spacing and case. Only facts the passages state.\n"
+    "options: two to five designs the researcher could use for their question, each a different approach (different "
+    "material or population, setting, layout or goal), never variations of one design. design is a short name "
+    "(e.g. 'Diversity panel in an incomplete block design under two N levels'); details gives the material, "
+    "treatments, layout and replication. basis published when a cited "
     "passage used that design or material; basis suggestion when it is your idea (for example a mapping "
     "population, a different layout, or a different setting) and no cited passage did it. Say why it fits the "
     "question. Name a line, variety, strain or population only if it appears in a passage or in the question.\n"
-    "decide: what the researcher still has to settle (available material, field or greenhouse, treatment levels, "
+    "decide: one decision per item, a short phrase each: what the researcher still has to settle (available material, field or greenhouse, treatment levels, "
     "experimental unit, replication, the measurement that matters most), only what the question leaves open.\n"
     "Write design, why and decide for the researcher: never mention passage numbers (P1, P2) in them.\n"
     "If the passages do not fit the question, keep published short and say so in decide."
@@ -89,9 +94,10 @@ PAPER_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["s
 PAPER_SYSTEM = (
     "You decide whether a published study is direct evidence for a researcher planning an experiment. First write "
     "study_topic: the factor the study varies or the trait it studies or maps, in the study's own words. Then "
-    "relevant: yes only if study_topic is the same factor or trait as the question's topic (not merely related: "
+    "relevant: yes only if study_topic is the same factor or trait as the question's topic given below, whatever "
+    "method the study used (field trial, RNA-seq, mutants, a mapping population are all fine); not merely related: "
     "water-use efficiency is not nitrogen-use efficiency, plant height is not yield) and the organism matches or the "
-    "question names none; partly if it is the same factor or trait in a different organism; no otherwise, including "
+    "question names none; partly only if it is the same factor or trait in a different organism; no otherwise, including "
     "studies of the same organism about another factor or trait. Judge only from the title and passages shown; "
     "reason in one sentence.")
 CLAIM_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["study_topic", "supports", "on_question"],
@@ -101,7 +107,7 @@ CLAIM_SYSTEM = (
     "You check one fact taken from a published methods passage for a researcher's planning question. First write "
     "study_topic: the factor or trait that study worked on, in its own words. supports: true only if the quote "
     "itself states the fact. on_question: true only if study_topic is the same factor or trait as the question's "
-    "topic (not merely related).")
+    "topic given (not merely related), whatever method the study used.")
 OPTION_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["study_topic", "used_there", "fits_question"],
                  "properties": {"study_topic": {"type": "string", "maxLength": 120}, "used_there": {"type": "boolean"},
                                 "fits_question": {"type": "boolean"}}}
@@ -109,14 +115,15 @@ OPTION_SYSTEM = (
     "You check a design suggested to a researcher against the published passages it cites. First write "
     "study_topic: the factor or trait the cited study worked on, in its own words. used_there: true only if the "
     "passages show the study used this design or this material. fits_question: true only if study_topic is the same "
-    "factor or trait as the question's topic (not merely related).")
+    "factor or trait as the question's topic given (not merely related), whatever method the study used.")
 
 
 def norm(s):
     s = re.sub(r"<[^>]+>", "", s or "")
     s = s.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
     s = re.sub(r"<[^>]+>", "", s)
-    return " ".join(s.split()).lower()
+    s = re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", " ".join(s.split())))
+    return s.lower()
 
 
 CODE = re.compile(r"\b(?=[A-Za-z0-9\-]*[A-Z])(?=[A-Za-z0-9\-]*\d)[A-Za-z][A-Za-z0-9\-]{1,14}\b")
@@ -180,7 +187,7 @@ def report(rows, path, meta):
          "Mark each answer useful or not, and each citation supports or not, in review.tsv.", ""]
     for r in rows:
         L += [f"## Q{r['q']}. {r['question']}", ""]
-        L += ["Every paper had to use: " + (", ".join(r["required"]) or "(nothing required)") +
+        L += [f"Topic: {topic_line(r.get('read', {}), r['question'])}. Every paper had to use: " + (", ".join(r["required"]) or "(nothing required)") +
               (f"; ranked also by: {', '.join(r['read'].get('traits') or [])}" if r.get("read", {}).get("traits") else ""), ""]
         L += ["<details><summary>Papers judged (" + f"{sum(p['relevant'] != 'no' for p in r['judged'])} of {len(r['judged'])} kept)</summary>", ""]
         L += [f"- [{p['pmcid']}]({link(p['pmcid'])}) **{p['relevant']}** (studies: {p.get('study_topic') or '?'}): {p['title']} — {p['reason']}"
@@ -196,7 +203,7 @@ def report(rows, path, meta):
         for o in c["options"]:
             src = ("used in " + ", ".join(f"[{pm[p]}]({link(pm[p])})" for p in o["passages"])) if o["basis"] == "published" \
                 else "BioCore's suggestion" + (f"; {o['note']}" if o.get("note") else "; no cited paper did this")
-            L += [f"- **{unnumber(o['design'], pm)}** ({src}). {unnumber(o['why'], pm)}"]
+            L += [f"- **{unnumber(o['design'], pm)}** ({src}). {unnumber(o.get('details', ''), pm)} *Why:* {unnumber(o['why'], pm)}"]
         L += ["", "### 3. What you must decide", ""] + [f"- {unnumber(d, pm)}" for d in c["decide"]]
         if c["dropped"] or c["unfound_names"]:
             L += ["", "<details><summary>Checks</summary>", ""]
@@ -234,7 +241,7 @@ class Fake:
         out = []
         for system, user, schema in jobs:
             if schema is READ_SCHEMA:
-                out.append(json.dumps({"organism": ["maize"], "topic": ["nitrogen"], "factors": [], "traits": []}))
+                out.append(json.dumps({"organism": ["maize"], "topic": ["nitrogen", "lines"], "factors": [], "traits": []}))
             elif schema is PAPER_SCHEMA:
                 out.append(json.dumps({"study_topic": "fake", "relevant": "yes", "reason": "fake"}))
             elif schema is CLAIM_SCHEMA:
@@ -246,7 +253,7 @@ class Fake:
                 q = first.split(". ")[0]
                 out.append(json.dumps({"published": [{"kind": "setting", "what": "first sentence", "quote": q, "passage": "P1"},
                                                      {"kind": "material", "what": "made up", "quote": "not in any passage", "passage": "P1"}],
-                                       "options": [{"design": "use line XZ123 in a split plot", "why": "fits", "basis": "published", "passages": ["P99"]}],
+                                       "options": [{"design": "use line XZ123 in a split plot", "details": "", "why": "fits", "basis": "published", "passages": ["P99"]}],
                                        "decide": ["field or greenhouse"]}))
         return out
 
@@ -274,6 +281,13 @@ class Teacher:
         chats = [self.tok.apply_chat_template([{"role": "system", "content": sy}, {"role": "user", "content": us}],
                                               tokenize=False, add_generation_prompt=True) for sy, us, _ in jobs]
         return [o.outputs[0].text for o in self.llm.generate(chats, [self.params[id(sc)] for _, _, sc in jobs])]
+
+
+def topic_line(rd, question):
+    """What the judges compare each study against: the topic read from the question (else the question itself)."""
+    t = rd.get("topic_used") or rd.get("topic") or []
+    org = ", ".join(rd.get("organism") or [])
+    return (", ".join(t) or question) + (f" (organism: {org})" if org else "")
 
 
 def parse(t):
@@ -311,7 +325,9 @@ def main():
     rows, jobs = [], []
     for i, (q, rd) in enumerate(zip(qs, reads), 1):
         # required: the organism (any of its names) and each topic phrase's most specific word; factors and traits rank
-        must = ([(" ".join(rd["organism"]), "any")] if rd.get("organism") else []) + [(t, "top") for t in rd.get("topic") or []]
+        topic = [t for t in rd.get("topic") or [] if index.specific(t)]
+        must = ([(" ".join(rd["organism"]), "any")] if rd.get("organism") else []) + [(t, "top") for t in topic]
+        rd["topic_used"] = topic
         terms = [*rd.get("organism", []), *rd.get("topic", []), *rd.get("factors", []), *rd.get("traits", [])]
         hits = retrieve.retrieve(index, q, a.pool, a.per_paper, pool=max(30, a.pool + 10), must=must or None, terms=terms)
         req = ([f"{ph} ({mode})" for ph, mode in must] if must else
@@ -319,7 +335,7 @@ def main():
         rows.append({"q": i, "question": q, "read": rd, "required": req, "hits": hits})
         for h in hits:
             body = "\n\n".join(t for t, _ in h["passages"])
-            jobs.append((PAPER_SYSTEM, f"Question: {q}\n\nStudy: {h['paper']['title']}\n\nPassages:\n{body}", PAPER_SCHEMA))
+            jobs.append((PAPER_SYSTEM, f"Question: {q}\nQuestion's topic: {topic_line(rd, q)}\n\nStudy: {h['paper']['title']}\n\nPassages:\n{body}", PAPER_SCHEMA))
     verdicts = iter(be.run(jobs))
     prompts = []
     for r in rows:
@@ -360,12 +376,13 @@ def main():
             continue
         c = r["checked"]
         for it in c["published"]:
-            cj.append((CLAIM_SYSTEM, f"Question: {r['question']}\n\nStudy: {r['titles'][it['passage']]}\nPassage: {r['passages'][it['passage']]}\n\n"
+            cj.append((CLAIM_SYSTEM, f"Question: {r['question']}\nQuestion's topic: {topic_line(r['read'], r['question'])}\n\nStudy: {r['titles'][it['passage']]}\nPassage: {r['passages'][it['passage']]}\n\n"
                                      f"Fact: {it['what']}\nQuote: {it['quote']}", CLAIM_SCHEMA))
         for o in c["options"]:
             if o["basis"] == "published":
                 cited = "\n\n".join(f"Study: {r['titles'][p]}\nPassage: {r['passages'][p]}" for p in o["passages"])
-                oj.append((OPTION_SYSTEM, f"Question: {r['question']}\n\n{cited}\n\nDesign: {o['design']}", OPTION_SCHEMA))
+                oj.append((OPTION_SYSTEM, f"Question: {r['question']}\nQuestion's topic: {topic_line(r['read'], r['question'])}\n\n{cited}\n\n"
+                                          f"Design: {o['design']}. {o.get('details', '')}", OPTION_SCHEMA))
     cjr, ojr = iter([parse(t) for t in be.run(cj)]), iter([parse(t) for t in be.run(oj)])
     for r in rows:
         if "checked" not in r:
