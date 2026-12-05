@@ -1,0 +1,56 @@
+"""Offline tests for study paths: card checks, the fake card job, and the path-based answer with the fake backend."""
+import json, os, subprocess, sys, tempfile, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
+import paths  # noqa: E402
+from test_advisor import TEXTS  # noqa: E402
+
+
+class P(unittest.TestCase):
+    def test_verify_drops_unquoted_steps_and_marks_outcome(self):
+        src = "Title: t\n\nAbstract: Yield increased by 12% under low nitrogen.\n\nMethods: " + TEXTS["PMC1"]
+        card = {"objective": "test_treatment", "approach": "treatment_trial", "topic": "nitrogen", "setting": "field",
+                "start": {"what": "B73 and Mo17", "quote": "Maize inbred lines B73 and Mo17"},
+                "steps": [{"step": "split plot", "quote": "split-plot design with nitrogen on main plots"},
+                          {"step": "invented", "quote": "a lattice with nine replicates was used"}],
+                "outcome": {"measure": "yield", "direction": "increased", "what": "+12%", "quote": "Yield increased by 12% under low nitrogen"}}
+        v = paths.verify(card, src)
+        self.assertEqual(len(v["steps"]), 1)
+        self.assertEqual(len(v["checks"]), 1)
+        self.assertTrue(v["start"]["verified"] and v["outcome"]["verified"])
+
+    def test_pipeline_with_fake_backend(self):
+        d = tempfile.mkdtemp()
+        import gzip
+        man, cand = os.path.join(d, "m.jsonl"), os.path.join(d, "c.jsonl.gz")
+        with open(man, "w") as m, gzip.open(cand, "wt") as c:
+            for pid, text in TEXTS.items():
+                p = os.path.join(d, pid + ".txt"); open(p, "w").write(text)
+                m.write(json.dumps({"pmcid": pid, "path": p, "title": f"title {pid}", "year": "2020"}) + "\n")
+                c.write(json.dumps({"pmcid": pid, "title": f"maize title {pid}", "organism": "maize", "comparison": ""}) + "\n")
+        ix = os.path.join(d, "ix")
+        subprocess.run([sys.executable, os.path.join(ROOT, "retrieve.py"), "build", "--manifest", man, "--candidates", cand, "--out", ix], check=True, capture_output=True)
+        ab = os.path.join(d, "ab.jsonl")
+        with open(ab, "w") as f:
+            for pid in ("PMC1", "PMC3"):
+                f.write(json.dumps({"pmcid": pid, "pmid": "", "title": "", "abstract": "Yield increased."}) + "\n")
+        cards = os.path.join(d, "cards.jsonl")
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "paths.py"), "--index", ix, "--abstracts", ab, "--out", cards, "--backend", "fake"],
+                           capture_output=True, text=True, check=True)
+        s = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual((s["cards"], s["steps_kept"], s["steps_dropped"]), (2, 0, 2))
+        q = os.path.join(d, "q.txt"); open(q, "w").write("how much nitrogen for maize yield\n")
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "advise.py"), "--paths", cards, "--index", ix, "--questions", q,
+                            "--out-root", d, "--job-id", "t", "--backend", "fake"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        out = os.path.join(d, "paths_q_t")
+        rep = open(os.path.join(out, "report.md")).read()
+        self.assertIn("2 studies", rep)                         # the two agreeing cards are grouped
+        self.assertIn("add a drought factor *(BioCore's suggestion)*", rep)   # step the judge did not find in its path
+        self.assertIn("grow B73 at two N rates *(S1", rep)
+
+
+if __name__ == "__main__":
+    unittest.main()
