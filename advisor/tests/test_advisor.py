@@ -67,6 +67,7 @@ class T(unittest.TestCase):
         self.assertEqual(len(c["dropped"]), 2)
         self.assertEqual(c["options"][0]["basis"], "suggestion")
         self.assertIn("PHZ51", c["unfound_names"])
+        self.assertNotIn("B73", c["unfound_names"])
         # the judge: an unsupported fact is dropped, an option whose cited study used it for something else is a suggestion
         c2 = answer.apply_judgements(answer.check(ans, ps, "maize nitrogen"), [{"supports": False, "on_question": True}],
                                      [])
@@ -93,7 +94,6 @@ class T(unittest.TestCase):
         # a quote taken from the title shown with the passage is accepted
         c4 = answer.check({"published": [{"kind": "setting", "what": "t", "quote": "nitrogen trial in maize", "passage": "P1"}]}, ps, "q", {"P1": "A nitrogen trial in maize"})
         self.assertEqual(len(c4["published"]), 1)
-        self.assertNotIn("B73", c["unfound_names"])
 
     def test_titles_with_markup_and_passage_numbers(self):
         c = answer.check({"published": [{"kind": "setting", "what": "t", "quote": "in maize (Zea mays L.) lines", "passage": "P1"}],
