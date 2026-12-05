@@ -72,10 +72,26 @@ class T(unittest.TestCase):
                                      [])
         self.assertEqual(c2["published"], [])
         c3 = answer.check(dict(ans, options=[{"design": "split plot", "why": "x", "basis": "published", "passages": ["P1"]}]), ps, "q")
-        c3 = answer.apply_judgements(c3, [{"supports": True, "on_question": True}], [{"used_there": True, "fits_question": False}])
+        c3 = answer.apply_judgements(c3, [{"supports": True}], [{"used_there": False, "fits_question": True}])
         self.assertEqual(c3["options"][0]["basis"], "suggestion")
+        # a suggestion whose parts contradict it is dropped
+        c5 = answer.check(dict(ans, options=[{"design": "N rates", "material": "", "treatments": "salt", "layout": "", "replication": "",
+                                               "why": "x", "basis": "suggestion", "passages": []}]), ps, "q")
+        c5 = answer.apply_judgements(c5, [], [], [{"fits_question": True, "parts_consistent": False}])
+        self.assertEqual(c5["options"], [])
+        self.assertEqual(len(c5["dropped_options"]), 1)
+
+    def test_verified_quote(self):
+        ps = {"P1": TEXTS["PMC1"]}
+        t = "Seeds were surface sterilized with 10% H 2 O 2 solution for 30 min and germinated on filter paper in the dark."
+        self.assertEqual(answer.verified_quote("sterilized with 10% H2O2 solution for 30 min", t), "sterilized with 10% H2O2 solution for 30 min")
+        cut = answer.verified_quote("germinated on filter paper in the dark at 28 degrees C and then", t)
+        self.assertIsNone(cut)   # the matching opening is under 85% of the quote
+        cut = answer.verified_quote("Seeds were surface sterilized with 10% H 2 O 2 solution for 30 min and germinated用于", t)
+        self.assertTrue(cut.endswith("…") and "用" not in cut)
+        self.assertIsNone(answer.verified_quote("not stated", t))
         # a quote taken from the title shown with the passage is accepted
-        c4 = answer.check({"published": [{"kind": "setting", "what": "t", "quote": "title PMC1", "passage": "P1"}]}, ps, "q", {"P1": "title PMC1"})
+        c4 = answer.check({"published": [{"kind": "setting", "what": "t", "quote": "nitrogen trial in maize", "passage": "P1"}]}, ps, "q", {"P1": "A nitrogen trial in maize"})
         self.assertEqual(len(c4["published"]), 1)
         self.assertNotIn("B73", c["unfound_names"])
 

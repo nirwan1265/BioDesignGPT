@@ -33,7 +33,7 @@ import retrieve  # noqa: E402
 
 TEACHER = "Qwen/Qwen2.5-72B-Instruct-AWQ"
 REVISION = "698703eae6604af048a3d2f509995dc302088217"
-VERSION = "advisor_v6"  # v6: the judge picks which of the question's topics a study covers; direct, then partial papers; space-insensitive quotes. Was v5  # v5: option parts separate, taken only from the cited study; foreign characters flagged; topic words used by half the corpus not required
+VERSION = "advisor_v7"  # v7: facts judged for support only (topic is per paper); suggestions judged; quotes cut where the copy drifts. Was v6  # v6: the judge picks which of the question's topics a study covers; direct, then partial papers; space-insensitive quotes. Was v5  # v5: option parts separate, taken only from the cited study; foreign characters flagged; topic words used by half the corpus not required
 KINDS = ["material", "treatment", "setting", "layout", "measurement", "population", "sample_size"]
 
 SCHEMA = {
@@ -64,12 +64,13 @@ SYSTEM = (
     "growth chamber), the layout (blocks, plots, replication), what was measured, and sample sizes. Each item "
     "states one fact in plain words (what) and copies the exact words from ONE passage that show it (quote), with "
     "that passage's number. The quote is the shortest exact words (under 200 characters) that show the fact, copied "
-    "with the same spelling, spacing and case. Only facts the passages state.\n"
+    "with the same spelling, spacing and case. Only facts you can quote: never write 'not stated' as a quote.\n"
     "options: two to five designs the researcher could use for their question, each a different approach (different "
     "material or population, setting, layout or goal), never variations of one design. design is a short name "
     "(e.g. 'Diversity panel in an incomplete block design under two N levels'); material, treatments, layout and "
     "replication each say that part in a few words. For a published option take them only from the cited passages "
-    "and write 'not stated' for a part they do not give; never fill one from another study. basis published when a cited "
+    "and write 'not stated' for a part they do not give; never fill one from another study. For a suggestion, write "
+    "your own plan for the question; never carry over a material or treatment from a study of another topic. basis published when a cited "
     "passage used that design or material; basis suggestion when it is your idea (for example a mapping "
     "population, a different layout, or a different setting) and no cited passage did it. Say why it fits the "
     "question. Name a line, variety, strain or population only if it appears in a passage or in the question.\n"
@@ -110,14 +111,18 @@ PAPER_SYSTEM = (
     "something merely related (water-use efficiency does not cover nitrogen-use efficiency). Empty if none. "
     "same_organism: the study works on the question's organism (true if the question names none). Judge only from the "
     "title and passages shown; reason in one sentence.")
-CLAIM_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["study_topic", "supports", "on_question"],
-                "properties": {"study_topic": {"type": "string", "maxLength": 120}, "supports": {"type": "boolean"},
-                               "on_question": {"type": "boolean"}}}
+CLAIM_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["supports"],
+                "properties": {"supports": {"type": "boolean"}}}
 CLAIM_SYSTEM = (
-    "You check one fact taken from a published methods passage for a researcher's planning question. First write "
-    "study_topic: the factor or trait that study worked on, in its own words. supports: true only if the quote "
-    "itself states the fact. on_question: true only if study_topic covers at least one of the question's topics "
-    "(the same thing, not merely related), whatever method the study used.")
+    "You check one fact taken from a published methods passage. supports: true only if the quote itself states the "
+    "fact (the same material, numbers, setting or method), false if the fact adds anything the quote does not say.")
+SUGG_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["fits_question", "parts_consistent"],
+               "properties": {"fits_question": {"type": "boolean"}, "parts_consistent": {"type": "boolean"}}}
+SUGG_SYSTEM = (
+    "You check a design suggested to a researcher. fits_question: true only if the design addresses the "
+    "question's topics. parts_consistent: true only if its material, treatments, layout and replication match its "
+    "own name and the question (false, for example, if the treatments are a different stress or nutrient than the "
+    "design names).")
 OPTION_SCHEMA = {"type": "object", "additionalProperties": False,
                  "required": ["study_topic", "used_there", "fits_question", "details_from_cited"],
                  "properties": {"study_topic": {"type": "string", "maxLength": 120}, "used_there": {"type": "boolean"},
@@ -147,6 +152,31 @@ def nospace(s):
 CODE = re.compile(r"\b(?=[A-Za-z0-9\-]*[A-Z])(?=[A-Za-z0-9\-]*\d)[A-Za-z][A-Za-z0-9\-]{1,14}\b")
 
 
+def verified_quote(quote, text, min_chars=40, min_share=0.85):
+    """The part of the quote that is word for word in the text (whitespace ignored): the whole quote, or its longest
+    opening when that is at least min_chars and min_share of it (the model's copy drifted at the end, e.g. a symbol
+    or a stray character), cut there and marked '…'. None otherwise, or for 'not stated' and similar non-quotes."""
+    q = nospace(quote)
+    if len(q) < 10 or q in ("notstated", "notgiven", "notspecified"):
+        return None
+    tn = nospace(text)
+    if q in tn:
+        return quote
+    lo, hi = 0, len(q)          # longest opening of q found in the text (binary search: openings nest)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        lo, hi = (mid, hi) if q[:mid] in tn else (lo, mid - 1)
+    if lo < min_chars or lo < min_share * len(q):
+        return None
+    n = 0                       # map back to the original quote: the first lo non-space characters
+    for pos, ch in enumerate(quote):
+        if not ch.isspace():
+            n += 1
+            if n == lo:
+                return quote[: pos + 1].rstrip() + "…"
+    return quote
+
+
 def check(ans, passages, question, titles=None):
     """Quote checks and option re-marking (no model): kept and dropped facts, options, unfound code-like names.
     titles: passage id -> its paper's title, which the model was shown and may quote."""
@@ -158,10 +188,12 @@ def check(ans, passages, question, titles=None):
         t = by_id.get(it.get("passage"))
         if t is None:
             dropped.append(dict(it, why="cites a passage that was not shown"))
-        elif not nospace(it.get("quote")) or nospace(it["quote"]) not in nospace(t + " " + titles.get(it["passage"], "")):
-            dropped.append(dict(it, why="quote is not word for word in its passage"))
         else:
-            kept.append(it)
+            cut = verified_quote(it.get("quote"), t + " " + titles.get(it["passage"], ""))
+            if cut is None:
+                dropped.append(dict(it, why="quote is not word for word in its passage"))
+            else:
+                kept.append(dict(it, quote=cut) if cut != it["quote"] else it)
     opts = []
     for o in ans.get("options") or []:
         real = [p for p in o.get("passages") or [] if p in by_id]
@@ -177,25 +209,27 @@ def check(ans, passages, question, titles=None):
             "unfound_names": unfound, "foreign_chars": foreign}
 
 
-def apply_judgements(c, claim_j, option_j):
+def apply_judgements(c, claim_j, option_j, sugg_j=()):
     """Facts the judge finds unsupported or off the question are dropped; published options it finds were not used
     there, or not for this question, become suggestions. Judgements that failed to parse change nothing."""
     kept = []
     for it, j in zip(c["published"], claim_j):
         if j and not j.get("supports"):
             c["dropped"].append(dict(it, why="judge: the quote does not state this"))
-        elif j and not j.get("on_question"):
-            c["dropped"].append(dict(it, why="judge: from work on another factor or trait"))
         else:
             kept.append(it)
     c["published"] = kept
     for o, j in zip([o for o in c["options"] if o["basis"] == "published"], option_j):
         if j and not j.get("used_there"):
             o["basis"], o["note"] = "suggestion", "the cited study did not use this"
-        elif j and not j.get("fits_question"):
-            o["basis"], o["note"] = "suggestion", "the cited study used it for another factor or trait"
         elif j and not j.get("details_from_cited"):
             o["note"] = "some details are not from the cited study; check them"
+    bad = set()
+    for o, j in zip([o for o in c["options"] if o["basis"] == "suggestion" and not o.get("note")], sugg_j):
+        if j and not (j.get("fits_question") and j.get("parts_consistent")):
+            bad.add(id(o))
+            c.setdefault("dropped_options", []).append(dict(o, why="judge: the suggestion does not fit the question or its parts contradict it"))
+    c["options"] = [o for o in c["options"] if id(o) not in bad]
     return c
 
 
@@ -226,14 +260,16 @@ def report(rows, path, meta):
               for i in c["published"]] or ["- (nothing from these papers fits the question)"]
         L += ["", "### 2. Designs you could consider", ""]
         for o in c["options"]:
-            src = ("used in " + ", ".join(f"[{pm[p]}]({link(pm[p])})" for p in o["passages"])) if o["basis"] == "published" \
+            src = ("used in " + ", ".join(f"[{pm[p]}]({link(pm[p])})" + (f" (a study of {', '.join(cv[p])} only)" if cv.get(p) else "")
+                                          for p in dict.fromkeys(o["passages"]))) if o["basis"] == "published" \
                 else "BioCore's suggestion" + (f"; {o['note']}" if o.get("note") else "; no cited paper did this")
             L += [f"- **{unnumber(o['design'], pm)}** ({src})" + (f" *{o['note']}*" if o.get("note") and o["basis"] == "published" else "") +
                   f"  \n  {unnumber(option_details(o), pm)}  \n  *Why:* {unnumber(o['why'], pm)}"]
         L += ["", "### 3. What you must decide", ""] + [f"- {unnumber(d, pm)}" for d in c["decide"]]
-        if c["dropped"] or c["unfound_names"] or c.get("foreign_chars"):
+        if c["dropped"] or c["unfound_names"] or c.get("foreign_chars") or c.get("dropped_options"):
             L += ["", "<details><summary>Checks</summary>", ""]
             L += [f"- dropped ({d['why']}): {d.get('what', '')} — \"{d.get('quote', '')}\"" for d in c["dropped"]]
+            L += [f"- dropped design ({d['why']}): {d['design']} — {option_details(d)}" for d in c.get("dropped_options", [])]
             if c["unfound_names"]:
                 L += [f"- names in the answer that are in no passage and not in the question: {', '.join(c['unfound_names'])}"]
             if c.get("foreign_chars"):
@@ -274,7 +310,9 @@ class Fake:
                 out.append(json.dumps({"study_topic": "fake", "covers": schema["properties"]["covers"]["items"]["enum"],
                                        "same_organism": True, "reason": "fake"}))
             elif schema is CLAIM_SCHEMA:
-                out.append(json.dumps({"study_topic": "fake", "supports": True, "on_question": "UNRELATED" not in user}))
+                out.append(json.dumps({"supports": True}))
+            elif schema is SUGG_SCHEMA:
+                out.append(json.dumps({"fits_question": True, "parts_consistent": "XZ123" not in user}))
             elif schema is OPTION_SCHEMA:
                 out.append(json.dumps({"study_topic": "fake", "used_there": True, "fits_question": True, "details_from_cited": True}))
             else:
@@ -303,7 +341,7 @@ class Teacher:
         self._mk = lambda schema, n: SamplingParams(temperature=0, max_tokens=n, seed=1265, structured_outputs=StructuredOutputsParams(json=schema))
         mk = self._mk
         self.params = {id(SCHEMA): mk(SCHEMA, 2000), id(READ_SCHEMA): mk(READ_SCHEMA, 150),
-                       id(CLAIM_SCHEMA): mk(CLAIM_SCHEMA, 80), id(OPTION_SCHEMA): mk(OPTION_SCHEMA, 80)}
+                       id(CLAIM_SCHEMA): mk(CLAIM_SCHEMA, 20), id(SUGG_SCHEMA): mk(SUGG_SCHEMA, 30), id(OPTION_SCHEMA): mk(OPTION_SCHEMA, 80)}
 
     def run(self, jobs):
         if not jobs:
@@ -417,26 +455,31 @@ def main():
         r["checked"] = check(ans, r["passages"], r["question"], r["titles"])
 
     # 3. judge every published fact and every published option
-    cj, oj = [], []
+    cj, oj, sj = [], [], []
     for r in rows:
         if "checked" not in r:
             continue
         c = r["checked"]
         for it in c["published"]:
-            cj.append((CLAIM_SYSTEM, f"Question: {r['question']}\nQuestion's topics: {'; '.join(r['read']['topics'])}\n\nStudy: {r['titles'][it['passage']]}\nPassage: {r['passages'][it['passage']]}\n\n"
+            cj.append((CLAIM_SYSTEM, f"Study: {r['titles'][it['passage']]}\nPassage: {r['passages'][it['passage']]}\n\n"
                                      f"Fact: {it['what']}\nQuote: {it['quote']}", CLAIM_SCHEMA))
         for o in c["options"]:
             if o["basis"] == "published":
                 cited = "\n\n".join(f"Study: {r['titles'][p]}\nPassage: {r['passages'][p]}" for p in o["passages"])
                 oj.append((OPTION_SYSTEM, f"Question: {r['question']}\nQuestion's topics: {'; '.join(r['read']['topics'])}\n\n{cited}\n\n"
                                           f"Design: {o['design']}\n{option_details(o)}", OPTION_SCHEMA))
-    cjr, ojr = iter([parse(t) for t in be.run(cj)]), iter([parse(t) for t in be.run(oj)])
+            elif not o.get("note"):
+                sj.append((SUGG_SYSTEM, f"Question: {r['question']}\nQuestion's topics: {'; '.join(r['read']['topics'])}\n\n"
+                                        f"Design: {o['design']}\n{option_details(o)}\nWhy: {o['why']}", SUGG_SCHEMA))
+    cjr, ojr, sjr = (iter([parse(t) for t in be.run(x)]) for x in (cj, oj, sj))
     for r in rows:
         if "checked" not in r:
             continue
         c = r["checked"]
-        n_pub_opts = sum(o["basis"] == "published" for o in c["options"])
-        r["checked"] = apply_judgements(c, [next(cjr) for _ in c["published"]], [next(ojr) for _ in range(n_pub_opts)])
+        n_pub = sum(o["basis"] == "published" for o in c["options"])
+        n_sug = sum(o["basis"] == "suggestion" and not o.get("note") for o in c["options"])
+        r["checked"] = apply_judgements(c, [next(cjr) for _ in c["published"]], [next(ojr) for _ in range(n_pub)],
+                                        [next(sjr) for _ in range(n_sug)])
     gen_s = time.time() - t0
 
     out.mkdir(parents=True)
@@ -462,6 +505,7 @@ def main():
          "published_dropped_judge": sum(d["why"].startswith("judge") for r in ok for d in r["checked"]["dropped"]),
          "options_published": sum(o["basis"] == "published" for r in ok for o in r["checked"]["options"]),
          "options_suggestion": sum(o["basis"] == "suggestion" for r in ok for o in r["checked"]["options"]),
+         "options_dropped_judge": sum(len(r["checked"].get("dropped_options", [])) for r in ok),
          "unfound_names": sum(len(r["checked"]["unfound_names"]) for r in ok), **meta}
     (out / "summary.json").write_text(json.dumps(s, indent=1))
     print(json.dumps(s))

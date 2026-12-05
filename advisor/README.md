@@ -4,7 +4,14 @@ BioCore's first job is to answer "how could I run this study?" from what publish
 layout, simulation or analysis. This folder tests that on the screened paper corpus
 (`training/corpus`, 33,449 candidate papers with methods text on the cluster).
 
-How an answer is made (advisor_v6). The 15-question run 2329768 (v5) answered 6 of 15: the yes/partly/no judge
+How an answer is made (advisor_v7). v6 run 2330533 answered all 15 (25 direct, 139 partial papers) but dropped
+62 facts: 33 by a fact judge that re-asked whether each fact was on the question (already settled per paper, so
+facts from partial papers were thrown out), and 29 quotes, many 'not stated' or with a drifting end (a symbol, a
+stray character). Some suggestions carried treatments from other topics ('nitrogen stress' with alkaline stress).
+v7: facts are judged only for support; a quote whose opening of 40+ characters and 85%+ matches is kept, cut
+there and marked '…'; 'not stated' is never a quote; each suggestion is judged for fitting the question with
+consistent parts, and dropped (listed) if not; options citing a partial study say "a study of X only".
+Before that (advisor_v6). The 15-question run 2329768 (v5) answered 6 of 15: the yes/partly/no judge
 called on-topic maize papers "partly" (nitrate and root transcriptome for "nitrogen on root growth", N-rate trials
 for "N during growth stages") because they did not cover every part of the question, and search required every
 topic (rhizobium AND nitrification gave no papers); 18 quotes failed, mostly empty quotes or formulas split by the
