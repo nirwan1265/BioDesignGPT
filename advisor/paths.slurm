@@ -13,7 +13,9 @@
 # Study paths (advisor/README.md). STEP=cards builds one path card per paper in ABSTRACTS; STEP=answer answers
 # QUESTIONS from the newest cards (or CARDS=...).
 #   STEP=cards ABSTRACTS=$BASE/advisor_index/abstracts_maize_v1.jsonl sbatch --exclude=gpu42 advisor/paths.slurm
-#   STEP=answer QUESTIONS=advisor/questions/maize_nitrogen.txt sbatch --exclude=gpu42 advisor/paths.slurm
+#   all papers in 24 shards (cards v2; each shard is its own job; outputs paths_<abstracts>_s<K>of<N>_<job>.jsonl):
+#   for K in $(seq 0 23); do STEP=cards SHARD=$K/24 ABSTRACTS=$BASE/advisor_index/abstracts_all_v1.jsonl sbatch --exclude=gpu42 advisor/paths.slurm; done
+#   STEP=answer QUESTIONS=advisor/questions/maize_nitrogen.txt CARDS="file1 file2 ..." sbatch --exclude=gpu42 advisor/paths.slurm
 set -euo pipefail
 BASE=${BASE:-/gpfs_common/share01/maize/ntanduk}
 export HF_HOME="$BASE/hf" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 VLLM_NO_USAGE_STATS=1
@@ -30,12 +32,14 @@ nvidia-smi --query-gpu=name,memory.total --format=csv
 case ${STEP:?STEP=cards|answer} in
   cards)
     : "${ABSTRACTS:?set ABSTRACTS (advisor/fetch_abstracts.py output)}"
-    "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" --out "$BASE/advisor_index/paths_$(basename "$ABSTRACTS" .jsonl | sed 's/^abstracts_//')_$SLURM_JOB_ID.jsonl" ;;
+    TAG=$(basename "$ABSTRACTS" .jsonl | sed 's/^abstracts_//')
+    if [ -n "${SHARD:-}" ]; then TAG="${TAG}_s${SHARD%/*}of${SHARD#*/}"; fi
+    "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" ${SHARD:+--shard "$SHARD"} --out "$BASE/advisor_index/paths_${TAG}_$SLURM_JOB_ID.jsonl" ;;
   answer)
     : "${QUESTIONS:?set QUESTIONS}"
     CARDS=${CARDS:-$(ls -t $BASE/advisor_index/paths_*.jsonl 2>/dev/null | head -1)}
-    [ -s "$CARDS" ] || { echo "no path cards (run STEP=cards first, or set CARDS=...)"; exit 1; }
+    for f in $CARDS; do [ -s "$f" ] || { echo "no path cards at '$f' (run STEP=cards first, or set CARDS=...)"; exit 1; }; done
     echo "cards: $CARDS"
-    "$PY" advisor/advise.py --paths "$CARDS" --index "$INDEX" --questions "$QUESTIONS" --out-root "${OUT_ROOT:-$BASE/advisor_runs}" --job-id "$SLURM_JOB_ID" ;;
+    "$PY" advisor/advise.py --paths $CARDS --index "$INDEX" --questions "$QUESTIONS" --out-root "${OUT_ROOT:-$BASE/advisor_runs}" --job-id "$SLURM_JOB_ID" ;;
   *) echo "STEP must be cards or answer"; exit 1 ;;
 esac

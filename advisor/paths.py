@@ -1,4 +1,4 @@
-"""Study paths: one card per paper, start -> steps -> outcome, every part quoted from that paper.
+"""Study paths (cards v2: organism and genes added): one card per paper, start -> steps -> outcome, every part quoted from that paper.
 
 A path card is what one study did, in order, so an answer can show a design that really existed instead of one
 assembled from scattered passages:
@@ -31,8 +31,14 @@ DIRECTIONS = ["increased", "decreased", "no_change", "mixed", "identified", "not
 Q = {"type": "string", "maxLength": 250}
 PATH_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["objective", "approach", "topic", "start", "steps", "setting", "outcome"],
+    "required": ["organism", "objective", "approach", "topic", "start", "steps", "setting", "genes", "outcome"],
     "properties": {
+        "organism": {"type": "object", "additionalProperties": False, "required": ["name", "quote"],
+                     "properties": {"name": {"type": "string", "maxLength": 80}, "quote": Q}},
+        "genes": {"type": "array", "maxItems": 10, "items": {
+            "type": "object", "additionalProperties": False, "required": ["name", "role", "quote"],
+            "properties": {"name": {"type": "string", "maxLength": 60},
+                           "role": {"enum": ["studied", "candidate", "marker_or_reference", "transgene"]}, "quote": Q}}},
         "objective": {"enum": OBJECTIVES}, "approach": {"enum": APPROACHES},
         "topic": {"type": "string", "maxLength": 80},
         "start": {"type": "object", "additionalProperties": False, "required": ["what", "quote"],
@@ -51,10 +57,19 @@ SYSTEM = (
     "find_genes (map or identify genes or loci), test_treatment (effect of a treatment, rate, timing or management), "
     "compare_genotypes (compare existing lines or varieties), natural_variation (observe variation without "
     "applying treatments), mechanism (how a gene, protein or pathway works), method_development, other. approach: "
-    "how it did it. topic: the factor or trait it is about, in the paper's words. start: the starting material "
+    "how it did it: breeding_selection (crossing, backcrossing, recurrent or genomic selection, testcrosses), "
+    "mapping_population (biparental, RIL, NAM, MAGIC, F2 used to map loci), association_panel (a panel of unrelated "
+    "lines scanned with markers, GWAS), treatment_trial (treatments applied to plants: rates, timings, products, "
+    "stresses), field_survey (observing existing fields, farms or sites without applying treatments), "
+    "omics_profiling (transcriptome, proteome, metabolome profiling), mutant_or_transgenic, molecular_assay "
+    "(binding, promoter, enzyme or cell assays), modeling, other. organism: the species studied, Latin name if given, "
+    "with the exact words. topic: the factor or trait it is about, in the paper's words. start: the starting material "
     "(lines, varieties, populations, strains) with the exact words that name it. steps: what was done, in order: "
     "crossing and population development, selection and its cycles, generations, treatments with their levels, "
     "setting, layout and replication, measurements, analysis; one step each, with the exact words that show it. "
+    "genes: genes the study names (symbols or IDs as written), with their role: studied (the study's focus), "
+    "candidate (found or proposed by it), marker_or_reference (reference or housekeeping genes, markers), transgene; "
+    "empty if none. "
     "outcome: what the study found for its main measure, with the direction and the exact words, usually from the "
     "abstract; direction not_stated if the text gives no result. Every quote is the shortest exact words (under 200 "
     "characters) copied from the title, abstract or methods given; never write 'not stated' as a quote.")
@@ -80,12 +95,27 @@ def verify(card, source):
     out["steps"] = steps
     v = answer.verified_quote(card["outcome"].get("quote"), source)
     out["outcome"] = dict(card["outcome"], quote=v or card["outcome"].get("quote"), verified=v is not None)
+    if "organism" in card:
+        v = answer.verified_quote(card["organism"].get("quote"), source)
+        out["organism"] = dict(card["organism"], verified=v is not None)
+    genes = []
+    for g in card.get("genes") or []:
+        # a gene is kept only if its name itself appears in the paper (whitespace ignored) and its quote checks out
+        v = answer.verified_quote(g.get("quote"), source)
+        if v is not None and answer.nospace(g.get("name")) and answer.nospace(g["name"]) in answer.nospace(source):
+            genes.append(dict(g, quote=v))
+        else:
+            out["checks"].append(f"gene dropped, name or quote not in the paper: {g.get('name', '')}")
+    out["genes"] = genes
     return out
 
 
 class FakePaths:
     def run(self, jobs):
-        return [json.dumps({"objective": "test_treatment", "approach": "treatment_trial", "topic": "nitrogen",
+        return [json.dumps({"organism": {"name": "Zea mays", "quote": u.split("Methods: ", 1)[1][:30]},
+                            "genes": [{"name": "B73", "role": "studied", "quote": "Maize inbred lines B73"},
+                                      {"name": "ZmFAKE1", "role": "candidate", "quote": "ZmFAKE1 was cloned"}],
+                            "objective": "test_treatment", "approach": "treatment_trial", "topic": "nitrogen",
                             "start": {"what": "lines", "quote": u.split("Methods: ", 1)[1][:40]},
                             "steps": [{"step": "made up", "quote": "not in the paper at all here"}],
                             "setting": "field", "outcome": {"measure": "yield", "direction": "not_stated", "what": "", "quote": "nothing like this"}})
@@ -100,12 +130,16 @@ def main():
     ap.add_argument("--backend", default="vllm", choices=["vllm", "fake"])
     ap.add_argument("--max-num-seqs", type=int, default=32)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--shard", default="", help="K/N: card every N-th paper starting at K (0-based), for parallel jobs")
     a = ap.parse_args()
     if os.path.exists(a.out):
         sys.exit(f"{a.out} exists; never overwritten")
     papers = {json.loads(l)["pmcid"]: json.loads(l) for l in open(os.path.join(a.index, "papers.jsonl"), encoding="utf-8")}
     absr = [json.loads(l) for l in open(a.abstracts, encoding="utf-8")]
     todo = [(papers[r["pmcid"]], r.get("abstract", "")) for r in absr if r["pmcid"] in papers]
+    if a.shard:
+        k, n = (int(x) for x in a.shard.split("/"))
+        todo = todo[k::n]
     if a.limit:
         todo = todo[:a.limit]
     sources = [text_of(p, ab) for p, ab in todo]

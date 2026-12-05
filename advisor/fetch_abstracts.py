@@ -11,7 +11,7 @@ The output file is never overwritten.
 import argparse, json, os, re, sys, time, urllib.parse, urllib.request
 
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
-PRESETS = {"maize": r"\b(maize|zea mays|corn)\b"}
+PRESETS = {"maize": r"\b(maize|zea mays|corn)\b", "all": r"."}
 
 
 def select(index_dir, pattern):

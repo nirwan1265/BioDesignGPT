@@ -40,14 +40,17 @@ class P(unittest.TestCase):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "paths.py"), "--index", ix, "--abstracts", ab, "--out", cards, "--backend", "fake"],
                            capture_output=True, text=True, check=True)
         s = json.loads(r.stdout.strip().splitlines()[-1])
-        self.assertEqual((s["cards"], s["steps_kept"], s["steps_dropped"]), (2, 0, 2))
+        self.assertEqual((s["cards"], s["steps_kept"]), (2, 0))
+        c1 = json.loads(open(cards).readline())
+        self.assertEqual([g["name"] for g in c1["genes"]], ["B73"])        # ZmFAKE1 is not in the paper: dropped
+        self.assertTrue(c1["organism"]["verified"])
         q = os.path.join(d, "q.txt"); open(q, "w").write("how much nitrogen for maize yield\n")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "advise.py"), "--paths", cards, "--index", ix, "--questions", q,
                             "--out-root", d, "--job-id", "t", "--backend", "fake"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-1500:])
         out = os.path.join(d, "paths_q_t")
         rep = open(os.path.join(out, "report.md")).read()
-        self.assertIn("2 studies", rep)                         # the two agreeing cards are grouped
+        self.assertIn("2 studies", rep)                         # the two agreeing cards are grouped (approach, direction)
         self.assertIn("add a drought factor *(BioCore's suggestion)*", rep)   # step the judge did not find in its path
         self.assertIn("grow B73 at two N rates *(S1", rep)
 

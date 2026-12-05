@@ -110,3 +110,16 @@ $PY advisor/fetch_abstracts.py --index $INDEX --select maize --out $BASE/advisor
 STEP=cards ABSTRACTS=$BASE/advisor_index/abstracts_maize_v1.jsonl sbatch --exclude=gpu42 advisor/paths.slurm
 STEP=answer QUESTIONS=advisor/questions/maize_nitrogen.txt sbatch --exclude=gpu42 advisor/paths.slurm  # after the cards
 ```
+
+### paths_v3 and cards v2 (after the path answers 2343953)
+
+Path answers (job 2343953, 1,101 maize cards): Q11 now offered real breeding schemes as templates (line x tester
+under managed stresses, divergent selection cycles), but the judge kept off-topic paths in most answers (oil
+content, myosin genes, salt tolerance) because generic topic words ("genes", "promoter", "proteomics") counted
+as covered, groups never merged (each outcome measure was worded differently), and the plan could not use the
+templates. paths_v3: the question has one main topic that a kept study must vary, measure or map (drought
+tolerance is not NUE); agreeing studies group by approach and outcome direction; the plan sees the templates
+(T1..) and every borrowed step is checked against its template. Cards v2 add the organism (with a quote) and the
+genes a study names (kept only if the name and quote are in the paper), define each approach, and run in shards
+over all papers (`fetch_abstracts.py --select all`, `SHARD=K/N`). Answers filter cards by the question's organism.
+
