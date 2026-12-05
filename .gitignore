@@ -20,3 +20,4 @@ llm/preds/
 training/paper_questions/raw/
 .DS_Store
 have_pmcids.txt
+advisor_runs/advisor_index/corpus_*/
