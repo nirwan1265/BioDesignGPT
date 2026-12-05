@@ -1,0 +1,4 @@
+# Your maize nitrogen questions, one per line, in your own words (the way a student or collaborator would ask).
+# Lines starting with # are ignored. Aim for about 15. Replace the two examples below; they only check the pipeline.
+# example: How should I set up a field experiment to compare maize lines under low and high nitrogen?
+# example: I want to find genes for nitrogen use efficiency in maize. What population should I use?
