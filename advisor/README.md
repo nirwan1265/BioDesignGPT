@@ -4,7 +4,13 @@ BioCore's first job is to answer "how could I run this study?" from what publish
 layout, simulation or analysis. This folder tests that on the screened paper corpus
 (`training/corpus`, 33,449 candidate papers with methods text on the cluster).
 
-How an answer is made (advisor_v4). v3 smoke 2326302 fixed the off-topic citations (Q2 cites only nitrogen
+How an answer is made (advisor_v5). v4 smoke 2328539: Q2 cites only nitrogen-use studies and keeps their facts;
+Q1 got 14 relevant papers and four different designs. Left: one option took its plot layout from another paper,
+an option repeated its "why" inside its details with a stray character from another script, and "nitrogen" was
+dropped from the required words (it is in a quarter of all methods, liquid nitrogen included). v5: an option's
+material, treatments, layout and replication are separate parts, taken only from the cited passages ("not
+stated" otherwise), and the judge checks that; characters from another script are flagged; a topic word is
+required unless half the corpus uses it. Before that (advisor_v4). v3 smoke 2326302 fixed the off-topic citations (Q2 cites only nitrogen
 papers; water-use, dwarf and EMS papers judged no), but the judges compared studies with the whole question, so
 low-N RNA-seq papers in maize became "partly" and facts from a paper judged relevant were dropped; options repeated
 one design with truncated text; "lines" was required as a topic. v4: the judges are given the question's topic and

@@ -33,7 +33,7 @@ import retrieve  # noqa: E402
 
 TEACHER = "Qwen/Qwen2.5-72B-Instruct-AWQ"
 REVISION = "698703eae6604af048a3d2f509995dc302088217"
-VERSION = "advisor_v4"  # v4: judges see the question's topic; common words never required; distinct, concise options
+VERSION = "advisor_v5"  # v5: option parts separate, taken only from the cited study; foreign characters flagged; topic words used by half the corpus not required
 KINDS = ["material", "treatment", "setting", "layout", "measurement", "population", "sample_size"]
 
 SCHEMA = {
@@ -44,8 +44,11 @@ SCHEMA = {
             "properties": {"kind": {"enum": KINDS}, "what": {"type": "string", "maxLength": 300},
                            "quote": {"type": "string", "maxLength": 250}, "passage": {"type": "string", "pattern": "P[0-9]+"}}}},
         "options": {"type": "array", "maxItems": 5, "items": {
-            "type": "object", "additionalProperties": False, "required": ["design", "details", "why", "basis", "passages"],
-            "properties": {"design": {"type": "string", "maxLength": 120}, "details": {"type": "string", "maxLength": 400},
+            "type": "object", "additionalProperties": False,
+            "required": ["design", "material", "treatments", "layout", "replication", "why", "basis", "passages"],
+            "properties": {"design": {"type": "string", "maxLength": 120},
+                           "material": {"type": "string", "maxLength": 160}, "treatments": {"type": "string", "maxLength": 160},
+                           "layout": {"type": "string", "maxLength": 160}, "replication": {"type": "string", "maxLength": 120},
                            "why": {"type": "string", "maxLength": 300},
                            "basis": {"enum": ["published", "suggestion"]},
                            "passages": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "P[0-9]+"}}}}},
@@ -64,8 +67,9 @@ SYSTEM = (
     "with the same spelling, spacing and case. Only facts the passages state.\n"
     "options: two to five designs the researcher could use for their question, each a different approach (different "
     "material or population, setting, layout or goal), never variations of one design. design is a short name "
-    "(e.g. 'Diversity panel in an incomplete block design under two N levels'); details gives the material, "
-    "treatments, layout and replication. basis published when a cited "
+    "(e.g. 'Diversity panel in an incomplete block design under two N levels'); material, treatments, layout and "
+    "replication each say that part in a few words. For a published option take them only from the cited passages "
+    "and write 'not stated' for a part they do not give; never fill one from another study. basis published when a cited "
     "passage used that design or material; basis suggestion when it is your idea (for example a mapping "
     "population, a different layout, or a different setting) and no cited passage did it. Say why it fits the "
     "question. Name a line, variety, strain or population only if it appears in a passage or in the question.\n"
@@ -108,14 +112,17 @@ CLAIM_SYSTEM = (
     "study_topic: the factor or trait that study worked on, in its own words. supports: true only if the quote "
     "itself states the fact. on_question: true only if study_topic is the same factor or trait as the question's "
     "topic given (not merely related), whatever method the study used.")
-OPTION_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["study_topic", "used_there", "fits_question"],
+OPTION_SCHEMA = {"type": "object", "additionalProperties": False,
+                 "required": ["study_topic", "used_there", "fits_question", "details_from_cited"],
                  "properties": {"study_topic": {"type": "string", "maxLength": 120}, "used_there": {"type": "boolean"},
-                                "fits_question": {"type": "boolean"}}}
+                                "fits_question": {"type": "boolean"}, "details_from_cited": {"type": "boolean"}}}
 OPTION_SYSTEM = (
     "You check a design suggested to a researcher against the published passages it cites. First write "
     "study_topic: the factor or trait the cited study worked on, in its own words. used_there: true only if the "
     "passages show the study used this design or this material. fits_question: true only if study_topic is the same "
-    "factor or trait as the question's topic given (not merely related), whatever method the study used.")
+    "factor or trait as the question's topic given (not merely related), whatever method the study used. "
+    "details_from_cited: true only if every stated material, treatment, layout and replication detail appears in "
+    "the cited passages ('not stated' parts are fine).")
 
 
 def norm(s):
@@ -153,8 +160,10 @@ def check(ans, passages, question, titles=None):
         opts.append(o)
     text = " ".join([i["what"] for i in kept] + [o["design"] + " " + o["why"] for o in opts] + list(ans.get("decide") or []))
     unfound = sorted({m for m in CODE.findall(text) if norm(m) not in allnorm and not re.fullmatch(r"P\d+", m)})
+    text_all = text + " " + " ".join(option_details(o) for o in opts)
+    foreign = sorted(set(re.findall(r"[^\x00-\u024f\u0370-\u03ff\u2000-\u22ff\u00b0-\u00ff]", text_all)))
     return {"published": kept, "options": opts, "decide": list(ans.get("decide") or []), "dropped": dropped,
-            "unfound_names": unfound}
+            "unfound_names": unfound, "foreign_chars": foreign}
 
 
 def apply_judgements(c, claim_j, option_j):
@@ -174,6 +183,8 @@ def apply_judgements(c, claim_j, option_j):
             o["basis"], o["note"] = "suggestion", "the cited study did not use this"
         elif j and not j.get("fits_question"):
             o["basis"], o["note"] = "suggestion", "the cited study used it for another factor or trait"
+        elif j and not j.get("details_from_cited"):
+            o["note"] = "some details are not from the cited study; check them"
     return c
 
 
@@ -203,13 +214,16 @@ def report(rows, path, meta):
         for o in c["options"]:
             src = ("used in " + ", ".join(f"[{pm[p]}]({link(pm[p])})" for p in o["passages"])) if o["basis"] == "published" \
                 else "BioCore's suggestion" + (f"; {o['note']}" if o.get("note") else "; no cited paper did this")
-            L += [f"- **{unnumber(o['design'], pm)}** ({src}). {unnumber(o.get('details', ''), pm)} *Why:* {unnumber(o['why'], pm)}"]
+            L += [f"- **{unnumber(o['design'], pm)}** ({src})" + (f" *{o['note']}*" if o.get("note") and o["basis"] == "published" else "") +
+                  f"  \n  {unnumber(option_details(o), pm)}  \n  *Why:* {unnumber(o['why'], pm)}"]
         L += ["", "### 3. What you must decide", ""] + [f"- {unnumber(d, pm)}" for d in c["decide"]]
-        if c["dropped"] or c["unfound_names"]:
+        if c["dropped"] or c["unfound_names"] or c.get("foreign_chars"):
             L += ["", "<details><summary>Checks</summary>", ""]
             L += [f"- dropped ({d['why']}): {d.get('what', '')} — \"{d.get('quote', '')}\"" for d in c["dropped"]]
             if c["unfound_names"]:
                 L += [f"- names in the answer that are in no passage and not in the question: {', '.join(c['unfound_names'])}"]
+            if c.get("foreign_chars"):
+                L += [f"- characters from another script in the answer: {' '.join(c['foreign_chars'])}"]
             L += ["", "</details>"]
         L += [""]
     Path(path).write_text("\n".join(L), encoding="utf-8")
@@ -247,13 +261,13 @@ class Fake:
             elif schema is CLAIM_SCHEMA:
                 out.append(json.dumps({"study_topic": "fake", "supports": True, "on_question": "UNRELATED" not in user}))
             elif schema is OPTION_SCHEMA:
-                out.append(json.dumps({"study_topic": "fake", "used_there": True, "fits_question": True}))
+                out.append(json.dumps({"study_topic": "fake", "used_there": True, "fits_question": True, "details_from_cited": True}))
             else:
                 first = user.split("\n[P1] ", 1)[1].split("\n", 1)[1]
                 q = first.split(". ")[0]
                 out.append(json.dumps({"published": [{"kind": "setting", "what": "first sentence", "quote": q, "passage": "P1"},
                                                      {"kind": "material", "what": "made up", "quote": "not in any passage", "passage": "P1"}],
-                                       "options": [{"design": "use line XZ123 in a split plot", "details": "", "why": "fits", "basis": "published", "passages": ["P99"]}],
+                                       "options": [{"design": "use line XZ123 in a split plot", "material": "", "treatments": "", "layout": "", "replication": "", "why": "fits", "basis": "published", "passages": ["P99"]}],
                                        "decide": ["field or greenhouse"]}))
         return out
 
@@ -281,6 +295,10 @@ class Teacher:
         chats = [self.tok.apply_chat_template([{"role": "system", "content": sy}, {"role": "user", "content": us}],
                                               tokenize=False, add_generation_prompt=True) for sy, us, _ in jobs]
         return [o.outputs[0].text for o in self.llm.generate(chats, [self.params[id(sc)] for _, _, sc in jobs])]
+
+
+def option_details(o):
+    return "; ".join(f"{k.capitalize()}: {o[k]}" for k in ("material", "treatments", "layout", "replication") if o.get(k))
 
 
 def topic_line(rd, question):
@@ -382,7 +400,7 @@ def main():
             if o["basis"] == "published":
                 cited = "\n\n".join(f"Study: {r['titles'][p]}\nPassage: {r['passages'][p]}" for p in o["passages"])
                 oj.append((OPTION_SYSTEM, f"Question: {r['question']}\nQuestion's topic: {topic_line(r['read'], r['question'])}\n\n{cited}\n\n"
-                                          f"Design: {o['design']}. {o.get('details', '')}", OPTION_SCHEMA))
+                                          f"Design: {o['design']}\n{option_details(o)}", OPTION_SCHEMA))
     cjr, ojr = iter([parse(t) for t in be.run(cj)]), iter([parse(t) for t in be.run(oj)])
     for r in rows:
         if "checked" not in r:
