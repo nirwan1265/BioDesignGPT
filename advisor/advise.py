@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, retrieve  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v1"
+VERSION = "paths_v2"  # v2: same-objective studies on other topics shown as method templates
 READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "topics", "specific"],
                "properties": {"organism": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
                               "objective": {"enum": OBJECTIVES},
@@ -163,6 +163,15 @@ def main():
         r["kept"] = [{"sid": f"S{k}", "card": c, "covers": None if len(cov) == len(r["read"]["topics"]) else cov, "specific": sp}
                      for k, (c, _, cov, sp) in enumerate(keep, 1)]
         r["other_objective"] = [c for c, same, cov, _ in judged if not same and cov][:3]
+        # method templates: studies with the question's objective on other topics (e.g. breeding schemes for another
+        # trait when no low-N breeding study exists), chosen by the card's own objective, best-documented first
+        kept_ids = {c["pmcid"] for c, *_ in keep}
+        obj = r["read"].get("objective")
+        ranked = [c for c in cix.rank(" ".join([r["question"], r["read"].get("specific", "")]), 300)
+                  if c.get("objective") == obj and c["pmcid"] not in kept_ids]
+        rest = sorted([c for c in cards if c.get("objective") == obj and c["pmcid"] not in kept_ids and c not in ranked],
+                      key=lambda c: (-len(c.get("steps", [])), not c["outcome"].get("verified")))
+        r["templates"] = (ranked + rest)[:3]
         r.pop("pool")
         if r["kept"]:
             briefs = "\n\n".join(card_brief(k["sid"], k["card"]) for k in r["kept"])
@@ -204,6 +213,16 @@ def main():
     print(json.dumps(s)); print(f"report: {out / 'report.md'}")
 
 
+def template_lines(r):
+    """Paths with the same objective on other topics, shown as method templates, never as evidence for the topic."""
+    if not r.get("templates"):
+        return []
+    L = ["", f"### How others did the same kind of study on other topics (method templates, not evidence for {', '.join(r['read']['topics'])})", ""]
+    for k, c in enumerate(r["templates"], 1):
+        L += render_card(f"T{k}", c, [c.get("topic", "")])
+    return L
+
+
 def report(rows, path, meta):
     L = [f"# BioCore advisor (study paths): {meta['version']}, {meta['cards']} study paths, job {meta['job']}", ""]
     for r in rows:
@@ -216,7 +235,7 @@ def report(rows, path, meta):
                 L += ["Closest studies, with a different objective (shown as such, not as an answer):"]
                 for c in r["other_objective"]:
                     L += [f"- [{c['pmcid']}]({link(c['pmcid'])}) {c['objective']}, {c['approach']}: {c['title']}"]
-            L += [""]
+            L += template_lines(r) + [""]
             continue
         L += ["### What published studies did (each path from one paper)", ""]
         groups = {}
@@ -227,6 +246,7 @@ def report(rows, path, meta):
                   (" (addresses the specific question)" if any(k["specific"] for k in ks) else "")]
             for k in ks:
                 L += render_card(k["sid"], k["card"], k["covers"])
+        L += template_lines(r)
         L += ["", "### For your case", ""]
         for n, st in enumerate((r.get("plan") or {}).get("steps", []), 1):
             src = ", ".join(f"{s} ({next(k['card']['pmcid'] for k in r['kept'] if k['sid'] == s)})" for s in st["from"]) or "BioCore's suggestion"
