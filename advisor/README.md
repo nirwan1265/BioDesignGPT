@@ -134,7 +134,9 @@ measurements, imaging, physiology, qPCR, RNA-seq, ChIP-seq, ATAC-seq, methylatio
 and the **analyses** (treatment effect, interaction, trend, differential abundance, association, QTL mapping,
 genomic prediction, variance components, ranking, survival, ...). The table's last three columns say which
 StudyForge layout, Simitall route or mating scheme and Bioana data type handle that value; an empty cell means
-the suite cannot run it yet (testcross/diallel and recurrent selection have no Simitall scheme). Links are
+the suite cannot run it yet (testcross/diallel and recurrent selection have no Simitall scheme). The layout records the allocation unit (what a
+treatment went to: plot, pot, cage, litter, patient, cluster) apart from the measured unit (plant, leaf, sample,
+biopsy), since the two often differ (pseudoreplication). Links are
 attached by code after the quote check, never by the model. Answers show them under each study, with the
 studied and candidate genes.
 
@@ -144,7 +146,13 @@ The first corpus came mostly from sequencing-linked papers, so field trials, bre
 trials are thin (44 maize nitrogen cards, 2 of them breeding). `data-raw/evidence/search_targets.tsv` now adds
 crop species searched for field/greenhouse words (maize, rice, wheat, soybean, barley, tomato, cotton, potato)
 and design searches (breeding_selection, combining_ability, fertilizer_rate, stress_screen,
-mutant_phenotyping). New papers go through the same steps as the first corpus, then join it:
+mutant_phenotyping), and 63 more from two AI-drafted lists (ChatGPT; reviewed and trimmed here): model
+organisms and livestock/aquaculture/insects, specialised field layouts (Latin square, strip and split-split plot,
+p-rep, on-farm, common garden), animal designs (litters, tanks, paddocks, challenge), microbial culture designs,
+clinical trial designs (crossover, cluster, stepped wedge, factorial, non-inferiority, pragmatic, adaptive,
+dose escalation), observational designs (case-control, cohorts, matched, interrupted time series, diagnostic
+accuracy), pregnancy, neonatal and oncology designs (paired biopsies, tumour-normal, PDX, organoid screens).
+Disease-named searches were dropped in favour of design-named ones. New papers go through the same steps as the first corpus, then join it:
 
 ```bash
 BASE=/gpfs_common/share01/maize/ntanduk; PY=/usr/local/usrapps/maize/ntanduk/biodes-gpu/bin/python

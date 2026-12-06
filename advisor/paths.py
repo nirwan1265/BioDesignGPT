@@ -63,7 +63,8 @@ TECH_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["layout", "population", "assays", "analyses"],
     "properties": {
         "layout": _item("layout", {"replication": {"type": "string", "maxLength": 80},
-                                   "unit": {"type": "string", "maxLength": 60}}),
+                                   "allocation_unit": {"type": "string", "maxLength": 60},
+                                   "measured_unit": {"type": "string", "maxLength": 60}}),
         "population": _item("population", {"size": {"type": "string", "maxLength": 60}}),
         "assays": {"type": "array", "maxItems": 6, "items": _item("assay")},
         "analyses": {"type": "array", "maxItems": 6, "items": _item("analysis", {"software": {"type": "string", "maxLength": 60}})},
@@ -112,7 +113,9 @@ SYSTEM = (
     "candidate (found or proposed by it), marker_or_reference (reference or housekeeping genes, markers), transgene; "
     "empty if none. "
     "techniques: layout (how units were arranged: " + "; ".join(f"{v} = {d}" for v, d, _ in TECH["layout"]) + "), with "
-    "the replication and the experimental unit as written; population (the material's structure: "
+    "the replication as written, the allocation unit (what a treatment was assigned to: plot, pot, cage, pen, tank, "
+    "litter, patient, cluster) and the measured unit (what was measured: plant, leaf, animal, sample, biopsy), which "
+    "can differ; population (the material's structure: "
     + "; ".join(f"{v} = {d}" for v, d, _ in TECH["population"]) + "), with its size as written; assays (what was "
     "measured: " + "; ".join(f"{v} = {d}" for v, d, _ in TECH["assay"]) + "); analyses (the statistics: "
     + "; ".join(f"{v} = {d}" for v, d, _ in TECH["analysis"]) + "), with the method and software as written. "
@@ -192,7 +195,7 @@ class FakePaths:
                             "start": {"what": "lines", "quote": u.split("Methods: ", 1)[1][:40]},
                             "steps": [{"step": "made up", "quote": "not in the paper at all here"}],
                             "techniques": {
-                                "layout": {"kind": "rcbd", "name": "RCBD", "replication": "3", "unit": "plot",
+                                "layout": {"kind": "rcbd", "name": "RCBD", "replication": "3", "allocation_unit": "plot", "measured_unit": "plant",
                                            "quote": u.split("Methods: ", 1)[1][:25]},
                                 "population": {"kind": "diversity_panel", "name": "panel", "size": "", "quote": "no such words"},
                                 "assays": [{"kind": "rnaseq", "name": "RNA-seq", "quote": u.split("Methods: ", 1)[1][:20]},

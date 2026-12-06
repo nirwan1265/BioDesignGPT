@@ -23,7 +23,7 @@ class P(unittest.TestCase):
 
     def test_techniques_checked_and_linked(self):
         src = "Methods: " + TEXTS["PMC1"]
-        t = {"layout": {"kind": "split_plot", "name": "split-plot", "replication": "", "unit": "plot",
+        t = {"layout": {"kind": "split_plot", "name": "split-plot", "replication": "", "allocation_unit": "plot", "measured_unit": "leaf",
                         "quote": "split-plot design with nitrogen on main plots"},
              "population": {"kind": "ril", "name": "RILs", "size": "200", "quote": "two hundred recombinant inbred lines"},
              "assays": [{"kind": "rnaseq", "name": "RNA-seq", "quote": "invented words not in the text"}],

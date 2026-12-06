@@ -148,7 +148,9 @@ def technique_lines(t):
     L = []
     lay, pop = t.get("layout") or {}, t.get("population") or {}
     if lay.get("verified") and lay.get("kind") not in ("not_stated", None):
-        extra = "; ".join(x for x in (lay.get("replication"), lay.get("unit") and f"unit: {lay['unit']}") if x)
+        au, mu = lay.get("allocation_unit"), lay.get("measured_unit")
+        units = f"treatments on {au}" + (f", measured on {mu}" if mu and mu != au else "") if au else ""
+        extra = "; ".join(x for x in (lay.get("replication"), units) if x)
         L.append(f"    - Layout: {one(lay)}" + (f" ({extra})" if extra else ""))
     if pop.get("verified") and pop.get("kind") not in ("not_applicable", None):
         L.append(f"    - Population: {one(pop)}" + (f" ({pop['size']})" if pop.get("size") else ""))
