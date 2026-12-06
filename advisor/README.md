@@ -170,3 +170,6 @@ $PY training/corpus/prepare_corpus.py --root $BASE/design/evidence_search_v2 --s
 # 3. old + new joined into one index (corpus_v3_<stamp>; the slurm files pick the newest corpus_v<N>)
 # 4. abstracts of the new papers only (--skip abstracts_all_v1.jsonl), then cards v3 shards on them
 ```
+
+Card shards write every 256 papers to `paths_<abstracts>_s<K>of<N>_v3.jsonl`; a shard that hits the 1 h 55 m
+limit keeps what it wrote, and submitting the same `SHARD=K/N` again adds only the missing papers (`--resume`).

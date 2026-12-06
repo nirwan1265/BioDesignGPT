@@ -69,6 +69,13 @@ class P(unittest.TestCase):
         self.assertTrue(c1["organism"]["verified"])
         self.assertEqual([a["kind"] for a in c1["techniques"]["assays"]], ["rnaseq"])   # qPCR quote invented: dropped
         self.assertEqual(c1["techniques"]["layout"]["links"].get("studyforge"), "rcbd")
+        # a timed-out shard: keep the first card, resume adds only the missing one
+        part = os.path.join(d, "part.jsonl"); open(part, "w").write(open(cards).readline())
+        run = [sys.executable, os.path.join(ROOT, "paths.py"), "--index", ix, "--abstracts", ab, "--out", part, "--backend", "fake", "--chunk", "1"]
+        self.assertNotEqual(subprocess.run(run, capture_output=True, text=True).returncode, 0)   # no --resume: refused
+        r = subprocess.run(run + ["--resume"], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1])["papers"], 1)
+        self.assertEqual(sorted(json.loads(l)["pmcid"] for l in open(part)), ["PMC1", "PMC3"])
         q = os.path.join(d, "q.txt"); open(q, "w").write("how much nitrogen for maize yield\n")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "advise.py"), "--paths", cards, "--index", ix, "--questions", q,
                             "--out-root", d, "--job-id", "t", "--backend", "fake"], capture_output=True, text=True)

@@ -33,8 +33,14 @@ case ${STEP:?STEP=cards|answer} in
   cards)
     : "${ABSTRACTS:?set ABSTRACTS (advisor/fetch_abstracts.py output)}"
     TAG=$(basename "$ABSTRACTS" .jsonl | sed 's/^abstracts_//')
-    if [ -n "${SHARD:-}" ]; then TAG="${TAG}_s${SHARD%/*}of${SHARD#*/}"; fi
-    "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" ${SHARD:+--shard "$SHARD"} --out "$BASE/advisor_index/paths_${TAG}_$SLURM_JOB_ID.jsonl" ;;
+    if [ -n "${SHARD:-}" ]; then
+      # a shard has one file named by shard, written every 256 papers; resubmitting the same shard after a
+      # timeout adds only the missing papers (cards v3)
+      OUT="$BASE/advisor_index/paths_${TAG}_s${SHARD%/*}of${SHARD#*/}_v3.jsonl"
+      "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" --shard "$SHARD" --out "$OUT" --resume
+    else
+      "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" --out "$BASE/advisor_index/paths_${TAG}_$SLURM_JOB_ID.jsonl"
+    fi ;;
   answer)
     : "${QUESTIONS:?set QUESTIONS}"
     CARDS=${CARDS:-$(ls -t $BASE/advisor_index/paths_*.jsonl 2>/dev/null | head -1)}

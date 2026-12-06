@@ -214,9 +214,15 @@ def main():
     ap.add_argument("--max-num-seqs", type=int, default=32)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--shard", default="", help="K/N: card every N-th paper starting at K (0-based), for parallel jobs")
+    ap.add_argument("--chunk", type=int, default=256, help="papers per batch; each batch is written before the next starts")
+    ap.add_argument("--resume", action="store_true",
+                    help="if --out exists, add to it and skip the papers already in it (a timed-out shard resubmitted)")
     a = ap.parse_args()
+    done = set()
     if os.path.exists(a.out):
-        sys.exit(f"{a.out} exists; never overwritten")
+        if not a.resume:
+            sys.exit(f"{a.out} exists; never overwritten (use --resume to add the missing papers)")
+        done = {json.loads(l)["pmcid"] for l in open(a.out, encoding="utf-8") if l.strip()}
     papers = {json.loads(l)["pmcid"]: json.loads(l) for l in open(os.path.join(a.index, "papers.jsonl"), encoding="utf-8")}
     absr = [json.loads(l) for l in open(a.abstracts, encoding="utf-8")]
     todo = [(papers[r["pmcid"]], r.get("abstract", "")) for r in absr if r["pmcid"] in papers]
@@ -225,17 +231,22 @@ def main():
         todo = todo[k::n]
     if a.limit:
         todo = todo[:a.limit]
-    sources = [text_of(p, ab) for p, ab in todo]
+    n_all = len(todo)
+    todo = [x for x in todo if x[0]["pmcid"] not in done]
+    print(f"{n_all} papers in this shard, {len(done)} already carded, {len(todo)} to do", flush=True)
     if a.backend == "fake":
         be = FakePaths()
     else:
         be = answer.Teacher(a.max_num_seqs, max_model_len=16384)
         be.params[id(PATH_SCHEMA)] = be._mk(PATH_SCHEMA, 2200)
     t0 = time.time()
-    texts = be.run([(SYSTEM, s, PATH_SCHEMA) for s in sources])
     n_ok = n_steps = n_drop = 0
-    with open(a.out, "x", encoding="utf-8") as f:
-        for (p, ab), src, t in zip(todo, sources, texts):
+    with open(a.out, "a" if done else "x", encoding="utf-8") as f:
+      for c0 in range(0, len(todo), a.chunk):
+        part = todo[c0:c0 + a.chunk]
+        sources = [text_of(p, ab) for p, ab in part]
+        texts = be.run([(SYSTEM, s, PATH_SCHEMA) for s in sources])
+        for (p, ab), src, t in zip(part, sources, texts):
             card = answer.parse(t)
             row = {"pmcid": p["pmcid"], "title": p["title"], "year": p.get("year", ""), "has_abstract": bool(ab)}
             if card is None:
@@ -244,6 +255,8 @@ def main():
                 v = verify(card, src)
                 row.update(v); n_ok += 1; n_steps += len(v["steps"]); n_drop += len(v["checks"])
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        f.flush()
+        print(f"  {c0 + len(part)} / {len(todo)} carded, {round(time.time() - t0)} s", flush=True)
     print(json.dumps({"papers": len(todo), "cards": n_ok, "steps_kept": n_steps, "steps_dropped": n_drop,
                       "seconds": round(time.time() - t0, 1), "out": a.out}))
 
