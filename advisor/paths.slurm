@@ -16,6 +16,7 @@
 #   all papers in 24 shards (cards v2; each shard is its own job; outputs paths_<abstracts>_s<K>of<N>_<job>.jsonl):
 #   for K in $(seq 0 23); do STEP=cards SHARD=$K/24 ABSTRACTS=$BASE/advisor_index/abstracts_all_v1.jsonl sbatch --exclude=gpu42 advisor/paths.slurm; done
 #   STEP=answer QUESTIONS=advisor/questions/maize_nitrogen.txt CARDS="file1 file2 ..." sbatch --exclude=gpu42 advisor/paths.slurm
+#   STEP=relabel CARDS="$(ls $BASE/advisor_index/paths_all_v1_s*of24_*[0-9].jsonl)" sbatch --exclude=gpu42 advisor/paths.slurm
 set -euo pipefail
 BASE=${BASE:-/gpfs_common/share01/maize/ntanduk}
 export HF_HOME="$BASE/hf" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 VLLM_NO_USAGE_STATS=1
@@ -29,7 +30,7 @@ INDEX=${INDEX:-$(ls -dt $BASE/advisor_index/corpus_v[0-9]* 2>/dev/null | head -1
 [ -s "$INDEX/tf.npz" ] || { echo "no index at '$INDEX' (set INDEX=...)"; exit 1; }
 echo "index: $INDEX"
 nvidia-smi --query-gpu=name,memory.total --format=csv
-case ${STEP:?STEP=cards|answer} in
+case ${STEP:?STEP=cards|answer|relabel} in
   cards)
     : "${ABSTRACTS:?set ABSTRACTS (advisor/fetch_abstracts.py output)}"
     TAG=$(basename "$ABSTRACTS" .jsonl | sed 's/^abstracts_//')
@@ -51,5 +52,8 @@ case ${STEP:?STEP=cards|answer} in
     echo "cards: $CARDS"
     ONT=$(ls $BASE/ontologies/*.obo 2>/dev/null | tr '\n' ' ')
     "$PY" advisor/advise.py --paths $CARDS ${ONT:+--ontology $ONT} --index "$INDEX" --questions "$QUESTIONS" --out-root "${OUT_ROOT:-$BASE/advisor_runs}" --job-id "$SLURM_JOB_ID" ;;
-  *) echo "STEP must be cards or answer"; exit 1 ;;
+  relabel)
+    # assays and analyses of existing cards re-labelled with the current techniques.tsv kinds (relabel.py)
+    "$PY" advisor/relabel.py --cards ${CARDS:?CARDS=\"file1 file2 ...\"} ;;
+  *) echo "STEP must be cards, answer or relabel"; exit 1 ;;
 esac

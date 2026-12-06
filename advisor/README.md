@@ -202,3 +202,8 @@ have `enrichment`, `clustering_or_ordination`, `classification_or_prediction`, `
 dropped. For the clinical and animal papers coming in, objectives add `compare_groups` and `diagnose_or_predict`,
 approaches add `cohort_followup` and `case_control_or_cross_sectional` (treatment_trial covers randomized
 trials), settings add `animal_housing` and `clinical_or_community`.
+
+`relabel.py` (`STEP=relabel CARDS="..."`) re-labels only the assays and analyses of existing cards with the
+current kinds, from each technique's name and verified quote (no paper text), and writes
+`<file>_relabeled.jsonl` next to each input; names, quotes and the rest of the card are unchanged, and each
+change is noted in the card's checks. Open items: `docs/FUTURE_WORK.md`.
