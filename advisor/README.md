@@ -110,3 +110,66 @@ $PY advisor/fetch_abstracts.py --index $INDEX --select maize --out $BASE/advisor
 STEP=cards ABSTRACTS=$BASE/advisor_index/abstracts_maize_v1.jsonl sbatch --exclude=gpu42 advisor/paths.slurm
 STEP=answer QUESTIONS=advisor/questions/maize_nitrogen.txt sbatch --exclude=gpu42 advisor/paths.slurm  # after the cards
 ```
+
+### paths_v3 and cards v2 (after the path answers 2343953)
+
+Path answers (job 2343953, 1,101 maize cards): Q11 now offered real breeding schemes as templates (line x tester
+under managed stresses, divergent selection cycles), but the judge kept off-topic paths in most answers (oil
+content, myosin genes, salt tolerance) because generic topic words ("genes", "promoter", "proteomics") counted
+as covered, groups never merged (each outcome measure was worded differently), and the plan could not use the
+templates. paths_v3: the question has one main topic that a kept study must vary, measure or map (drought
+tolerance is not NUE); agreeing studies group by approach and outcome direction; the plan sees the templates
+(T1..) and every borrowed step is checked against its template. Cards v2 add the organism (with a quote) and the
+genes a study names (kept only if the name and quote are in the paper), define each approach, and run in shards
+over all papers (`fetch_abstracts.py --select all`, `SHARD=K/N`). Answers filter cards by the question's organism.
+
+
+### Cards v3: techniques (links to StudyForge, Simitall, Bioana)
+
+Each card also records how the study was run, each part from a fixed list in `advisor/techniques.tsv` with the
+paper's own words and a quote: the **layout** (CRD, RCBD, alpha lattice, split plot, augmented, repeated
+measures, ...) with replication and experimental unit; the **population** (F2, backcross, RIL, DH, NAM, MAGIC,
+diversity panel, testcross/diallel, recurrent selection, cultivars, ...) with its size; the **assays** (trait
+measurements, imaging, physiology, qPCR, RNA-seq, ChIP-seq, ATAC-seq, methylation, genotyping, microbiome, ...);
+and the **analyses** (treatment effect, interaction, trend, differential abundance, association, QTL mapping,
+genomic prediction, variance components, ranking, survival, ...). The table's last three columns say which
+StudyForge layout, Simitall route or mating scheme and Bioana data type handle that value; an empty cell means
+the suite cannot run it yet (testcross/diallel and recurrent selection have no Simitall scheme). The layout records the allocation unit (what a
+treatment went to: plot, pot, cage, litter, patient, cluster) apart from the measured unit (plant, leaf, sample,
+biopsy), since the two often differ (pseudoreplication). Links are
+attached by code after the quote check, never by the model. Answers show them under each study, with the
+studied and candidate genes.
+
+### Growing the corpus (more papers, new searches)
+
+The first corpus came mostly from sequencing-linked papers, so field trials, breeding schemes and input-rate
+trials are thin (44 maize nitrogen cards, 2 of them breeding). `data-raw/evidence/search_targets.tsv` now adds
+crop species searched for field/greenhouse words (maize, rice, wheat, soybean, barley, tomato, cotton, potato)
+and design searches (breeding_selection, combining_ability, fertilizer_rate, stress_screen,
+mutant_phenotyping), and 63 more from two AI-drafted lists (ChatGPT; reviewed and trimmed here): model
+organisms and livestock/aquaculture/insects, specialised field layouts (Latin square, strip and split-split plot,
+p-rep, on-farm, common garden), animal designs (litters, tanks, paddocks, challenge), microbial culture designs,
+clinical trial designs (crossover, cluster, stepped wedge, factorial, non-inferiority, pragmatic, adaptive,
+dose escalation), observational designs (case-control, cohorts, matched, interrupted time series, diagnostic
+accuracy), pregnancy, neonatal and oncology designs (paired biopsies, tumour-normal, PDX, organoid screens).
+Disease-named searches were dropped in favour of design-named ones. New papers go through the same steps as the first corpus, then join it:
+
+```bash
+BASE=/gpfs_common/share01/maize/ntanduk; PY=/usr/local/usrapps/maize/ntanduk/biodes-gpu/bin/python
+OLD=$(ls -dt $BASE/advisor_index/corpus_v[0-9]* | head -1)
+OLD_MAN=$($PY -c "import json;print(json.load(open('$OLD/index.json'))['manifest'])")
+OLD_CAND=$($PY -c "import json;print(json.load(open('$OLD/index.json'))['candidates'])")
+# 1. login node, overnight: search and download (skips every paper already screened)
+$PY -c "import json;[print(json.loads(l)['pmcid']) for l in open('$OLD_MAN')]" > $BASE/have_corpus_v1.txt
+cd data-raw/evidence && Rscript search_papers.R --count maize,rice,wheat,soybean,barley,tomato,cotton,potato,breeding_selection,combining_ability,fertilizer_rate,stress_screen,mutant_phenotyping
+OUT=$BASE/design/evidence_search_v2 HAVE_LIST=$BASE/have_corpus_v1.txt bash search_overnight.sh maize rice wheat soybean barley tomato cotton potato breeding_selection combining_ability fertilizer_rate stress_screen mutant_phenotyping
+# 2. manifest of the new papers only, then the relevance screen (training/corpus/README.md) and merge
+NEW=$BASE/corpus/corpus_v2_$(date +%Y%m%d_%H%M)
+$PY training/corpus/prepare_corpus.py --root $BASE/design/evidence_search_v2 --splits training/paper_questions/splits \
+  --batches training/paper_questions/batches --exclude-ids $BASE/have_corpus_v1.txt --out $NEW
+# 3. old + new joined into one index (corpus_v3_<stamp>; the slurm files pick the newest corpus_v<N>)
+# 4. abstracts of the new papers only (--skip abstracts_all_v1.jsonl), then cards v3 shards on them
+```
+
+Card shards write every 256 papers to `paths_<abstracts>_s<K>of<N>_v3.jsonl`; a shard that hits the 1 h 55 m
+limit keeps what it wrote, and submitting the same `SHARD=K/N` again adds only the missing papers (`--resume`).

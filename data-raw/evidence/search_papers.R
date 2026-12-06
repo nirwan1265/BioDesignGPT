@@ -52,10 +52,15 @@ epmc_search <- function(q, n) {
   while (got < n) {
     u <- sprintf("%s/search?query=%s&format=json&pageSize=1000&resultType=lite&sort=P_PDATE_D%%20desc&cursorMark=%s",
                  EPMC, utils::URLencode(epmc_query(q), reserved = TRUE), utils::URLencode(cursor, reserved = TRUE))
-    x <- NULL
-    for (try in 1:4) { x <- fetch_once(u); if (!is.null(x)) break; Sys.sleep(5 * try) }
-    if (is.null(x) || identical(x, "404")) break
-    j <- jsonlite::fromJSON(x, simplifyVector = FALSE)
+    j <- NULL
+    for (try in 1:6) {                      # a throttled reply can be an error or a non-JSON page: wait and retry
+      x <- fetch_once(u)
+      if (identical(x, "404")) break
+      if (!is.null(x)) j <- tryCatch(jsonlite::fromJSON(x, simplifyVector = FALSE), error = function(e) NULL)
+      if (!is.null(j)) break
+      Sys.sleep(10 * try)
+    }
+    if (is.null(j)) break
     res <- j$resultList$result
     if (!length(res)) break
     for (r in res) if (!is.null(r$pmcid) && got < n) {
@@ -91,6 +96,7 @@ run_target <- function(t, out_root, have_roots) {
   } else {
     message("  search: ", epmc_count(t$query), " open-access hits; taking up to ", t$max * 2, " newest")
     p <- epmc_search(t$query, t$max * 2)
+    if (!nrow(p)) stop("the search returned no papers (Europe PMC may be refusing requests); nothing written, run again later")
     write_tsv(p, pf)
   }
   others <- setdiff(list.dirs(out_root, recursive = FALSE), dir)          # the other targets of this download

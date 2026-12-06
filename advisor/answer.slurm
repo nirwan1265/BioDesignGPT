@@ -23,8 +23,8 @@ if command -v nvcc >/dev/null; then export CUDA_HOME=$(dirname "$(dirname "$(com
 cd "${SLURM_SUBMIT_DIR:?submit from the BioDesignGPT root}"
 mkdir -p logs
 : "${QUESTIONS:?set QUESTIONS to a question file}"
-# the newest stemmed index (corpus_v2, corpus_v2_<job>, ...) unless INDEX is given
-INDEX=${INDEX:-$(ls -dt $BASE/advisor_index/corpus_v2* 2>/dev/null | head -1)}
+# the newest stemmed index (corpus_v2_<job>, corpus_v3_<stamp>, ...) unless INDEX is given
+INDEX=${INDEX:-$(ls -dt $BASE/advisor_index/corpus_v[0-9]* 2>/dev/null | head -1)}
 [ -s "$INDEX/tf.npz" ] || { echo "no index at '$INDEX' (set INDEX=...)"; exit 1; }
 echo "index: $INDEX"
 nvidia-smi --query-gpu=name,memory.total --format=csv

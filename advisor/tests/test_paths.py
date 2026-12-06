@@ -21,6 +21,29 @@ class P(unittest.TestCase):
         self.assertEqual(len(v["checks"]), 1)
         self.assertTrue(v["start"]["verified"] and v["outcome"]["verified"])
 
+    def test_techniques_checked_and_linked(self):
+        src = "Methods: " + TEXTS["PMC1"]
+        t = {"layout": {"kind": "split_plot", "name": "split-plot", "replication": "", "allocation_unit": "plot", "measured_unit": "leaf",
+                        "quote": "split-plot design with nitrogen on main plots"},
+             "population": {"kind": "ril", "name": "RILs", "size": "200", "quote": "two hundred recombinant inbred lines"},
+             "assays": [{"kind": "rnaseq", "name": "RNA-seq", "quote": "invented words not in the text"}],
+             "analyses": [{"kind": "treatment_effect", "name": "ANOVA", "software": "", "quote": "Maize inbred lines B73"}]}
+        checks = []
+        v = paths.verify_techniques(t, src, checks)
+        self.assertEqual(v["layout"]["links"], {"studyforge": "split", "simitall": "outcome_continuous", "bioana": "outcome"})
+        self.assertFalse(v["population"]["verified"])
+        self.assertEqual(v["population"]["links"], {})            # unverified: no links
+        self.assertEqual(v["assays"], [])                          # quote not in the paper: dropped
+        self.assertEqual(v["analyses"][0]["links"]["simitall"], "treatment_effect")
+        self.assertEqual(len(checks), 1)
+
+    def test_technique_table_is_complete(self):
+        self.assertEqual(set(paths.TECH), {"layout", "population", "assay", "analysis"})
+        for f in ("layout", "assay", "analysis"):
+            self.assertIn("other", paths.VALUES[f])
+        self.assertIn("not_stated", paths.VALUES["layout"])
+        self.assertIn("not_applicable", paths.VALUES["population"])
+
     def test_pipeline_with_fake_backend(self):
         d = tempfile.mkdtemp()
         import gzip
@@ -40,14 +63,26 @@ class P(unittest.TestCase):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "paths.py"), "--index", ix, "--abstracts", ab, "--out", cards, "--backend", "fake"],
                            capture_output=True, text=True, check=True)
         s = json.loads(r.stdout.strip().splitlines()[-1])
-        self.assertEqual((s["cards"], s["steps_kept"], s["steps_dropped"]), (2, 0, 2))
+        self.assertEqual((s["cards"], s["steps_kept"]), (2, 0))
+        c1 = json.loads(open(cards).readline())
+        self.assertEqual([g["name"] for g in c1["genes"]], ["B73"])        # ZmFAKE1 is not in the paper: dropped
+        self.assertTrue(c1["organism"]["verified"])
+        self.assertEqual([a["kind"] for a in c1["techniques"]["assays"]], ["rnaseq"])   # qPCR quote invented: dropped
+        self.assertEqual(c1["techniques"]["layout"]["links"].get("studyforge"), "rcbd")
+        # a timed-out shard: keep the first card, resume adds only the missing one
+        part = os.path.join(d, "part.jsonl"); open(part, "w").write(open(cards).readline())
+        run = [sys.executable, os.path.join(ROOT, "paths.py"), "--index", ix, "--abstracts", ab, "--out", part, "--backend", "fake", "--chunk", "1"]
+        self.assertNotEqual(subprocess.run(run, capture_output=True, text=True).returncode, 0)   # no --resume: refused
+        r = subprocess.run(run + ["--resume"], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1])["papers"], 1)
+        self.assertEqual(sorted(json.loads(l)["pmcid"] for l in open(part)), ["PMC1", "PMC3"])
         q = os.path.join(d, "q.txt"); open(q, "w").write("how much nitrogen for maize yield\n")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "advise.py"), "--paths", cards, "--index", ix, "--questions", q,
                             "--out-root", d, "--job-id", "t", "--backend", "fake"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-1500:])
         out = os.path.join(d, "paths_q_t")
         rep = open(os.path.join(out, "report.md")).read()
-        self.assertIn("2 studies", rep)                         # the two agreeing cards are grouped
+        self.assertIn("2 studies", rep)                         # the two agreeing cards are grouped (approach, direction)
         self.assertIn("add a drought factor *(BioCore's suggestion)*", rep)   # step the judge did not find in its path
         self.assertIn("grow B73 at two N rates *(S1", rep)
 
