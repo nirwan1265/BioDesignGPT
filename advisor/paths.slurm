@@ -25,7 +25,7 @@ module load cuda 2>/dev/null || true
 if command -v nvcc >/dev/null; then export CUDA_HOME=$(dirname "$(dirname "$(command -v nvcc)")"); fi
 cd "${SLURM_SUBMIT_DIR:?submit from the BioDesignGPT root}"
 mkdir -p logs
-INDEX=${INDEX:-$(ls -dt $BASE/advisor_index/corpus_v2* 2>/dev/null | head -1)}
+INDEX=${INDEX:-$(ls -dt $BASE/advisor_index/corpus_v[0-9]* 2>/dev/null | head -1)}
 [ -s "$INDEX/tf.npz" ] || { echo "no index at '$INDEX' (set INDEX=...)"; exit 1; }
 echo "index: $INDEX"
 nvidia-smi --query-gpu=name,memory.total --format=csv

@@ -21,6 +21,29 @@ class P(unittest.TestCase):
         self.assertEqual(len(v["checks"]), 1)
         self.assertTrue(v["start"]["verified"] and v["outcome"]["verified"])
 
+    def test_techniques_checked_and_linked(self):
+        src = "Methods: " + TEXTS["PMC1"]
+        t = {"layout": {"kind": "split_plot", "name": "split-plot", "replication": "", "unit": "plot",
+                        "quote": "split-plot design with nitrogen on main plots"},
+             "population": {"kind": "ril", "name": "RILs", "size": "200", "quote": "two hundred recombinant inbred lines"},
+             "assays": [{"kind": "rnaseq", "name": "RNA-seq", "quote": "invented words not in the text"}],
+             "analyses": [{"kind": "treatment_effect", "name": "ANOVA", "software": "", "quote": "Maize inbred lines B73"}]}
+        checks = []
+        v = paths.verify_techniques(t, src, checks)
+        self.assertEqual(v["layout"]["links"], {"studyforge": "split", "simitall": "outcome_continuous", "bioana": "outcome"})
+        self.assertFalse(v["population"]["verified"])
+        self.assertEqual(v["population"]["links"], {})            # unverified: no links
+        self.assertEqual(v["assays"], [])                          # quote not in the paper: dropped
+        self.assertEqual(v["analyses"][0]["links"]["simitall"], "treatment_effect")
+        self.assertEqual(len(checks), 1)
+
+    def test_technique_table_is_complete(self):
+        self.assertEqual(set(paths.TECH), {"layout", "population", "assay", "analysis"})
+        for f in ("layout", "assay", "analysis"):
+            self.assertIn("other", paths.VALUES[f])
+        self.assertIn("not_stated", paths.VALUES["layout"])
+        self.assertIn("not_applicable", paths.VALUES["population"])
+
     def test_pipeline_with_fake_backend(self):
         d = tempfile.mkdtemp()
         import gzip
@@ -44,6 +67,8 @@ class P(unittest.TestCase):
         c1 = json.loads(open(cards).readline())
         self.assertEqual([g["name"] for g in c1["genes"]], ["B73"])        # ZmFAKE1 is not in the paper: dropped
         self.assertTrue(c1["organism"]["verified"])
+        self.assertEqual([a["kind"] for a in c1["techniques"]["assays"]], ["rnaseq"])   # qPCR quote invented: dropped
+        self.assertEqual(c1["techniques"]["layout"]["links"].get("studyforge"), "rcbd")
         q = os.path.join(d, "q.txt"); open(q, "w").write("how much nitrogen for maize yield\n")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "advise.py"), "--paths", cards, "--index", ix, "--questions", q,
                             "--out-root", d, "--job-id", "t", "--backend", "fake"], capture_output=True, text=True)

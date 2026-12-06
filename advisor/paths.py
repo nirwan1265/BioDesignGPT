@@ -1,4 +1,4 @@
-"""Study paths (cards v2: organism and genes added): one card per paper, start -> steps -> outcome, every part quoted from that paper.
+"""Study paths (cards v3: techniques added; v2 added organism and genes): one card per paper, start -> steps -> outcome, every part quoted from that paper.
 
 A path card is what one study did, in order, so an answer can show a design that really existed instead of one
 assembled from scattered passages:
@@ -14,6 +14,11 @@ The pinned 72B writes the card from the title, abstract and methods text under a
 every quote word for word (whitespace ignored; a drifted ending is cut, see answer.verified_quote) against that
 paper's own text. A step whose quote fails is dropped; a start or outcome whose quote fails is kept but marked
 unverified. Nothing is repaired.
+Techniques (v3): the layout, the population, the assays and the analyses, each from a fixed list read from
+techniques.tsv (with the exact words), so a card links to what the suite can do: the StudyForge layout, the
+Simitall route or mating scheme and the Bioana data type for that value (the table's columns; empty = not
+supported yet). An assay or analysis whose quote fails is dropped; a layout or population whose quote fails is
+kept, marked unverified, and gets no links.
     python advisor/paths.py --index INDEX_DIR --abstracts ABSTRACTS.jsonl --out $BASE/advisor_index/paths_maize_<job>.jsonl
 The output is never overwritten.
 """
@@ -29,9 +34,44 @@ APPROACHES = ["breeding_selection", "mapping_population", "association_panel", "
 SETTINGS = ["field", "greenhouse", "growth_chamber", "hydroponic", "laboratory", "mixed", "not_stated"]
 DIRECTIONS = ["increased", "decreased", "no_change", "mixed", "identified", "not_stated"]
 Q = {"type": "string", "maxLength": 250}
+
+
+def read_techniques(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "techniques.tsv")):
+    """field -> [(value, definition, {studyforge, simitall, bioana})] from techniques.tsv."""
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        head = f.readline().rstrip("\n").split("\t")
+        for line in f:
+            r = dict(zip(head, line.rstrip("\n").split("\t")))
+            out.setdefault(r["field"], []).append((r["value"], r["definition"],
+                                                   {k: r.get(k, "") for k in ("studyforge", "simitall", "bioana")}))
+    return out
+
+
+TECH = read_techniques()
+VALUES = {f: [v for v, _, _ in rows] for f, rows in TECH.items()}
+LINKS = {(f, v): {k: x for k, x in links.items() if x} for f, rows in TECH.items() for v, _, links in rows}
+
+
+def _item(field, extra=None):
+    props = {"kind": {"enum": VALUES[field]}, "name": {"type": "string", "maxLength": 80}, "quote": Q}
+    props.update(extra or {})
+    return {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
+
+
+TECH_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["layout", "population", "assays", "analyses"],
+    "properties": {
+        "layout": _item("layout", {"replication": {"type": "string", "maxLength": 80},
+                                   "unit": {"type": "string", "maxLength": 60}}),
+        "population": _item("population", {"size": {"type": "string", "maxLength": 60}}),
+        "assays": {"type": "array", "maxItems": 6, "items": _item("assay")},
+        "analyses": {"type": "array", "maxItems": 6, "items": _item("analysis", {"software": {"type": "string", "maxLength": 60}})},
+    },
+}
 PATH_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["organism", "objective", "approach", "topic", "start", "steps", "setting", "genes", "outcome"],
+    "required": ["organism", "objective", "approach", "topic", "start", "steps", "setting", "genes", "techniques", "outcome"],
     "properties": {
         "organism": {"type": "object", "additionalProperties": False, "required": ["name", "quote"],
                      "properties": {"name": {"type": "string", "maxLength": 80}, "quote": Q}},
@@ -39,6 +79,7 @@ PATH_SCHEMA = {
             "type": "object", "additionalProperties": False, "required": ["name", "role", "quote"],
             "properties": {"name": {"type": "string", "maxLength": 60},
                            "role": {"enum": ["studied", "candidate", "marker_or_reference", "transgene"]}, "quote": Q}}},
+        "techniques": TECH_SCHEMA,
         "objective": {"enum": OBJECTIVES}, "approach": {"enum": APPROACHES},
         "topic": {"type": "string", "maxLength": 80},
         "start": {"type": "object", "additionalProperties": False, "required": ["what", "quote"],
@@ -70,6 +111,13 @@ SYSTEM = (
     "genes: genes the study names (symbols or IDs as written), with their role: studied (the study's focus), "
     "candidate (found or proposed by it), marker_or_reference (reference or housekeeping genes, markers), transgene; "
     "empty if none. "
+    "techniques: layout (how units were arranged: " + "; ".join(f"{v} = {d}" for v, d, _ in TECH["layout"]) + "), with "
+    "the replication and the experimental unit as written; population (the material's structure: "
+    + "; ".join(f"{v} = {d}" for v, d, _ in TECH["population"]) + "), with its size as written; assays (what was "
+    "measured: " + "; ".join(f"{v} = {d}" for v, d, _ in TECH["assay"]) + "); analyses (the statistics: "
+    + "; ".join(f"{v} = {d}" for v, d, _ in TECH["analysis"]) + "), with the method and software as written. "
+    "name is the technique in the paper's words; each has the exact words that show it; use not_stated, "
+    "not_applicable or empty lists when the text does not say. "
     "outcome: what the study found for its main measure, with the direction and the exact words, usually from the "
     "abstract; direction not_stated if the text gives no result. Every quote is the shortest exact words (under 200 "
     "characters) copied from the title, abstract or methods given; never write 'not stated' as a quote.")
@@ -107,6 +155,31 @@ def verify(card, source):
         else:
             out["checks"].append(f"gene dropped, name or quote not in the paper: {g.get('name', '')}")
     out["genes"] = genes
+    if "techniques" in card:
+        out["techniques"] = verify_techniques(card["techniques"], source, out["checks"])
+    return out
+
+
+def verify_techniques(t, source, checks):
+    """Assays and analyses need their quote in the paper; layout and population are kept but marked. Verified
+    values get their suite links from techniques.tsv."""
+    out = {}
+    for field, key in (("layout", "layout"), ("population", "population")):
+        x = dict(t.get(key) or {})
+        v = answer.verified_quote(x.get("quote"), source) if x.get("quote") else None
+        x["quote"] = v or x.get("quote", "")
+        x["verified"] = v is not None
+        x["links"] = LINKS.get((field, x.get("kind")), {}) if v is not None else {}
+        out[key] = x
+    for field, key in (("assay", "assays"), ("analysis", "analyses")):
+        kept = []
+        for x in t.get(key) or []:
+            v = answer.verified_quote(x.get("quote"), source)
+            if v is None:
+                checks.append(f"{field} dropped, quote not in the paper: {x.get('name', '')}")
+            else:
+                kept.append(dict(x, quote=v, links=LINKS.get((field, x.get("kind")), {})))
+        out[key] = kept
     return out
 
 
@@ -118,6 +191,13 @@ class FakePaths:
                             "objective": "test_treatment", "approach": "treatment_trial", "topic": "nitrogen",
                             "start": {"what": "lines", "quote": u.split("Methods: ", 1)[1][:40]},
                             "steps": [{"step": "made up", "quote": "not in the paper at all here"}],
+                            "techniques": {
+                                "layout": {"kind": "rcbd", "name": "RCBD", "replication": "3", "unit": "plot",
+                                           "quote": u.split("Methods: ", 1)[1][:25]},
+                                "population": {"kind": "diversity_panel", "name": "panel", "size": "", "quote": "no such words"},
+                                "assays": [{"kind": "rnaseq", "name": "RNA-seq", "quote": u.split("Methods: ", 1)[1][:20]},
+                                           {"kind": "qpcr", "name": "qPCR", "quote": "made-up words here"}],
+                                "analyses": []},
                             "setting": "field", "outcome": {"measure": "yield", "direction": "not_stated", "what": "", "quote": "nothing like this"}})
                 for _, u, _ in jobs]
 
@@ -147,7 +227,7 @@ def main():
         be = FakePaths()
     else:
         be = answer.Teacher(a.max_num_seqs, max_model_len=16384)
-        be.params[id(PATH_SCHEMA)] = be._mk(PATH_SCHEMA, 1600)
+        be.params[id(PATH_SCHEMA)] = be._mk(PATH_SCHEMA, 2200)
     t0 = time.time()
     texts = be.run([(SYSTEM, s, PATH_SCHEMA) for s in sources])
     n_ok = n_steps = n_drop = 0

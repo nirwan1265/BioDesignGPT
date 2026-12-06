@@ -6,7 +6,7 @@ abstract. This fetches the abstracts of the papers selected by --select from Eur
     python advisor/fetch_abstracts.py --index INDEX_DIR --select maize --out $BASE/advisor_index/abstracts_maize_v1.jsonl
 --select: a regular expression matched (case-insensitive) against each paper's title and the screen's organism
 words; 'maize' means maize|zea mays|corn. Output rows: pmcid, pmid, title, abstract (empty if Europe PMC has none).
-The output file is never overwritten.
+--skip earlier files fetches only papers not in them (after the corpus grows). The output file is never overwritten.
 """
 import argparse, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -42,10 +42,15 @@ def main():
     ap.add_argument("--select", default="maize")
     ap.add_argument("--out", required=True)
     ap.add_argument("--batch", type=int, default=50)
+    ap.add_argument("--skip", nargs="*", default=[], help="earlier abstracts files: their papers are not fetched again (new papers only)")
     a = ap.parse_args()
     if os.path.exists(a.out):
         sys.exit(f"{a.out} exists; never overwritten")
     papers = select(a.index, a.select)
+    done = {json.loads(l)["pmcid"] for f in a.skip for l in open(f, encoding="utf-8")}
+    if done:
+        papers = [p for p in papers if p["pmcid"] not in done]
+        print(f"{len(done)} papers already in {len(a.skip)} earlier file(s): skipped", flush=True)
     print(f"{len(papers)} papers selected by '{a.select}'", flush=True)
     rows, missing = [], 0
     for i in range(0, len(papers), a.batch):

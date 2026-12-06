@@ -128,9 +128,34 @@ def render_card(sid, c, cover):
          (f" *(covers {', '.join(cover)} only)*" if cover else "") + f": {c['title']}",
          f"    - Start: {c['start']['what']} — \"{c['start']['quote']}\"" + ("" if c["start"].get("verified") else " *(quote not found in the paper)*")]
     L += [f"    - Step {k}: {s['step']} — \"{s['quote']}\"" for k, s in enumerate(c.get("steps", []), 1)]
+    L += technique_lines(c.get("techniques"))
+    genes = [g for g in c.get("genes") or [] if g.get("role") in ("studied", "candidate")]
+    if genes:
+        L.append("    - Genes: " + ", ".join(f"{g['name']} ({g['role']})" for g in genes))
     o = c["outcome"]
     L += [f"    - Found: {o['measure']} {o['direction'].replace('_', ' ')}: {o['what']}" +
           (f" — \"{o['quote']}\"" if o.get("verified") else " *(no checked quote for the result)*")]
+    return L
+
+
+def technique_lines(t):
+    """Cards v3: the checked techniques and what in the suite can run them (techniques.tsv)."""
+    if not t:
+        return []
+    def one(x):
+        links = ", ".join(f"{k}: {v}" for k, v in (x.get("links") or {}).items())
+        return f"{x.get('name') or x.get('kind', '').replace('_', ' ')}" + (f" [{links}]" if links else "")
+    L = []
+    lay, pop = t.get("layout") or {}, t.get("population") or {}
+    if lay.get("verified") and lay.get("kind") not in ("not_stated", None):
+        extra = "; ".join(x for x in (lay.get("replication"), lay.get("unit") and f"unit: {lay['unit']}") if x)
+        L.append(f"    - Layout: {one(lay)}" + (f" ({extra})" if extra else ""))
+    if pop.get("verified") and pop.get("kind") not in ("not_applicable", None):
+        L.append(f"    - Population: {one(pop)}" + (f" ({pop['size']})" if pop.get("size") else ""))
+    if t.get("assays"):
+        L.append("    - Measured with: " + "; ".join(one(x) for x in t["assays"]))
+    if t.get("analyses"):
+        L.append("    - Analysed with: " + "; ".join(one(x) for x in t["analyses"]))
     return L
 
 

@@ -123,3 +123,42 @@ tolerance is not NUE); agreeing studies group by approach and outcome direction;
 genes a study names (kept only if the name and quote are in the paper), define each approach, and run in shards
 over all papers (`fetch_abstracts.py --select all`, `SHARD=K/N`). Answers filter cards by the question's organism.
 
+
+### Cards v3: techniques (links to StudyForge, Simitall, Bioana)
+
+Each card also records how the study was run, each part from a fixed list in `advisor/techniques.tsv` with the
+paper's own words and a quote: the **layout** (CRD, RCBD, alpha lattice, split plot, augmented, repeated
+measures, ...) with replication and experimental unit; the **population** (F2, backcross, RIL, DH, NAM, MAGIC,
+diversity panel, testcross/diallel, recurrent selection, cultivars, ...) with its size; the **assays** (trait
+measurements, imaging, physiology, qPCR, RNA-seq, ChIP-seq, ATAC-seq, methylation, genotyping, microbiome, ...);
+and the **analyses** (treatment effect, interaction, trend, differential abundance, association, QTL mapping,
+genomic prediction, variance components, ranking, survival, ...). The table's last three columns say which
+StudyForge layout, Simitall route or mating scheme and Bioana data type handle that value; an empty cell means
+the suite cannot run it yet (testcross/diallel and recurrent selection have no Simitall scheme). Links are
+attached by code after the quote check, never by the model. Answers show them under each study, with the
+studied and candidate genes.
+
+### Growing the corpus (more papers, new searches)
+
+The first corpus came mostly from sequencing-linked papers, so field trials, breeding schemes and input-rate
+trials are thin (44 maize nitrogen cards, 2 of them breeding). `data-raw/evidence/search_targets.tsv` now adds
+crop species searched for field/greenhouse words (maize, rice, wheat, soybean, barley, tomato, cotton, potato)
+and design searches (breeding_selection, combining_ability, fertilizer_rate, stress_screen,
+mutant_phenotyping). New papers go through the same steps as the first corpus, then join it:
+
+```bash
+BASE=/gpfs_common/share01/maize/ntanduk; PY=/usr/local/usrapps/maize/ntanduk/biodes-gpu/bin/python
+OLD=$(ls -dt $BASE/advisor_index/corpus_v[0-9]* | head -1)
+OLD_MAN=$($PY -c "import json;print(json.load(open('$OLD/index.json'))['manifest'])")
+OLD_CAND=$($PY -c "import json;print(json.load(open('$OLD/index.json'))['candidates'])")
+# 1. login node, overnight: search and download (skips every paper already screened)
+$PY -c "import json;[print(json.loads(l)['pmcid']) for l in open('$OLD_MAN')]" > $BASE/have_corpus_v1.txt
+cd data-raw/evidence && Rscript search_papers.R --count maize,rice,wheat,soybean,barley,tomato,cotton,potato,breeding_selection,combining_ability,fertilizer_rate,stress_screen,mutant_phenotyping
+OUT=$BASE/design/evidence_search_v2 HAVE_LIST=$BASE/have_corpus_v1.txt bash search_overnight.sh maize rice wheat soybean barley tomato cotton potato breeding_selection combining_ability fertilizer_rate stress_screen mutant_phenotyping
+# 2. manifest of the new papers only, then the relevance screen (training/corpus/README.md) and merge
+NEW=$BASE/corpus/corpus_v2_$(date +%Y%m%d_%H%M)
+$PY training/corpus/prepare_corpus.py --root $BASE/design/evidence_search_v2 --splits training/paper_questions/splits \
+  --batches training/paper_questions/batches --exclude-ids $BASE/have_corpus_v1.txt --out $NEW
+# 3. old + new joined into one index (corpus_v3_<stamp>; the slurm files pick the newest corpus_v<N>)
+# 4. abstracts of the new papers only (--skip abstracts_all_v1.jsonl), then cards v3 shards on them
+```
