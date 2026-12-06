@@ -76,6 +76,14 @@ class P(unittest.TestCase):
         r = subprocess.run(run + ["--resume"], capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1])["papers"], 1)
         self.assertEqual(sorted(json.loads(l)["pmcid"] for l in open(part)), ["PMC1", "PMC3"])
+        # a failed card is tried again on resume; --pmcids cards only the listed papers
+        bad = os.path.join(d, "bad.jsonl"); open(bad, "w").write(json.dumps({"pmcid": "PMC1", "error": "the card is not valid JSON"}) + "\n")
+        r = subprocess.run(run[:7] + [bad, "--backend", "fake", "--resume"], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1])["papers"], 2)
+        ids = os.path.join(d, "ids.txt"); open(ids, "w").write("PMC3\n")
+        only = os.path.join(d, "only.jsonl")
+        subprocess.run(run[:7] + [only, "--backend", "fake", "--pmcids", ids], capture_output=True, text=True, check=True)
+        self.assertEqual([json.loads(l)["pmcid"] for l in open(only)], ["PMC3"])
         q = os.path.join(d, "q.txt"); open(q, "w").write("how much nitrogen for maize yield\n")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "advise.py"), "--paths", cards, "--index", ix, "--questions", q,
                             "--out-root", d, "--job-id", "t", "--backend", "fake"], capture_output=True, text=True)

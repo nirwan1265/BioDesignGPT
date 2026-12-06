@@ -38,6 +38,9 @@ case ${STEP:?STEP=cards|answer} in
       # timeout adds only the missing papers (cards v3)
       OUT="$BASE/advisor_index/paths_${TAG}_s${SHARD%/*}of${SHARD#*/}_v3.jsonl"
       "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" --shard "$SHARD" --out "$OUT" --resume
+    elif [ -n "${PMCIDS:-}" ]; then
+      # only the papers listed (e.g. cards that failed); answers read this file last so its cards win
+      "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" --pmcids "$PMCIDS" --out "$BASE/advisor_index/paths_${TAG}_redo_$SLURM_JOB_ID.jsonl"
     else
       "$PY" advisor/paths.py --index "$INDEX" --abstracts "$ABSTRACTS" --out "$BASE/advisor_index/paths_${TAG}_$SLURM_JOB_ID.jsonl"
     fi ;;

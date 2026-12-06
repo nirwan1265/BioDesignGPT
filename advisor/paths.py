@@ -27,11 +27,13 @@ import argparse, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, retrieve  # noqa: E402
 
-OBJECTIVES = ["develop_variety", "find_genes", "test_treatment", "compare_genotypes", "natural_variation",
-              "mechanism", "method_development", "other"]
-APPROACHES = ["breeding_selection", "mapping_population", "association_panel", "treatment_trial", "field_survey",
-              "omics_profiling", "mutant_or_transgenic", "molecular_assay", "modeling", "other"]
-SETTINGS = ["field", "greenhouse", "growth_chamber", "hydroponic", "laboratory", "mixed", "not_stated"]
+OBJECTIVES = ["develop_variety", "find_genes", "test_treatment", "compare_genotypes", "compare_groups", "natural_variation",
+              "mechanism", "diagnose_or_predict", "method_development", "other"]
+APPROACHES = ["breeding_selection", "mapping_population", "association_panel", "treatment_trial", "cohort_followup",
+              "case_control_or_cross_sectional", "field_survey", "omics_profiling", "mutant_or_transgenic",
+              "molecular_assay", "modeling", "other"]
+SETTINGS = ["field", "greenhouse", "growth_chamber", "hydroponic", "laboratory", "animal_housing", "clinical_or_community",
+            "mixed", "not_stated"]
 DIRECTIONS = ["increased", "decreased", "no_change", "mixed", "identified", "not_stated"]
 Q = {"type": "string", "maxLength": 250}
 
@@ -96,15 +98,22 @@ PATH_SCHEMA = {
 SYSTEM = (
     "You turn one published study into its path: what it started from, what it did in order, and what it found. "
     "objective: what the study set out to do: develop_variety (breed or select an improved line, hybrid or variety), "
-    "find_genes (map or identify genes or loci), test_treatment (effect of a treatment, rate, timing or management), "
-    "compare_genotypes (compare existing lines or varieties), natural_variation (observe variation without "
-    "applying treatments), mechanism (how a gene, protein or pathway works), method_development, other. approach: "
+    "find_genes (map or identify genes or loci), test_treatment (effect of a treatment, intervention, drug, diet, dose, "
+    "rate, timing or management that the investigators assigned), compare_genotypes (compare existing lines, varieties, "
+    "strains or breeds), compare_groups (compare existing groups the investigators did not assign: healthy vs diseased, "
+    "cases vs controls, exposed vs unexposed), natural_variation (observe variation without applying treatments), "
+    "mechanism (how a gene, protein or pathway works), diagnose_or_predict (accuracy of a test, marker or model for "
+    "diagnosis, prognosis or prediction), method_development, other. approach: "
     "how it did it: breeding_selection (crossing, backcrossing, recurrent or genomic selection, testcrosses), "
     "mapping_population (biparental, RIL, NAM, MAGIC, F2 used to map loci), association_panel (a panel of unrelated "
-    "lines scanned with markers, GWAS), treatment_trial (treatments applied to plants: rates, timings, products, "
-    "stresses), field_survey (observing existing fields, farms or sites without applying treatments), "
+    "lines scanned with markers, GWAS), treatment_trial (treatments assigned by the investigators to plants, animals, "
+    "people, cells or plots: rates, doses, diets, drugs, products, stresses; randomized trials included), "
+    "cohort_followup (following people or animals over time without assigning treatments), "
+    "case_control_or_cross_sectional (comparing existing groups, or sampling once, without assigning treatments), "
+    "field_survey (observing existing fields, farms, sites or wild populations without applying treatments), "
     "omics_profiling (transcriptome, proteome, metabolome profiling), mutant_or_transgenic, molecular_assay "
-    "(binding, promoter, enzyme or cell assays), modeling, other. organism: the species studied, Latin name if given, "
+    "(binding, promoter, enzyme or cell assays), modeling, other. setting: where it was done (animal_housing = pens, "
+    "cages, tanks, barns; clinical_or_community = hospitals, clinics, homes, schools). organism: the species studied, Latin name if given, "
     "with the exact words. topic: the factor or trait it is about, in the paper's words. start: the starting material "
     "(lines, varieties, populations, strains) with the exact words that name it. steps: what was done, in order: "
     "crossing and population development, selection and its cycles, generations, treatments with their levels, "
@@ -174,9 +183,13 @@ def verify_techniques(t, source, checks):
         x["verified"] = v is not None
         x["links"] = LINKS.get((field, x.get("kind")), {}) if v is not None else {}
         out[key] = x
+    defs = {d.lower() for rows in TECH.values() for _, d, _ in rows}
     for field, key in (("assay", "assays"), ("analysis", "analyses")):
         kept = []
         for x in t.get(key) or []:
+            if (x.get("name") or "").strip().lower() in defs:
+                checks.append(f"{field} dropped, name copied from the instructions: {x.get('name')}")
+                continue
             v = answer.verified_quote(x.get("quote"), source)
             if v is None:
                 checks.append(f"{field} dropped, quote not in the paper: {x.get('name', '')}")
@@ -214,6 +227,7 @@ def main():
     ap.add_argument("--max-num-seqs", type=int, default=32)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--shard", default="", help="K/N: card every N-th paper starting at K (0-based), for parallel jobs")
+    ap.add_argument("--pmcids", default="", help="a file of PMCIDs: card only these (e.g. papers whose card failed)")
     ap.add_argument("--chunk", type=int, default=256, help="papers per batch; each batch is written before the next starts")
     ap.add_argument("--resume", action="store_true",
                     help="if --out exists, add to it and skip the papers already in it (a timed-out shard resubmitted)")
@@ -222,7 +236,7 @@ def main():
     if os.path.exists(a.out):
         if not a.resume:
             sys.exit(f"{a.out} exists; never overwritten (use --resume to add the missing papers)")
-        done = {json.loads(l)["pmcid"] for l in open(a.out, encoding="utf-8") if l.strip()}
+        done = {r["pmcid"] for r in map(json.loads, filter(str.strip, open(a.out, encoding="utf-8"))) if "error" not in r}
     papers = {json.loads(l)["pmcid"]: json.loads(l) for l in open(os.path.join(a.index, "papers.jsonl"), encoding="utf-8")}
     absr = [json.loads(l) for l in open(a.abstracts, encoding="utf-8")]
     todo = [(papers[r["pmcid"]], r.get("abstract", "")) for r in absr if r["pmcid"] in papers]
@@ -231,6 +245,9 @@ def main():
         todo = todo[k::n]
     if a.limit:
         todo = todo[:a.limit]
+    if a.pmcids:
+        want = {l.strip() for l in open(a.pmcids) if l.strip()}
+        todo = [x for x in todo if x[0]["pmcid"] in want]
     n_all = len(todo)
     todo = [x for x in todo if x[0]["pmcid"] not in done]
     print(f"{n_all} papers in this shard, {len(done)} already carded, {len(todo)} to do", flush=True)
@@ -238,10 +255,10 @@ def main():
         be = FakePaths()
     else:
         be = answer.Teacher(a.max_num_seqs, max_model_len=16384)
-        be.params[id(PATH_SCHEMA)] = be._mk(PATH_SCHEMA, 2200)
+        be.params[id(PATH_SCHEMA)] = be._mk(PATH_SCHEMA, 3000)
     t0 = time.time()
     n_ok = n_steps = n_drop = 0
-    with open(a.out, "a" if done else "x", encoding="utf-8") as f:
+    with open(a.out, "a" if os.path.exists(a.out) else "x", encoding="utf-8") as f:   # exists only with --resume
       for c0 in range(0, len(todo), a.chunk):
         part = todo[c0:c0 + a.chunk]
         sources = [text_of(p, ab) for p, ab in part]

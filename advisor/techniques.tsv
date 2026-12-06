@@ -28,8 +28,9 @@ population	recurrent_selection	cycles of recurrent, divergent or genomic selecti
 population	cultivars_or_clones	existing varieties, cultivars, hybrids or clones compared			outcome
 population	inbred_strains	inbred animal strains or cell lines			outcome
 population	outbred_or_wild	outbred, wild or field-collected individuals			outcome
+population	human_participants	people enrolled as participants or patients			outcome
 population	not_applicable	no population is built or compared			
-assay	trait_measurement	measured traits: yield, height, weight, counts, scores, dates		outcome_continuous	outcome
+assay	trait_measurement	measured traits or clinical measures: yield, height, weight, counts, scores, dates, blood values		outcome_continuous	outcome
 assay	imaging	image-based phenotyping		outcome_continuous	outcome
 assay	physiology	gas exchange, chlorophyll, water status, photosynthesis		outcome_continuous	outcome
 assay	element_or_nutrient	element, nutrient or isotope analysis of tissues or soil		outcome_continuous	outcome
@@ -43,17 +44,19 @@ assay	chip_seq	ChIP-seq, CUT&RUN, DAP-seq		assay_chip_seq	ip_input_counts
 assay	atac_seq	ATAC-seq or other chromatin accessibility		assay_atac_seq	peak_counts_long
 assay	methylation	bisulfite or other DNA methylation profiling		assay_methylation	bisulfite_counts
 assay	proteomics_metabolomics	proteomics, metabolomics or lipidomics profiling		assay_other	feature_counts
-assay	genotyping	SNP arrays, GBS, resequencing, markers		genetics_panel	genotypes
+assay	genotyping	genotyping many individuals: SNP arrays, GBS, resequencing panels, markers		genetics_panel	genotypes
 assay	microbiome	16S, ITS or shotgun microbiome sequencing		assay_microbiome	feature_counts
 assay	reporter	reporter, promoter or luciferase assays		assay_reporter	outcome
 assay	crispr_screen	pooled CRISPR or mutant screens		assay_crispr_screen	feature_counts
+assay	sequencing_assembly	genome, organelle or transcript sequencing and assembly (not genotyping many individuals)		assay_other	
+assay	questionnaire	questionnaires, interviews, scales or records filled by people		outcome_continuous	outcome
 assay	other	another assay		assay_other	
 analysis	treatment_effect	treatment or genotype means compared (ANOVA, t-test, mixed model)		treatment_effect	outcome
 analysis	interaction	interaction between factors (GxE, treatment x genotype)		interaction	outcome
 analysis	time_course	change over time		time_course	outcome
 analysis	trend	dose or rate response, regression on a level		trend	outcome
 analysis	differential_abundance	differential expression or abundance		differential_abundance	feature_counts
-analysis	association	GWAS or marker-trait association		association	genotypes
+analysis	association	GWAS or marker-trait association (genetic markers only)		association	genotypes
 analysis	qtl_mapping	QTL or linkage mapping		qtl_mapping	genotypes
 analysis	genomic_prediction	genomic prediction or selection models		genomic_prediction	genotypes
 analysis	variance_components	heritability, variance components, combining ability		variance_components	traits
@@ -62,4 +65,7 @@ analysis	survival	time to event		survival	outcome
 analysis	community_composition	microbiome diversity or composition		community_composition	feature_counts
 analysis	coexpression_network	co-expression or network analysis		coexpression_network	feature_counts
 analysis	regression	regression or correlation between measures		regression	outcome
+analysis	enrichment	GO, pathway or gene-set enrichment			
+analysis	clustering_or_ordination	clustering, PCA, PLS-DA or other ordination			
+analysis	classification_or_prediction	classifiers, machine learning, diagnostic accuracy (sensitivity, specificity, ROC)		biomarker_classification	outcome
 analysis	other	another analysis			

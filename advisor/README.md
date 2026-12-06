@@ -189,3 +189,16 @@ for o in to vt cmo; do curl -sSL -o $o.obo http://purl.obolibrary.org/obo/$o.obo
 ```
 `paths.slurm` passes every `$BASE/ontologies/*.obo` to the answer step; without the folder, measures are listed
 as before.
+
+### Cards v3, review of shard 0 (1,394 papers) and changes for the new papers
+
+39 cards (2.8%) failed as invalid JSON (output cut at 2,200 tokens): the budget is now 3,000, `--resume`
+retries failed cards, and `PMCIDS=file STEP=cards` cards only listed papers into `paths_<tag>_redo_<job>.jsonl`.
+Layouts, populations and allocation vs measured units read well (plot -> boll, pot -> plant, pen -> bull).
+Two kinds were misused for want of a better one: GO/pathway enrichment and correlations were called
+`association` (which links to genotype data), and genome assembly or read mapping `genotyping`. The tables now
+have `enrichment`, `clustering_or_ordination`, `classification_or_prediction`, `sequencing_assembly`,
+`questionnaire` and `human_participants`, and a technique whose name is the instructions' own definition is
+dropped. For the clinical and animal papers coming in, objectives add `compare_groups` and `diagnose_or_predict`,
+approaches add `cohort_followup` and `case_control_or_cross_sectional` (treatment_trial covers randomized
+trials), settings add `animal_housing` and `clinical_or_community`.
