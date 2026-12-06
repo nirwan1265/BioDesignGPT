@@ -22,7 +22,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import answer, retrieve  # noqa: E402
+import answer, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
 VERSION = "paths_v3"  # v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
@@ -161,6 +161,9 @@ def technique_lines(t):
     return L
 
 
+TRAITS = None     # traits.Traits when --ontology is given; otherwise measures are listed as written
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--paths", required=True, nargs="+", help="one or more card files (shards); a paper carded twice keeps its last card")
@@ -172,7 +175,11 @@ def main():
     ap.add_argument("--keep", type=int, default=10)
     ap.add_argument("--backend", default="vllm", choices=["vllm", "fake"])
     ap.add_argument("--max-num-seqs", type=int, default=32)
+    ap.add_argument("--ontology", nargs="*", default=[],
+                    help="OBO trait ontologies (TO, VT, CMO, ...): outcomes grouped by their trait levels (traits.py)")
     a = ap.parse_args()
+    global TRAITS
+    TRAITS = traits.Traits(a.ontology) if a.ontology else None
     out = Path(a.out_root) / f"paths_{Path(a.questions).stem}_{a.job_id}"
     if out.exists():
         sys.exit(f"{out} exists; never overwritten")
@@ -313,7 +320,7 @@ def report(rows, path, meta):
         for k in r["kept"]:
             c = k["card"]; groups.setdefault((c["approach"], c["outcome"]["direction"]), []).append(k)
         for (appr, dirn), ks in sorted(groups.items(), key=lambda x: -len(x[1])):
-            meas = "; ".join(dict.fromkeys(k["card"]["outcome"]["measure"] for k in ks))
+            meas = traits.summary(TRAITS, [(k["sid"], k["card"]["outcome"]["measure"]) for k in ks])
             L += [f"- **{appr.replace('_', ' ')}** → {dirn.replace('_', ' ')}: {meas} — **{len(ks)} stud{'y' if len(ks) == 1 else 'ies'}**" +
                   (" (addresses the specific question)" if any(k["specific"] for k in ks) else "")]
             for k in ks:

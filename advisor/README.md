@@ -173,3 +173,19 @@ $PY training/corpus/prepare_corpus.py --root $BASE/design/evidence_search_v2 --s
 
 Card shards write every 256 papers to `paths_<abstracts>_s<K>of<N>_v3.jsonl`; a shard that hits the 1 h 55 m
 limit keeps what it wrote, and submitting the same `SHARD=K/N` again adds only the missing papers (`--resume`).
+
+### Trait levels for outcomes (`traits.py`)
+
+Measured outcomes are grouped by the hierarchy of trait ontologies, not by any list in the code: "dry grain
+yield" and "maize grain yield" both match the Plant Trait Ontology's *grain yield trait*, "stover yield" or
+"sugar yield" match *yield trait*, and a group reads `yield trait (7): grain yield trait 6, forage yield 1`.
+The rules (module docstring) are general: a file's own id prefix, naming words found by counting, the phrase's
+head word must be in the label, headings are terms covering at most 5% of their ontology. Unmatched measures are
+shown as written. Any OBO file works; for plants, animals and clinical studies (login node, once):
+
+```bash
+mkdir -p $BASE/ontologies && cd $BASE/ontologies
+for o in to vt cmo; do curl -sSL -o $o.obo http://purl.obolibrary.org/obo/$o.obo; done; grep -c '^\[Term\]' *.obo
+```
+`paths.slurm` passes every `$BASE/ontologies/*.obo` to the answer step; without the folder, measures are listed
+as before.

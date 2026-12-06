@@ -46,6 +46,7 @@ case ${STEP:?STEP=cards|answer} in
     CARDS=${CARDS:-$(ls -t $BASE/advisor_index/paths_*.jsonl 2>/dev/null | head -1)}
     for f in $CARDS; do [ -s "$f" ] || { echo "no path cards at '$f' (run STEP=cards first, or set CARDS=...)"; exit 1; }; done
     echo "cards: $CARDS"
-    "$PY" advisor/advise.py --paths $CARDS --index "$INDEX" --questions "$QUESTIONS" --out-root "${OUT_ROOT:-$BASE/advisor_runs}" --job-id "$SLURM_JOB_ID" ;;
+    ONT=$(ls $BASE/ontologies/*.obo 2>/dev/null | tr '\n' ' ')
+    "$PY" advisor/advise.py --paths $CARDS ${ONT:+--ontology $ONT} --index "$INDEX" --questions "$QUESTIONS" --out-root "${OUT_ROOT:-$BASE/advisor_runs}" --job-id "$SLURM_JOB_ID" ;;
   *) echo "STEP must be cards or answer"; exit 1 ;;
 esac

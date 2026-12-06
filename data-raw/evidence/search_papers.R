@@ -31,6 +31,25 @@ local({
   assign("HERE", here, envir = globalenv())
 })
 
+BATCH <- as.integer(Sys.getenv("PMC_BATCH", "50"))
+
+# NCBI efetch for many PMC papers in one request; returns a list of article XML strings named by PMCID
+pmc_batch <- function(ids) {
+  x <- NULL
+  for (try in 1:4) {
+    x <- tryCatch(eu_get("efetch.fcgi", paste0("db=pmc&retmode=xml&id=", paste(sub("^PMC", "", ids), collapse = ","))),
+                  error = function(e) NULL)
+    if (!is.null(x) && grepl("<pmc-articleset", x, fixed = TRUE)) break
+    x <- NULL; Sys.sleep(5 * try)
+  }
+  if (is.null(x)) return(list())
+  arts <- regmatches(x, gregexpr("(?s)<article[\\s>].*?</article>", x, perl = TRUE))[[1]]
+  id <- sub(".*>(?:PMC)?([0-9]+)<.*", "PMC\\1",
+            regmatches(arts, regexpr("<article-id pub-id-type=\"pmc(?:id)?\">(?:PMC)?[0-9]+<", arts, perl = TRUE)), perl = TRUE)
+  if (length(id) != length(arts)) return(list())       # an article without a PMC id: use Europe PMC for this batch
+  setNames(as.list(arts), id)
+}
+
 read_targets <- function() {
   t <- utils::read.delim(file.path(HERE, "search_targets.tsv"), quote = "", stringsAsFactors = FALSE, check.names = FALSE)
   t$max <- as.integer(t$max)
@@ -110,16 +129,25 @@ run_target <- function(t, out_root, have_roots) {
   need <- max(0, t$max - length(done))
   message(sprintf("  full text: %d listed, %d already elsewhere, %d here, fetching up to %d more", nrow(p), length(intersect(p$pmcid, skip)), length(done), need))
   n_new <- 0
-  for (id in todo) {
-    if (n_new >= need) break
-    x <- fetch_once(sprintf("%s/%s/fullTextXML", EPMC, id))
-    Sys.sleep(0.3)
-    if (is.null(x)) next
+  save_one <- function(id, x) {                    # x: an article's XML, "404", or NULL (transient: next run)
+    if (is.null(x)) return(invisible())
     sec <- if (identical(x, "404")) NA_character_ else extract_methods_section(x)
-    if (is.na(sec)) { cat(id, file = miss_f, sep = "\n", append = TRUE); next }
+    if (is.na(sec)) { cat(id, file = miss_f, sep = "\n", append = TRUE); return(invisible()) }
     f <- file.path(cache, paste0(id, ".txt"))
-    if (!file.exists(f)) { writeLines(sec, f); n_new <- n_new + 1 }
-    if (n_new %% 50 == 0 && n_new > 0) message("    ", n_new, " / ", need)
+    if (!file.exists(f)) { writeLines(sec, f); n_new <<- n_new + 1 }
+  }
+  # 50 papers per request from NCBI PMC (same JATS XML as Europe PMC); a paper PMC does not return with a body
+  # (publisher withholds XML, or the request failed) is fetched from Europe PMC one at a time as before
+  for (b in batches(todo, BATCH)) {
+    if (n_new >= need) break
+    arts <- pmc_batch(b)
+    for (id in b) {
+      if (n_new >= need) break
+      a <- arts[[id]]
+      if (!is.null(a) && grepl("<body", a, fixed = TRUE)) save_one(id, a)
+      else { save_one(id, fetch_once(sprintf("%s/%s/fullTextXML", EPMC, id))); Sys.sleep(0.3) }
+    }
+    message("    ", n_new, " / ", need)
   }
   have <- p$pmcid[file.exists(file.path(cache, paste0(p$pmcid, ".txt")))]
   if (!length(have)) { message("  no open-access methods sections"); return(invisible()) }
