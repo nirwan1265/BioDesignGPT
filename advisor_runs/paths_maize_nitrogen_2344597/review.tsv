@@ -1,0 +1,158 @@
+q	item	text	pmcid	useful (y/n)	supported (y/n/na)	note
+Q1	answer	i want to find a new nitrogen gene in maize. what experiments should i do?				
+Q1	S1	path: mapping_population -> differentially expressed genes identified	PMC12714369			
+Q1	S2	path: molecular_assay -> differentially expressed genes (DEGs) identified	PMC9230787			
+Q1	S3	path: mapping_population -> nitrogen use efficiency (NUE) increased	PMC10826987			
+Q1	S4	path: mutant_or_transgenic -> mapping intervals and candidate SNPs identified	PMC6222591			
+Q1	S5	path: mapping_population -> differential gene expression not_stated	PMC5590903			
+Q1	S6	path: mapping_population -> ACRs and their evolutionary constraint identified	PMC11903877			
+Q1	plan1	Select maize inbred line B73 as the starting material	S2,S3,S6			
+Q1	plan2	Generate a mapping population using B73 and a nitrogen-efficient line (e.g., ND101 or a mutant line with known nitrogen efficiency)	S3			
+Q1	plan3	Conduct mutagenesis to create a mutant population in the B73 background	S4			
+Q1	plan4	Grow the plants in a hydroponic system under controlled conditions	S2,S3			
+Q1	plan5	Apply nitrogen stress by reducing nitrogen levels in the hydroponic solution	S1,S2			
+Q1	plan6	Collect tissue samples from different parts of the plant (roots, leaves, stems) at various developmental stages	S2,S6			
+Q1	plan7	Perform RNA extraction from the collected samples	S1			
+Q1	plan8	Conduct RNA sequencing (RNA-seq) to identify differentially expressed genes (DEGs) under nitrogen stress	S1,S2,S3			
+Q2	answer	i have a gene called NRT1 gene. and i want to see what is its promoters. in maize				
+Q2	plan1	Identify the NRT1 gene in maize			na	
+Q2	plan2	Predict cis-acting elements in the NRT1 promoter region	T2,T3			
+Q2	plan3	Perform sequence comparison analysis of the NRT1 promoter region with other species	T3			
+Q2	plan4	Conduct chromosomal localization and collinearity analysis of the NRT1 gene	T3			
+Q2	plan5	Analyze the promoter region for conserved motifs and structural domains	T3			
+Q2	plan6	Evaluate the expression of the NRT1 gene under different stress conditions using qRT-PCR	T3			
+Q2	plan7	Validate the promoter activity using reporter gene assays (e.g., GUS or GFP) in maize			na	
+Q3	answer	I want to grow plants in nitrogen sufficient and deficient condition for maize and do some proteomics experiment.				
+Q3	plan1	Select maize inbred lines for the experiment	T1,T3			
+Q3	plan2	Prepare growth conditions for nitrogen sufficient and deficient treatments			na	
+Q3	plan3	Grow the selected maize inbred lines under nitrogen sufficient and deficient conditions			na	
+Q3	plan4	Harvest plant tissues at specific growth stages			na	
+Q3	plan5	Extract proteins from the harvested tissues			na	
+Q3	plan6	Perform proteomic analysis to identify differentially expressed proteins			na	
+Q3	plan7	Analyze the data to identify proteomic changes under nitrogen deficiency and sufficiency			na	
+Q4	answer	i want to study BNI for maize. what to do?				
+Q4	S1	path: association_panel -> mucilage production and nitrogenase activity increased	PMC9583020			
+Q4	plan1	Cultivation of maize plants	S1			
+Q4	plan2	Sterilization and germination of maize seeds	T2			
+Q4	plan3	Germination and initial growth in a controlled environment	T2			
+Q4	plan4	Hydroponic setup for maize plants	T2			
+Q4	plan5	Application of nitrogen treatments (e.g., different nitrogen levels)			na	
+Q4	plan6	Sample collection from maize roots	T2			
+Q4	plan7	RNA analysis to identify genes involved in BNI	T1			
+Q4	plan8	Phytohormone treatments to modulate BNI	T1			
+Q5	answer	i want to study rhizobium interaction for nitrogen metabolism in maize. and i want to develop a variety that has high NUE.				
+Q5	plan1	Select maize varieties with known nitrogen use efficiency (NUE) and rhizobium interaction potential			na	
+Q5	plan2	Cross selected varieties to develop a diverse population	T3			
+Q5	plan3	Inoculate the population with rhizobium strains known to enhance nitrogen metabolism			na	
+Q5	plan4	Grow the inoculated population in a controlled field setting with varying nitrogen levels			na	
+Q5	plan5	Measure nitrogen uptake, plant growth, and other relevant physiological parameters			na	
+Q5	plan6	Collect genotype data from the population			na	
+Q5	plan7	Analyze the data to identify genetic markers associated with high NUE and rhizobium interaction			na	
+Q5	plan8	Select the best-performing plants for further breeding cycles	T3			
+Q6	answer	i want to find the opening region for nitrogen binding proteins in maize.				
+Q6	plan1	Select maize inbred line B73 for the study.	T2,T3			
+Q6	plan2	Grow maize plants in a hydroponic system under controlled conditions.	T2			
+Q6	plan3	Apply nitrogen treatments (normal and low nitrogen) to the plants.	T2			
+Q6	plan4	Collect leaf samples from different regions of the plants at specific developmental stages.	T2			
+Q6	plan5	Perform RNA-seq analysis to identify differentially expressed genes (DEGs) in response to low nitrogen.	T2			
+Q6	plan6	Conduct coexpression network analysis to identify genes coexpressed with nitrogen binding proteins.	T2			
+Q6	plan7	Identify conserved non-coding sequences (CNS) in the promoter regions of nitrogen binding proteins.	T3			
+Q6	plan8	Prepare ATAC-seq libraries and perform ATAC-seq to identify open chromatin regions in the promoter regions of nitrogen binding proteins.	T3			
+Q7	answer	i want to study the natural variation of soil N on grain nitrogen levels in maize.				
+Q7	plan1	site_description	T3			
+Q7	plan2	soil_sampling	T3			
+Q7	plan3	soil_preparation	T3			
+Q7	plan4	soil_N_analysis			na	
+Q7	plan5	maize_cultivation			na	
+Q7	plan6	grain_sampling			na	
+Q7	plan7	grain_N_analysis			na	
+Q7	plan8	statistical_analysis	T2,T3			
+Q8	answer	how to study nitrogen effects in binding capacity of nitrogen related genes in maize.				
+Q8	S1	path: association_panel -> differentially expressed genes (DEGs) identified	PMC4798287			
+Q8	plan1	Select maize varieties with known nitrogen-related genes			na	
+Q8	plan2	Disinfection and germination of selected maize varieties	T1			
+Q8	plan3	Transfer germinated seedlings to nutrient solutions with varying nitrogen concentrations	S1			
+Q8	plan4	Measure root and shoot growth under different nitrogen treatments	S1			
+Q8	plan5	RNA extraction from root and shoot tissues	T1			
+Q8	plan6	Library construction and RNA-Seq for transcriptome analysis	T1			
+Q8	plan7	Data preprocessing and differential expression analysis	S1			
+Q8	plan8	Identification of co-expression clusters and cis-regulatory motifs related to nitrogen binding	S1			
+Q9	answer	what is the maximum amount of nitrogen i can add to the soil without affecting the yield in maize.				
+Q9	S1	path: field_survey -> N fertilizer rates decreased	PMC12982502			
+Q9	S2	path: field_survey -> grain yield and green cob yield increased	PMC11400618			
+Q9	S3	path: field_survey -> maize grain yield increased	PMC13709314			
+Q9	S4	path: field_survey -> grain yield increased	PMC13609048			
+Q9	S5	path: association_panel -> soil quality and maize yield increased	PMC12647166			
+Q9	S6	path: association_panel -> dry matter yield, nitrogen uptake, urease activity, and crude protein content increased	PMC13726347			
+Q9	S7	path: field_survey -> dry grain yield increased	PMC13138682			
+Q9	S8	path: field_survey -> grain yield and aggregate-associated nitrogen distribution not_stated	PMC13666776			
+Q9	S9	path: field_survey -> maize grain yield and protein yield, nitrogen use efficiency, and net benefit increased	PMC12987226			
+Q9	S10	path: field_survey -> grain yield, water and nitrogen use efficiency increased	PMC13364147			
+Q9	plan1	Experimental Design	S1			
+Q9	plan2	Site Selection			na	
+Q9	plan3	Soil Analysis	S8			
+Q9	plan4	Fertilizer Preparation			na	
+Q9	plan5	Nitrogen Application	S1,S2,S9			
+Q9	plan6	Planting and Management	S2,S9			
+Q9	plan7	Crop Sampling	S1			
+Q9	plan8	Grain Yield Measurement	S2			
+Q10	answer	how does nitrogen interact with phosphorus in maize.				
+Q10	plan1	Select maize genotypes with varying nitrogen and phosphorus use efficiencies			na	
+Q10	plan2	Prepare soil with controlled nitrogen and phosphorus levels			na	
+Q10	plan3	Plant maize in the prepared soil			na	
+Q10	plan4	Apply different levels of nitrogen and phosphorus treatments			na	
+Q10	plan5	Monitor plant growth and development over time			na	
+Q10	plan6	Collect leaf and root samples at key growth stages			na	
+Q10	plan7	Measure agronomic traits (e.g., biomass, yield, nutrient content)	T3			
+Q10	plan8	Conduct RNA sequencing on collected samples	T3			
+Q11	answer	i want to develop a maize variety that can grow in low nitrogen.				
+Q11	plan1	Select initial maize lines	T1,T3			
+Q11	plan2	Crossing and population development	T1,T3			
+Q11	plan3	Selection and its cycles	T1			
+Q11	plan4	Treatments with their levels (low nitrogen conditions)			na	
+Q11	plan5	Measurements (e.g., plant growth, nitrogen use efficiency, yield)	T1,T3			
+Q11	plan6	Analysis (statistical methods to identify low-N tolerant lines)	T1,T3			
+Q12	answer	i want to screen for rhizobium bacteria that helps in nitrification in maize.				
+Q12	plan1	Select maize varieties for the experiment			na	
+Q12	plan2	Collect soil samples from fields with a history of good maize growth			na	
+Q12	plan3	Isolate rhizobium bacteria from the soil samples			na	
+Q12	plan4	Screen rhizobium isolates for nitrification potential using a nitrification assay			na	
+Q12	plan5	Inoculate maize seedlings with the selected rhizobium isolates			na	
+Q12	plan6	Cultivate the inoculated maize seedlings in a controlled environment (greenhouse)	T1,T3			
+Q12	plan7	Monitor and measure nitrification levels in the soil around the maize roots			na	
+Q12	plan8	Evaluate the growth and health of the maize plants			na	
+Q13	answer	i want to study the effect of nitrogen addition as fertilizers during different stages of growth in maize.				
+Q13	S1	path: field_survey -> N fertilizer rates decreased	PMC12982502			
+Q13	S2	path: field_survey -> maize grain yield and protein yield, nitrogen use efficiency, and net benefit increased	PMC12987226			
+Q13	S3	path: association_panel -> soil properties and nutrient uptake increased	PMC11365320			
+Q13	S4	path: field_survey -> soil organic carbon, soil nitrate, soil potassium, acid phosphatase activity increased	PMC13547289			
+Q13	S5	path: field_survey -> grain yield increased	PMC13609048			
+Q13	S6	path: field_survey -> grain yield and green cob yield increased	PMC11400618			
+Q13	S7	path: field_survey -> grain yield, water and nitrogen use efficiency increased	PMC13364147			
+Q13	S8	path: modeling -> accumulated nitrogen loss by volatilization decreased	PMC13545641			
+Q13	S9	path: field_survey -> grain yield and photosynthetic performance increased	PMC13259148			
+Q13	S10	path: field_survey -> grain yield and aggregate-associated nitrogen distribution not_stated	PMC13666776			
+Q13	plan1	Experimental Design	S1			
+Q13	plan2	Site Selection and Preparation	S2			
+Q13	plan3	Fertilizer Application	S1,S2,S6			
+Q13	plan4	Planting and Crop Management	S2,S6			
+Q13	plan5	Nitrogen Application at Different Growth Stages	S1,S2,S6			
+Q13	plan6	Crop Sampling and Data Collection	S1,S2			
+Q13	plan7	Grain Yield and Nitrogen Content Measurement	S1,S2,S6			
+Q13	plan8	Data Analysis	S1,S2			
+Q14	answer	design an experiment for studying nitrogen on root growths in maize				
+Q14	S1	path: mapping_population -> nitrate reductase activity, SPAD values, leaf area, and root traits increased	PMC12736820			
+Q14	plan1	Select maize hybrid AG 1051 as the starting material	S1			
+Q14	plan2	Prepare nutrient solutions with varying nitrogen concentrations	S1			
+Q14	plan3	Germinate maize seeds in a controlled growth chamber	S1			
+Q14	plan4	Transfer germinated seedlings to pots with the prepared nutrient solutions	T1			
+Q14	plan5	Maintain consistent environmental conditions (light, temperature, humidity) in the growth chamber	S1			
+Q14	plan6	Measure root growth parameters (root length, root dry weight, root surface area) at regular intervals	S1			
+Q14	plan7	Conduct additional measurements (nitrate reductase activity, SPAD values, leaf area) to assess overall plant health	S1			
+Q15	answer	i want to produce a maize variety that has high nitrogen in the grains.				
+Q15	plan1	Select initial maize varieties			na	
+Q15	plan2	Conduct crossing and population development	T2			
+Q15	plan3	Evaluate nitrogen content in grains			na	
+Q15	plan4	Select high nitrogen varieties for further breeding			na	
+Q15	plan5	Conduct field trials to assess stability and yield	T1,T2			
+Q15	plan6	Analyze data and identify superior varieties	T2			
