@@ -339,7 +339,8 @@ class Teacher:
         self.llm = LLM(model=str(snap), tokenizer=str(snap), quantization="awq", dtype="float16", max_model_len=max_model_len,
                        max_num_seqs=max_num_seqs, tensor_parallel_size=1, gpu_memory_utilization=0.90, enforce_eager=True,
                        seed=1265, trust_remote_code=False, generation_config="vllm", structured_outputs_config={"backend": "xgrammar"})
-        self._mk = lambda schema, n: SamplingParams(temperature=0, max_tokens=n, seed=1265, structured_outputs=StructuredOutputsParams(json=schema))
+        self._mk = lambda schema, n, temperature=0, seed=1265: SamplingParams(
+            temperature=temperature, max_tokens=n, seed=seed, structured_outputs=StructuredOutputsParams(json=schema))
         mk = self._mk
         self.params = {id(SCHEMA): mk(SCHEMA, 2000), id(READ_SCHEMA): mk(READ_SCHEMA, 150),
                        id(CLAIM_SCHEMA): mk(CLAIM_SCHEMA, 20), id(SUGG_SCHEMA): mk(SUGG_SCHEMA, 30), id(OPTION_SCHEMA): mk(OPTION_SCHEMA, 80)}
@@ -367,7 +368,21 @@ class Teacher:
         if cut:
             print(f"  {len(cut)} prompt(s) cut to fit the context (up to {max(cut)} tokens from the end)", flush=True)
         chats = [c for c, _ in fitted]
-        return [o.outputs[0].text for o in self.llm.generate(chats, [self.params[id(sc)] for _, _, sc in jobs])]
+        outs = [o.outputs[0] for o in self.llm.generate(chats, [self.params[id(sc)] for _, _, sc in jobs])]
+        texts = [o.text for o in outs]
+        # an answer that is not complete JSON (it ran to the token limit, e.g. a run of whitespace inside the JSON)
+        # is generated once more with a little sampling; what still fails stays as it was (the caller's fallback)
+        bad = [i for i, t in enumerate(texts) if parse(t) is None]
+        if bad:
+            ex = outs[bad[0]]
+            print(f"  {len(bad)} of {len(jobs)} answers not valid JSON (finish: {ex.finish_reason}, "
+                  f"{len(ex.token_ids)} tokens, ends {ex.text[-60:]!r}); retrying once", flush=True)
+            retry = [self._mk(jobs[i][2], self.params[id(jobs[i][2])].max_tokens, temperature=0.3, seed=7) for i in bad]
+            for i, o in zip(bad, self.llm.generate([chats[i] for i in bad], retry)):
+                if parse(o.outputs[0].text) is not None:
+                    texts[i] = o.outputs[0].text
+            print(f"  {sum(parse(texts[i]) is None for i in bad)} still not valid after the retry", flush=True)
+        return texts
 
 
 def option_details(o):
