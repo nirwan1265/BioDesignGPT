@@ -25,13 +25,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v3"  # v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
-READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "main_topic", "aspects", "specific"],
+VERSION = "paths_v4"  # v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
+# methods steps); one plan per route (approach); plan steps must carry a concrete value; questions asking for a number
+# get the numbers the studies report, with checked quotes. v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
+READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "main_topic", "aspects", "specific", "asks_for_value"],
                "properties": {"organism": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
                               "objective": {"enum": OBJECTIVES},
                               "main_topic": {"type": "string", "maxLength": 40},
                               "aspects": {"type": "array", "maxItems": 2, "items": {"type": "string", "maxLength": 40}},
-                              "specific": {"type": "string", "maxLength": 120}}}
+                              "specific": {"type": "string", "maxLength": 120},
+                              "asks_for_value": {"type": "boolean"}}}
 READ_SYSTEM = (
     "Read a researcher's planning question. organism: common and Latin names (empty if none). objective: what they "
     "want to achieve: develop_variety (breed or select an improved line, hybrid or variety), find_genes (map or "
@@ -40,13 +43,15 @@ READ_SYSTEM = (
     "or pathway works), method_development, other. main_topic: the one factor or trait the question is about (e.g. "
     "nitrogen, low-nitrogen tolerance, grain nitrogen), never a method or a generic word like genes or proteins. "
     "aspects: up to two other things it asks about (a method, a tissue, a gene, a stage), or empty. specific: the precise thing asked, in a few words (e.g. 'timing of nitrogen "
-    "application', 'promoter of NRT1', 'breeding scheme for low-N tolerance').")
+    "application', 'promoter of NRT1', 'breeding scheme for low-N tolerance'). asks_for_value: the question asks for a "
+    "number (an amount, rate, dose, time, size or count), e.g. 'how much', 'what rate', 'how many'.")
 
 
 def judge_schema(aspects):
     return {"type": "object", "additionalProperties": False,
-            "required": ["same_objective", "covers_main_topic", "covers_aspects", "answers_specific"],
+            "required": ["same_objective", "covers_main_topic", "topic_quote", "covers_aspects", "answers_specific"],
             "properties": {"same_objective": {"type": "boolean"}, "covers_main_topic": {"type": "boolean"},
+                           "topic_quote": {"type": "string", "maxLength": 120},
                            "covers_aspects": {"type": "array", "maxItems": max(1, len(aspects)), "items": {"enum": list(aspects) or ["(none)"]}},
                            "answers_specific": {"type": "boolean"}}}
 
@@ -55,7 +60,9 @@ JUDGE_SYSTEM = (
     "You compare a published study's path with a researcher's question. same_objective: the study set out to do "
     "the same kind of thing (its objective matches the question's objective). covers_main_topic: the study itself "
     "varies, measures or maps the question's main topic (the same thing, not merely related: drought tolerance is "
-    "not nitrogen-use efficiency). covers_aspects: which of the question's aspects the study also works on. "
+    "not nitrogen-use efficiency), judged from the study's title, topic, start and result, never from a methods step: "
+    "a reagent, solvent, tool or storage named in a step is not the topic. topic_quote: the exact words of the title, "
+    "topic, start or result that show the main topic (empty if none). covers_aspects: which of the question's aspects the study also works on. "
     "answers_specific: the study addresses the specific thing asked (e.g. it varies timing when timing is asked, not "
     "only rate).")
 PLAN_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["steps", "decide"],
@@ -65,15 +72,47 @@ PLAN_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["st
                                   "from": {"type": "array", "maxItems": 3, "items": {"type": "string", "pattern": "[ST][0-9]+"}}}}},
                    "decide": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 160}}}}
 PLAN_SYSTEM = (
-    "You plan an experiment for a researcher from published study paths: S1, S2, ... are studies on their topic; "
+    "You plan one route of an experiment for a researcher from published study paths of that route (one approach): "
+    "S1, S2, ... are studies on their topic; "
     "T1, T2, ... are method templates, studies with the same objective on another topic, whose scheme (crossing, "
     "selection, testers, layout, replication) may be reused but whose material and treatments belong to another "
-    "topic. steps: the plan for their question, in order, from starting material to what is measured; for each step "
-    "list in 'from' the paths it comes from (empty when it is your own idea). Never move a material or treatment "
+    "topic. steps: the plan for their question by this route, in order, from starting material to what is measured; "
+    "every step states concrete values taken from the paths (materials, rates or doses, timings, number of lines or "
+    "individuals, layout, replicates, plot or pot size, what is measured and when), never a heading such as "
+    "'Experimental design' or 'Site selection'; for each step list in 'from' the paths it comes from (empty when it is "
+    "your own idea). Never move a material or treatment "
     "from a study of another topic into the plan. decide: what the researcher must "
     "settle, one short phrase each.")
-STEP_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["in_path"], "properties": {"in_path": {"type": "boolean"}}}
-STEP_SYSTEM = "Does the study path below contain this plan step (the same material, treatment, method or measurement)? in_path."
+STEP_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["in_path", "has_value"],
+               "properties": {"in_path": {"type": "boolean"}, "has_value": {"type": "boolean"}}}
+STEP_SYSTEM = ("in_path: does the study path below contain this plan step (the same material, treatment, method or "
+               "measurement)? has_value: does the step itself state something concrete to do (a material, amount, rate, "
+               "time, number, layout or measurement), rather than only naming a stage such as 'experimental design'?")
+VALUE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["values"],
+                "properties": {"values": {"type": "array", "maxItems": 10, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["path", "value", "quote"],
+                    "properties": {"path": {"type": "string", "pattern": "S[0-9]+"}, "value": {"type": "string", "maxLength": 120},
+                                   "quote": {"type": "string", "maxLength": 200}}}}}}
+VALUE_SYSTEM = ("A researcher asks for a number. From the study paths below, list the values each study reports that answer "
+                "it (e.g. the best rate, the dose without loss, the number of plants), with the path id and the exact "
+                "words of the path that give it. Only values written in the paths; empty if none.")
+
+
+def core_text(c):
+    """Title, topic, start and result of a card: where the main topic must show (not its methods steps)."""
+    o, st = c.get("outcome", {}), c.get("start", {})
+    return " ".join([c.get("title", ""), c.get("topic", ""), st.get("what", ""), st.get("quote", ""),
+                     o.get("measure", ""), o.get("what", ""), o.get("quote", "")])
+
+
+def all_text(c):
+    """Every quoted or written part of a card, for checking the quotes of reported values."""
+    return " ".join([core_text(c), *[s.get("step", "") + " " + s.get("quote", "") for s in c.get("steps", [])]])
+
+
+def found_in(quote, text):
+    q = " ".join((quote or "").lower().split())
+    return bool(q) and q in " ".join(text.lower().split())
 
 
 def card_text(c):
@@ -83,8 +122,17 @@ def card_text(c):
 
 def card_brief(sid, c):
     steps = "; ".join(s["step"] for s in c.get("steps", []))
-    return (f"[{sid}] ({c['pmcid']}) objective {c['objective']}, approach {c['approach']}, topic {c['topic']}, setting {c['setting']}.\n"
-            f"Start: {c['start']['what']}\nSteps: {steps}\nFound: {c['outcome']['measure']} {c['outcome']['direction']}: {c['outcome']['what']}")
+    t = c.get("techniques") or {}
+    lay, pop = t.get("layout") or {}, t.get("population") or {}
+    tech = "; ".join(x for x in [
+        lay.get("verified") and lay.get("kind") != "not_stated" and
+        f"layout {lay.get('name') or lay.get('kind')}, {lay.get('replication', '')}, treatments on {lay.get('allocation_unit', '')}, measured on {lay.get('measured_unit', '')}",
+        pop.get("verified") and pop.get("kind") != "not_applicable" and f"population {pop.get('name') or pop.get('kind')} {pop.get('size', '')}",
+        t.get("assays") and "measured with " + ", ".join(a["name"] for a in t["assays"]),
+        t.get("analyses") and "analysed with " + ", ".join(a["name"] for a in t["analyses"])] if x)
+    return (f"[{sid}] ({c['pmcid']}) {c.get('title', '')}\nobjective {c['objective']}, approach {c['approach']}, topic {c['topic']}, setting {c['setting']}.\n"
+            f"Start: {c['start']['what']}\nSteps: {steps}\n" + (f"Techniques: {tech}\n" if tech else "") +
+            f"Found: {c['outcome']['measure']} {c['outcome']['direction']}: {c['outcome']['what']}")
 
 
 class CardIndex:
@@ -196,7 +244,7 @@ def main():
         be = Fake()
     else:
         be = answer.Teacher(a.max_num_seqs)
-        for sc, n in ((READ_SCHEMA, 200), (PLAN_SCHEMA, 1500), (STEP_SCHEMA, 20)):
+        for sc, n in ((READ_SCHEMA, 220), (PLAN_SCHEMA, 1500), (STEP_SCHEMA, 30), (VALUE_SCHEMA, 900)):
             be.params[id(sc)] = be._mk(sc, n)
     t0 = time.time()
     reads = [answer.parse(t) or {} for t in be.run([(READ_SYSTEM, q, READ_SCHEMA) for q in qs])]
@@ -218,13 +266,17 @@ def main():
             jobs.append((JUDGE_SYSTEM, f"Question: {q}\nQuestion's objective: {rd.get('objective')}\nMain topic: {main}\nAspects: {'; '.join(aspects) or 'none'}\n"
                                        f"Specific thing asked: {rd.get('specific', '')}\n\nStudy path:\n{card_brief('S', c)}", sch))
     verdicts = iter(answer.parse(t) or {} for t in be.run(jobs))
-    plan_jobs = []
+    plan_jobs, value_jobs = [], []
     for r in rows:
         judged = []
         for c in r["pool"]:
             v = next(verdicts)
-            # covers: the main topic first (required to be kept), then the aspects the study also works on
-            cov = ([r["read"]["topics"][0]] if v.get("covers_main_topic") else []) + \
+            # covers: the main topic first (required to be kept, with words from the card's title, topic, start or
+            # result that show it), then the aspects the study also works on
+            main_ok = bool(v.get("covers_main_topic")) and found_in(v.get("topic_quote"), core_text(c))
+            if v.get("covers_main_topic") and not main_ok:
+                r.setdefault("topic_not_shown", []).append(c["pmcid"])
+            cov = ([r["read"]["topics"][0]] if main_ok else []) + \
                   [t for t in dict.fromkeys(v.get("covers_aspects") or []) if t in r["read"]["aspects"]]
             judged.append((c, bool(v.get("same_objective")), cov, bool(v.get("answers_specific"))))
         keep = [x for x in judged if x[1] and x[2] and x[2][0] == r["read"]["topics"][0]]
@@ -244,25 +296,55 @@ def main():
         r["templates"] = (ranked + rest)[:3]
         r["template_ids"] = {f"T{k}": c for k, c in enumerate(r["templates"], 1)}
         r.pop("pool"); r.pop("cix")
-        if r["kept"] or r["templates"]:
-            briefs = "\n\n".join([card_brief(k["sid"], k["card"]) for k in r["kept"]] +
-                                   [card_brief(t, c) + "\n(method template: same objective, another topic)" for t, c in r["template_ids"].items()])
-            plan_jobs.append((r, (PLAN_SYSTEM, f"Question: {r['question']}\nSpecific thing asked: {r['read'].get('specific', '')}\n\nStudy paths:\n\n{briefs}", PLAN_SCHEMA)))
-    plans = be.run([j for _, j in plan_jobs])
-    step_jobs = []
-    for (r, _), t in zip(plan_jobs, plans):
-        r["plan"] = answer.parse(t) or {"steps": [], "decide": []}
+        # routes: one plan per approach of the kept studies (largest first, at most 3); with no kept study, the
+        # templates' approaches. Each route sees its own studies and the templates of the same approach (or all
+        # templates when none matches).
+        groups = {}
+        for k in r["kept"]:
+            groups.setdefault(k["card"]["approach"], []).append(k["sid"])
+        if not groups:
+            for t, c in r["template_ids"].items():
+                groups.setdefault(c["approach"], [])
+        r["routes"] = []
+        for appr, sids in sorted(groups.items(), key=lambda x: -len(x[1]))[:3]:
+            tids = [t for t, c in r["template_ids"].items() if c["approach"] == appr] or list(r["template_ids"])
+            r["routes"].append({"approach": appr, "sids": sids, "tids": tids})
         by = {**{k["sid"]: k["card"] for k in r["kept"]}, **r["template_ids"]}
-        for st in r["plan"]["steps"]:
+        for route in r["routes"]:
+            briefs = "\n\n".join([card_brief(sid, by[sid]) for sid in route["sids"]] +
+                                   [card_brief(t, by[t]) + "\n(method template: same objective, another topic)" for t in route["tids"]])
+            plan_jobs.append((route, (PLAN_SYSTEM, f"Question: {r['question']}\nSpecific thing asked: {r['read'].get('specific', '')}\n"
+                                                   f"Route: {route['approach'].replace('_', ' ')}\n\nStudy paths:\n\n{briefs}", PLAN_SCHEMA), by))
+        if r["read"].get("asks_for_value") and r["kept"]:
+            value_jobs.append((r, (VALUE_SYSTEM, f"Question: {r['question']}\n\nStudy paths:\n\n" +
+                                   "\n\n".join(card_brief(k["sid"], k["card"]) for k in r["kept"]), VALUE_SCHEMA)))
+    plans = be.run([j for _, j, _ in plan_jobs])
+    step_jobs = []
+    for (route, _, by), t in zip(plan_jobs, plans):
+        route["plan"] = answer.parse(t) or {"steps": [], "decide": []}
+        for st in route["plan"]["steps"]:
             st["from"] = [s for s in st.get("from") or [] if s in by]
-            for s in st["from"]:
-                step_jobs.append((st, s, (STEP_SYSTEM, f"Plan step: {st['step']}\n\nStudy path:\n{card_brief(s, by[s])}", STEP_SCHEMA)))
+            # every step is checked once for a concrete value (with its first path, or alone)
+            cited = st["from"] or [None]
+            for s in cited:
+                path = card_brief(s, by[s]) if s else "(none)"
+                step_jobs.append((st, s, (STEP_SYSTEM, f"Plan step: {st['step']}\n\nStudy path:\n{path}", STEP_SCHEMA)))
     for (st, s, _), t in zip(step_jobs, be.run([j for _, _, j in step_jobs])):
-        if not (answer.parse(t) or {}).get("in_path"):
+        v = answer.parse(t) or {}
+        if s and not v.get("in_path"):
             st.setdefault("not_in", []).append(s)
-    for r in rows:
-        for st in (r.get("plan") or {}).get("steps", []):
+        st["has_value"] = st.get("has_value", False) or bool(v.get("has_value"))
+    for (route, _, _) in plan_jobs:
+        steps = route["plan"]["steps"]
+        route["dropped_steps"] = [st["step"] for st in steps if not st.get("has_value")]
+        route["plan"]["steps"] = [st for st in steps if st.get("has_value")]
+        for st in route["plan"]["steps"]:
             st["from"] = [s for s in st["from"] if s not in st.get("not_in", [])]
+    for (r, _), t in zip(value_jobs, be.run([j for _, j in value_jobs])):
+        by = {k["sid"]: k["card"] for k in r["kept"]}
+        vals = (answer.parse(t) or {}).get("values") or []
+        r["values"] = [v for v in vals if v.get("path") in by and found_in(v.get("quote"), all_text(by[v["path"]]))]
+        r["values_unchecked"] = len(vals) - len(r["values"])
     secs = time.time() - t0
     out.mkdir(parents=True)
     report(rows, out / "report.md", {"version": VERSION, "paths": " ".join(a.paths), "job": a.job_id, "cards": len(cards)})
@@ -275,11 +357,18 @@ def main():
             f.write(f"Q{r['q']}\tanswer\t{r['question']}\t\t\t\t\n")
             for k in r["kept"]:
                 f.write(f"Q{r['q']}\t{k['sid']}\tpath: {k['card']['approach']} -> {k['card']['outcome']['measure']} {k['card']['outcome']['direction']}\t{k['card']['pmcid']}\t\t\t\n")
-            for n, st in enumerate((r.get("plan") or {}).get("steps", []), 1):
-                f.write(f"Q{r['q']}\tplan{n}\t{st['step']}\t{','.join(st['from'])}\t\t{'na' if not st['from'] else ''}\t\n")
+            for ro, route in enumerate(r.get("routes", []), 1):
+                for n, st in enumerate(route["plan"]["steps"], 1):
+                    f.write(f"Q{r['q']}\troute{ro}.{n}\t{st['step']}\t{','.join(st['from'])}\t\t{'na' if not st['from'] else ''}\t\n")
+            for v in r.get("values", []):
+                f.write(f"Q{r['q']}\tvalue\t{v['path']}: {v['value']}\t\t\t\t\n")
     s = {"questions": len(rows), "with_paths": sum(bool(r["kept"]) for r in rows), "paths_kept": sum(len(r["kept"]) for r in rows),
-         "plan_steps": sum(len((r.get("plan") or {}).get("steps", [])) for r in rows),
-         "plan_steps_from_papers": sum(bool(st["from"]) for r in rows for st in (r.get("plan") or {}).get("steps", [])),
+         "routes": sum(len(r.get("routes", [])) for r in rows),
+         "plan_steps": sum(len(ro["plan"]["steps"]) for r in rows for ro in r.get("routes", [])),
+         "plan_steps_from_papers": sum(bool(st["from"]) for r in rows for ro in r.get("routes", []) for st in ro["plan"]["steps"]),
+         "plan_steps_dropped_no_value": sum(len(ro.get("dropped_steps", [])) for r in rows for ro in r.get("routes", [])),
+         "values_reported": sum(len(r.get("values", [])) for r in rows),
+         "papers_left_out_topic_only_in_methods": sum(len(r.get("topic_not_shown", [])) for r in rows),
          "cards": len(cards), "version": VERSION, "job_id": a.job_id, "seconds": round(secs, 1)}
     (out / "summary.json").write_text(json.dumps(s, indent=1))
     print(json.dumps(s)); print(f"report: {out / 'report.md'}")
@@ -310,9 +399,9 @@ def report(rows, path, meta):
                 for c in r["other_objective"]:
                     L += [f"- [{c['pmcid']}]({link(c['pmcid'])}) {c['objective']}, {c['approach']}: {c['title']}"]
             L += template_lines(r)
-            if (r.get("plan") or {}).get("steps"):
+            if r.get("routes"):
                 L += ["", "### For your case (from method templates and BioCore's suggestions)", ""]
-                L += plan_lines(r)
+                L += route_lines(r)
             L += [""]
             continue
         L += ["### What published studies did (each path from one paper)", ""]
@@ -325,19 +414,33 @@ def report(rows, path, meta):
                   (" (addresses the specific question)" if any(k["specific"] for k in ks) else "")]
             for k in ks:
                 L += render_card(k["sid"], k["card"], k["covers"])
+        if r.get("topic_not_shown"):
+            L += ["", f"*{len(r['topic_not_shown'])} more paper(s) matched {rd['topics'][0]} only in a methods step and were left out.*"]
+        if r.get("values"):
+            ids = {k["sid"]: k["card"]["pmcid"] for k in r["kept"]}
+            L += ["", "### Numbers the studies report", ""]
+            L += [f"- **{v['value']}** ({v['path']}, {ids[v['path']]}) — \"{v['quote']}\"" for v in r["values"]]
         L += template_lines(r)
         L += ["", "### For your case", ""]
-        L += plan_lines(r)
-        L += ["", "### What you must decide", ""] + [f"- {d}" for d in (r.get("plan") or {}).get("decide", [])] + [""]
+        L += route_lines(r)
+        decide = list(dict.fromkeys(d for ro in r.get("routes", []) for d in ro["plan"].get("decide", [])))[:8]
+        L += ["", "### What you must decide", ""] + [f"- {d}" for d in decide] + [""]
     Path(path).write_text("\n".join(L), encoding="utf-8")
 
 
-def plan_lines(r):
+def route_lines(r):
+    """One short plan per route (approach), each step with the paths it comes from."""
+    ids = {**{k["sid"]: k["card"]["pmcid"] for k in r["kept"]}, **{t: c["pmcid"] for t, c in r.get("template_ids", {}).items()}}
     L = []
-    for n, st in enumerate((r.get("plan") or {}).get("steps", []), 1):
-            ids = {**{k["sid"]: k["card"]["pmcid"] for k in r["kept"]}, **{t: c["pmcid"] for t, c in r.get("template_ids", {}).items()}}
+    for n, route in enumerate(r.get("routes", [])):
+        based = ", ".join(route["sids"]) or "method templates " + ", ".join(route["tids"])
+        L += [f"**Route {chr(65 + n)}: {route['approach'].replace('_', ' ')}** (based on {based})", ""]
+        for k, st in enumerate(route["plan"]["steps"], 1):
             src = ", ".join(f"{s} ({ids[s]}{', method template' if s.startswith('T') else ''})" for s in st["from"]) or "BioCore's suggestion"
-            L += [f"{n}. {st['step']} *({src})*"]
+            L += [f"{k}. {st['step']} *({src})*"]
+        if not route["plan"]["steps"]:
+            L += ["(no concrete step could be drawn from these studies)"]
+        L += [""]
     return L
 
 
@@ -346,14 +449,19 @@ class Fake:
         out = []
         for _, u, sc in jobs:
             if sc is READ_SCHEMA:
-                out.append(json.dumps({"organism": ["maize"], "objective": "test_treatment", "main_topic": "nitrogen", "aspects": [], "specific": "N rate"}))
+                out.append(json.dumps({"organism": ["maize"], "objective": "test_treatment", "main_topic": "nitrogen", "aspects": [],
+                                       "specific": "N rate", "asks_for_value": True}))
             elif "same_objective" in sc.get("properties", {}):
-                out.append(json.dumps({"same_objective": "test_treatment" in u, "covers_main_topic": True, "covers_aspects": [], "answers_specific": True}))
+                out.append(json.dumps({"same_objective": "test_treatment" in u, "covers_main_topic": True, "covers_aspects": [],
+                                       "topic_quote": "nitrogen", "answers_specific": True}))
+            elif sc is VALUE_SCHEMA:
+                out.append(json.dumps({"values": [{"path": "S1", "value": "yield", "quote": "yield"},
+                                                  {"path": "S1", "value": "999 kg", "quote": "999 kg/ha invented"}]}))
             elif sc is PLAN_SCHEMA:
-                out.append(json.dumps({"steps": [{"step": "grow B73 at two N rates", "from": ["S1"]}, {"step": "add a drought factor", "from": ["S1"]}],
-                                       "decide": ["N rates"]}))
+                out.append(json.dumps({"steps": [{"step": "grow B73 at two N rates", "from": ["S1"]}, {"step": "add a drought factor", "from": ["S1"]},
+                                                 {"step": "Experimental design", "from": []}], "decide": ["N rates"]}))
             else:
-                out.append(json.dumps({"in_path": "drought" not in u}))
+                out.append(json.dumps({"in_path": "drought" not in u, "has_value": "Experimental design" not in u}))
         return out
 
 

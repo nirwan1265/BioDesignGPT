@@ -207,3 +207,16 @@ trials), settings add `animal_housing` and `clinical_or_community`.
 current kinds, from each technique's name and verified quote (no paper text), and writes
 `<file>_relabeled.jsonl` next to each input; names, quotes and the rest of the card are unchanged, and each
 change is noted in the card's checks. Open items: `docs/FUTURE_WORK.md`.
+
+### Answers v4 (paths_v4)
+
+- **Main topic shown, not only used.** The judge must quote words from the card's title, topic, start or result
+  that show the main topic, and the quote is checked there; a study that names it only in a methods step (a
+  reagent, solvent or storage) is left out and counted in the report.
+- **One plan per route.** Kept studies are grouped by approach; each route (at most 3) gets its own short plan
+  from its studies and the templates of the same approach, instead of one plan mixing routes.
+- **Concrete steps.** The planner sees each study's layout, replication, units, population and techniques; the
+  step judge also asks whether the step states something concrete; a heading such as "Experimental design" is
+  dropped and counted.
+- **Numbers.** When the question asks for a number, the studies' reported values are listed with their words,
+  each checked against the cited card.

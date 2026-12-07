@@ -86,3 +86,14 @@ class TestTraits(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTopicShown(unittest.TestCase):
+    def test_topic_must_show_outside_methods_steps(self):
+        import advise
+        card = {"title": "Accessible chromatin in teosinte", "topic": "chromatin accessibility", "start": {"what": "seedlings", "quote": "seedlings"},
+                "steps": [{"step": "tissue frozen", "quote": "frozen in liquid nitrogen"}],
+                "outcome": {"measure": "ACRs", "what": "more ACRs", "quote": "more ACRs"}}
+        self.assertFalse(advise.found_in("liquid nitrogen", advise.core_text(card)))    # only in a step: not the topic
+        self.assertTrue(advise.found_in("liquid  Nitrogen", advise.all_text(card)))     # but a value may quote a step
+        self.assertFalse(advise.found_in("", advise.core_text(card)))

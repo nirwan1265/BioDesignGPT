@@ -24,10 +24,8 @@ Open items, newest first. Remove an item when it is done.
 
 ## Cards and answers
 
-- **Answers v4.** The main topic must show in the title, abstract, topic or result, not a methods step
-  ("liquid nitrogen" is not nitrogen); one short plan per route (approach group) instead of one mixed plan;
-  every plan step carries a concrete value from its cited study; questions asking for a number get a direct
-  line of the numbers the studies report, with quotes.
+- **Answers v4 built (paths_v4), not yet run on real cards.** Run it on all cards once the second-batch
+  cards finish, and review: topic shown outside methods steps, one plan per route, steps with values, numbers.
 - **Organism names and nearest relative.** Normalise names with NCBI taxonomy ("Oryza sativa L." =
   "Oryza sativa"); when no card matches the question's organism, fall back to the nearest relative with
   cards (e.g. poplar -> other Salicaceae).

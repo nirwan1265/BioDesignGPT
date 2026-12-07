@@ -93,6 +93,12 @@ class P(unittest.TestCase):
         self.assertIn("2 studies", rep)                         # the two agreeing cards are grouped (approach, direction)
         self.assertIn("add a drought factor *(BioCore's suggestion)*", rep)   # step the judge did not find in its path
         self.assertIn("grow B73 at two N rates *(S1", rep)
+        self.assertIn("**Route A: treatment trial**", rep)              # one plan per approach
+        self.assertNotIn("Experimental design", rep)                    # a step with no concrete value is dropped
+        self.assertIn("### Numbers the studies report", rep)
+        self.assertNotIn("999 kg", rep)                                 # a value whose quote is not in the path is dropped
+        s = json.load(open(os.path.join(out, "summary.json")))
+        self.assertEqual((s["plan_steps_dropped_no_value"], s["values_reported"]), (1, 1))
 
 
 if __name__ == "__main__":
