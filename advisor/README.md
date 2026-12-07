@@ -220,3 +220,11 @@ change is noted in the card's checks. Open items: `docs/FUTURE_WORK.md`.
   dropped and counted.
 - **Numbers.** When the question asks for a number, the studies' reported values are listed with their words,
   each checked against the cited card.
+
+Review of the first v4 run (job 2378423, 53,981 cards, 2,541 maize): Q9 now lists N-rate trials with
+layouts and the rate S1 reports (225 kg/ha), Q11 found two low-N breeding studies (line x tester / NC II,
+alpha lattice) and a concrete 8-step plan, Q1 gives association-panel and MAGIC routes; 13 papers naming the
+topic only in a methods step were left out. v4.1 fixes what it showed: a route with no steps (plan cut at the
+token limit), Q3 read as natural_variation (growing under set conditions is a treatment; a second objective is
+now allowed), and steps copied from a study's own aim (e.g. carotenoid HPLC in a low-N plan), now marked
+optional.
