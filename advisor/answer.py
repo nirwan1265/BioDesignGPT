@@ -335,6 +335,7 @@ class Teacher:
         if snap.name != REVISION:
             raise SystemExit("cached teacher revision differs from the pin")
         self.tok = AutoTokenizer.from_pretrained(str(snap), local_files_only=True)
+        self.max_len = max_model_len
         self.llm = LLM(model=str(snap), tokenizer=str(snap), quantization="awq", dtype="float16", max_model_len=max_model_len,
                        max_num_seqs=max_num_seqs, tensor_parallel_size=1, gpu_memory_utilization=0.90, enforce_eager=True,
                        seed=1265, trust_remote_code=False, generation_config="vllm", structured_outputs_config={"backend": "xgrammar"})
@@ -343,14 +344,29 @@ class Teacher:
         self.params = {id(SCHEMA): mk(SCHEMA, 2000), id(READ_SCHEMA): mk(READ_SCHEMA, 150),
                        id(CLAIM_SCHEMA): mk(CLAIM_SCHEMA, 20), id(SUGG_SCHEMA): mk(SUGG_SCHEMA, 30), id(OPTION_SCHEMA): mk(OPTION_SCHEMA, 80)}
 
+    def fit(self, sy, us, max_tokens):
+        """The chat, with the end of the user text cut so that prompt + answer fit the context (a few papers are
+        longer in tokens than the character limit allows). Returns (chat, cut tokens)."""
+        chat = lambda u: self.tok.apply_chat_template([{"role": "system", "content": sy}, {"role": "user", "content": u}],
+                                                      tokenize=False, add_generation_prompt=True)
+        c = chat(us)
+        over = len(self.tok(c, add_special_tokens=False).input_ids) + max_tokens + 16 - self.max_len
+        if over <= 0:
+            return c, 0
+        ids = self.tok(us, add_special_tokens=False).input_ids
+        return chat(self.tok.decode(ids[:max(0, len(ids) - over)])), over
+
     def run(self, jobs):
         if not jobs:
             return []
-        chats = [self.tok.apply_chat_template([{"role": "system", "content": sy}, {"role": "user", "content": us}],
-                                              tokenize=False, add_generation_prompt=True) for sy, us, _ in jobs]
         for _, _, sc in jobs:
             if id(sc) not in self.params:
                 self.params[id(sc)] = self._mk(sc, 250)
+        fitted = [self.fit(sy, us, self.params[id(sc)].max_tokens) for sy, us, sc in jobs]
+        cut = [n for _, n in fitted if n]
+        if cut:
+            print(f"  {len(cut)} prompt(s) cut to fit the context (up to {max(cut)} tokens from the end)", flush=True)
+        chats = [c for c, _ in fitted]
         return [o.outputs[0].text for o in self.llm.generate(chats, [self.params[id(sc)] for _, _, sc in jobs])]
 
 
