@@ -1,0 +1,245 @@
+q	item	text	pmcid	useful (y/n)	supported (y/n/na)	note
+Q1	answer	i want to find a new nitrogen gene in maize. what experiments should i do?				
+Q1	S1	path: association_panel -> Low Nitrogen Tolerance (LNT) increased	PMC12430327			
+Q1	S2	path: omics_profiling -> differentially expressed genes (DEG) and coexpression modules (CM) identified	PMC9230787			
+Q1	S3	path: mapping_population -> QTL detection and support interval size decreased	PMC8895984			
+Q1	S4	path: omics_profiling -> identification of miRNAs and their target genes identified	PMC3901417			
+Q1	route2.1	Collect 201 maize inbred lines for the association panel.	S1			
+Q1	route2.2	Grow the maize inbred lines in pots under controlled conditions with three biological replicates per treatment. Each replicate should contain 3 plants per pot.	S1			
+Q1	route2.3	Measure morphological indicators when the culture reaches the four-leaf stage.	S1			
+Q1	route2.4	Extract total RNA from each sample using the TRIzol method.	S1			
+Q1	route2.5	Perform cDNA synthesis using the Evo M-MLV reverse transcription kit.	S1			
+Q1	route2.6	Conduct genome-wide association studies (GWAS) using the collected phenotypic and genotypic data.	S1			
+Q1	route2.7	Perform transcriptome sequencing to identify differentially expressed genes (DEGs) using edgeR (version 3.40.0).	S1			
+Q1	route2.8	Construct a co-expression network using the R package WGCNA to identify candidate genes associated with nitrogen tolerance.	S1			
+Q1	route3.1	Select 16 inbred maize parents representing the diversity of temperate maize to create a multiparent advanced generation intercross (MAGIC) population.	S3			
+Q1	route3.2	Cross the 16 inbred parents to generate a multiparent advanced generation intercross (MAGIC) population of 550 doubled haploid (DH) lines.	S3			
+Q1	route3.3	Genotype the 550 MAGIC DH lines using the Affymetrix 600K Axiom SNP array.	S3			
+Q1	route3.4	Plant the 550 MAGIC DH lines in a field setting with 2 replicates in each environment, using a plot size suitable for maize (e.g., 2 rows of 5 meters each).	S3			
+Q1	route3.5	Measure grain yield, plant height (PH), female flowering date (DTS), and male flowering date (days to anthesis) on individual plants at the appropriate developmental stages.	S3			
+Q1	route3.6	Calculate identity by descent (IBD) and haplotype probabilities for the 550 MAGIC DH lines.	S3			
+Q1	route3.7	Compare different models (bi-allelic, founder, and ancestral haplotype allelic states) to identify quantitative trait loci (QTL) associated with nitrogen use efficiency (NUE).	S3			
+Q1	route3.8	Estimate the effect sizes of the identified QTL using the 3 different models.	S3			
+Q2	answer	i have a gene called NRT1 gene. and i want to see what is its promoters. in maize				
+Q2	route1.1	Select maize inbred line B73 as the starting material.	T2			
+Q2	route1.2	Generate transgenic maize plants overexpressing the NRT1 gene under the control of different promoter regions (e.g., 1 kb, 2 kb, 3 kb upstream of the NRT1 gene).			na	
+Q2	route1.3	Sterilize and germinate seeds on a sterile medium to ensure uniform growth conditions.	T1			
+Q2	route1.4	Transfer the germinated seedlings to a greenhouse with controlled environmental conditions (25°C, 16-hour photoperiod, 60% humidity).			na	
+Q2	route1.5	Grow the plants until the V3 stage (approximately 21 days after germination).			na	
+Q2	route1.6	Collect leaf and root tissues from the V3 stage plants for RNA extraction.			na	
+Q2	route1.7	Perform quantitative real-time PCR (qPCR) to measure the expression levels of the NRT1 gene in the transgenic plants compared to the wild-type B73.	T1			
+Q2	route1.8	Conduct a dual luciferase reporter assay to test the promoter activity of the different promoter regions in transiently transformed maize protoplasts.	T2			
+Q2	route2.1	Select maize inbred line B73 as the genetic background for the study.			na	
+Q2	route2.2	Identify the NRT1 gene in the maize genome using bioinformatics tools such as BLAST and gene annotation databases.			na	
+Q2	route2.3	Perform promoter sequence analysis of the NRT1 gene to identify cis-regulatory elements using software such as PlantCARE or PLACE.			na	
+Q2	route2.4	Grow maize plants (B73) in a hydroponic system under controlled conditions (25°C, 16-hour photoperiod, 60% relative humidity).	T3			
+Q2	route2.5	Collect root and shoot tissues from 14-day-old maize seedlings for RNA extraction.	T3			
+Q2	route2.6	Perform reverse transcription quantitative PCR (RT-qPCR) to analyze the expression of the NRT1 gene under different nitrogen conditions (0 mM, 1 mM, 5 mM, 10 mM nitrate).	T3			
+Q2	route2.7	Analyze the promoter region of the NRT1 gene for nitrate-responsive cis-elements using promoter cis-element annotation tools.			na	
+Q2	route2.8	Conduct transcriptome sequencing (RNA-seq) to identify differentially expressed genes (DEGs) in response to nitrate treatment.	T3			
+Q3	answer	I want to grow plants in nitrogen sufficient and deficient condition for maize and do some proteomics experiment.				
+Q3	S1	path: omics_profiling -> differentially expressed genes (DEG) and coexpression modules (CM) identified	PMC9230787			
+Q3	S2	path: mutant_or_transgenic -> growth status, nitrogen uptake, photosynthetic pigment content increased	PMC13074375			
+Q3	S3	path: treatment_trial -> decomposition rate, nitrogen release rate, plant nitrogen uptake, maize yield, W increased	PMC11842709			
+Q3	S4	path: treatment_trial -> yield, quality, nitrogen use efficiency, economic benefits, nitrogen losses increased	PMC11298381			
+Q3	S5	path: treatment_trial -> maize yield, economic benefits, soil nitrate nitrogen, nitrogen fertilizer utili increased	PMC12526688			
+Q3	S6	path: treatment_trial -> maize yield and nitrogen cycle increased	PMC12736783			
+Q3	S7	path: treatment_trial -> maize yield and quality increased	PMC11313950			
+Q3	S8	path: treatment_trial -> maize equivalent yield (MEY) increased	PMC13165348			
+Q3	S9	path: treatment_trial -> maize yield, soil properties, water and nitrogen use efficiency increased	PMC13260474			
+Q3	S10	path: treatment_trial -> maize yield and soil mineral nitrogen dynamics not_stated	PMC13516188			
+Q3	route1.1	Select maize variety and planting density	S4,S5,S7			
+Q3	route1.2	Prepare the field with a randomized complete block design, 3 replications for each treatment	S3,S5,S7			
+Q3	route1.3	Apply nitrogen fertilizer at different rates: 0 kg ha-1 (deficient), 150 kg ha-1, 225 kg ha-1, and 300 kg ha-1 (sufficient)	S5,S9			
+Q3	route1.4	Plant maize at a density of 79,500 plants ha-1	S4			
+Q3	route1.5	Monitor soil temperature and water use efficiency	S3			
+Q3	route1.6	Collect plant samples at the V6, R1, and R5 growth stages for nitrogen content analysis	S3,S5			
+Q3	route1.7	Harvest maize at physiological maturity and measure yield	S4,S5,S7			
+Q3	route1.8	Conduct proteomics analysis on plant samples collected at the R1 and R5 stages	T1,T2			
+Q3	route2.1	Select maize inbred line B73 as the starting material.	S1			
+Q3	route2.2	Prepare hydroponic growth conditions with two nitrogen treatments: nitrogen sufficient (10 mM) and nitrogen deficient (0.5 mM) in a completely randomized design.	S1			
+Q3	route2.3	Plant 160 maize inbred line B73 plants in each nitrogen treatment, with 240 plants in total.	S1			
+Q3	route2.4	Grow the plants for 21 days under controlled conditions (25°C, 16-hour photoperiod, 60% relative humidity).	S1			
+Q3	route2.5	Collect leaf segments from the third fully expanded leaves of 20 plants per treatment for proteomics analysis.	S1			
+Q3	route2.6	Perform proteomics data analysis using techniques such as LC-MS/MS to identify differentially expressed proteins (DEPs) under nitrogen sufficient and deficient conditions.	T2			
+Q3	route2.7	Analyze the proteomics data to identify key proteins and pathways involved in the response to nitrogen deficiency.			na	
+Q3	route3.1	Select maize inbred line B73 as the starting material.	S2			
+Q3	route3.2	Generate transgenic maize plants overexpressing the ZmAHL10 gene using the same method as described in S2.	S2			
+Q3	route3.3	Establish a low nitrogen treatment and a nitrogen sufficient treatment. For the low nitrogen treatment, use 0.5 mM NH4NO3, and for the nitrogen sufficient treatment, use 5 mM NH4NO3. Each treatment will have three replicates, with four plants per pot	S2			
+Q3	route3.4	Grow the transgenic and wild-type maize plants in a controlled environment with a 16-hour light/8-hour dark cycle at 25°C and 60% humidity.	S2			
+Q3	route3.5	Collect leaf samples from the transgenic and wild-type plants at the V3 stage (3-4 leaves) for proteomics analysis.	T1,T2			
+Q3	route3.6	Perform proteomics data analysis using LC-MS/MS to identify differentially expressed proteins (DEPs) under nitrogen sufficient and deficient conditions.	T1,T2			
+Q3	route3.7	Conduct qRT-PCR analysis to validate the expression levels of selected DEPs.	S2			
+Q3	route3.8	Measure the shoot total nitrogen content of the transgenic and wild-type plants using the same method as described in S2.	S2			
+Q4	answer	i want to study BNI for maize. what to do?				
+Q4	route1.1	Sterilisation and germination of 80 maize inbred lines in a completely randomized design with three replications.	T1			
+Q4	route1.2	Screening of maize inbred lines for BNI potential using growth parameters and physiological and biochemical indicators.	T1			
+Q4	route1.3	Agronomic traits and physiological and biochemical index detection on the selected lines.	T1			
+Q4	route1.4	Metabolomic and transcriptomic profiling of the selected lines to identify key metabolites and genes involved in BNI.	T1			
+Q4	route1.5	Yeast one hybrid assays to identify transcription factors involved in BNI.	T1			
+Q4	route1.6	Dual luciferase reporter assay to validate the interaction between identified transcription factors and their target genes.	T1			
+Q4	route1.7	Electrophoretic mobility shift assay (EMSA) to confirm the binding of transcription factors to their target genes.	T1			
+Q4	route1.8	Identification of BNI-related genes in yeast to validate their function.	T1			
+Q4	route2.1	Select 201 maize inbred lines for the association panel.	T2			
+Q4	route2.2	Grow the maize inbred lines in pots under controlled conditions with three biological replicates per treatment. Each replicate contains 3 plants.	T2			
+Q4	route2.3	Measure morphological indicators when the culture reaches the four-leaf stage.	T2			
+Q4	route2.4	Extract total RNA from each sample using the TRIzol method.	T2			
+Q4	route2.5	Synthesize cDNA templates using the Evo M-MLV reverse transcription kit.	T2			
+Q4	route2.6	Perform GWAS analysis using the phenotypic data and genotypic data from the association panel.	T2			
+Q4	route2.7	Conduct transcriptome sequencing to identify differentially expressed genes (DEGs) under low nitrogen conditions using edgeR (version 3.40.0).	T2			
+Q4	route2.8	Construct a co-expression network using the R package WGCNA to identify candidate genes associated with BNI.	T2			
+Q4	route3.1	Collect soil samples from maize fields known to have high BNI potential.			na	
+Q4	route3.2	Isolate and screen 103 bacterial isolates from the collected soil samples for BNI activity using a biocontrol experiment on detached maize leaves.	T3			
+Q4	route3.3	Select the most effective isolates based on their ability to inhibit nitrogen loss in the biocontrol experiment.			na	
+Q4	route3.4	Conduct a conidial germination inhibition assay to further evaluate the selected isolates.	T3			
+Q4	route3.5	Extract lipopeptides from the selected isolates and analyze them using MALDI-TOF MS to identify potential BNI-related compounds.	T3			
+Q4	route3.6	Determine the chitin content in the hyphal cell walls of the selected isolates to assess their structural integrity and potential BNI mechanisms.	T3			
+Q4	route3.7	Perform a greenhouse trial with the most effective isolates to evaluate their BNI activity under controlled conditions.			na	
+Q4	route3.8	Measure nitrogen loss and plant growth parameters (e.g., biomass, leaf area) in the greenhouse trial to quantify the BNI effect.			na	
+Q5	answer	i want to study rhizobium interaction for nitrogen metabolism in maize. and i want to develop a variety that has high NUE.				
+Q5	S1	path: treatment_trial -> prediction accuracies for N stress plus A. brasilense increased	PMC6555527			
+Q5	route1.1	Select 19 inbred lines of maize that are known to be contrasting for Nitrogen Use Efficiency (NUE).	S1			
+Q5	route1.2	Cross the selected inbred lines to develop 118 single-cross maize hybrids.	S1			
+Q5	route1.3	Inoculate the maize hybrids with Azospirillum brasilense at a rate of 10^8 CFU per plant.	S1			
+Q5	route1.4	Set up the experiment in a greenhouse using a randomized complete block design with three replications per season.	S1			
+Q5	route1.5	Plant the maize hybrids in pots, with each pot containing one plant. Use a pot size of 10 L filled with a standard potting mix.	S1			
+Q5	route1.6	Apply nitrogen treatments at two levels: low N (50 mg N per pot) and high N (200 mg N per pot).	S1			
+Q5	route1.7	Measure plant height (PH, cm), shoot dry mass (SDM, g), root average diameter (RAD, mm), root volume (RV, cm³), lateral root length (LRL, cm), axial root length (ARL, cm), root dry mass (RDM, g), specific root length (SRL, cm/g), and specific root,表面	S1			
+Q5	route1.8	Collect root and shoot samples at the V6 stage for RNA extraction and qRT-PCR analysis to assess gene expression related to nitrogen metabolism and rhizobium interaction.	T3			
+Q6	answer	i want to find the opening region for nitrogen binding proteins in maize.				
+Q6	S1	path: omics_profiling -> differentially expressed genes (DEG) and coexpression modules (CM) identified	PMC9230787			
+Q6	route1.1	Select maize inbred line B73 as the starting material.	S1			
+Q6	route1.2	Grow 160 plants of maize inbred line B73 in a hydroponic system under controlled conditions.	S1			
+Q6	route1.3	Subject the plants to low nitrogen stress by reducing the nitrogen concentration in the hydroponic solution.	S1			
+Q6	route1.4	Collect leaf segments from different regions of the plants at specific developmental stages (e.g., V3, V6, V9).	S1			
+Q6	route1.5	Construct RNA libraries from the collected leaf segments and perform Illumina sequencing.	S1			
+Q6	route1.6	Align the sequencing reads to the maize reference genome and identify differentially expressed genes (DEGs) in response to low nitrogen stress.	S1			
+Q6	route1.7	Perform coexpression network analysis to identify coexpression modules (CMs) and key genes involved in the response to low nitrogen stress.	S1			
+Q6	route1.8	Analyze the promoter regions of the identified DEGs and CMs to find potential binding sites for nitrogen binding proteins.	S1			
+Q7	answer	i want to study the natural variation of soil N on grain nitrogen levels in maize.				
+Q7	route1.1	Select field sites with varying soil nitrogen levels across a representative area.	T2			
+Q7	route1.2	Conduct soil analysis to determine the baseline nitrogen content at each site. Collect soil samples from 0-30 cm depth and analyze for total nitrogen content using the Kjeldahl method.	T3			
+Q7	route1.3	Select commercially available conventional maize hybrids for the study. Use 10 different hybrids to ensure genetic diversity.	T2			
+Q7	route1.4	Establish field trials using a randomized complete block design (RCBD) with four replicated blocks. Each block will contain all 10 maize hybrids.	T2			
+Q7	route1.5	Plant the maize hybrids at a standard density of 70,000 plants per hectare. Follow standard agronomic practices for maize cultivation, including irrigation and pest management.	T1			
+Q7	route1.6	Collect grain samples at physiological maturity (when the black layer forms at the base of the kernels). Harvest 10 plants per plot and collect the ears for analysis.			na	
+Q7	route1.7	Determine grain nitrogen content using the Kjeldahl method. Dry the grain samples, grind them, and analyze for total nitrogen content.			na	
+Q7	route1.8	Analyze the data using ANOVA to determine the effect of soil nitrogen levels on grain nitrogen content. Calculate the mean grain nitrogen content for each hybrid across the different soil nitrogen levels.	T1			
+Q8	answer	how to study nitrogen effects in binding capacity of nitrogen related genes in maize.				
+Q8	S1	path: mutant_or_transgenic -> growth status, nitrogen uptake, photosynthetic pigment content increased	PMC13074375			
+Q8	S2	path: treatment_trial -> N spectral diagnostic model not_stated	PMC10090166			
+Q8	S3	path: treatment_trial -> photosynthesis, lodging resistance, nitrogen utilization, and grain yield increased	PMC12899862			
+Q8	S4	path: omics_profiling -> differentially expressed genes (DEG) and coexpression modules (CM) identified	PMC9230787			
+Q8	S5	path: treatment_trial -> decomposition rate, nitrogen release rate, plant nitrogen uptake, maize yield, W increased	PMC11842709			
+Q8	S6	path: treatment_trial -> maize yield, economic benefits, soil nitrate nitrogen, nitrogen fertilizer utili increased	PMC12526688			
+Q8	route1.1	Select two maize varieties, 'Jiyu 5817' and 'Zhengdan 958', for the study.	S2			
+Q8	route1.2	Use a randomized complete block design with three replicates for the experiment.	S2,S5,S6			
+Q8	route1.3	Plant the maize in a field with a population density of 60,000 plants per hectare.	S3,S5			
+Q8	route1.4	Apply nitrogen fertilizer at rates of 150 kg N ha-1, 225 kg N ha-1, and 300 kg N ha-1.	S6			
+Q8	route1.5	Collect leaf samples at the V6, V12, and R1 growth stages for nitrogen content and binding capacity analysis.	S2			
+Q8	route1.6	Measure the nitrogen content and binding capacity of the collected leaf samples using standard laboratory techniques.	S2			
+Q8	route1.7	Analyze the data using ANOVA to determine the effects of nitrogen rates on nitrogen binding capacity.	S2,S3,S5			
+Q8	route2.1	Select maize inbred line B73 as the starting material.	S1			
+Q8	route2.2	Identify and sequence the ahl10 gene in maize B73 to ensure the correct gene is used for transgenic expression.	S1			
+Q8	route2.3	Generate transgenic maize plants overexpressing the ahl10 gene using Agrobacterium-mediated transformation.	S1			
+Q8	route2.4	Establish a randomized complete block design with three replicates, each containing 3 plants per container, for a total of 12 plants per strain.	S1,T1			
+Q8	route2.5	Apply a low nitrogen treatment to the transgenic and wild-type maize plants. Use a nitrogen concentration of 0.5 mM in the nutrient solution.	S1			
+Q8	route2.6	Measure the shoot total nitrogen content of the plants at 21 days after treatment using a standard nitrogen analysis method.	S1			
+Q8	route2.7	Conduct real-time fluorescent quantitative PCR (qPCR) to quantify the expression levels of the ahl10 gene in the transgenic and wild-type plants.	S1			
+Q8	route2.8	Perform subcellular localization of the ahl10 protein in maize cells using a laser confocal microscope.	S1			
+Q8	route3.1	Select maize inbred line B73 as the starting material.	S4			
+Q8	route3.2	Grow maize plants in a hydroponic system with a controlled environment to ensure consistent conditions.	S4			
+Q8	route3.3	Apply two nitrogen treatments: a low nitrogen (LN) treatment and a high nitrogen (HN) treatment. Use 160 plants for the LN treatment and 240 plants for the HN treatment.	S4			
+Q8	route3.4	Collect leaf segments from the plants at specific developmental stages (e.g., V3, V6, V9) for RNA extraction.	S4			
+Q8	route3.5	Construct RNA libraries and perform Illumina sequencing to generate transcriptome data.	S4			
+Q8	route3.6	Align the RNA-seq data to the maize reference genome and identify differentially expressed genes (DEGs) between the LN and HN treatments.	S4			
+Q8	route3.7	Perform coexpression network analysis to identify coexpression modules (CMs) and key genes involved in nitrogen binding capacity.	S4			
+Q8	route3.8	Validate the expression of key genes using qRT-PCR or other molecular techniques.	S4			
+Q9	answer	what is the maximum amount of nitrogen i can add to the soil without affecting the yield in maize.				
+Q9	S1	path: treatment_trial -> maize yield, economic benefits, soil nitrate nitrogen, nitrogen fertilizer utili increased	PMC12526688			
+Q9	S2	path: treatment_trial -> nitrogen use efficiency (NUE), partial factor productivity of nitrogen (PFPN), и increased	PMC13083001			
+Q9	S3	path: treatment_trial -> maize grain yield not_stated	PMC13709314			
+Q9	S4	path: treatment_trial -> grain yield, fertilizer efficiency, plant traits, soil nutrients increased	PMC11356082			
+Q9	S5	path: treatment_trial -> N use efficiency and yield increased	PMC11085625			
+Q9	S6	path: treatment_trial -> maize yield and soil microbiota increased	PMC12028491			
+Q9	S7	path: treatment_trial -> maize yield increased	PMC12840947			
+Q9	S8	path: treatment_trial -> plant growth, insect dynamics, and soil microbial community not_stated	PMC11157128			
+Q9	S9	path: treatment_trial -> maize yield, soil properties, water and nitrogen use efficiency increased	PMC13260474			
+Q9	S10	path: treatment_trial -> maize yield and soil mineral nitrogen dynamics not_stated	PMC13516188			
+Q9	route1.1	Prepare the field with a randomized complete block design, with three replications for each treatment	S1,S3,S5			
+Q9	route1.2	Plant maize variety Huanong 887 in 2023 and Kunrui 58 in 2024 at a density of 60,000 plants per hectare	S1			
+Q9	route1.3	Apply nitrogen fertilizer at rates of 0, 150, 225, and 300 kg·ha-1	S1,S9			
+Q9	route1.4	Return straw to the field at a rate of 8600 kg·ha-2 and a depth of 10 cm	S1			
+Q9	route1.5	Conduct soil and plant sampling at the end of the growing season to measure soil nitrate nitrogen, ammonium nitrogen, soil organic matter, and nitrogen content of the plant and grain	S1			
+Q9	route1.6	Measure maize yield at harvest	S1			
+Q9	route1.7	Perform statistical analysis using ANOVA and LSD method to determine the effect of nitrogen rates on maize yield and soil nitrogen balance	S1			
+Q9	value	S1: 225 kg·ha-1				
+Q9	value	S5: 20% N reduction				
+Q9	value	S8: 20% fertilizer reduction				
+Q10	answer	how does nitrogen interact with phosphorus in maize.				
+Q10	S1	path: treatment_trial -> transcriptional responses to low N or P increased	PMC8178920			
+Q10	route1.1	Select maize (Zea mays ssp. mays var. W22) wild-type segregants as the starting material.	S1			
+Q10	route1.2	Prepare a randomized complete block design with 3 replicates for the experiment.	T1			
+Q10	route1.3	Set up 34 individual pots for the maize plants, ensuring one pot per plant.	S1			
+Q10	route1.4	Apply nitrogen (N) and phosphorus (P) treatments to the plants. Use the following levels: 0, 50, 100, and 200 mg/kg for both N and P, creating a 4x4 factorial design.	S1,T2			
+Q10	route1.5	Measure plant height, stem diameter, and leaf SPAD values at 30, 60, and 90 days after planting.	T3			
+Q10	route1.6	Conduct non-destructive measurements of stem width, stem height, leaf number, and length and width of each fully expanded leaf at 30, 60, and 90 days after planting.	S1			
+Q10	route1.7	At 90 days after planting, perform destructive measurements by harvesting the plants. Measure root and shoot fresh weight and photograph the root system using a digital Nikon camera D3000.	S1			
+Q10	route1.8	Determine the elemental concentration of nitrogen and phosphorus in the plant tissues using ICP-MS.	S1			
+Q11	answer	i want to develop a maize variety that can grow in low nitrogen.				
+Q11	S1	path: breeding_selection -> grain yield increased	PMC9956606			
+Q11	S2	path: breeding_selection -> grain yield performance of derived hybrids increased	PMC7368723			
+Q11	route1.1	Select 30 early maturing provitamin A (PVA) maize inbred lines from the extra-early maturing PVA variety 2009 TZEE-OR1 STR.	S1			
+Q11	route1.2	Genotype the 30 inbred lines using 8171 DArTseq markers to assess genetic diversity and population structure.	S2			
+Q11	route1.3	Develop 96 single crosses using the North Carolina II mating design.	S2			
+Q11	route1.4	Conduct field evaluations in a 12 x 13 simple lattice design with three replicates, with 3 treatments per plot.	S1			
+Q11	route1.5	Measure grain yield, days to anthesis, days to silking, anthesis-silking interval, plant height, ear height, plant aspect, ear aspect, root lodging, stalk lodging, number of ears per plant, number of emerged Striga plants, host-plant damage syndrome,	S1			
+Q11	route1.6	Perform carotenoid analysis using high performance liquid chromatography (HPLC) on the harvested grain.	S1			
+Q11	route1.7	Analyze the data using general linear model for the NCD II mating design and Ward's minimum variance cluster analysis.	S1			
+Q11	route1.8	Select the top-yielding hybrids under low-N conditions for further breeding cycles.	S1			
+Q12	answer	i want to screen for rhizobium bacteria that helps in nitrification in maize.				
+Q12	S1	path: treatment_trial -> dry shoot weight increased	PMC12463839			
+Q12	S2	path: treatment_trial -> phosphorus use efficiency, phosphorus content, phosphorus concentration in the射 increased	PMC11479917			
+Q12	route1.1	Prepare the growth medium	S2			
+Q12	route1.2	Select 63 rhizobium bacterial isolates for screening	S1			
+Q12	route1.3	Culture the bacterial isolates in a growth medium suitable for rhizobium bacteria	S1			
+Q12	route1.4	Prepare the substrate (low P silt loam soil) in pots or rhizoboxes	S2			
+Q12	route1.5	Plant maize seeds (Zea mays var. Ronaldinio) in the prepared substrate	S2			
+Q12	route1.6	Inoculate the maize seedlings with the 63 rhizobium bacterial isolates, one isolate per pot or rhizobox	S1,S2			
+Q12	route1.7	Maintain the plants under controlled conditions (e.g., greenhouse) with a randomized complete block design (RCBD) with 8 blocks, each block containing all 63 isolates	S1			
+Q12	route1.8	Monitor plant growth for 14 days to validate the initial screening	S1			
+Q13	answer	i want to study the effect of nitrogen addition as fertilizers during different stages of growth in maize.				
+Q13	S1	path: treatment_trial -> maize grain yield and protein yield increased	PMC12987226			
+Q13	S2	path: treatment_trial -> average annual yields increased	PMC13624160			
+Q13	S3	path: treatment_trial -> water use efficiency and growth parameters increased	PMC11944472			
+Q13	S4	path: treatment_trial -> maize yield, economic benefits, soil nitrate nitrogen, nitrogen fertilizer utili increased	PMC12526688			
+Q13	S5	path: treatment_trial -> rapeseed grain yield, agronomic efficiency of nitrogen fertilizer, soil organic, increased	PMC8704046			
+Q13	S6	path: treatment_trial -> maize yield increased	PMC11620899			
+Q13	S7	path: treatment_trial -> DM yield and nitrogen uptake increased	PMC10928182			
+Q13	S8	path: treatment_trial -> soil chemical properties, growth parameters, and yield of maize not_stated	PMC10898946			
+Q13	S9	path: treatment_trial -> growth, grain yield, nitrogen use efficiency (NUE) increased	PMC11605349			
+Q13	S10	path: treatment_trial -> maize straw decomposition, soil organic carbon (SOC), total nitrogen (TN), and细菌 increased	PMC11835825			
+Q13	route1.1	Prepare the field by plowing and harrowing to ensure a fine seedbed	S3			
+Q13	route1.2	Plant maize variety Fengyu 8 at a density of 7.5 x 10^4 plants/ha	S1			
+Q13	route1.3	Apply nitrogen fertilizer at different growth stages: V6 (6-leaf stage), V12 (12-leaf stage), and R1 (silking stage)	S1,S4			
+Q13	route1.4	Use urea as the nitrogen fertilizer, applied at rates of 0 kg/ha, 150 kg/ha, and 225 kg/ha	S1,S4			
+Q13	route1.5	Apply the nitrogen fertilizer in a split application: 50% at V6, 30% at V12, and 20% at R1	S10			
+Q13	route1.6	Set up a randomized complete block design with three replications for each treatment	S1,S4			
+Q13	route1.7	Manage the field with standard agronomic practices, including irrigation, weed control, and pest management	S3,S4			
+Q14	answer	design an experiment for studying nitrogen on root growths in maize				
+Q14	S1	path: treatment_trial -> above-ground biomass, root surface area, total root length, 15N absorption increased	PMC13402391			
+Q14	S2	path: treatment_trial -> N spectral diagnostic model not_stated	PMC10090166			
+Q14	route1.1	Soil preparation and compaction	S1			
+Q14	route1.2	Planting maize seeds (variety 'Jiyu 5817' and 'Zhengdan 958') in the prepared soil	S2			
+Q14	route1.3	Application of nitrogen treatments (0, 50, 100, 150 kg N/ha) to the soil	S2			
+Q14	route1.4	CT scanning and root analysis at 30, 60, and 90 days after planting	S1			
+Q14	route1.5	Determination of root surface area, total root length, and above-ground biomass at 30, 60, and 90 days after planting	S1			
+Q14	route1.6	Measurement of nitrogen content in maize leaves at 30, 60, and 90 days after planting	S2			
+Q14	route1.7	Data analysis using ANOVA and two-way ANOVA	S1,S2			
+Q15	answer	i want to produce a maize variety that has high nitrogen in the grains.				
+Q15	route1.1	Select ten parental lines of maize with varying nitrogen content in the grains, including high-nitrogen varieties and potential materials for improvement.			na	
+Q15	route1.2	Conduct a 10 x 10 semi-diallel hybridization scheme to produce 55 hybrid progenies and their parents.	T1			
+Q15	route1.3	Plant the hybrid progenies and their parents in a field with a randomized complete block design, using three replicates per environment.	T1,T2			
+Q15	route1.4	Measure the nitrogen content in the grains of each hybrid and parent at harvest.			na	
+Q15	route1.5	Analyze the data using Griffing's model 2, method 1, and Hayman's Genetic Analysis Method to determine the general combining ability (GCA) and specific combining ability (SCA) for grain nitrogen content.	T1			
+Q15	route1.6	Select the hybrids with the highest GCA and SCA for grain nitrogen content for further breeding.			na	

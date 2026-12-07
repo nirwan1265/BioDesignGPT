@@ -1,0 +1,15 @@
+{
+ "questions": 15,
+ "with_paths": 11,
+ "paths_kept": 49,
+ "routes": 24,
+ "plan_steps": 177,
+ "plan_steps_from_papers": 159,
+ "plan_steps_dropped_no_value": 3,
+ "values_reported": 3,
+ "papers_left_out_topic_only_in_methods": 12,
+ "cards": 53981,
+ "version": "paths_v4.1",
+ "job_id": "2385352",
+ "seconds": 177.3
+}
