@@ -17,7 +17,7 @@ so and lists the closest cards with other objectives as such.
     python advisor/advise.py --paths PATHS.jsonl --index INDEX_DIR --questions FILE --out-root RUNS --job-id ID
 Writes RUNS/paths_<questions>_<ID>/ (report.md, review.tsv, answers.jsonl, summary.json); never overwrites.
 """
-import argparse, json, math, os, sys, time
+import argparse, json, math, os, re, sys, time
 from collections import Counter
 from pathlib import Path
 
@@ -25,13 +25,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, gemini, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v4.2"  # v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
+VERSION = "paths_v4.3"  # v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
 # methods steps); one plan per route (approach); plan steps must carry a concrete value; questions asking for a number
 # get the numbers the studies report, with checked quotes. v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
-READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "also_objective", "main_topic", "aspects", "specific", "asks_for_value"],
+READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "also_objective", "main_topic", "search_terms", "aspects", "specific", "asks_for_value"],
                "properties": {"organism": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 40}},
                               "objective": {"enum": OBJECTIVES},
                               "also_objective": {"enum": OBJECTIVES + ["none"]},
+                              "search_terms": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 40}},
                               "main_topic": {"type": "string", "maxLength": 40},
                               "aspects": {"type": "array", "maxItems": 2, "items": {"type": "string", "maxLength": 40}},
                               "specific": {"type": "string", "maxLength": 120},
@@ -45,6 +46,9 @@ READ_SYSTEM = (
     "(e.g. sufficient vs deficient supply) is test_treatment or mechanism, not natural_variation. also_objective: a "
     "second objective the question equally fits, or none. main_topic: the one factor or trait the question is about (e.g. "
     "nitrogen, low-nitrogen tolerance, grain nitrogen), never a method or a generic word like genes or proteins. "
+    "search_terms: the words papers use for the main topic when the question uses everyday words or one of several "
+    "names (technical terms, synonyms, the condition or trait as measured), up to six short phrases; empty if the "
+    "main topic is already the usual term. "
     "aspects: up to two other things it asks about (a method, a tissue, a gene, a stage), or empty. specific: the precise thing asked, in a few words (e.g. 'timing of nitrogen "
     "application', 'promoter of NRT1', 'breeding scheme for low-N tolerance'). asks_for_value: the question asks for a "
     "number (an amount, rate, dose, time, size or count), e.g. 'how much', 'what rate', 'how many'.")
@@ -154,6 +158,7 @@ class CardIndex:
     def __init__(self, cards, idf_index):
         self.cards, self.ix = cards, idf_index
         self.toks = [c.get("_toks") or retrieve.tokens(card_text(c)) for c in cards]
+        self.pos = {id(c): i for i, c in enumerate(cards)}
         self.avg = sum(map(len, self.toks)) / max(1, len(self.toks))
 
     def rank(self, query, k):
@@ -200,13 +205,22 @@ def render_card(sid, c, cover):
     return L
 
 
+def clean(text):
+    """Model-written text without CJK characters (the 72B teacher sometimes slips a Chinese word into English text)."""
+    return re.sub(r"\s{2,}", " ", re.sub(r"[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]+", " ", text or "")).strip()
+
+
 def technique_lines(t):
     """Cards v3: the checked techniques and what in the suite can run them (techniques.tsv)."""
     if not t:
         return []
-    def one(x):
-        links = ", ".join(f"{k}: {v}" for k, v in (x.get("links") or {}).items())
-        return f"{x.get('name') or x.get('kind', '').replace('_', ' ')}" + (f" [{links}]" if links else "")
+    def one(x, show_links=True):
+        # suite links only where they decide what can be run (layout: StudyForge; population: Simitall); for every
+        # assay and analysis they only repeat the same few routes. Letters outside the paper's script, which the
+        # teacher sometimes slips into a name, are dropped.
+        links = ", ".join(f"{k}: {v}" for k, v in (x.get("links") or {}).items()) if show_links else ""
+        name = clean(x.get("name") or x.get("kind", "").replace("_", " "))
+        return name + (f" [{links}]" if links else "")
     L = []
     lay, pop = t.get("layout") or {}, t.get("population") or {}
     if lay.get("verified") and lay.get("kind") not in ("not_stated", None):
@@ -217,9 +231,9 @@ def technique_lines(t):
     if pop.get("verified") and pop.get("kind") not in ("not_applicable", None):
         L.append(f"    - Population: {one(pop)}" + (f" ({pop['size']})" if pop.get("size") else ""))
     if t.get("assays"):
-        L.append("    - Measured with: " + "; ".join(one(x) for x in t["assays"]))
+        L.append("    - Measured with: " + "; ".join(one(x, False) for x in t["assays"]))
     if t.get("analyses"):
-        L.append("    - Analysed with: " + "; ".join(one(x) for x in t["analyses"]))
+        L.append("    - Analysed with: " + "; ".join(one(x, False) for x in t["analyses"]))
     return L
 
 
@@ -310,12 +324,20 @@ def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
         if rd.get("organism") and not mine:
             mine, r_org = cards, "no card on this organism; all organisms searched"
         cix = CardIndex(mine, corpus_ix)
-        pool = cix.rank(" ".join([q, main, main, *aspects, rd.get("specific", "")]), pool)
+        terms = [t for t in dict.fromkeys(rd.get("search_terms") or []) if t and t != main]
+        rd["search_terms"] = terms
+        ranked = cix.rank(" ".join([q, main, main, *terms, *aspects, rd.get("specific", "")]), pool * 5)
+        # a candidate must hold every word of the main topic or of one of its search terms (so "heavy rain" does not
+        # match "heavy metal"); if that leaves fewer than 5, the word ranking alone decides
+        phrases = [set(retrieve.tokens(x)) for x in [main, *terms] if retrieve.tokens(x)]
+        whole = [c for c in ranked if any(p <= set(cix.toks[cix.pos[id(c)]]) for p in phrases)]
+        pool = (whole if len(whole) >= 5 else ranked)[:pool]
         sch = judge_schema(aspects)
         rows.append({"q": i, "question": q, "read": rd, "pool": pool, "organism_cards": len(mine), "organism_note": r_org, "cix": cix})
         for c in pool:
             objs = " or ".join(o for o in (rd.get("objective"), rd.get("also_objective")) if o and o != "none")
-            jobs.append((JUDGE_SYSTEM, f"Question: {q}\nQuestion's objective: {objs}\nMain topic: {main}\nAspects: {'; '.join(aspects) or 'none'}\n"
+            also = f" (also called: {', '.join(terms)})" if terms else ""
+            jobs.append((JUDGE_SYSTEM, f"Question: {q}\nQuestion's objective: {objs}\nMain topic: {main}{also}\nAspects: {'; '.join(aspects) or 'none'}\n"
                                        f"Specific thing asked: {rd.get('specific', '')}\n\nStudy path:\n{card_brief('S', c)}", sch))
     verdicts = iter(answer.parse(t) or {} for t in be.run(jobs))
     plan_jobs, value_jobs = [], []
@@ -341,8 +363,10 @@ def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
         # trait when no low-N breeding study exists), chosen by the card's own objective, best-documented first
         kept_ids = {c["pmcid"] for c, *_ in keep}
         obj = {r["read"].get("objective"), r["read"].get("also_objective")} - {None, "none"}
-        ranked = [c for c in r["cix"].rank(" ".join([r["question"], r["read"].get("specific", "")]), 300)
-                  if c.get("objective") in obj and c["pmcid"] not in kept_ids]
+        topic_words = {t for x in [r["read"]["topics"][0], *r["read"].get("search_terms", [])] for t in retrieve.tokens(x)}
+        method_q = " ".join(t for t in retrieve.tokens(" ".join([r["question"], *r["read"]["aspects"], r["read"].get("specific", "")]))
+                            if t not in topic_words)
+        ranked = [c for c in r["cix"].rank(method_q, 300) if c.get("objective") in obj and c["pmcid"] not in kept_ids]
         rest = sorted([c for c in r["cix"].cards if c.get("objective") in obj and c["pmcid"] not in kept_ids and c not in ranked],
                       key=lambda c: (-len(c.get("steps", [])), not c["outcome"].get("verified")))
         r["templates"] = (ranked + rest)[:3]
@@ -426,6 +450,7 @@ def report_text(rows, meta):
         rd = r["read"]
         L += [f"## Q{r['q']}. {r['question']}", "",
               f"Read as: objective **{rd.get('objective')}**, main topic **{rd['topics'][0]}**" +
+              (f" (searched as: {', '.join(rd['search_terms'])})" if rd.get("search_terms") else "") +
               (f", also {', '.join(rd['aspects'])}" if rd.get("aspects") else "") + f"; specifically: {rd.get('specific', '')}. "
               f"Organism: {', '.join(rd.get('organism') or []) or 'none named'} ({r['organism_cards']} study paths; {r['organism_note']}).", ""]
         if not r["kept"]:
@@ -488,7 +513,7 @@ class Fake:
         for _, u, sc in jobs:
             if sc is READ_SCHEMA:
                 out.append(json.dumps({"organism": ["maize"], "objective": "test_treatment", "main_topic": "nitrogen", "aspects": [],
-                                       "specific": "N rate", "asks_for_value": True, "also_objective": "none"}))
+                                       "specific": "N rate", "asks_for_value": True, "also_objective": "none", "search_terms": []}))
             elif "same_objective" in sc.get("properties", {}):
                 out.append(json.dumps({"same_objective": "test_treatment" in u, "covers_main_topic": True, "covers_aspects": [],
                                        "topic_quote": "nitrogen", "answers_specific": True}))

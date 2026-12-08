@@ -247,3 +247,11 @@ The pack is one versioned Hugging Face dataset (`nirwan1265/biodes-advisor-cards
 (`advisor_space/` in BioCore) loads it and answers one question at a time with `advise.answer_all` and Gemini on
 the user's key, prefixed by a notice that this is the smaller trial model (be specific; the 72B is better and
 available from the author). `advise.answer_all` and `report_text` are the same functions the cluster runs use.
+
+v4.3 (from the first Space question, "maize rna seq for heavy rain"): the reader now gives the words papers use
+for an everyday topic (`search_terms`, e.g. heavy rain -> waterlogging, flooding), and a candidate study must hold
+every word of the main topic or of one search term, so "heavy rain" no longer matches heavy-metal or
+heavy-fraction papers; method templates are ranked by the question's method words (RNA-seq, transcriptome) with
+the topic words left out. Reports show suite links only for layouts and populations, and drop CJK characters the
+teacher sometimes slipped into technique names. To update the Space: upload `advisor/advise.py` to `code/` in the
+dataset and restart the Space.
