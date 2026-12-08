@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v4.1"  # v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
+VERSION = "paths_v4.2"  # v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
 # methods steps); one plan per route (approach); plan steps must carry a concrete value; questions asking for a number
 # get the numbers the studies report, with checked quotes. v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
 READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "also_objective", "main_topic", "aspects", "specific", "asks_for_value"],
@@ -312,7 +312,12 @@ def main():
             for t, c in r["template_ids"].items():
                 groups.setdefault(c["approach"], [])
         r["routes"] = []
-        for appr, sids in sorted(groups.items(), key=lambda x: -len(x[1]))[:3]:
+        nt = len(r["read"]["topics"])
+        fit = {k["sid"]: (k["specific"], len(k["covers"]) if k["covers"] else nt) for k in r["kept"]}
+        # routes in order of how well their studies fit the question (the specific thing asked, then the topics
+        # covered), then by number of studies
+        rank = lambda sids: (-max((fit[x][0] for x in sids), default=False), -max((fit[x][1] for x in sids), default=0), -len(sids))
+        for appr, sids in sorted(groups.items(), key=lambda x: rank(x[1]))[:3]:
             tids = [t for t, c in r["template_ids"].items() if c["approach"] == appr] or list(r["template_ids"])
             r["routes"].append({"approach": appr, "sids": sids, "tids": tids, "question": r["question"]})
         by = {**{k["sid"]: k["card"] for k in r["kept"]}, **r["template_ids"]}
@@ -415,7 +420,9 @@ def report(rows, path, meta):
         groups = {}
         for k in r["kept"]:
             c = k["card"]; groups.setdefault((c["approach"], c["outcome"]["direction"]), []).append(k)
-        for (appr, dirn), ks in sorted(groups.items(), key=lambda x: -len(x[1])):
+        nt = len(rd["topics"])
+        gkey = lambda ks: (-any(k["specific"] for k in ks), -max(len(k["covers"]) if k["covers"] else nt for k in ks), -len(ks))
+        for (appr, dirn), ks in sorted(groups.items(), key=lambda x: gkey(x[1])):
             meas = traits.summary(TRAITS, [(k["sid"], k["card"]["outcome"]["measure"]) for k in ks])
             L += [f"- **{appr.replace('_', ' ')}** → {dirn.replace('_', ' ')}: {meas} — **{len(ks)} stud{'y' if len(ks) == 1 else 'ies'}**" +
                   (" (addresses the specific question)" if any(k["specific"] for k in ks) else "")]
