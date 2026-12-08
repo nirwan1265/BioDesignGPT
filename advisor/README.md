@@ -228,3 +228,13 @@ topic only in a methods step were left out. v4.1 fixes what it showed: a route w
 token limit), Q3 read as natural_variation (growing under set conditions is a treatment; a second objective is
 now allowed), and steps copied from a study's own aim (e.g. carotenoid HPLC in a low-N plan), now marked
 optional.
+
+### Two advisors: full (Qwen2.5-72B) and shareable (Gemini)
+
+`advise.py --backend vllm` is the full advisor (Qwen2.5-72B-AWQ on an H200, `STEP=answer`). `--backend gemini`
+runs the same steps through Gemini over the internet (`gemini.py`), for places without a GPU (BioCore, a
+laptop, the login node): jobs that share an instruction and schema are sent together as one array answer, so a
+question takes a few requests (free-tier limits; `BIODES_GEMINI_RPM`, default 8). The cards, the search and every
+check in code are the same, so Gemini cannot add papers, quotes or numbers that are not in the cards; it can
+only judge and write less well. The model is named in the report header and `summary.json` (`backend`, with
+requests and tokens). Key in `GEMINI_API_KEY`, never written by the code.

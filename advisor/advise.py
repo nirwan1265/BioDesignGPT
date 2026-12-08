@@ -22,7 +22,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import answer, retrieve, traits  # noqa: E402
+import answer, gemini, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
 VERSION = "paths_v4.2"  # v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
@@ -226,7 +226,8 @@ def main():
     ap.add_argument("--job-id", required=True)
     ap.add_argument("--pool", type=int, default=40)
     ap.add_argument("--keep", type=int, default=10)
-    ap.add_argument("--backend", default="vllm", choices=["vllm", "fake"])
+    ap.add_argument("--backend", default="vllm", choices=["vllm", "gemini", "fake"],
+                    help="vllm: Qwen2.5-72B on a GPU (the full advisor); gemini: Gemini over the internet (gemini.py)")
     ap.add_argument("--max-num-seqs", type=int, default=32)
     ap.add_argument("--ontology", nargs="*", default=[],
                     help="OBO trait ontologies (TO, VT, CMO, ...): outcomes grouped by their trait levels (traits.py)")
@@ -248,7 +249,8 @@ def main():
     if a.backend == "fake":
         be = Fake()
     else:
-        be = answer.Teacher(a.max_num_seqs)
+        be = (gemini.Gemini(cache=os.environ.get("BIODES_GEMINI_CACHE") or str(Path(a.out_root) / "gemini_cache"))
+              if a.backend == "gemini" else answer.Teacher(a.max_num_seqs))
         for sc, n in ((READ_SCHEMA, 220), (PLAN_SCHEMA, 2600), (STEP_SCHEMA, 40), (VALUE_SCHEMA, 900)):
             be.params[id(sc)] = be._mk(sc, n)
     t0 = time.time()
@@ -359,7 +361,8 @@ def main():
         r["values_unchecked"] = len(vals) - len(r["values"])
     secs = time.time() - t0
     out.mkdir(parents=True)
-    report(rows, out / "report.md", {"version": VERSION, "paths": " ".join(a.paths), "job": a.job_id, "cards": len(cards)})
+    report(rows, out / "report.md", {"version": VERSION, "paths": " ".join(a.paths), "job": a.job_id, "cards": len(cards),
+                                        "model": getattr(be, "model", "Qwen2.5-72B-Instruct-AWQ" if a.backend == "vllm" else a.backend)})
     with open(out / "answers.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -381,7 +384,8 @@ def main():
          "plan_steps_dropped_no_value": sum(len(ro.get("dropped_steps", [])) for r in rows for ro in r.get("routes", [])),
          "values_reported": sum(len(r.get("values", [])) for r in rows),
          "papers_left_out_topic_only_in_methods": sum(len(r.get("topic_not_shown", [])) for r in rows),
-         "cards": len(cards), "version": VERSION, "job_id": a.job_id, "seconds": round(secs, 1)}
+         "cards": len(cards), "version": VERSION, "job_id": a.job_id, "seconds": round(secs, 1),
+         "backend": be.usage() if hasattr(be, "usage") else {"model": "Qwen2.5-72B-Instruct-AWQ" if a.backend == "vllm" else a.backend}}
     (out / "summary.json").write_text(json.dumps(s, indent=1))
     print(json.dumps(s)); print(f"report: {out / 'report.md'}")
 
@@ -397,7 +401,7 @@ def template_lines(r):
 
 
 def report(rows, path, meta):
-    L = [f"# BioCore advisor (study paths): {meta['version']}, {meta['cards']} study paths, job {meta['job']}", ""]
+    L = [f"# BioCore advisor (study paths): {meta['version']}, model {meta.get('model', '')}, {meta['cards']} study paths, job {meta['job']}", ""]
     for r in rows:
         rd = r["read"]
         L += [f"## Q{r['q']}. {r['question']}", "",
