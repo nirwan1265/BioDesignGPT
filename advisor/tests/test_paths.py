@@ -99,6 +99,19 @@ class P(unittest.TestCase):
         self.assertNotIn("999 kg", rep)                                 # a value whose quote is not in the path is dropped
         s = json.load(open(os.path.join(out, "summary.json")))
         self.assertEqual((s["plan_steps_dropped_no_value"], s["values_reported"]), (1, 1))
+        # the slim pack for the advisor Space answers the same as the full index
+        pack = os.path.join(d, "pack")
+        subprocess.run([sys.executable, os.path.join(ROOT, "export_cards.py"), "--paths", cards, "--index", ix, "--out", pack],
+                       check=True, capture_output=True)
+        import advise, gzip as gz
+        slim = [json.loads(l) for l in gz.open(os.path.join(pack, "cards.jsonl.gz"), "rt")]
+        self.assertNotIn("checks", slim[0])
+        self.assertTrue(os.path.exists(os.path.join(pack, "code", "advise.py")))
+        qs = [l.strip() for l in open(q) if l.strip()]
+        full = advise.answer_all(qs, [json.loads(l) for l in open(cards)], advise.retrieve.Index(ix), advise.Fake())
+        small = advise.answer_all(qs, slim, advise.IdfTable(os.path.join(pack, "idf.json")), advise.Fake())
+        self.assertEqual([[k["card"]["pmcid"] for k in r["kept"]] for r in full], [[k["card"]["pmcid"] for k in r["kept"]] for r in small])
+        self.assertIn("Route A", advise.report_text(small, {"version": "v", "cards": 2, "job": "t"}))
 
 
 if __name__ == "__main__":

@@ -140,11 +140,20 @@ def card_brief(sid, c):
             f"Found: {c['outcome']['measure']} {c['outcome']['direction']}: {c['outcome']['what']}")
 
 
+class IdfTable:
+    """The corpus index's word weights only (vocab + idf), for deployments without the full index (export_cards.py)."""
+    def __init__(self, path):
+        d = json.load(open(path, encoding="utf-8"))
+        self.vocab = {t: i for i, t in enumerate(d["terms"])}
+        self.idf = d["idf"]
+
+
 class CardIndex:
-    """Word ranking over the cards (BM25 over card text, idf from the corpus index)."""
+    """Word ranking over the cards (BM25 over card text, idf from the corpus index). Cards may carry their tokens
+    in "_toks" (computed once at load in a long-running service)."""
     def __init__(self, cards, idf_index):
         self.cards, self.ix = cards, idf_index
-        self.toks = [retrieve.tokens(card_text(c)) for c in cards]
+        self.toks = [c.get("_toks") or retrieve.tokens(card_text(c)) for c in cards]
         self.avg = sum(map(len, self.toks)) / max(1, len(self.toks))
 
     def rank(self, query, k):
@@ -254,6 +263,41 @@ def main():
         for sc, n in ((READ_SCHEMA, 220), (PLAN_SCHEMA, 2600), (STEP_SCHEMA, 40), (VALUE_SCHEMA, 900)):
             be.params[id(sc)] = be._mk(sc, n)
     t0 = time.time()
+    rows = answer_all(qs, cards, corpus_ix, be, a.pool, a.keep)
+    secs = time.time() - t0
+    out.mkdir(parents=True)
+    report(rows, out / "report.md", {"version": VERSION, "paths": " ".join(a.paths), "job": a.job_id, "cards": len(cards),
+                                        "model": getattr(be, "model", "Qwen2.5-72B-Instruct-AWQ" if a.backend == "vllm" else a.backend)})
+    with open(out / "answers.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    with open(out / "review.tsv", "w", encoding="utf-8") as f:
+        f.write("q\titem\ttext\tpmcid\tuseful (y/n)\tsupported (y/n/na)\tnote\n")
+        for r in rows:
+            f.write(f"Q{r['q']}\tanswer\t{r['question']}\t\t\t\t\n")
+            for k in r["kept"]:
+                f.write(f"Q{r['q']}\t{k['sid']}\tpath: {k['card']['approach']} -> {k['card']['outcome']['measure']} {k['card']['outcome']['direction']}\t{k['card']['pmcid']}\t\t\t\n")
+            for ro, route in enumerate(r.get("routes", []), 1):
+                for n, st in enumerate(route["plan"]["steps"], 1):
+                    f.write(f"Q{r['q']}\troute{ro}.{n}\t{st['step']}\t{','.join(st['from'])}\t\t{'na' if not st['from'] else ''}\t\n")
+            for v in r.get("values", []):
+                f.write(f"Q{r['q']}\tvalue\t{v['path']}: {v['value']}\t\t\t\t\n")
+    s = {"questions": len(rows), "with_paths": sum(bool(r["kept"]) for r in rows), "paths_kept": sum(len(r["kept"]) for r in rows),
+         "routes": sum(len(r.get("routes", [])) for r in rows),
+         "plan_steps": sum(len(ro["plan"]["steps"]) for r in rows for ro in r.get("routes", [])),
+         "plan_steps_from_papers": sum(bool(st["from"]) for r in rows for ro in r.get("routes", []) for st in ro["plan"]["steps"]),
+         "plan_steps_dropped_no_value": sum(len(ro.get("dropped_steps", [])) for r in rows for ro in r.get("routes", [])),
+         "values_reported": sum(len(r.get("values", [])) for r in rows),
+         "papers_left_out_topic_only_in_methods": sum(len(r.get("topic_not_shown", [])) for r in rows),
+         "cards": len(cards), "version": VERSION, "job_id": a.job_id, "seconds": round(secs, 1),
+         "backend": be.usage() if hasattr(be, "usage") else {"model": "Qwen2.5-72B-Instruct-AWQ" if a.backend == "vllm" else a.backend}}
+    (out / "summary.json").write_text(json.dumps(s, indent=1))
+    print(json.dumps(s)); print(f"report: {out / 'report.md'}")
+
+
+def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
+    """The advisor for a list of questions over a list of cards; returns one row per question (see report_text).
+    corpus_ix needs only .vocab and .idf (retrieve.Index, or IdfTable for a slim deployment)."""
     reads = [answer.parse(t) or {} for t in be.run([(READ_SYSTEM, q, READ_SCHEMA) for q in qs])]
     rows, jobs = [], []
     for i, (q, rd) in enumerate(zip(qs, reads), 1):
@@ -266,7 +310,7 @@ def main():
         if rd.get("organism") and not mine:
             mine, r_org = cards, "no card on this organism; all organisms searched"
         cix = CardIndex(mine, corpus_ix)
-        pool = cix.rank(" ".join([q, main, main, *aspects, rd.get("specific", "")]), a.pool)
+        pool = cix.rank(" ".join([q, main, main, *aspects, rd.get("specific", "")]), pool)
         sch = judge_schema(aspects)
         rows.append({"q": i, "question": q, "read": rd, "pool": pool, "organism_cards": len(mine), "organism_note": r_org, "cix": cix})
         for c in pool:
@@ -289,7 +333,7 @@ def main():
             judged.append((c, bool(v.get("same_objective")), cov, bool(v.get("answers_specific"))))
         keep = [x for x in judged if x[1] and x[2] and x[2][0] == r["read"]["topics"][0]]
         keep.sort(key=lambda x: (not x[3], len(x[2]) < len(r["read"]["topics"])))
-        keep = keep[:a.keep]
+        keep = keep[:n_keep]
         r["kept"] = [{"sid": f"S{k}", "card": c, "covers": None if len(cov) == len(r["read"]["topics"]) else cov, "specific": sp}
                      for k, (c, _, cov, sp) in enumerate(keep, 1)]
         r["other_objective"] = [c for c, same, cov, _ in judged if not same and cov and cov[0] == r["read"]["topics"][0]][:3]
@@ -359,35 +403,7 @@ def main():
         vals = (answer.parse(t) or {}).get("values") or []
         r["values"] = [v for v in vals if v.get("path") in by and found_in(v.get("quote"), all_text(by[v["path"]]))]
         r["values_unchecked"] = len(vals) - len(r["values"])
-    secs = time.time() - t0
-    out.mkdir(parents=True)
-    report(rows, out / "report.md", {"version": VERSION, "paths": " ".join(a.paths), "job": a.job_id, "cards": len(cards),
-                                        "model": getattr(be, "model", "Qwen2.5-72B-Instruct-AWQ" if a.backend == "vllm" else a.backend)})
-    with open(out / "answers.jsonl", "w", encoding="utf-8") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with open(out / "review.tsv", "w", encoding="utf-8") as f:
-        f.write("q\titem\ttext\tpmcid\tuseful (y/n)\tsupported (y/n/na)\tnote\n")
-        for r in rows:
-            f.write(f"Q{r['q']}\tanswer\t{r['question']}\t\t\t\t\n")
-            for k in r["kept"]:
-                f.write(f"Q{r['q']}\t{k['sid']}\tpath: {k['card']['approach']} -> {k['card']['outcome']['measure']} {k['card']['outcome']['direction']}\t{k['card']['pmcid']}\t\t\t\n")
-            for ro, route in enumerate(r.get("routes", []), 1):
-                for n, st in enumerate(route["plan"]["steps"], 1):
-                    f.write(f"Q{r['q']}\troute{ro}.{n}\t{st['step']}\t{','.join(st['from'])}\t\t{'na' if not st['from'] else ''}\t\n")
-            for v in r.get("values", []):
-                f.write(f"Q{r['q']}\tvalue\t{v['path']}: {v['value']}\t\t\t\t\n")
-    s = {"questions": len(rows), "with_paths": sum(bool(r["kept"]) for r in rows), "paths_kept": sum(len(r["kept"]) for r in rows),
-         "routes": sum(len(r.get("routes", [])) for r in rows),
-         "plan_steps": sum(len(ro["plan"]["steps"]) for r in rows for ro in r.get("routes", [])),
-         "plan_steps_from_papers": sum(bool(st["from"]) for r in rows for ro in r.get("routes", []) for st in ro["plan"]["steps"]),
-         "plan_steps_dropped_no_value": sum(len(ro.get("dropped_steps", [])) for r in rows for ro in r.get("routes", [])),
-         "values_reported": sum(len(r.get("values", [])) for r in rows),
-         "papers_left_out_topic_only_in_methods": sum(len(r.get("topic_not_shown", [])) for r in rows),
-         "cards": len(cards), "version": VERSION, "job_id": a.job_id, "seconds": round(secs, 1),
-         "backend": be.usage() if hasattr(be, "usage") else {"model": "Qwen2.5-72B-Instruct-AWQ" if a.backend == "vllm" else a.backend}}
-    (out / "summary.json").write_text(json.dumps(s, indent=1))
-    print(json.dumps(s)); print(f"report: {out / 'report.md'}")
+    return rows
 
 
 def template_lines(r):
@@ -401,6 +417,10 @@ def template_lines(r):
 
 
 def report(rows, path, meta):
+    Path(path).write_text(report_text(rows, meta), encoding="utf-8")
+
+
+def report_text(rows, meta):
     L = [f"# BioCore advisor (study paths): {meta['version']}, model {meta.get('model', '')}, {meta['cards']} study paths, job {meta['job']}", ""]
     for r in rows:
         rd = r["read"]
@@ -443,7 +463,7 @@ def report(rows, path, meta):
         L += route_lines(r)
         decide = list(dict.fromkeys(d for ro in r.get("routes", []) for d in ro["plan"].get("decide", [])))[:8]
         L += ["", "### What you must decide", ""] + [f"- {d}" for d in decide] + [""]
-    Path(path).write_text("\n".join(L), encoding="utf-8")
+    return "\n".join(L)
 
 
 def route_lines(r):

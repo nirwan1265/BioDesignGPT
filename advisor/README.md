@@ -238,3 +238,12 @@ question takes a few requests (free-tier limits; `BIODES_GEMINI_RPM`, default 8)
 check in code are the same, so Gemini cannot add papers, quotes or numbers that are not in the cards; it can
 only judge and write less well. The model is named in the report header and `summary.json` (`backend`, with
 requests and tokens). Key in `GEMINI_API_KEY`, never written by the code.
+
+### The trial advisor in BioCore (Hugging Face Space)
+
+`export_cards.py` packs what a service needs without the corpus index or a GPU: the cards (slim), the word weights
+for the words they use (`idf.json`), the trait ontologies and the advisor code, with a manifest of sha256 sums.
+The pack is one versioned Hugging Face dataset (`nirwan1265/biodes-advisor-cards`); the BioCore Space
+(`advisor_space/` in BioCore) loads it and answers one question at a time with `advise.answer_all` and Gemini on
+the user's key, prefixed by a notice that this is the smaller trial model (be specific; the 72B is better and
+available from the author). `advise.answer_all` and `report_text` are the same functions the cluster runs use.

@@ -32,10 +32,10 @@ def simplify(schema):
 
 
 class Gemini:
-    def __init__(self, model=None, rpm=None, transport=None, cache=None):
-        self.key = os.environ.get("GEMINI_API_KEY", "")
+    def __init__(self, model=None, rpm=None, transport=None, cache=None, key=None):
+        self.key = key or os.environ.get("GEMINI_API_KEY", "")
         if not self.key and transport is None:
-            sys.exit("GEMINI_API_KEY is not set")
+            raise SystemExit("no Gemini key (GEMINI_API_KEY or key=)")
         self.model = model or os.environ.get("BIODES_GEMINI_MODEL", "gemini-flash-latest")
         self.gap = 60.0 / float(rpm or os.environ.get("BIODES_GEMINI_RPM", "8"))
         self.params, self.last = {}, 0.0
