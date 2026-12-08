@@ -103,6 +103,8 @@ class Gemini:
                 msg = re.sub(r"\s+", " ", text)[:400]
                 print(f"  Gemini refused the schema ({msg}); trying with schema level {self.schema_mode}", flush=True)
                 continue
+            if code == 429 and "PerDay" in text:     # the key's free daily quota is used up: waiting will not help
+                raise SystemExit("Gemini's free daily quota for this key is used up (try again tomorrow, or use another key)")
             if code in (429, 500, 502, 503, 504, 0):
                 m = re.search(r'"retryDelay":\s*"(\d+)', text)
                 delay = int(m.group(1)) + 1 if m else min(120, 10 * 2 ** attempt)

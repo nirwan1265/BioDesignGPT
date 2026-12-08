@@ -65,5 +65,14 @@ class Cache(unittest.TestCase):
         self.assertEqual((len(n), g.usage()["from_cache"], g.usage()["requests"]), (1, 1, 0))
 
 
+class Quota(unittest.TestCase):
+    def test_daily_quota_stops_at_once(self):
+        g = gemini.Gemini(rpm=6000, transport=lambda body: (429, '{"error": {"details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}}'))
+        with self.assertRaises(SystemExit) as e:
+            g.run([("s", "q", SC)])
+        self.assertIn("daily quota", str(e.exception))
+        self.assertEqual(g.usage()["requests"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
