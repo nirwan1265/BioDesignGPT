@@ -121,6 +121,26 @@ class P(unittest.TestCase):
         self.assertEqual(w[0].get("widened"), ["nitrate supply"])
         self.assertIn("search was widened to: nitrate supply", advise.report_text(w, {"version": "v", "cards": 2, "job": "t"}))
         advise._TOPIC_TERMS = None
+        # design draft per route: checked card fields; model factors only when quoted from a cited card
+        d = small[0]["routes"][0]["draft"]
+        self.assertEqual((d["fields"].get("design.chosen"), d["fields"].get("design.reps"), d["fields"].get("experimental_unit"),
+                          d["fields"].get("measurement_unit")), ("rcbd", 3, "plot", "plant"))
+        self.assertEqual(d["factors"], [])                               # levels 0/150 are not in the quote; S9 not cited
+        self.assertIn("Design draft for Biodes", advise.report_text(small, {"version": "v", "cards": 2, "job": "t"}))
+
+
+class Draft(unittest.TestCase):
+    def test_factor_levels_checked_against_quote(self):
+        import advise
+        card = {"title": "t", "topic": "", "start": {}, "outcome": {},
+                "steps": [{"step": "N rates", "quote": "nitrogen was applied at 0, 150 and 225 kg ha-1 to tolerant and sensitive lines"}]}
+        f = advise.check_factors([{"name": "N rate", "levels": ["0", "150", "225", "300"], "from": "S1",
+                                   "quote": "nitrogen was applied at 0, 150 and 225 kg ha-1"},
+                                  {"name": "line", "levels": ["tolerant line", "sensitive line"], "from": "S1",
+                                   "quote": "to tolerant and sensitive lines"},
+                                  {"name": "x", "levels": ["1", "2"], "from": "S1", "quote": "not in the card"}], {"S1": card})
+        self.assertEqual([(x["name"], x["levels"]) for x in f], [("N rate", ["0", "150", "225"]), ("line", ["tolerant line", "sensitive line"])])
+        self.assertEqual((advise.first_number("three replicates"), advise.first_number("4 blocks"), advise.first_number("")), (3, 4, None))
 
 
 if __name__ == "__main__":

@@ -261,3 +261,10 @@ If fewer than 3 studies are kept, the topic's terms from `inst/agent/rules.tsv` 
 everyday or broad term, then the words papers use, separated by `;`) are searched, only the new candidates are
 judged, and the report says which words the search was widened to. Rows are data (add more any time); they apply
 only when every word of the row's term is in the question. `export_cards.py` ships rules.tsv with the code.
+
+v4.6: **the advisor hands Biodes a design draft per route.** Layout (StudyForge design from the cards' layout
+kind), replicates (the number in the cards' replication phrase), experimental and measured units, and response are
+the most common checked values among the route's studies, each with the studies it comes from. Treatment factors
+and their levels are written by the model and kept only when quoted from a cited card (every level with a number
+must have it in the quote). In BioCore, "Design Route X in Biodes" passes the draft to `studyforge_ask(fix = ...)`,
+so Biodes plans from the papers' values (shown as "published studies") and still checks and completes the design.

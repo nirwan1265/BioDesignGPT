@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, gemini, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v4.5"  # v4.5: widening pass (rules.tsv topic_term) when fewer than 3 studies match the question's own words; several questions per run fixed. v4.4: v4.4: search terms are names for the topic only (a term repeating an aspect is dropped); templates ranked by the aspects (methods) alone. v4.3: v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
+VERSION = "paths_v4.6"  # v4.6: a design draft per route for Biodes (layout, replicates, units, response from checked card fields; factors and levels from the model, quoted). v4.5: v4.5: widening pass (rules.tsv topic_term) when fewer than 3 studies match the question's own words; several questions per run fixed. v4.4: v4.4: search terms are names for the topic only (a term repeating an aspect is dropped); templates ranked by the aspects (methods) alone. v4.3: v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
 # methods steps); one plan per route (approach); plan steps must carry a concrete value; questions asking for a number
 # get the numbers the studies report, with checked quotes. v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
 READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "also_objective", "main_topic", "search_terms", "aspects", "specific", "asks_for_value"],
@@ -107,6 +107,97 @@ VALUE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["v
 VALUE_SYSTEM = ("A researcher asks for a number. From the study paths below, list the values each study reports that answer "
                 "it (e.g. the best rate, the dose without loss, the number of plants), with the path id and the exact "
                 "words of the path that give it. Only values written in the paths; empty if none.")
+
+
+DRAFT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["factors"],
+                "properties": {"factors": {"type": "array", "maxItems": 3, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["name", "levels", "from", "quote"],
+                    "properties": {"name": {"type": "string", "maxLength": 40},
+                                   "levels": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "string", "maxLength": 40}},
+                                   "from": {"type": "string", "pattern": "[ST][0-9]+"},
+                                   "quote": {"type": "string", "maxLength": 250}}}}}}
+DRAFT_SYSTEM = ("From the study paths of one route, name the treatment factors a researcher would vary to answer the "
+                "question, each with its levels as the studies used them (e.g. nitrogen rate: 0, 150, 225, 300 kg/ha; "
+                "genotype: tolerant line, sensitive line), the path it comes from and the exact words of that path that "
+                "give the levels. Only factors and levels written in the paths; at most 3 factors; empty if none.")
+NUM = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+
+
+def first_number(text):
+    """The first whole number in a replication phrase ('three replicates' -> 3, '4 blocks' -> 4), else None."""
+    for w in re.findall(r"[A-Za-z]+|\d+", text or ""):
+        n = int(w) if w.isdigit() else int(NUM[w.lower()]) if w.lower() in NUM else None
+        if n is not None and 1 < n <= 50:
+            return n
+    return None
+
+
+def majority(values):
+    """(value, [ids]) for the most common value, earlier ids winning ties; None when no value."""
+    seen = {}
+    for sid, v in values:
+        if v:
+            seen.setdefault(v, []).append(sid)
+    if not seen:
+        return None
+    v = max(seen, key=lambda k: len(seen[k]))
+    return v, seen[v]
+
+
+def route_draft(route, by):
+    """A design draft for Biodes from one route's studies (or its templates when it has none): layout, replicates,
+    units and response from the cards' checked fields (most common value, with the studies it comes from); factors
+    and levels are added by the model (DRAFT_SCHEMA) and checked against the cited card."""
+    ids = route["sids"] or route["tids"]
+    d, src = {}, {}
+    lay = [(i, ((by[i].get("techniques") or {}).get("layout") or {})) for i in ids]
+    lay = [(i, x) for i, x in lay if x.get("verified") and x.get("kind") not in (None, "not_stated")]
+    m = majority([(i, (x.get("links") or {}).get("studyforge") or paths_link("layout", x.get("kind"))) for i, x in lay])
+    if m:
+        d["design.chosen"], src["design.chosen"] = m
+    m = majority([(i, first_number(x.get("replication"))) for i, x in lay])
+    if m:
+        d["design.reps"], src["design.reps"] = m
+    m = majority([(i, (x.get("allocation_unit") or "").strip().lower()) for i, x in lay])
+    if m:
+        d["experimental_unit"], src["experimental_unit"] = m
+    m = majority([(i, (x.get("measured_unit") or "").strip().lower()) for i, x in lay])
+    if m and m[0] != d.get("experimental_unit"):
+        d["measurement_unit"], src["measurement_unit"] = m
+    m = majority([(i, clean(by[i]["outcome"].get("measure", "")).strip()) for i in ids if by[i]["outcome"].get("verified")])
+    if m:
+        d["primary_outcome.name"], src["primary_outcome.name"] = m
+    return {"fields": d, "sources": src, "factors": []}
+
+
+def paths_link(field, kind):
+    """StudyForge's design for a technique kind (techniques.tsv), for cards whose links were stripped."""
+    try:
+        import paths
+        return paths.LINKS.get((field, kind), {}).get("studyforge")
+    except Exception:
+        return None
+
+
+def check_factors(factors, by):
+    """Factors whose path is cited and whose quote is in that card; each level with a number must have its number in
+    the quote, each other level a word of it in the quote; a factor keeps at least two levels."""
+    out = []
+    for f in factors or []:
+        c = by.get(f.get("from"))
+        q = f.get("quote", "")
+        if not c or not found_in(q, all_text(c)):
+            continue
+        ql = " ".join(q.lower().split())
+        lv = []
+        for x in f.get("levels") or []:
+            nums = re.findall(r"\d+(?:\.\d+)?", x)
+            ok = all(n in ql for n in nums) if nums else any(w in ql for w in retrieve.tokens(x))
+            if ok and x not in lv:
+                lv.append(x)
+        if len(lv) >= 2 and f.get("name"):
+            out.append({"name": f["name"].strip(), "levels": lv, "from": f["from"], "quote": q})
+    return out
 
 
 def core_text(c):
@@ -276,7 +367,7 @@ def main():
     else:
         be = (gemini.Gemini(cache=os.environ.get("BIODES_GEMINI_CACHE") or str(Path(a.out_root) / "gemini_cache"))
               if a.backend == "gemini" else answer.Teacher(a.max_num_seqs))
-        for sc, n in ((READ_SCHEMA, 220), (PLAN_SCHEMA, 2600), (STEP_SCHEMA, 40), (VALUE_SCHEMA, 900)):
+        for sc, n in ((READ_SCHEMA, 220), (PLAN_SCHEMA, 2600), (STEP_SCHEMA, 40), (VALUE_SCHEMA, 900), (DRAFT_SCHEMA, 700)):
             be.params[id(sc)] = be._mk(sc, n)
     t0 = time.time()
     rows = answer_all(qs, cards, corpus_ix, be, a.pool, a.keep)
@@ -407,7 +498,7 @@ def answer_all(qs, cards, corpus_ix, be, n_pool=40, n_keep=10, n_widen=3):
         jobs += [judge_job(r, c, r["read"]["search_terms"] + extra) for c in new]
     if jobs:
         judge_into([w for w, _ in wide], be.run(jobs), pools=[n for _, n in wide])
-    plan_jobs, value_jobs = [], []
+    plan_jobs, value_jobs, draft_jobs = [], [], []
     for r in rows:
         judged = r.pop("judged")
         keep = [x for x in judged if x[1] and x[2] and x[2][0] == r["read"]["topics"][0]]
@@ -453,10 +544,14 @@ def answer_all(qs, cards, corpus_ix, be, n_pool=40, n_keep=10, n_widen=3):
                                    [card_brief(t, by[t]) + "\n(method template: same objective, another topic)" for t in route["tids"]])
             plan_jobs.append((route, (PLAN_SYSTEM, f"Question: {r['question']}\nSpecific thing asked: {r['read'].get('specific', '')}\n"
                                                    f"Route: {route['approach'].replace('_', ' ')}\n\nStudy paths:\n\n{briefs}", PLAN_SCHEMA), by))
+            route["draft"] = route_draft(route, by)
+            draft_jobs.append((route, by, (DRAFT_SYSTEM, f"Question: {r['question']}\n\nStudy paths:\n\n{briefs}", DRAFT_SCHEMA)))
         if r["read"].get("asks_for_value") and r["kept"]:
             value_jobs.append((r, (VALUE_SYSTEM, f"Question: {r['question']}\n\nStudy paths:\n\n" +
                                    "\n\n".join(card_brief(k["sid"], k["card"]) for k in r["kept"]), VALUE_SCHEMA)))
     plans = be.run([j for _, j, _ in plan_jobs])
+    for (route, by, _), t in zip(draft_jobs, be.run([j for _, _, j in draft_jobs])):
+        route["draft"]["factors"] = check_factors((answer.parse(t) or {}).get("factors"), by)
     step_jobs = []
     for (route, _, by), t in zip(plan_jobs, plans):
         route["plan"] = answer.parse(t) or {"steps": [], "decide": []}
@@ -550,6 +645,18 @@ def report_text(rows, meta):
     return "\n".join(L)
 
 
+def draft_lines(route, ids):
+    """The design draft Biodes starts from for this route, each value with the studies it comes from."""
+    dr = route.get("draft") or {}
+    f, src = dr.get("fields", {}), dr.get("sources", {})
+    names = {"design.chosen": "layout", "design.reps": "replicates", "experimental_unit": "treatments on",
+             "measurement_unit": "measured on", "primary_outcome.name": "response"}
+    cite = lambda xs: ", ".join(f"{x} ({ids[x]})" for x in xs)
+    bits = [f"{names[k]} **{v}** ({cite(src[k])})" for k, v in f.items()]
+    bits += [f"{x['name']}: **{', '.join(x['levels'])}** ({cite([x['from']])}: \"{x['quote']}\")" for x in dr.get("factors", [])]
+    return ["", "*Design draft for Biodes (from these studies):* " + "; ".join(bits)] if bits else []
+
+
 def route_lines(r):
     """One short plan per route (approach), each step with the paths it comes from."""
     ids = {**{k["sid"]: k["card"]["pmcid"] for k in r["kept"]}, **{t: c["pmcid"] for t, c in r.get("template_ids", {}).items()}}
@@ -562,6 +669,7 @@ def route_lines(r):
             L += [f"{k}. {st['step']} *({src})*" + ("" if st.get("serves", True) else " — *optional: serves the cited study's own aim more than your question*")]
         if not route["plan"]["steps"]:
             L += ["(no concrete step could be drawn from these studies)"]
+        L += draft_lines(route, ids)
         L += [""]
     return L
 
@@ -576,6 +684,9 @@ class Fake:
             elif "same_objective" in sc.get("properties", {}):
                 out.append(json.dumps({"same_objective": "test_treatment" in u, "covers_main_topic": True, "covers_aspects": [],
                                        "topic_quote": "nitrogen", "answers_specific": True}))
+            elif sc is DRAFT_SCHEMA:
+                out.append(json.dumps({"factors": [{"name": "nitrogen rate", "levels": ["0", "150", "999"], "from": "S1", "quote": "yield"},
+                                                   {"name": "made up", "levels": ["a", "b"], "from": "S9", "quote": "x"}]}))
             elif sc is VALUE_SCHEMA:
                 out.append(json.dumps({"values": [{"path": "S1", "value": "yield", "quote": "yield"},
                                                   {"path": "S1", "value": "999 kg", "quote": "999 kg/ha invented"}]}))
