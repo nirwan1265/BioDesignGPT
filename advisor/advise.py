@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, gemini, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v4.3"  # v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
+VERSION = "paths_v4.4"  # v4.4: search terms are names for the topic only (a term repeating an aspect is dropped); templates ranked by the aspects (methods) alone. v4.3: v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
 # methods steps); one plan per route (approach); plan steps must carry a concrete value; questions asking for a number
 # get the numbers the studies report, with checked quotes. v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
 READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "also_objective", "main_topic", "search_terms", "aspects", "specific", "asks_for_value"],
@@ -46,9 +46,11 @@ READ_SYSTEM = (
     "(e.g. sufficient vs deficient supply) is test_treatment or mechanism, not natural_variation. also_objective: a "
     "second objective the question equally fits, or none. main_topic: the one factor or trait the question is about (e.g. "
     "nitrogen, low-nitrogen tolerance, grain nitrogen), never a method or a generic word like genes or proteins. "
-    "search_terms: the words papers use for the main topic when the question uses everyday words or one of several "
-    "names (technical terms, synonyms, the condition or trait as measured), up to six short phrases; empty if the "
-    "main topic is already the usual term. "
+    "search_terms: other names papers use for the main topic itself, when the question uses everyday words or one of "
+    "several names: technical terms, synonyms, or the specific conditions or traits it covers (e.g. 'heart attack' -> "
+    "myocardial infarction; 'stunted plants' -> reduced plant height, growth inhibition); up to six short phrases; "
+    "never a method, technique or goal (those are aspects or the objective); empty if the main topic is already the "
+    "usual term. "
     "aspects: up to two other things it asks about (a method, a tissue, a gene, a stage), or empty. specific: the precise thing asked, in a few words (e.g. 'timing of nitrogen "
     "application', 'promoter of NRT1', 'breeding scheme for low-N tolerance'). asks_for_value: the question asks for a "
     "number (an amount, rate, dose, time, size or count), e.g. 'how much', 'what rate', 'how many'.")
@@ -324,7 +326,9 @@ def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
         if rd.get("organism") and not mine:
             mine, r_org = cards, "no card on this organism; all organisms searched"
         cix = CardIndex(mine, corpus_ix)
-        terms = [t for t in dict.fromkeys(rd.get("search_terms") or []) if t and t != main]
+        aspect_words = {w for x in aspects for w in retrieve.tokens(x)}
+        terms = [t for t in dict.fromkeys(rd.get("search_terms") or [])
+                 if t and t != main and not (set(retrieve.tokens(t)) & aspect_words)]
         rd["search_terms"] = terms
         ranked = cix.rank(" ".join([q, main, main, *terms, *aspects, rd.get("specific", "")]), pool * 5)
         # a candidate must hold every word of the main topic or of one of its search terms (so "heavy rain" does not
@@ -364,8 +368,8 @@ def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
         kept_ids = {c["pmcid"] for c, *_ in keep}
         obj = {r["read"].get("objective"), r["read"].get("also_objective")} - {None, "none"}
         topic_words = {t for x in [r["read"]["topics"][0], *r["read"].get("search_terms", [])] for t in retrieve.tokens(x)}
-        method_q = " ".join(t for t in retrieve.tokens(" ".join([r["question"], *r["read"]["aspects"], r["read"].get("specific", "")]))
-                            if t not in topic_words)
+        method_src = " ".join(r["read"]["aspects"]) or " ".join([r["question"], r["read"].get("specific", "")])
+        method_q = " ".join(t for t in retrieve.tokens(method_src) if t not in topic_words)
         ranked = [c for c in r["cix"].rank(method_q, 300) if c.get("objective") in obj and c["pmcid"] not in kept_ids]
         rest = sorted([c for c in r["cix"].cards if c.get("objective") in obj and c["pmcid"] not in kept_ids and c not in ranked],
                       key=lambda c: (-len(c.get("steps", [])), not c["outcome"].get("verified")))
