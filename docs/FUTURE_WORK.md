@@ -22,20 +22,7 @@ Open items, newest first. Remove an item when it is done.
   factorial 325, stepped wedge 167). To use observational designs, screen them with a prompt that accepts a
   planned observational study (stated sampling, groups and follow-up), together with intent round 6.
 
-## Cards and answers
-
-- **Answers v4 built (paths_v4), not yet run on real cards.** Run it on all cards once the second-batch
-  cards finish, and review: topic shown outside methods steps, one plan per route, steps with values, numbers.
-- **Organism names and nearest relative.** Normalise names with NCBI taxonomy ("Oryza sativa L." =
-  "Oryza sativa"); when no card matches the question's organism, fall back to the nearest relative with
-  cards (e.g. poplar -> other Salicaceae).
-- **Gene IDs and GO terms.** Look up card genes in Ensembl Plants / Gramene / UniProt; keep unmatched names
-  as "not matched"; group genes by GO terms the same way traits.py groups outcomes.
-
-## Suite
-
-- **Simitall schemes missing for cards:** testcross / line x tester / diallel, and recurrent selection
-  (techniques.tsv has no Simitall link for them).
+Cards, answers and the advisor are tracked in BioCore `docs/FUTURE_WORK.md`.
 
 ## Intent model
 
