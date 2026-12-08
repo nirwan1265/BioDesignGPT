@@ -79,7 +79,8 @@ class Gemini:
                     return ""        # blocked or empty: the caller's fallback
             if code == 400 and self.schema_mode < 2 and "schema" in text.lower():
                 self.schema_mode += 1
-                print(f"  Gemini refused the schema; trying with schema level {self.schema_mode}", flush=True)
+                msg = re.sub(r"\s+", " ", text)[:400]
+                print(f"  Gemini refused the schema ({msg}); trying with schema level {self.schema_mode}", flush=True)
                 continue
             if code in (429, 500, 502, 503, 504, 0):
                 m = re.search(r'"retryDelay":\s*"(\d+)', text)
