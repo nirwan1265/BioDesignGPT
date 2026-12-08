@@ -249,7 +249,8 @@ def main():
     if a.backend == "fake":
         be = Fake()
     else:
-        be = gemini.Gemini() if a.backend == "gemini" else answer.Teacher(a.max_num_seqs)
+        be = (gemini.Gemini(cache=os.environ.get("BIODES_GEMINI_CACHE") or str(Path(a.out_root) / "gemini_cache"))
+              if a.backend == "gemini" else answer.Teacher(a.max_num_seqs))
         for sc, n in ((READ_SCHEMA, 220), (PLAN_SCHEMA, 2600), (STEP_SCHEMA, 40), (VALUE_SCHEMA, 900)):
             be.params[id(sc)] = be._mk(sc, n)
     t0 = time.time()

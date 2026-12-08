@@ -6,16 +6,19 @@ request, as one array answer; so a question takes a handful of requests instead 
 free tier's request limits. Everything the advisor checks in code (quotes found in the cards, cited studies among
 the candidates, steps with values) is checked the same way whichever model answered.
 
+Every answer is saved in a cache folder (BIODES_GEMINI_CACHE, or the caller's), keyed by model, instruction,
+text and schema, so a run stopped by Google's limits or overload continues where it stopped when started again.
+
 Key: GEMINI_API_KEY (never written anywhere by this code). Model: BIODES_GEMINI_MODEL (default
 gemini-flash-latest). Requests per minute: BIODES_GEMINI_RPM (default 8). The schema is sent as
 responseJsonSchema; if refused (HTTP 400) it is sent simplified (no patterns, lengths or additionalProperties),
 then not at all (JSON only, schema in the instructions).
 """
-import json, os, re, sys, time, urllib.error, urllib.request
+import hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-OUT_BUDGET = 7000          # output tokens one request may plan for, from the callers' per-answer budgets
-MAX_ITEMS = 30
+OUT_BUDGET = 3000          # output tokens one request may plan for, from the callers' per-answer budgets
+MAX_ITEMS = 10             # small requests: an overloaded model drops long ones first
 
 
 def simplify(schema):
@@ -29,7 +32,7 @@ def simplify(schema):
 
 
 class Gemini:
-    def __init__(self, model=None, rpm=None, transport=None):
+    def __init__(self, model=None, rpm=None, transport=None, cache=None):
         self.key = os.environ.get("GEMINI_API_KEY", "")
         if not self.key and transport is None:
             sys.exit("GEMINI_API_KEY is not set")
@@ -39,6 +42,10 @@ class Gemini:
         self.post = transport or self._post
         self.requests = self.tokens_in = self.tokens_out = 0
         self.schema_mode = 0       # 0 full schema, 1 simplified, 2 none; kept once a level is refused
+        self.cache = cache or os.environ.get("BIODES_GEMINI_CACHE", "")
+        self.cached = 0
+        if self.cache:
+            os.makedirs(self.cache, exist_ok=True)
 
     # answer.Teacher compatibility: callers register an output budget per schema
     def _mk(self, schema, n, **_):
@@ -56,6 +63,20 @@ class Gemini:
             return 0, str(e)
 
     def _call(self, system, user, schema):
+        f = None
+        if self.cache:
+            h = hashlib.sha256(json.dumps([self.model, system, user, schema], sort_keys=True).encode()).hexdigest()
+            f = os.path.join(self.cache, h + ".json")
+            if os.path.exists(f):
+                self.cached += 1
+                return json.load(open(f))["text"]
+        text = self._ask(system, user, schema)
+        if f and text:
+            tmp = f + ".tmp"
+            json.dump({"text": text}, open(tmp, "w")); os.replace(tmp, f)
+        return text
+
+    def _ask(self, system, user, schema):
         for attempt in range(8):
             wait = self.gap - (time.time() - self.last)
             if wait > 0:
@@ -85,11 +106,13 @@ class Gemini:
             if code in (429, 500, 502, 503, 504, 0):
                 m = re.search(r'"retryDelay":\s*"(\d+)', text)
                 delay = int(m.group(1)) + 1 if m else min(120, 10 * 2 ** attempt)
-                print(f"  Gemini {code}; waiting {delay} s", flush=True)
+                why = re.sub(r"\s+", " ", text)[:120] if code == 0 else ""
+                print(f"  Gemini {code}{' (' + why + ')' if why else ''}; waiting {delay} s", flush=True)
                 time.sleep(delay)
                 continue
             raise SystemExit(f"Gemini request failed ({code}): {text[:300]}")
-        raise SystemExit("Gemini kept refusing requests; try later")
+        raise SystemExit(f"Gemini kept refusing requests; {self.requests} done, answers so far are cached"
+                         + (f" in {self.cache}; run the same command again later to continue" if self.cache else "; try later"))
 
     def run(self, jobs):
         out = [""] * len(jobs)
@@ -122,4 +145,5 @@ class Gemini:
         return out
 
     def usage(self):
-        return {"model": self.model, "requests": self.requests, "tokens_in": self.tokens_in, "tokens_out": self.tokens_out}
+        return {"model": self.model, "requests": self.requests, "from_cache": self.cached,
+                "tokens_in": self.tokens_in, "tokens_out": self.tokens_out}
