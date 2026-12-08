@@ -255,3 +255,9 @@ heavy-fraction papers; method templates are ranked by the question's method word
 the topic words left out. Reports show suite links only for layouts and populations, and drop CJK characters the
 teacher sometimes slipped into technique names. To update the Space: upload `advisor/advise.py` to `code/` in the
 dataset and restart the Space.
+
+v4.5: **widening only when needed.** The first search uses the question's own words and the reader's search terms.
+If fewer than 3 studies are kept, the topic's terms from `inst/agent/rules.tsv` (category `topic_term`: the
+everyday or broad term, then the words papers use, separated by `;`) are searched, only the new candidates are
+judged, and the report says which words the search was widened to. Rows are data (add more any time); they apply
+only when every word of the row's term is in the question. `export_cards.py` ships rules.tsv with the code.

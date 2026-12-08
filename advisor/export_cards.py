@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import advise, retrieve  # noqa: E402
 
-CODE = ["advise.py", "answer.py", "gemini.py", "paths.py", "retrieve.py", "traits.py", "techniques.tsv"]
+CODE = ["advise.py", "answer.py", "gemini.py", "paths.py", "retrieve.py", "traits.py", "techniques.tsv", "../inst/agent/rules.tsv"]
 
 
 def slim(c):
@@ -60,7 +60,7 @@ def main():
         shutil.copy(o, os.path.join(a.out, "ontologies", os.path.basename(o)))
     os.makedirs(os.path.join(a.out, "code"))
     for f in CODE:
-        shutil.copy(os.path.join(HERE, f), os.path.join(a.out, "code", f))
+        shutil.copy(os.path.join(HERE, f), os.path.join(a.out, "code", os.path.basename(f)))
     orgs = collections.Counter((c.get("organism") or {}).get("name", "not named") for c in cards)
     files = {}
     for root, _, fs in os.walk(a.out):

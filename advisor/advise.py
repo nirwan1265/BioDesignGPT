@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import answer, gemini, retrieve, traits  # noqa: E402
 from paths import OBJECTIVES  # noqa: E402
 
-VERSION = "paths_v4.4"  # v4.4: search terms are names for the topic only (a term repeating an aspect is dropped); templates ranked by the aspects (methods) alone. v4.3: v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
+VERSION = "paths_v4.5"  # v4.5: widening pass (rules.tsv topic_term) when fewer than 3 studies match the question's own words; several questions per run fixed. v4.4: v4.4: search terms are names for the topic only (a term repeating an aspect is dropped); templates ranked by the aspects (methods) alone. v4.3: v4.3: search terms for everyday words (heavy rain -> waterlogging), a candidate must hold a whole topic phrase, templates ranked by method words not the topic. v4.2: v4.2: groups and routes ordered by fit to the question (specific thing, topics covered), then size; answers that are not valid JSON retried once. v4.1: second objective when the question fits two; steps checked against the question (optional when they serve only the cited study); plan budget 2600. v4: the main topic must show in the title, topic, start or result (a quote checked there, not in
 # methods steps); one plan per route (approach); plan steps must carry a concrete value; questions asking for a number
 # get the numbers the studies report, with checked quotes. v3: main topic required; groups by approach and direction; the plan uses method templates. Was v2: templates shown
 READ_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["organism", "objective", "also_objective", "main_topic", "search_terms", "aspects", "specific", "asks_for_value"],
@@ -311,12 +311,59 @@ def main():
     print(json.dumps(s)); print(f"report: {out / 'report.md'}")
 
 
-def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
+def judge_job(r, c, terms):
+    rd, q = r["read"], r["question"]
+    objs = " or ".join(o for o in (rd.get("objective"), rd.get("also_objective")) if o and o != "none")
+    also = f" (also called: {', '.join(terms)})" if terms else ""
+    return (JUDGE_SYSTEM, f"Question: {q}\nQuestion's objective: {objs}\nMain topic: {rd['topics'][0]}{also}\n"
+                          f"Aspects: {'; '.join(rd['aspects']) or 'none'}\nSpecific thing asked: {rd.get('specific', '')}\n\n"
+                          f"Study path:\n{card_brief('S', c)}", judge_schema(rd["aspects"]))
+
+
+def judge_into(rows, texts, pools=None):
+    """The judge's verdicts, in job order, into each row's judged list (pools: the cards judged per row; default
+    each row's pool)."""
+    verdicts = iter(answer.parse(t) or {} for t in texts)
+    for r, pool in zip(rows, pools or [r["pool"] for r in rows]):
+        for c in pool:
+            v = next(verdicts)
+            # covers: the main topic first (required to be kept, with words from the card's title, topic, start or
+            # result that show it), then the aspects the study also works on
+            main_ok = bool(v.get("covers_main_topic")) and found_in(v.get("topic_quote"), core_text(c))
+            if v.get("covers_main_topic") and not main_ok:
+                r.setdefault("topic_not_shown", []).append(c["pmcid"])
+            cov = ([r["read"]["topics"][0]] if main_ok else []) + \
+                  [t for t in dict.fromkeys(v.get("covers_aspects") or []) if t in r["read"]["aspects"]]
+            r["judged"].append((c, bool(v.get("same_objective")), cov, bool(v.get("answers_specific"))))
+
+
+_TOPIC_TERMS = None
+
+
+def topic_terms_for(text):
+    """Narrower terms and synonyms (rules.tsv category topic_term) for every row whose words all appear in the text."""
+    global _TOPIC_TERMS
+    if _TOPIC_TERMS is None:
+        _TOPIC_TERMS = []
+        here = os.path.dirname(os.path.abspath(__file__))
+        for f in (os.path.join(here, "rules.tsv"), os.path.join(here, "..", "inst", "agent", "rules.tsv")):
+            if os.path.exists(f):
+                for line in open(f, encoding="utf-8"):
+                    p = line.rstrip("\n").split("\t")
+                    if len(p) >= 4 and p[0] == "topic_term":
+                        _TOPIC_TERMS.append((set(retrieve.tokens(p[1])), [x.strip() for x in p[3].split(";") if x.strip()]))
+                break
+    words = set(retrieve.tokens(text))
+    return list(dict.fromkeys(t for need, ts in _TOPIC_TERMS if need and need <= words for t in ts))
+
+
+def answer_all(qs, cards, corpus_ix, be, n_pool=40, n_keep=10, n_widen=3):
     """The advisor for a list of questions over a list of cards; returns one row per question (see report_text).
     corpus_ix needs only .vocab and .idf (retrieve.Index, or IdfTable for a slim deployment)."""
     reads = [answer.parse(t) or {} for t in be.run([(READ_SYSTEM, q, READ_SCHEMA) for q in qs])]
     rows, jobs = [], []
     for i, (q, rd) in enumerate(zip(qs, reads), 1):
+        rd["search_terms"] = rd.get("search_terms") or []
         main = rd.get("main_topic") or q[:40]
         aspects = [x for x in dict.fromkeys(rd.get("aspects") or []) if x and x != main]
         rd["topics"] = [main, *aspects]; rd["aspects"] = aspects
@@ -330,33 +377,39 @@ def answer_all(qs, cards, corpus_ix, be, pool=40, n_keep=10):
         terms = [t for t in dict.fromkeys(rd.get("search_terms") or [])
                  if t and t != main and not (set(retrieve.tokens(t)) & aspect_words)]
         rd["search_terms"] = terms
-        ranked = cix.rank(" ".join([q, main, main, *terms, *aspects, rd.get("specific", "")]), pool * 5)
+        ranked = cix.rank(" ".join([q, main, main, *terms, *aspects, rd.get("specific", "")]), n_pool * 5)
         # a candidate must hold every word of the main topic or of one of its search terms (so "heavy rain" does not
         # match "heavy metal"); if that leaves fewer than 5, the word ranking alone decides
         phrases = [set(retrieve.tokens(x)) for x in [main, *terms] if retrieve.tokens(x)]
         whole = [c for c in ranked if any(p <= set(cix.toks[cix.pos[id(c)]]) for p in phrases)]
-        pool = (whole if len(whole) >= 5 else ranked)[:pool]
-        sch = judge_schema(aspects)
-        rows.append({"q": i, "question": q, "read": rd, "pool": pool, "organism_cards": len(mine), "organism_note": r_org, "cix": cix})
-        for c in pool:
-            objs = " or ".join(o for o in (rd.get("objective"), rd.get("also_objective")) if o and o != "none")
-            also = f" (also called: {', '.join(terms)})" if terms else ""
-            jobs.append((JUDGE_SYSTEM, f"Question: {q}\nQuestion's objective: {objs}\nMain topic: {main}{also}\nAspects: {'; '.join(aspects) or 'none'}\n"
-                                       f"Specific thing asked: {rd.get('specific', '')}\n\nStudy path:\n{card_brief('S', c)}", sch))
-    verdicts = iter(answer.parse(t) or {} for t in be.run(jobs))
+        pool = (whole if len(whole) >= 5 else ranked)[:n_pool]
+        rows.append({"q": i, "question": q, "read": rd, "pool": pool, "organism_cards": len(mine), "organism_note": r_org,
+                     "cix": cix, "judged": []})
+        jobs += [judge_job(rows[-1], c, terms) for c in pool]
+    judge_into(rows, be.run(jobs))
+    # widening: a question with fewer than n_widen studies kept is searched again with the vocabulary's narrower terms
+    # and synonyms for its topic (rules.tsv topic_term), and only the new candidates are judged
+    jobs, wide = [], []
+    for r in rows:
+        if sum(1 for _, same, cov, _ in r["judged"] if same and cov and cov[0] == r["read"]["topics"][0]) >= n_widen:
+            continue
+        extra = [t for t in topic_terms_for(r["question"] + " " + r["read"]["topics"][0]) if t not in r["read"]["search_terms"]]
+        if not extra:
+            continue
+        seen = {c["pmcid"] for c in r["pool"]}
+        cix = r["cix"]
+        ranked = [c for c in cix.rank(" ".join([r["read"]["topics"][0], *extra, *r["read"]["aspects"]]), n_pool * 5) if c["pmcid"] not in seen]
+        phrases = [set(retrieve.tokens(x)) for x in extra if retrieve.tokens(x)]
+        new = [c for c in ranked if any(p <= set(cix.toks[cix.pos[id(c)]]) for p in phrases)][:n_pool]
+        r["widened"] = extra
+        r["pool"] = r["pool"] + new
+        wide.append((r, new))
+        jobs += [judge_job(r, c, r["read"]["search_terms"] + extra) for c in new]
+    if jobs:
+        judge_into([w for w, _ in wide], be.run(jobs), pools=[n for _, n in wide])
     plan_jobs, value_jobs = [], []
     for r in rows:
-        judged = []
-        for c in r["pool"]:
-            v = next(verdicts)
-            # covers: the main topic first (required to be kept, with words from the card's title, topic, start or
-            # result that show it), then the aspects the study also works on
-            main_ok = bool(v.get("covers_main_topic")) and found_in(v.get("topic_quote"), core_text(c))
-            if v.get("covers_main_topic") and not main_ok:
-                r.setdefault("topic_not_shown", []).append(c["pmcid"])
-            cov = ([r["read"]["topics"][0]] if main_ok else []) + \
-                  [t for t in dict.fromkeys(v.get("covers_aspects") or []) if t in r["read"]["aspects"]]
-            judged.append((c, bool(v.get("same_objective")), cov, bool(v.get("answers_specific"))))
+        judged = r.pop("judged")
         keep = [x for x in judged if x[1] and x[2] and x[2][0] == r["read"]["topics"][0]]
         keep.sort(key=lambda x: (not x[3], len(x[2]) < len(r["read"]["topics"])))
         keep = keep[:n_keep]
@@ -457,6 +510,8 @@ def report_text(rows, meta):
               (f" (searched as: {', '.join(rd['search_terms'])})" if rd.get("search_terms") else "") +
               (f", also {', '.join(rd['aspects'])}" if rd.get("aspects") else "") + f"; specifically: {rd.get('specific', '')}. "
               f"Organism: {', '.join(rd.get('organism') or []) or 'none named'} ({r['organism_cards']} study paths; {r['organism_note']}).", ""]
+        if r.get("widened"):
+            L += [f"*Few studies used the question's own words, so the search was widened to: {', '.join(r['widened'])}.*", ""]
         if not r["kept"]:
             L += [f"**No study in our papers has this objective ({rd.get('objective')}) on these topics.**", ""]
             if r["other_objective"]:

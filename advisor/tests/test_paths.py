@@ -112,6 +112,15 @@ class P(unittest.TestCase):
         small = advise.answer_all(qs, slim, advise.IdfTable(os.path.join(pack, "idf.json")), advise.Fake())
         self.assertEqual([[k["card"]["pmcid"] for k in r["kept"]] for r in full], [[k["card"]["pmcid"] for k in r["kept"]] for r in small])
         self.assertIn("Route A", advise.report_text(small, {"version": "v", "cards": 2, "job": "t"}))
+        # several questions in one run (a reused name once broke the second question)
+        two = advise.answer_all(qs * 2, slim, advise.IdfTable(os.path.join(pack, "idf.json")), advise.Fake())
+        self.assertEqual(len(two), 2)
+        # widening: with fewer than n_widen studies kept, the topic's rules.tsv terms are searched
+        advise._TOPIC_TERMS = [({"nitrogen"}, ["nitrate supply"])]
+        w = advise.answer_all(qs, slim, advise.IdfTable(os.path.join(pack, "idf.json")), advise.Fake(), n_widen=99)
+        self.assertEqual(w[0].get("widened"), ["nitrate supply"])
+        self.assertIn("search was widened to: nitrate supply", advise.report_text(w, {"version": "v", "cards": 2, "job": "t"}))
+        advise._TOPIC_TERMS = None
 
 
 if __name__ == "__main__":
