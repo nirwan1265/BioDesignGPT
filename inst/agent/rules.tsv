@@ -7066,3 +7066,5 @@ topic_term	foliar nematode infestation	words	foliar nematode infection; leaf nem
 time_condition	photoperiod_hours	regex	\d+(?:\.\d+)?\s*(?:h|hr|hrs|hours?)\s*(?:of\s+)?(?:light|dark|photoperiod)	a photoperiod is how the material was grown, not when it was measured: "16 h light/8 h dark" is not two sampling times	rules
 time_condition	photoperiod_before	regex	(?:light|dark|photoperiod)\s*[:/]?\s*\d+(?:\.\d+)?\s*(?:h|hr|hrs|hours?)	the same written the other way round ("light: 8 hour dark")	rules
 time_condition	photoperiod_LD	regex	\d+\s*L\s*[:/]\s*\d+\s*D\b	the L:D shorthand for a photoperiod ("16L:8D")	rules
+time_condition	age_grown_for	regex	(?:grown|cultivated|raised|maintained)\s+(?:for\s+)?\d+(?:\.\d+)?\s*(?:d|days?|weeks?|months?)	how long the material was grown before anything was done to it is its age, not a time it was measured at	rules
+time_condition	age_day_old	regex	\d+(?:\.\d+)?[-\s]*(?:day|week|month)[-\s]*old	"14-day old seedlings" is the age of the material, not a sampling time	rules
