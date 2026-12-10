@@ -7063,3 +7063,6 @@ topic_term	root knot nematode	words	root-knot nematode infestation; root-knot di
 topic_term	root lesion nematode	words	root-lesion nematode infestation; root lesion nematode damage; nematode-associated root lesions	topic words -> words papers use (searched only when few studies match the question's own words); synonym; plants	advisor
 topic_term	cyst nematode infestation	words	cyst nematode parasitism; cyst nematode infection; cyst nematode root damage	topic words -> words papers use (searched only when few studies match the question's own words); synonym; plants	advisor
 topic_term	foliar nematode infestation	words	foliar nematode infection; leaf nematode damage; leaf-associated nematode disease	topic words -> words papers use (searched only when few studies match the question's own words); synonym; plants	advisor
+time_condition	photoperiod_hours	regex	\d+(?:\.\d+)?\s*(?:h|hr|hrs|hours?)\s*(?:of\s+)?(?:light|dark|photoperiod)	a photoperiod is how the material was grown, not when it was measured: "16 h light/8 h dark" is not two sampling times	rules
+time_condition	photoperiod_before	regex	(?:light|dark|photoperiod)\s*[:/]?\s*\d+(?:\.\d+)?\s*(?:h|hr|hrs|hours?)	the same written the other way round ("light: 8 hour dark")	rules
+time_condition	photoperiod_LD	regex	\d+\s*L\s*[:/]\s*\d+\s*D\b	the L:D shorthand for a photoperiod ("16L:8D")	rules
