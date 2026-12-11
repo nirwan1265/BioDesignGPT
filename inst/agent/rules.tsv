@@ -7068,3 +7068,7 @@ time_condition	photoperiod_before	regex	(?:light|dark|photoperiod)\s*[:/]?\s*\d+
 time_condition	photoperiod_LD	regex	\d+\s*L\s*[:/]\s*\d+\s*D\b	the L:D shorthand for a photoperiod ("16L:8D")	rules
 time_condition	age_grown_for	regex	(?:grown|cultivated|raised|maintained)\s+(?:for\s+)?\d+(?:\.\d+)?\s*(?:d|days?|weeks?|months?)	how long the material was grown before anything was done to it is its age, not a time it was measured at	rules
 time_condition	age_day_old	regex	\d+(?:\.\d+)?[-\s]*(?:day|week|month)[-\s]*old	"14-day old seedlings" is the age of the material, not a sampling time	rules
+organism	Eragrostis tef	word	tef		curated terminology
+organism	Eragrostis tef	word	teff		curated terminology
+organism	Eragrostis tef	word	Eragrostis tef		curated terminology
+organism	Eragrostis tef	regex	\bte+ff?\b|\bEragrostis\b	regex; tef and the teff spelling, and the genus on its own	rules
